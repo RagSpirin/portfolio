@@ -102,6 +102,9 @@
   const films = [...document.querySelectorAll('main video')];
   films.forEach(v => {
     v.muted = true; v.playsInline = true; v.loop = true;
+    /* data-start: 처음 보여 줄 장면부터 재생(그 뒤로는 처음부터 반복) */
+    const t0 = +v.dataset.start || 0;
+    if (t0) { const seek = () => { v.currentTime = t0; }; if (v.readyState >= 1) seek(); else v.addEventListener('loadedmetadata', seek, { once: true }); }
     if (off) return;
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !document.hidden) v.play().catch(() => {}); else v.pause();

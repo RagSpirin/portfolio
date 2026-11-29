@@ -583,7 +583,8 @@ html.cp-cc #team-log > .heading .kicker {font-style: normal; letter-spacing: 0}
 /* ---------- 탈출로: 참고한 원칙(하프라이프 Cabal 글) */
 .level-plan-body:has(> .level-reference) > .level-rules {grid-row: 1 / span 2; grid-column: 3}
 .level-plan-body:has(> .level-reference) > .level-map {grid-row: 1}
-.level-reference {grid-column: 1 / span 2; grid-row: 2; padding-top: 16px; border-top: 1px solid var(--line, #d5d6cf)}
+.level-plan-body > .level-reference {grid-column: 1 / span 2; grid-row: 2}
+.level-reference {padding-top: 16px; border-top: 1px solid var(--line, #d5d6cf)}
 .level-reference-head {display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 12px}
 .level-reference-head b {font-size: 14px; font-weight: 700; color: var(--acc, #9d382a)}
 html.cp-cc main .level-reference-head span {font-size: 15px; color: var(--ink, #352323)}
@@ -595,3 +596,70 @@ html.cp-cc main .level-reference-cite {margin: 12px 0 0; font-size: 13px; color:
   .level-plan-body:has(> .level-reference) > :is(.level-rules, .level-map, .level-reference) {grid-column: auto; grid-row: auto}
   .level-reference ul {grid-template-columns: minmax(0, 1fr)}
 }
+
+/* ---------- 탈출로 참고 자료 세 곳(설계 자료·참고한 원칙·개발자 인터뷰)을 같은 모양으로 */
+html.cp-cc main dl.intent .ref-col dt,
+.level-reference-head b {display: inline-flex; align-items: center; gap: 6px; color: var(--acc, #9d382a) !important}
+html.cp-cc main dl.intent .ref-col dt::before,
+.level-reference-head b::before {content: ""; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: url(assets/skills/library.svg) no-repeat center / contain; mask: url(assets/skills/library.svg) no-repeat center / contain}
+dl.intent .ref-items > span {display: block}
+dl.intent .ref-items > span + span {margin-top: 10px}
+dl.intent .ref-items b {display: block; margin-bottom: 2px; font-size: 16px; line-height: 1.45; color: var(--ink, #352323)}
+html.cp-cc main dl.intent .ref-items b + span {display: block; font-size: 15px; line-height: 1.65; color: var(--ink, #352323)}
+.pursuer-plan .level-reference {margin-top: 18px}
+.level-reference.ref-links a {display: block; height: 100%; text-decoration: none; color: inherit}
+.level-reference.ref-links a b {text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px}
+.level-reference.ref-links a:hover b {color: var(--acc, #9d382a)}
+.pursuer-refs-source {margin-top: 10px}
+
+/* ---------- 팀 운영: 세 마일스톤(오른쪽 칸)과 팀장 담당 작업 일정 */
+.pm-milestones {margin-top: 28px; padding-top: 17px; border-top: 1px solid var(--line, #d5d6cf)}
+.pm-milestones h3 {margin: 0}
+html.cp-cc main .pm-total {margin: 4px 0 12px; font-size: 14px; color: var(--sub, #695552)}
+.pm-milestones ol {margin: 0; padding: 0; list-style: none}
+html.cp-cc main .pm-milestones li {display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 10px; padding: 11px 0; border-top: 1px solid var(--line, #d5d6cf); font-size: 15px; line-height: 1.6}
+.pm-milestones li b {grid-row: 1 / span 3; font-size: 15px; color: var(--acc, #9d382a)}
+.pm-milestones li time {font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink, #352323)}
+.pm-milestones li em {font-style: normal; font-size: 14px; color: var(--sub, #695552)}
+.pm-gantt {margin: var(--g, 40px) 0 0; padding-top: 18px; border-top: 2px solid currentColor}
+.pm-gantt-head {display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 14px}
+.pm-gantt-head b {font-size: 20px; letter-spacing: -.03em}
+html.cp-cc main .pm-gantt-head span {font-size: 15px; color: var(--sub, #695552)}
+.pm-chart {--lab: 250px; position: relative}
+.pm-scale, .pm-rows > li {display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); align-items: center}
+.pm-track {position: relative; display: block; height: 100%}
+.pm-scale {height: 46px}
+.pm-scale .pm-track {height: 46px}
+.pm-band {position: absolute; top: 0; left: var(--s); width: calc(var(--e) - var(--s)); height: 22px; border-left: 1px solid var(--line, #d5d6cf); padding-left: 8px; font-size: 13px; line-height: 22px}
+.pm-band b {color: var(--acc, #9d382a)}
+.pm-ticks span {position: absolute; bottom: 2px; left: var(--x); transform: translateX(-50%); font-size: 12.5px; color: var(--sub, #695552); font-variant-numeric: tabular-nums; white-space: nowrap}
+.pm-test {position: absolute; top: 0; left: var(--x); width: 0; height: 46px}
+.pm-test > span {position: absolute; top: 0; left: 0; transform: translateX(-50%); padding: 0 4px; background: var(--paper, #fdfcf9); font-size: 12.5px; line-height: 22px; font-weight: 700; color: var(--ink, #352323); white-space: nowrap}
+.pm-rows {position: relative; margin: 0; padding: 0; list-style: none}
+.pm-rows::before {content: ""; position: absolute; inset: 0 0 0 var(--lab); pointer-events: none; background:
+  linear-gradient(to right, transparent calc(var(--t1) - .5px), #c9c6bc calc(var(--t1) - .5px), #c9c6bc calc(var(--t1) + .5px), transparent calc(var(--t1) + .5px)),
+  linear-gradient(to right, transparent calc(var(--t2) - .5px), #c9c6bc calc(var(--t2) - .5px), #c9c6bc calc(var(--t2) + .5px), transparent calc(var(--t2) + .5px)),
+  linear-gradient(to right, transparent calc(var(--t3) - .5px), #c9c6bc calc(var(--t3) - .5px), #c9c6bc calc(var(--t3) + .5px), transparent calc(var(--t3) + .5px))}
+html.cp-cc main .pm-rows > li {min-height: 32px; font-size: 15px; line-height: 1.35; border-top: 1px solid #e6e4dc}
+.pm-rows > li:last-child {border-bottom: 1px solid #e6e4dc}
+.pm-label {display: flex; align-items: baseline; gap: 8px; padding-right: 14px; min-width: 0}
+.pm-label b {font-size: 15px; font-weight: 650; color: var(--ink, #352323)}
+html.cp-cc main .pm-label small {font-size: 13px !important}
+.pm-rows .pm-track {height: 32px}
+.pm-bar {position: absolute; top: 11px; left: var(--s); width: calc(var(--e) - var(--s)); height: 10px; border-radius: 4px; background: var(--acc, #a83224)}
+.pm-tip {position: absolute; top: -24px; left: var(--s); padding: 4px 8px; border-radius: 3px; background: var(--ink, #22231f); color: #fff; font-size: 13px; line-height: 1.4; white-space: nowrap; opacity: 0; transform: translateY(2px); pointer-events: none; transition: opacity .15s, transform .15s; z-index: 2}
+.pm-rows > li.tip-end .pm-tip {left: auto; right: calc(100% - var(--e))}
+.pm-rows > li:hover {background: #f3f1ea}
+.pm-rows > li:hover .pm-tip {opacity: 1; transform: none}
+html.cp-cc main .pm-source {margin: 10px 0 0; font-size: 13px; color: var(--sub, #695552)}
+@media (max-width: 760px) {
+  .pm-milestones {margin-top: 20px}
+  .pm-chart {--lab: 150px; overflow-x: auto; padding-bottom: 6px}
+  .pm-scale, .pm-rows {min-width: 640px}
+  .pm-label {flex-direction: column; gap: 0}
+  html.cp-cc main .pm-rows > li {min-height: 44px}
+  .pm-rows .pm-track {height: 44px}
+  .pm-bar {top: 17px}
+}
+
+html.cp-cc main .level-reference.ref-links li b span {display: inline}
