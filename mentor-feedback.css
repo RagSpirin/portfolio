@@ -498,3 +498,51 @@ html.cp-cc main .pursuer-refs {display: flex; flex-wrap: wrap; align-items: base
 @media (max-width: 760px) {
   .pursuer-shots {grid-template-columns: minmax(0, 1fr); gap: 18px}
 }
+
+/* ---------- 커튼콜: 핀볼 페이지처럼 이야기마다 문제 → 바꾼 것 → 결과 (형락 님 11/29 "진행") ---------- */
+/* 장 제목은 설계 목표 문장, 기능 이름은 작은 머리말 */
+html.cp-cc :is(#case-tightrope, #case-cannon, #case-route > .shell) > .heading h2 {font-size: 50px; line-height: 1.2; letter-spacing: -.045em; word-break: keep-all}
+html.cp-cc main .step-tag {display: block; margin: 0 0 8px; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--acc, #9d382a)}
+.story, .story-stage {margin: 44px 0 8px; padding-top: 18px; border-top: 2px solid var(--ink, #352323)}
+.story-title, .story-stage > h3 {margin: 0 0 6px}
+.story-steps {list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g, 32px); margin: 20px 0 0; padding: 0}
+.story-steps > li {position: relative; min-width: 0; margin: 0}
+.story-steps > li + li::before {content: "→"; position: absolute; left: calc(var(--g, 32px) / -2); top: 0; transform: translateX(-50%); font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--acc, #9d382a)}
+.story-steps figure {margin: 0 0 12px}
+.story-steps figure a {display: block; cursor: zoom-in}
+.story-steps figure img {display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #eae9e4}
+.story-steps figure.is-diagram img {object-fit: contain; background: #201c1a}
+.story-steps figcaption {margin-top: 6px}
+html.cp-cc main .story-steps p {margin: 0; font-size: 16px; line-height: 1.7}
+html.cp-cc main .story-steps p + p {margin-top: 8px}
+html.cp-cc main .story-steps .step-num {margin: 2px 0 14px; font-size: 60px; font-weight: 700; line-height: 1; letter-spacing: -.03em; color: var(--ink, #352323)}
+html.cp-cc main .story-steps .step-num small {margin-left: 6px; font-size: 18px !important; font-weight: 600; letter-spacing: 0; color: var(--sub, #695552)}
+.story-stage .story-lead {margin: 0 0 20px; max-width: 62em}
+.story-stage-body {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g, 32px); align-items: start; margin-top: 18px}
+.story-stage-body > .shot {margin: 0; min-width: 0}
+.story-stage-text {min-width: 0}
+.story-stage-text > p {margin: 0}
+.story-stage .response-plots {grid-template-columns: minmax(0, 1fr); margin: 12px 0 16px}
+.story-stage.route-test {margin-top: 52px}
+.story-stage .chase-findings h4 {margin: 0 0 .4rem}
+/* 게임 전체 재플레이 의향: 세 번의 테스트를 한 줄로 */
+.overview-result {display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 0; margin: -.8rem 0 1.6rem}
+.overview-result strong {margin-right: 1em; font-size: 14px; color: var(--acc, #9d382a)}
+.overview-result span + span::before {content: "→"; margin: 0 .6em; color: var(--acc, #9d382a)}
+/* 팀 운영: 개발 순서 옆에 탈출로 제작 과정 */
+.workflow-notes {position: sticky; top: 24px; border-top: 1px solid var(--line, #d5d6cf); padding-top: 17px}
+.workflow-notes h3 {margin: 0 0 10px}
+.workflow-notes .design-notes {margin: 0}
+#team-log .process {margin-top: var(--g, 32px)}
+@media (max-width: 760px) {
+  html.cp-cc :is(#case-tightrope, #case-cannon, #case-route > .shell) > .heading h2 {font-size: 30px}
+  .story, .story-stage {margin-top: 32px}
+  .story-steps, .story-stage-body {grid-template-columns: minmax(0, 1fr); gap: 22px}
+  .story-steps > li + li {padding-top: 16px; border-top: 1px solid var(--line, #d5d6cf)}
+  .story-steps > li + li::before {content: none}
+  html.cp-cc main .story-steps .step-num {font-size: 44px}
+  .workflow-notes {position: static}
+}
+/* 한글 머리말은 기울이지 않음, 추격자 기획 다음 M3 영상과 간격 */
+html.cp-cc :is(#case-tightrope, #case-cannon, #case-route > .shell, #team-log) > .heading .kicker {font-style: normal; letter-spacing: 0}
+.pursuer-plan + .case-feature {margin-top: 40px}

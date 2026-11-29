@@ -11,7 +11,7 @@ for (const button of document.querySelectorAll('[data-role]')) {
   });
 }
 const plots=document.querySelector('.response-plots');
-if('IntersectionObserver' in window){
+if(plots&&'IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
     if(entries.some(entry=>entry.isIntersecting)){plots.classList.add('motion-in');observer.disconnect();}
   });observer.observe(plots);

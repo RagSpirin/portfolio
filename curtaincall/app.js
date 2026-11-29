@@ -28,9 +28,11 @@ function updateComparison() {
   slider.setAttribute("aria-valuetext", "M1 " + slider.value + "%, M2 " + (100 - slider.value) + "%");
   presets.forEach(button => button.setAttribute("aria-pressed", button.dataset.split === slider.value));
 }
-presets.forEach(button => button.addEventListener("click", () => { slider.value = button.dataset.split; updateComparison(); }));
-slider.addEventListener("input", updateComparison);
-updateComparison();
+if (slider) {
+  presets.forEach(button => button.addEventListener("click", () => { slider.value = button.dataset.split; updateComparison(); }));
+  slider.addEventListener("input", updateComparison);
+  updateComparison();
+}
 
 const lightbox = document.querySelector("#lightbox");
 const fullImage = lightbox.querySelector("img");
