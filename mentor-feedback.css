@@ -579,3 +579,19 @@ html[data-cp-motion=on] .docs-panel:not([hidden]) {animation: build-in .3s ease-
 }
 /* 한글 머리말은 기울이지 않음 */
 html.cp-cc #team-log > .heading .kicker {font-style: normal; letter-spacing: 0}
+
+/* ---------- 탈출로: 참고한 원칙(하프라이프 Cabal 글) */
+.level-plan-body:has(> .level-reference) > .level-rules {grid-row: 1 / span 2; grid-column: 3}
+.level-plan-body:has(> .level-reference) > .level-map {grid-row: 1}
+.level-reference {grid-column: 1 / span 2; grid-row: 2; padding-top: 16px; border-top: 1px solid var(--line, #d5d6cf)}
+.level-reference-head {display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 12px}
+.level-reference-head b {font-size: 14px; font-weight: 700; color: var(--acc, #9d382a)}
+html.cp-cc main .level-reference-head span {font-size: 15px; color: var(--ink, #352323)}
+.level-reference ul {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin: 0; padding: 0; list-style: none}
+.level-reference li b {display: block; margin-bottom: 4px; font-size: 16px; line-height: 1.45; color: var(--ink, #352323)}
+html.cp-cc main .level-reference li span {display: block; font-size: 15px; line-height: 1.65; color: var(--ink, #352323)}
+html.cp-cc main .level-reference-cite {margin: 12px 0 0; font-size: 13px; color: var(--sub, #695552)}
+@media (max-width: 760px) {
+  .level-plan-body:has(> .level-reference) > :is(.level-rules, .level-map, .level-reference) {grid-column: auto; grid-row: auto}
+  .level-reference ul {grid-template-columns: minmax(0, 1fr)}
+}
