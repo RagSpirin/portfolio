@@ -662,4 +662,10 @@ html.cp-cc main .pm-source {margin: 10px 0 0; font-size: 13px; color: var(--sub,
   .pm-bar {top: 17px}
 }
 
+/* ---------- 홈 프로젝트 세 칸: 부제는 모두 제목 아랫줄, 그림은 각 페이지 첫 화면의 장면(16:9)과 설명 줄 */
+html .project-spec h3 .project-subtitle {display: block; margin-top: 5px; letter-spacing: 0}
+.resume-project .project-still {overflow: hidden; border-radius: 5px; background: #242127}
+.resume-project .project-still img {width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover}
+.resume-project .golem-still img {object-position: 50% 75%}
+.resume-project .project-still .scene-film-caption {border-top: 1px solid #ffffff1f}
 html.cp-cc main .level-reference.ref-links li b span {display: inline}
