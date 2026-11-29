@@ -298,7 +298,7 @@
   const ART = {
     'skill-level': { src: 'curtaincall/assets/escape-final-concept.webp', pos: '30% 50%' },
     'skill-rule': { src: 'curtaincall/assets/m3-tightrope-duet.webp' },
-    'skill-listen': { ask: '다음에 할 일을 알 수 있었다', pies: [['assets/first-test-pie.webp', '첫 테스트', '1/12명'], ['assets/last-test-pie.webp', '마지막 테스트', '7/10명']] },
+    'skill-listen': { src: 'curtaincall/assets/m2.webp', pos: '50% 60%' },
     'skill-lead': { src: 'student-council/weekly-meeting.webp?v=face-edit-3', pos: '58% 50%' },
     'skill-reference': { src: 'assets/hagia-sophia.webp' }
   };
