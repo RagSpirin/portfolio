@@ -61,6 +61,12 @@ a.pick-top:is(:hover, :focus-visible) h5 {text-decoration: underline; text-under
 .pick:nth-child(2) .cover-slot {--slot: #47566f}
 .pick:nth-child(3) .cover-slot {--slot: #1f2a44}
 .pick:nth-child(4) .cover-slot {--slot: #5d6a83}
+/* 게임 구역의 표지 자리는 초록 계열 (표지 파일을 받기 전) */
+.medium-games .cover-slot {--slot: #1d4a3a}
+.medium-games .pick:nth-child(2) .cover-slot {--slot: #2f5d4b}
+.medium-games .pick:nth-child(3) .cover-slot {--slot: #24463a}
+.medium-games .pick:nth-child(4) .cover-slot {--slot: #3c6655}
+.medium-games .pick:nth-child(5) .cover-slot {--slot: #1a3a2f}
 .cover-slot b {font-size: clamp(17px, 1.6vw, 23px); line-height: 1.3; letter-spacing: -.04em; word-break: keep-all}
 .cover-slot small {font-size: 12.5px; line-height: 1.4; color: #d7deeb}
 .cover-slot i {margin-top: auto; align-self: flex-start; padding: 2px 7px; border: 1px solid #ffffff80; border-radius: 2px; font-style: normal; font-size: 11.5px; font-weight: 600; line-height: 1.5}

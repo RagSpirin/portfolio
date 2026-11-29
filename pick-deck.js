@@ -60,6 +60,14 @@
       place(rail) {
         list.before(rail);
         block.classList.add('is-decked', 'pick-deck');
+        /* 펼친 뒤에는 카드 아래 "접기" 막대. 접을 때 제목이 화면 위로 지나가 있으면 제목으로 돌아온다 */
+        const fold = el('button', 'picks-fold', '접기'); fold.type = 'button';
+        fold.addEventListener('click', () => {
+          block.open = false;
+          const top = block.getBoundingClientRect().top;
+          if (top < 0) block.scrollIntoView({ block: 'start' });
+        });
+        rail.after(fold);
       },
       front(it, i, b) {
         const open = el('span', 'deck-plus'); open.setAttribute('aria-hidden', 'true');
