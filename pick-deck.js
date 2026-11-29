@@ -23,6 +23,8 @@
       const toIcon = to && to.querySelector('img');
       return {
         name: li.querySelector('h5').textContent.trim(),
+        /* data-aspect: 작품이 영향을 준 부분(레벨 디자인, 스토리텔링 등). 있으면 앞면 카드와 큰 카드 글 제목에 쓴다 */
+        aspect: li.dataset.aspect || '',
         cover: cover && { src: cover.getAttribute('src'), w: +cover.getAttribute('width'), h: +cover.getAttribute('height') },
         /* 표지 그림이 아직 없는 책은 제목·저자를 적은 표지 자리 */
         slot: !cover && slot && { node: slot, bg: getComputedStyle(slot).backgroundColor },
@@ -60,18 +62,11 @@
       place(rail) {
         list.before(rail);
         block.classList.add('is-decked', 'pick-deck');
-        /* 펼친 뒤에는 카드 아래 "접기" 막대. 접을 때 제목이 화면 위로 지나가 있으면 제목으로 돌아온다 */
-        const fold = el('button', 'picks-fold', '접기'); fold.type = 'button';
-        fold.addEventListener('click', () => {
-          block.open = false;
-          const top = block.getBoundingClientRect().top;
-          if (top < 0) block.scrollIntoView({ block: 'start' });
-        });
-        rail.after(fold);
       },
       front(it, i, b) {
         const open = el('span', 'deck-plus'); open.setAttribute('aria-hidden', 'true');
-        b.append(coverBox(it, 'pick-card-cover'), el('span', 'pick-card-name', it.name), skill(it, 'pick-card-skill'), open);
+        const line = it.aspect ? el('span', 'pick-card-skill pick-card-aspect', it.aspect) : skill(it, 'pick-card-skill');
+        b.append(coverBox(it, 'pick-card-cover'), el('span', 'pick-card-name', it.name), line, open);
       },
       /* 큰 카드는 세로형: 표지(포스터)가 세로라 카드도 세로로 (11/27 18:30 형락 님) */
       big(it, i, big) {
@@ -89,7 +84,7 @@
           head.append(to);
         }
         const learn = el('section', 'pick-big-learn');
-        learn.append(el('h4', 'pick-label', '배운 점'), el('p', 'pick-big-note', it.note.trim()));
+        learn.append(el('h4', 'pick-label' + (it.aspect ? ' pick-aspect-label' : ''), it.aspect || '배운 점'), el('p', 'pick-big-note', it.note.trim()));
         body.append(head, learn);
         if (it.use.trim() || it.shot) {
           const use = el('section', 'pick-big-use');

@@ -261,22 +261,21 @@ html[data-cp-motion="off"] .deck-proof-pic img {transition: none}
 /* ---------- 기획에 영향을 준 작품 (pick-deck.js) ---------- */
 details.picks-block.is-decked > ul.picks {display: none}
 .folio details.pick-deck[open] > .deck-rail {margin-top: clamp(14px, 1.6vw, 22px)}
-/* 펼치기·접기: 상자 버튼 대신 제목 아래 한 줄 전체를 누르는 막대. 펼치면 막대는 카드 아래 "접기"로 (11/29 형락 님 "버튼을 더 자연스럽게") */
+/* 펼치기·접기: 제목 글자 바로 아래에 붙는 글자 단추 (11/29 형락 님 "제목 바로 아래에 자연스럽게") */
 .folio details.pick-deck > summary.picks-head {display: block}
-.folio details.pick-deck > summary .picks-toggle, .folio .picks-fold {
-  display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; margin: 14px 0 0; padding: 13px 0 3px;
-  border: 0; border-top: 1px solid var(--mp-line); border-radius: 0; background: none;
-  color: var(--mp-accent); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; cursor: pointer;
-  transition: color .2s, border-color .2s
+.folio details.pick-deck > summary .picks-toggle {
+  display: flex; width: fit-content; align-items: center; gap: 7px; margin: 5px 0 0; padding: 2px 0;
+  border: 0; border-radius: 0; background: none;
+  color: var(--mp-soft, #5e6b66); font-size: 13.5px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em;
+  transition: color .2s
 }
-.folio details.pick-deck > summary .picks-toggle::after, .folio .picks-fold::after {content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: translate .25s}
-.folio .picks-fold::after {margin-top: 4px; transform: rotate(-135deg)}
-.folio details.pick-deck > summary:hover .picks-toggle, .folio .picks-fold:hover {border-color: var(--mp-accent)}
-.folio details.pick-deck > summary:hover .picks-toggle::after {translate: 0 2px}
-.folio .picks-fold:hover::after {translate: 0 -2px}
-.folio .picks-fold:focus-visible {outline: 2px solid var(--mp-accent); outline-offset: 4px}
-.folio details.pick-deck[open] > summary .picks-toggle {display: none}
-.folio .picks-fold {margin-top: clamp(16px, 1.8vw, 24px)}
+.folio details.pick-deck > summary .picks-toggle::after {width: 6px; height: 6px; margin-top: -3px; transition: translate .25s}
+.folio details.pick-deck[open] > summary .picks-toggle::after {margin-top: 3px}
+.folio details.pick-deck > summary:hover .picks-toggle {color: var(--mp-accent)}
+.folio details.pick-deck:not([open]) > summary:hover .picks-toggle::after {translate: 0 2px}
+/* 작품이 영향을 준 부분(레벨 디자인 등): 앞면은 구역 색 글자, 큰 카드는 글 제목 */
+.folio .pick-card-aspect {font-weight: 700}
+.folio .deck-big .pick-aspect-label {color: var(--pk-accent, #1d4a3a); font-size: 14.5px; letter-spacing: -.01em}
 /* 영화 구역은 그리드 안이라, 폰에서 가로로 넘기는 카드 줄이 구역 폭을 늘리지 않게 */
 .folio .pick-deck {min-width: 0}
 .folio .pick-card {padding: 12px 12px 14px; text-align: center}
@@ -340,5 +339,5 @@ details.picks-block.is-decked > ul.picks {display: none}
 @media print {
   #capabilities.deck-on > .skill-cards {display: grid !important}
   details.picks-block.is-decked > ul.picks {display: grid !important}
-  .deck-row, .deck-dialog, .pick-deck > .deck-rail, .picks-fold {display: none !important}
+  .deck-row, .deck-dialog, .pick-deck > .deck-rail {display: none !important}
 }
