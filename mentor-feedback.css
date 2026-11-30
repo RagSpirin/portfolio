@@ -409,6 +409,10 @@ details.picks-block > summary:focus-visible {outline: 2px solid var(--mp-accent)
   .folio .career-entry .career-card {justify-self: start; width: min(100%, 260px)}
 }
 
+/* ---------- 개인 이력: 학력과 활동 두 항목 ---------- */
+.cv .career-group > .career-entry + .career-entry {margin-top: 22px}
+.cv .career-heading .academy-icon {color: #446552}
+
 /* ---------- 커튼콜 탈출로: 전체 동선도와 레벨 설계 원칙을 접지 않고 보이게 (11/27 새벽) ---------- */
 .level-plan {margin: 6px 0 44px; padding-top: 18px; border-top: 2px solid var(--ink, #352323)}
 .level-plan-head h3 {margin: 0 0 6px}
