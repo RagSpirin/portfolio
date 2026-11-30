@@ -315,7 +315,7 @@
       { n: '3', src: 'curtaincall/assets/m3-rope.webp', w: 2560, h: 1440, cap: '세 차례 테스트를 거친 최종 빌드의 외줄타기' }
     ],
     'skill-lead': [
-      { n: '1', src: 'assets/lead-schedule.webp', w: 1400, h: 351, cap: 'Jira로 관리한 팀장 담당 작업 47건의 일정', wide: true, doc: true },
+      { n: '1', src: 'curtaincall/assets/pm-jira-timeline.webp', w: 1242, h: 359, cap: '커튼콜 Jira 타임라인: 에픽 일곱 개와 마일스톤별 스프린트', wide: true, doc: true },
       { n: '3', src: 'student-council/orientation-group.jpg?v=privacy-2', w: 1200, h: 900, cap: '신입생 행사 무대의 단체 사진' }
     ],
     'skill-reference': [
