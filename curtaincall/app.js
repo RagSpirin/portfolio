@@ -60,6 +60,7 @@ document.querySelectorAll("[data-expand]").forEach(link => link.addEventListener
   original.hidden = isCapture;
   zoom.hidden = !isCapture;
   lightbox.classList.toggle("capture-view", isCapture);
+  lightbox.classList.toggle("long-view", link.hasAttribute("data-long"));
   setCaptureZoom(false);
   lightbox.showModal();
 }));
