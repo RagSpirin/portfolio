@@ -303,6 +303,8 @@ details.picks-block.is-decked > ul.picks {display: none}
 .folio .pick-big-body {padding: 22px 32px 0}
 .folio .pick-big-head {display: block}
 .folio .pick-big-kind {margin: 0 0 5px; font-size: 14px; font-weight: 600; color: var(--pk-accent, #2f6b55); letter-spacing: -.01em}
+.folio .pick-card-by {color: #59625e; font-weight: 500}
+.folio .pick-big-by {margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #59625e}
 .folio .deck-big.pick-big h3 {font-size: 28px; line-height: 1.25; word-break: keep-all}
 .folio .pick-big-out {display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--pk-accent, #1d4a3a); text-decoration: none; border-bottom: 1px solid currentColor}
 .folio .pick-big-to {display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 12px 0 0}

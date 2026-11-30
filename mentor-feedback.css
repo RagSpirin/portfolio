@@ -130,7 +130,8 @@ details.picks-block > summary:focus-visible {outline: 2px solid var(--mp-accent)
 .pick, .pick:nth-child(-n+2) {display: grid; grid-template-columns: clamp(92px, 10vw, 128px) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; grid-row: auto; column-gap: clamp(14px, 1.5vw, 20px); align-items: start}
 .pick-top {display: contents}
 .pick-cover {grid-column: 1; grid-row: 1 / span 4; aspect-ratio: auto; align-items: flex-start}
-.pick h5, .pick-note, .pick-to, .pick-case {grid-column: 2}
+.pick h5, .pick-note, .pick-to, .pick-case, .pick-by {grid-column: 2}
+.pick-by {margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--mp-soft)}
 .pick h5 {margin: 0; padding-top: 8px}
 .pick-note {font-size: 14px; line-height: 1.62}
 .pick-to {margin-top: 9px}
@@ -148,7 +149,7 @@ details.picks-block > summary:focus-visible {outline: 2px solid var(--mp-accent)
   .pick-cover {grid-column: 1; grid-row: auto; justify-self: center; width: 164px; height: 232px; align-items: center; justify-content: center; margin-bottom: 14px}
   .pick-cover img {width: auto; max-width: 100%; max-height: 100%}
   .cover-slot {height: 100%; aspect-ratio: auto}
-  .pick h5, .pick-note, .pick-to, .pick-case {grid-column: 1}
+  .pick h5, .pick-note, .pick-to, .pick-case, .pick-by {grid-column: 1}
 }
 
 /* 주요 역량 5개 시안 (2026-11-26 18:16 형락 님): 윗줄 3개, 아랫줄 2개가 같은 전체 폭을 채운다 */

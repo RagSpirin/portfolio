@@ -34,6 +34,8 @@
         toIcon: toIcon && toIcon.getAttribute('src'),
         toName: to ? to.querySelector('b').textContent.trim() : '',
         use: (li.querySelector('.pick-case') || {}).textContent || '',
+        /* 책은 저자. 영향 글이 아직 없을 때 앞면 카드 아랫줄에 대신 쓴다 */
+        by: ((li.querySelector('.pick-by') || {}).textContent || '').trim(),
         shot: li.dataset.shot && { src: li.dataset.shot, cap: li.dataset.shotAlt || '', pos: li.dataset.shotPos, zoom: li.dataset.shotZoom }
       };
     });
@@ -65,7 +67,8 @@
       },
       front(it, i, b) {
         const open = el('span', 'deck-plus'); open.setAttribute('aria-hidden', 'true');
-        const line = it.aspect ? el('span', 'pick-card-skill pick-card-aspect', it.aspect) : skill(it, 'pick-card-skill');
+        const line = it.aspect ? el('span', 'pick-card-skill pick-card-aspect', it.aspect)
+          : it.toName ? skill(it, 'pick-card-skill') : el('span', 'pick-card-skill pick-card-by', it.by);
         b.append(coverBox(it, 'pick-card-cover'), el('span', 'pick-card-name', it.name), line, open);
       },
       /* 큰 카드는 세로형: 표지(포스터)가 세로라 카드도 세로로 (11/27 18:30 형락 님) */
@@ -74,6 +77,7 @@
         const body = el('div', 'pick-big-body');
         const head = el('header', 'pick-big-head');
         head.append(el('p', 'pick-big-kind', kind), el('h3', null, it.name));
+        if (it.by) head.append(el('p', 'pick-big-by', it.by));
         if (it.href) {
           const a = el('a', 'pick-big-out', '작품 정보 ↗'); a.href = it.href; a.target = '_blank'; a.rel = 'noopener';
           head.append(a);
@@ -83,9 +87,13 @@
           to.append(el('span', 'pick-label', it.toLabel || '이어진 역량'), skill(it, 'pick-big-skill'));
           head.append(to);
         }
-        const learn = el('section', 'pick-big-learn');
-        learn.append(el('h4', 'pick-label' + (it.aspect ? ' pick-aspect-label' : ''), it.aspect || '배운 점'), el('p', 'pick-big-note', it.note.trim()));
-        body.append(head, learn);
+        body.append(head);
+        /* 영향 글이 아직 없는 작품은 글 칸을 만들지 않는다 */
+        if (it.note.trim()) {
+          const learn = el('section', 'pick-big-learn');
+          learn.append(el('h4', 'pick-label' + (it.aspect ? ' pick-aspect-label' : ''), it.aspect || '배운 점'), el('p', 'pick-big-note', it.note.trim()));
+          body.append(learn);
+        }
         if (it.use.trim() || it.shot) {
           const use = el('section', 'pick-big-use');
           const rowEl = el('div', 'pick-big-use-row' + (it.shot ? '' : ' is-text'));
