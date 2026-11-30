@@ -9,14 +9,13 @@
   const BLOCKS = ['.medium-games', '.medium-films', '.medium-books'];
 
   BLOCKS.forEach(sel => {
-    /* 책은 글 없이 표지 카드만 바로 보인다(펼치기 없음, 누르지 않음: 11/30 형락 님) */
+    /* 책은 펼치기 없이 카드 줄이 바로 보인다(11/30 형락 님) */
     const block = document.querySelector(sel + ' .picks-block');
     const list = block && block.querySelector('ul.picks');
     if (!list || !list.children.length) return;
     const title = block.querySelector('.picks-head h4');
     const kind = title ? title.textContent.trim() : '기획에 영향을 준 작품';
     const cs = getComputedStyle(block);
-    const still = block.classList.contains('picks-static');
     const items = [...list.children].map(li => {
       const cover = li.querySelector('.pick-cover img');
       const slot = li.querySelector('.cover-slot');
@@ -41,6 +40,8 @@
         shot: li.dataset.shot && { src: li.dataset.shot, cap: li.dataset.shotAlt || '', pos: li.dataset.shotPos, zoom: li.dataset.shotZoom }
       };
     });
+    /* 글이 없는 책은 표지 카드만(누르지 않음), 글이 생기면 다른 구역처럼 눌러서 큰 카드로 (11/30 밤) */
+    const still = block.classList.contains('picks-static') && !items.some(it => it.note.trim());
     const fillCover = (box, it) => {
       if (it.cover) box.append(img(it.cover.src, it.cover.w, it.cover.h));
       else if (it.slot) {
