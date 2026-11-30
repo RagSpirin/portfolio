@@ -621,45 +621,21 @@ html.cp-cc main .pm-milestones li {display: grid; grid-template-columns: 34px mi
 .pm-milestones li b {grid-row: 1 / span 3; font-size: 15px; color: var(--acc, #9d382a)}
 .pm-milestones li time {font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink, #352323)}
 .pm-milestones li em {font-style: normal; font-size: 14px; color: var(--sub, #695552)}
-.pm-gantt {margin: var(--g, 40px) 0 0; padding-top: 18px; border-top: 2px solid currentColor}
-.pm-gantt-head {display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 14px}
-.pm-gantt-head b {font-size: 20px; letter-spacing: -.03em}
-html.cp-cc main .pm-gantt-head span {font-size: 15px; color: var(--sub, #695552)}
-.pm-chart {--lab: 250px; position: relative}
-.pm-scale, .pm-rows > li {display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); align-items: center}
-.pm-track {position: relative; display: block; height: 100%}
-.pm-scale {height: 46px}
-.pm-scale .pm-track {height: 46px}
-.pm-band {position: absolute; top: 0; left: var(--s); width: calc(var(--e) - var(--s)); height: 22px; border-left: 1px solid var(--line, #d5d6cf); padding-left: 8px; font-size: 13px; line-height: 22px}
-.pm-band b {color: var(--acc, #9d382a)}
-.pm-ticks span {position: absolute; bottom: 2px; left: var(--x); transform: translateX(-50%); font-size: 12.5px; color: var(--sub, #695552); font-variant-numeric: tabular-nums; white-space: nowrap}
-.pm-test {position: absolute; top: 0; left: var(--x); width: 0; height: 46px}
-.pm-test > span {position: absolute; top: 0; left: 0; transform: translateX(-50%); padding: 0 4px; background: var(--paper, #fdfcf9); font-size: 12.5px; line-height: 22px; font-weight: 700; color: var(--ink, #352323); white-space: nowrap}
-.pm-rows {position: relative; margin: 0; padding: 0; list-style: none}
-.pm-rows::before {content: ""; position: absolute; inset: 0 0 0 var(--lab); pointer-events: none; background:
-  linear-gradient(to right, transparent calc(var(--t1) - .5px), #c9c6bc calc(var(--t1) - .5px), #c9c6bc calc(var(--t1) + .5px), transparent calc(var(--t1) + .5px)),
-  linear-gradient(to right, transparent calc(var(--t2) - .5px), #c9c6bc calc(var(--t2) - .5px), #c9c6bc calc(var(--t2) + .5px), transparent calc(var(--t2) + .5px)),
-  linear-gradient(to right, transparent calc(var(--t3) - .5px), #c9c6bc calc(var(--t3) - .5px), #c9c6bc calc(var(--t3) + .5px), transparent calc(var(--t3) + .5px))}
-html.cp-cc main .pm-rows > li {min-height: 32px; font-size: 15px; line-height: 1.35; border-top: 1px solid #e6e4dc}
-.pm-rows > li:last-child {border-bottom: 1px solid #e6e4dc}
-.pm-label {display: flex; align-items: baseline; gap: 8px; padding-right: 14px; min-width: 0}
-.pm-label b {font-size: 15px; font-weight: 650; color: var(--ink, #352323)}
-html.cp-cc main .pm-label small {font-size: 13px !important}
-.pm-rows .pm-track {height: 32px}
-.pm-bar {position: absolute; top: 11px; left: var(--s); width: calc(var(--e) - var(--s)); height: 10px; border-radius: 4px; background: var(--acc, #a83224)}
-.pm-tip {position: absolute; top: -24px; left: var(--s); padding: 4px 8px; border-radius: 3px; background: var(--ink, #22231f); color: #fff; font-size: 13px; line-height: 1.4; white-space: nowrap; opacity: 0; transform: translateY(2px); pointer-events: none; transition: opacity .15s, transform .15s; z-index: 2}
-.pm-rows > li.tip-end .pm-tip {left: auto; right: calc(100% - var(--e))}
-.pm-rows > li:hover {background: #f3f1ea}
-.pm-rows > li:hover .pm-tip {opacity: 1; transform: none}
-html.cp-cc main .pm-source {margin: 10px 0 0; font-size: 13px; color: var(--sub, #695552)}
+/* 협업 도구 실제 화면: 줄마다 높이를 맞추고(--r = 그림 비율), 누르면 원본 크기 */
+.pm-shots {margin: var(--g, 40px) 0 0; padding-top: 18px; border-top: 2px solid currentColor}
+.pm-shots-head {display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 18px}
+.pm-shots-head b {font-size: 20px; letter-spacing: -.03em}
+html.cp-cc main .pm-shots-head span {font-size: 15px; color: var(--sub, #695552)}
+.pm-row {display: flex; gap: 22px; align-items: flex-start}
+.pm-row + .pm-row {margin-top: 26px}
+.pm-row > .shot {flex: var(--r) 1 0; min-width: 0; margin: 0}
+.pm-row .shot a {border: 1px solid var(--line, #d5d6cf); border-radius: 3px; overflow: hidden; background: #fff}
+.pm-row .shot img {display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: left top; background: #fff}
+.pm-row .shot.pm-bottom img {object-position: left bottom}
 @media (max-width: 760px) {
   .pm-milestones {margin-top: 20px}
-  .pm-chart {--lab: 150px; overflow-x: auto; padding-bottom: 6px}
-  .pm-scale, .pm-rows {min-width: 640px}
-  .pm-label {flex-direction: column; gap: 0}
-  html.cp-cc main .pm-rows > li {min-height: 44px}
-  .pm-rows .pm-track {height: 44px}
-  .pm-bar {top: 17px}
+  .pm-row {flex-direction: column; gap: 22px}
+  .pm-row > .shot {flex: none; width: 100%}
 }
 
 /* ---------- 홈 프로젝트 세 칸: 부제는 모두 제목 아랫줄, 그림은 각 페이지 첫 화면의 장면(16:9)과 설명 줄 */
