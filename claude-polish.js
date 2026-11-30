@@ -223,7 +223,7 @@
 
 /* 주요 역량 카드 그림 크게 보기 (11/27) */
 (function () {
-  var links = document.querySelectorAll('a.skill-zoom');
+  var links = document.querySelectorAll('a.skill-zoom, a.award-zoom');
   if (!links.length || typeof HTMLDialogElement === 'undefined') return;
   var dialog = document.createElement('dialog');
   dialog.className = 'skill-zoom-dialog';
@@ -237,6 +237,8 @@
       if (!img.parentNode) dialog.appendChild(img);
       img.src = a.getAttribute('href');
       img.alt = thumb ? thumb.alt : '';
+      dialog.classList.toggle('is-tall', a.classList.contains('award-zoom'));
+      dialog.style.setProperty('--z', parseFloat(document.body.style.zoom) || 1);
       dialog.showModal();
     });
   });

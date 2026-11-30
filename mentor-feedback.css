@@ -411,10 +411,19 @@ details.picks-block > summary:focus-visible {outline: 2px solid var(--mp-accent)
 
 /* ---------- 개인 이력: 학력과 활동 두 항목 ---------- */
 .cv .career-group > .career-entry + .career-entry {margin-top: 22px}
-.folio .cv dd .award-card {background: #f4f5fa; border-color: #d3d7e8; color: #2a3478}
-.folio .cv dd .award-card:hover, .folio .cv dd .award-card:focus-visible {background: #e9ebf5}
-.career-card .award-thumb {width: 24px; height: 33px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px #c9cee3; overflow: hidden}
-.career-card .award-thumb img {display: block; width: 100%; height: 100%; object-fit: cover}
+/* 공로상 상장: 다른 페이지로 가는 카드 대신 상장 자체를 보여 주고, 누르면 같은 페이지에서 크게 본다 */
+.folio .cv .career-entry:has(> .award-cert) {align-items: start}
+.folio .cv .award-cert {width: 116px; margin: 2px 0 0}
+.folio .cv .award-cert a {display: block; background: #fff; border: 1px solid #d8dbe2; box-shadow: 0 1px 2px rgba(24, 30, 44, .08), 0 8px 16px -10px rgba(24, 30, 44, .35); cursor: zoom-in; transition: transform .2s ease-out, box-shadow .2s ease-out}
+.folio .cv .award-cert a:hover, .folio .cv .award-cert a:focus-visible {transform: translateY(-2px); box-shadow: 0 2px 4px rgba(24, 30, 44, .1), 0 12px 22px -10px rgba(24, 30, 44, .4)}
+.folio .cv .award-cert a:focus-visible {outline: 2px solid #24318f; outline-offset: 3px}
+.folio .cv .award-cert img {display: block; width: 100%; height: auto}
+.folio .cv .award-cert figcaption {margin-top: 7px; color: #59625e; font-size: 12px; font-weight: 600; line-height: 1.3; text-align: center}
+/* 본문은 화면 폭에 맞춰 zoom이 걸려 있어(claude-polish.js) 상장 창 크기는 그만큼 되돌린다 */
+.skill-zoom-dialog.is-tall {width: min(calc(94vw / var(--z, 1)), calc(92dvh * 1088 / 1578 / var(--z, 1))); max-width: none; max-height: none}
+.skill-zoom-dialog.is-tall img {width: 100%; height: auto; max-height: none}
+@media (max-width: 560px) {.folio .cv .award-cert {width: 112px; justify-self: start}}
+@media print {.folio .cv .award-cert {width: 22mm; box-shadow: none} .folio .cv .award-cert a {box-shadow: none} .folio .cv .award-cert figcaption {display: none}}
 
 /* ---------- 커튼콜 탈출로: 전체 동선도와 레벨 설계 원칙을 접지 않고 보이게 (11/27 새벽) ---------- */
 .level-plan {margin: 6px 0 44px; padding-top: 18px; border-top: 2px solid var(--ink, #352323)}
