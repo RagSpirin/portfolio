@@ -411,6 +411,10 @@ details.picks-block > summary:focus-visible {outline: 2px solid var(--mp-accent)
 
 /* ---------- 개인 이력: 학력과 활동 두 항목 ---------- */
 .cv .career-group > .career-entry + .career-entry {margin-top: 22px}
+.folio .cv dd .award-card {background: #f4f5fa; border-color: #d3d7e8; color: #2a3478}
+.folio .cv dd .award-card:hover, .folio .cv dd .award-card:focus-visible {background: #e9ebf5}
+.career-card .award-thumb {width: 24px; height: 33px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px #c9cee3; overflow: hidden}
+.career-card .award-thumb img {display: block; width: 100%; height: 100%; object-fit: cover}
 
 /* ---------- 커튼콜 탈출로: 전체 동선도와 레벨 설계 원칙을 접지 않고 보이게 (11/27 새벽) ---------- */
 .level-plan {margin: 6px 0 44px; padding-top: 18px; border-top: 2px solid var(--ink, #352323)}
