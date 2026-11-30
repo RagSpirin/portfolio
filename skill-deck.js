@@ -36,7 +36,8 @@
     return f;
   };
 
-  /* cfg: items, place(rail), label, kind, prevLabel, nextLabel, front(item, i, button), big(item, i, article) */
+  /* cfg: items, place(rail), label, kind, prevLabel, nextLabel, front(item, i, button), big(item, i, article)
+     cfg.static: 앞면 카드만 보여 주고 누르지 않는다(큰 카드 없음) */
   function make(cfg) {
     const items = cfg.items;
     const N = items.length;
@@ -48,6 +49,12 @@
     row.style.setProperty('--cols', N);
     const fronts = items.map((it, i) => {
       const li = el('li');
+      if (cfg.static) {
+        const card = el('div', 'deck-card is-static' + (cfg.kind ? ' ' + cfg.kind + '-card' : ''));
+        cfg.front(it, i, card);
+        li.append(card); row.append(li);
+        return card;
+      }
       const b = el('button', 'deck-card' + (cfg.kind ? ' ' + cfg.kind + '-card' : '')); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
       cfg.front(it, i, b);
       b.addEventListener('click', () => openDeck(i));
@@ -93,6 +100,7 @@
       }, { threshold: .2 });
       io.observe(row);
     }
+    if (cfg.static) return { open() {}, dialog: null };
 
     /* ---------- 크게 열린 카드 ---------- */
     const dlg = el('dialog', 'deck-dialog' + (cfg.kind ? ' ' + cfg.kind + '-dialog' : '')); dlg.setAttribute('aria-label', cfg.label);

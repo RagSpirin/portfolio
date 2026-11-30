@@ -9,12 +9,14 @@
   const BLOCKS = ['.medium-games', '.medium-films', '.medium-books'];
 
   BLOCKS.forEach(sel => {
-    const block = document.querySelector(sel + ' details.picks-block');
+    /* 책은 글 없이 표지 카드만 바로 보인다(펼치기 없음, 누르지 않음: 11/30 형락 님) */
+    const block = document.querySelector(sel + ' .picks-block');
     const list = block && block.querySelector('ul.picks');
     if (!list || !list.children.length) return;
     const title = block.querySelector('.picks-head h4');
     const kind = title ? title.textContent.trim() : '기획에 영향을 준 작품';
     const cs = getComputedStyle(block);
+    const still = block.classList.contains('picks-static');
     const items = [...list.children].map(li => {
       const cover = li.querySelector('.pick-cover img');
       const slot = li.querySelector('.cover-slot');
@@ -59,6 +61,7 @@
     const deck = D.make({
       items,
       kind: 'pick',
+      static: still,
       label: kind, prevLabel: '이전 작품', nextLabel: '다음 작품',
       /* 카드 줄은 원래 "펼치기" 안에 둔다: 접힌 채로 시작하고, 펼치면 카드가 차례로 놓인다 (11/27 18:44 형락 님) */
       place(rail) {
@@ -69,7 +72,8 @@
         const open = el('span', 'deck-plus'); open.setAttribute('aria-hidden', 'true');
         const line = it.aspect ? el('span', 'pick-card-skill pick-card-aspect', it.aspect)
           : it.toName ? skill(it, 'pick-card-skill') : el('span', 'pick-card-skill pick-card-by', it.by);
-        b.append(coverBox(it, 'pick-card-cover'), el('span', 'pick-card-name', it.name), line, open);
+        b.append(coverBox(it, 'pick-card-cover'), el('span', 'pick-card-name', it.name), line);
+        if (!still) b.append(open);
       },
       /* 큰 카드는 세로형: 표지(포스터)가 세로라 카드도 세로로 (11/27 18:30 형락 님) */
       big(it, i, big) {
@@ -107,7 +111,7 @@
     });
     /* 큰 카드는 body 아래에 붙어 구역 색을 물려받지 못하므로 색을 옮겨 준다 */
     const accent = cs.getPropertyValue('--mp-accent').trim(), tint = cs.getPropertyValue('--mp-mark').trim();
-    if (accent) deck.dialog.style.setProperty('--pk-accent', accent);
-    if (tint) deck.dialog.style.setProperty('--pk-tint', tint);
+    if (deck.dialog && accent) deck.dialog.style.setProperty('--pk-accent', accent);
+    if (deck.dialog && tint) deck.dialog.style.setProperty('--pk-tint', tint);
   });
 })();

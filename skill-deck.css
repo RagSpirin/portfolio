@@ -259,8 +259,11 @@ html[data-cp-motion="off"] .deck-proof-pic img {transition: none}
 }
 
 /* ---------- 기획에 영향을 준 작품 (pick-deck.js) ---------- */
-details.picks-block.is-decked > ul.picks {display: none}
-.folio details.pick-deck[open] > .deck-rail {margin-top: clamp(14px, 1.6vw, 22px)}
+details.picks-block.is-decked > ul.picks, .picks-static.is-decked > ul.picks {display: none}
+.folio details.pick-deck[open] > .deck-rail, .folio .picks-static > .deck-rail {margin-top: clamp(14px, 1.6vw, 22px)}
+/* 누르지 않는 카드(책): 올려도 들리지 않고 + 단추 자리 없음 */
+.folio .deck-card.is-static {cursor: default; padding-bottom: 4px}
+.folio .deck-card.is-static:hover {transform: none; border-color: #d9e0dd; box-shadow: 0 1px 0 rgba(29, 41, 37, .05)}
 /* 펼치기·접기: 제목 글자 바로 아래에 붙는 글자 단추 (11/29 형락 님 "제목 바로 아래에 자연스럽게") */
 .folio details.pick-deck > summary.picks-head {display: block}
 .folio details.pick-deck > summary .picks-toggle {
