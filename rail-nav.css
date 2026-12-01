@@ -47,3 +47,6 @@ html.deck-lock .rail-nav, body:has(dialog[open]) .rail-nav {display: none}
 .rail-nav button:is(:hover, :focus-visible) .rail-name {opacity: 1; transform: none}
 .rail-nav button:is(:hover, :focus-visible) .rail-dot {border-color: var(--rn-ink); transform: scale(1.2)}
 .rail-nav button:focus-visible {outline: 2px solid var(--rn-line); outline-offset: 4px}
+/* 구역이 바뀌는 순간: 새 구역 점에서 고리가 한 번 퍼진다 */
+.rail-nav li.is-current .rail-dot::after {content: ""; position: absolute; inset: -3px; border: 2px solid var(--rn-line); border-radius: 50%; opacity: 0; pointer-events: none; animation: rail-arrive .7s ease-out .12s 1}
+@keyframes rail-arrive {from {opacity: .7; transform: scale(1)} to {opacity: 0; transform: scale(2.4)}}

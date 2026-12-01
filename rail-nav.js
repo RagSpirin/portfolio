@@ -41,7 +41,7 @@
   };
   const glide = now => {
     const dt = Math.min(64, now - last); last = now;
-    shown += (goal - shown) * (1 - Math.exp(-dt / 140));
+    shown += (goal - shown) * (1 - Math.exp(-dt / 170));
     if (Math.abs(goal - shown) < .05) { shown = goal; gliding = false; } else requestAnimationFrame(glide);
     paint();
   };
@@ -57,16 +57,8 @@
       li.classList.toggle('is-passed', i < cur);
       li.firstChild.toggleAttribute('aria-current', i === cur);
     });
-    /* 움직이는 점: 구역 시작 위치 사이를 스크롤 양에 비례해 이어 달린다 */
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const at = STOPS.map((s, i) => i ? Math.min(max, Math.max(0, s.node.getBoundingClientRect().top + scrollY - mark)) : 0);
-    for (let i = 1; i < at.length; i++) at[i] = Math.max(at[i], at[i - 1]);
-    const ys = items.map(li => li.offsetTop + li.offsetHeight / 2);
-    const pos = Math.min(scrollY, max);
-    let y = ys[ys.length - 1];
-    for (let i = 0; i < at.length - 1; i++) {
-      if (pos < at[i + 1]) { const span = at[i + 1] - at[i]; y = ys[i] + (ys[i + 1] - ys[i]) * (span ? (pos - at[i]) / span : 1); break; }
-    }
+    /* 점은 지금 구역 이름 옆에 머물고, 구역이 바뀔 때만 다음 이름 옆으로 옮겨 간다 */
+    const y = items[cur].offsetTop + items[cur].offsetHeight / 2;
     goal = y;
     if (shown === null) { shown = y; paint(); } else if (!gliding) { gliding = true; last = performance.now(); requestAnimationFrame(glide); }
   };
