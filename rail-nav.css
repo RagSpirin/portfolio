@@ -11,7 +11,9 @@ html.deck-lock .rail-nav, body:has(dialog[open]) .rail-nav {display: none}
 .rail-nav ol {position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; justify-items: start}
 /* 세로 선 */
 .rail-nav ol::before {content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: #c9d2ce}
-.rail-nav .rail-fill {position: absolute; left: 7px; top: 8px; width: 2px; height: 0; background: var(--rn-line); transition: height .35s cubic-bezier(.2, .8, .2, 1)}
+.rail-nav .rail-fill {position: absolute; left: 7px; top: 8px; width: 2px; height: 0; background: var(--rn-line)}
+/* 스크롤을 따라 선 위를 내려가는 점 */
+.rail-nav .rail-train {position: absolute; z-index: 2; left: 2px; top: -6px; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; background: var(--rn-ink); box-shadow: 0 0 0 2px var(--rn-line); pointer-events: none; will-change: transform}
 .rail-nav li {margin: 0; padding: 0; position: relative}
 .rail-nav li::before {content: none}
 .folio .rail-nav button {
