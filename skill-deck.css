@@ -346,3 +346,11 @@ details.picks-block.is-decked > ul.picks, .picks-static.is-decked > ul.picks {di
   details.picks-block.is-decked > ul.picks {display: grid !important}
   .deck-row, .deck-dialog, .pick-deck > .deck-rail {display: none !important}
 }
+
+/* 큰 카드 제목 오른쪽: 줄거리와 키워드 */
+.folio .pick-big-top {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start}
+.folio .pick-big-about {border-left: 1px solid #d9ddd8; padding-left: 20px}
+.folio .pick-big-about p {margin: 0; font-size: 14.5px; line-height: 1.65; color: #3d4742; word-break: keep-all}
+.folio .pick-big-about ul {list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 13px; color: var(--pk-accent, #2f6b55); font-weight: 600}
+.folio .pick-big-about li + li::before {content: "·"; margin: 0 7px; color: #9aa39e}
+@media (max-width: 720px) {.folio .pick-big-top {grid-template-columns: minmax(0, 1fr); gap: 12px} .folio .pick-big-about {border-left: 0; padding-left: 0}}

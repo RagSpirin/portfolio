@@ -37,6 +37,8 @@
         use: (li.querySelector('.pick-case') || {}).textContent || '',
         /* 책은 저자. 영향 글이 아직 없을 때 앞면 카드 아랫줄에 대신 쓴다 */
         by: ((li.querySelector('.pick-by') || {}).textContent || '').trim(),
+        about: li.dataset.about || '',
+        keys: (li.dataset.keys || '').split('|').filter(Boolean),
         shot: li.dataset.shot && { src: li.dataset.shot, cap: li.dataset.shotAlt || '', pos: li.dataset.shotPos, zoom: li.dataset.shotZoom }
       };
     });
@@ -94,6 +96,13 @@
           to.append(el('span', 'pick-label', it.toLabel || '이어진 역량'), skill(it, 'pick-big-skill'));
           head.append(to);
         }
+        /* 제목 오른쪽: 작품을 모르는 사람을 위한 한 줄 줄거리와 키워드 (12/2 형락 님) */
+        if (it.about || it.keys.length) {
+          const side = el('aside', 'pick-big-about');
+          if (it.about) side.append(el('p', null, it.about));
+          if (it.keys.length) { const ul = el('ul'); it.keys.forEach(k => ul.append(el('li', null, k))); side.append(ul); }
+          const wrap = el('div', 'pick-big-top'); wrap.append(head, side); body.append(wrap);
+        } else
         body.append(head);
         /* 영향 글이 아직 없는 작품은 글 칸을 만들지 않는다 */
         if (it.note.trim()) {
