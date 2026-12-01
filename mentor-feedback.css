@@ -701,6 +701,23 @@ html.cp-cc main .zone-text li.zone-why b {display: block; margin-bottom: 2px; fo
 .tl-shots .shot a {display: block; border: 1px solid var(--line, #d5d6cf); border-radius: 3px; overflow: hidden; background: #fff; cursor: zoom-in}
 .tl-shots .shot img {display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: left top; background: #fff}
 .tl-shots.tl-one {max-width: 420px}
-.tl-shots.story-proof {max-width: 520px; margin-top: 20px}
+.tl-shots.story-proof {max-width: 760px; margin-top: 20px}
 .pursuer-shots {grid-template-columns: repeat(2, minmax(0, 1fr))}
 @media (max-width: 700px) {.tl-shots {flex-wrap: wrap} .tl-shots > .shot {flex: 1 1 44%} .pursuer-shots {grid-template-columns: minmax(0, 1fr)}}
+
+/* 정리한 그림: 분업 개편 전후 */
+.made-fig {margin: 16px 0 0}
+.made-fig figcaption {display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 8px; font-size: 14px}
+.made-fig figcaption span {color: var(--sub, #695552)}
+.split-fig {display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); border: 1px solid var(--line, #d5d6cf); background: #fff}
+.split-col {padding: 16px 18px}
+.split-col + .split-col {border-left: 1px solid var(--line, #d5d6cf)}
+.split-col > b {display: block; margin-bottom: 12px; font-size: 14px; color: var(--acc, #862c20)}
+.split-chain, .split-lanes {list-style: none; margin: 0; padding: 0; display: grid; gap: 22px}
+.split-lanes {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px}
+.split-chain li, .split-lanes li {position: relative; border: 1px solid var(--ink, #352323); padding: 9px 11px; font-size: 14px; font-weight: 650; line-height: 1.4}
+.split-chain li small, .split-lanes li small {display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: var(--sub, #695552)}
+.split-chain li.is-wait {border-style: dashed}
+.split-chain li + li::before {content: ""; position: absolute; left: 22px; top: -23px; height: 22px; border-left: 1px solid var(--ink, #352323)}
+.split-merge {margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--ink, #352323); font-size: 13.5px}
+@media (max-width: 700px) {.split-fig {grid-template-columns: minmax(0, 1fr)} .split-col + .split-col {border-left: 0; border-top: 1px solid var(--line, #d5d6cf)} .split-lanes {grid-template-columns: minmax(0, 1fr)}}
