@@ -33,6 +33,18 @@
   });
   nav.append(ol); document.body.append(nav);
 
+  /* 점은 목표 위치로 바로 뛰지 않고 프레임마다 조금씩 따라간다(휠 한 칸씩 끊겨도 부드럽게) */
+  let goal = 0, shown = null, gliding = false, last = 0;
+  const paint = () => {
+    train.style.transform = 'translate3d(0,' + shown.toFixed(2) + 'px,0)';
+    fill.style.transform = 'scaleY(' + (Math.max(0, shown - 8) / 200).toFixed(4) + ')';
+  };
+  const glide = now => {
+    const dt = Math.min(64, now - last); last = now;
+    shown += (goal - shown) * (1 - Math.exp(-dt / 140));
+    if (Math.abs(goal - shown) < .05) { shown = goal; gliding = false; } else requestAnimationFrame(glide);
+    paint();
+  };
   let ticking = false;
   const update = () => {
     ticking = false;
@@ -55,8 +67,8 @@
     for (let i = 0; i < at.length - 1; i++) {
       if (pos < at[i + 1]) { const span = at[i + 1] - at[i]; y = ys[i] + (ys[i + 1] - ys[i]) * (span ? (pos - at[i]) / span : 1); break; }
     }
-    fill.style.height = Math.max(0, y - 8) + 'px';
-    train.style.transform = 'translateY(' + y + 'px)';
+    goal = y;
+    if (shown === null) { shown = y; paint(); } else if (!gliding) { gliding = true; last = performance.now(); requestAnimationFrame(glide); }
   };
   const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', ask, { passive: true });

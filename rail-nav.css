@@ -11,7 +11,7 @@ html.deck-lock .rail-nav, body:has(dialog[open]) .rail-nav {display: none}
 .rail-nav ol {position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; justify-items: start}
 /* 세로 선 */
 .rail-nav ol::before {content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: #c9d2ce}
-.rail-nav .rail-fill {position: absolute; left: 7px; top: 8px; width: 2px; height: 0; background: var(--rn-line)}
+.rail-nav .rail-fill {position: absolute; left: 7px; top: 8px; width: 2px; height: 200px; transform-origin: 0 0; transform: scaleY(0); background: var(--rn-line); will-change: transform}
 /* 스크롤을 따라 선 위를 내려가는 점 */
 .rail-nav .rail-train {position: absolute; z-index: 2; left: 2px; top: -6px; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; background: var(--rn-ink); box-shadow: 0 0 0 2px var(--rn-line); pointer-events: none; will-change: transform}
 .rail-nav li {margin: 0; padding: 0; position: relative}
@@ -29,7 +29,21 @@ html.deck-lock .rail-nav, body:has(dialog[open]) .rail-nav {display: none}
 .rail-nav li.is-passed .rail-dot {border-color: var(--rn-line)}
 .rail-nav li.is-current .rail-dot {border-color: var(--rn-line); background: var(--rn-line); transform: scale(1.2)}
 /* 지금 구역 이름은 옆 여백이 넉넉할 때만 늘 보이고, 좁으면 올렸을 때만 보인다 */
-@media (min-width: 1440px) {.rail-nav li.is-current .rail-name {opacity: 1; transform: none; border-color: var(--rn-line)}}
+@media (min-width: 1210px) {
+  /* 구역 이름 목록: 이름이 늘 보이고 지금 구역만 굵다. 뒤로 지나가는 구분선은 흰 바탕으로 가린다 */
+  .rail-nav {padding: 12px 10px 12px 8px; margin-left: -8px; background: #fff}
+  .rail-nav .rail-name {opacity: 1; transform: none; pointer-events: auto; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 500; color: #7b8a84; transition: color .2s ease}
+  .rail-nav li.is-passed .rail-name {color: #4c5a55}
+  .rail-nav li.is-current .rail-name {color: var(--rn-ink); font-weight: 800}
+  .rail-nav button:is(:hover, :focus-visible) .rail-name {color: var(--rn-ink)}
+}
+/* 옆 여백이 좁은 폭: 왼쪽으로 붙이고 글자를 줄이며 긴 이름은 두 줄로 */
+@media (min-width: 1210px) and (max-width: 1359px) {
+  .rail-nav {left: 14px; padding-right: 4px}
+  .rail-nav ol {gap: 18px}
+  .folio .rail-nav button {gap: 8px}
+  .rail-nav .rail-name {font-size: 13px; white-space: normal; max-width: 6.2em; text-align: left; word-break: keep-all}
+}
 .rail-nav button:is(:hover, :focus-visible) .rail-name {opacity: 1; transform: none}
 .rail-nav button:is(:hover, :focus-visible) .rail-dot {border-color: var(--rn-ink); transform: scale(1.2)}
 .rail-nav button:focus-visible {outline: 2px solid var(--rn-line); outline-offset: 4px}
