@@ -1,0 +1,105 @@
+/* 12/1 방향 2 "노선도": 작품을 선 위의 정거장으로. 지금은 게임 구역만(section.medium.is-route).
+   되돌리려면 index.html 에서 이 파일의 link 와 게임 구역의 is-route, details 의 open 을 지운다. */
+.medium.is-route {--rt-ink: #1d2925; --rt-line: var(--mp-accent, #1d4a3a); --rt-dot: 26px; --rt-rail: 4px}
+
+/* 색 덩어리 상자를 걷고 선으로 나눈다 */
+.medium.is-route .medium-title {margin-bottom: clamp(12px, 1.4vw, 18px)}
+.medium.is-route .media-panel {border: 0; border-top: 2px solid var(--rt-ink); background: none}
+.medium.is-route .medium-head {background: none; color: var(--rt-ink); padding-inline: 0}
+.medium.is-route .medium-head h4 {color: var(--rt-ink)}
+.medium.is-route .medium-name {color: var(--rt-line); font-weight: 700}
+.medium.is-route .medium-lead {color: var(--mp-soft, #47554d)}
+.medium.is-route .records-block {background: none; padding-inline: 0}
+.medium.is-route .picks-block {background: none; padding-inline: 0; border-top: 1px solid var(--mp-line)}
+@media (min-width: 1100px) {
+  .medium.is-route .medium-head {padding: 30px clamp(28px, 3.4vw, 52px) 30px 0}
+  .medium.is-route .records-block {padding: 30px 0 22px}
+}
+
+/* 노선 이름: 펼치기 없이 늘 보인다 */
+.folio .medium.is-route details.pick-deck > summary.picks-head {display: flex; align-items: center; gap: 12px; pointer-events: none; cursor: default}
+.folio .medium.is-route details.pick-deck > summary .picks-toggle {display: none}
+.medium.is-route .picks-head h4 {display: flex; align-items: center; gap: 10px; color: var(--rt-ink); font-size: clamp(1.1rem, 1.5vw, 1.36rem)}
+.medium.is-route .picks-head h4::before {content: ""; flex: none; width: 30px; height: var(--rt-rail); background: var(--rt-line)}
+.folio .medium.is-route details.pick-deck[open] > .deck-rail {margin-top: clamp(20px, 2.2vw, 30px)}
+
+/* 정거장 */
+.medium.is-route .deck-row {gap: 0; align-items: start}
+.folio .medium.is-route .pick-card {
+  padding: 0; height: auto; background: none; border: 0; border-radius: 0; box-shadow: none; text-align: center;
+  transform: none;
+}
+.folio .medium.is-route .pick-card:is(:hover, :focus-visible) {transform: none; box-shadow: none; border: 0}
+.folio .medium.is-route .pick-card:focus-visible {outline: 2px solid var(--rt-line); outline-offset: 4px}
+.folio .medium.is-route .pick-card-cover {
+  aspect-ratio: 2 / 3; margin: 0 clamp(8px, 1vw, 16px); background: none; border-radius: 0; overflow: visible;
+  box-shadow: none;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
+}
+/* 표지는 자르지 않는다: 틀(2:3) 안에 통째로 넣어 아래 선에 맞추고, 그림자는 그림에 건다 */
+.folio .medium.is-route .pick-card-cover img {inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 10px 12px rgba(20, 30, 26, .32))}
+/* 표지에서 선으로 내려오는 기둥 */
+.folio .medium.is-route .pick-card-cover::after {content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 22px; margin-left: -1px; background: var(--rt-line); transition: height .3s cubic-bezier(.2, .8, .2, 1)}
+.folio .medium.is-route .pick-card:is(:hover, :focus-visible) .pick-card-cover {transform: translateY(-8px)}
+.folio .medium.is-route .pick-card:is(:hover, :focus-visible) .pick-card-cover::after {height: 30px}
+/* 선과 정거장 점: 이름 칸 윗부분에 그린다. 칸이 옆 칸과 붙어 있어 선이 끝까지 이어진다 */
+.folio .medium.is-route .pick-card-name {
+  position: relative; display: block; min-height: 0; width: 100%; box-sizing: border-box;
+  margin-top: 12px; padding: calc(var(--rt-dot) + 22px) 8px 0;
+  background: linear-gradient(var(--rt-line), var(--rt-line)) 0 calc(10px + var(--rt-dot) / 2 - var(--rt-rail) / 2) / 100% var(--rt-rail) no-repeat;
+  font-size: clamp(14.5px, 1.15vw, 17px); line-height: 1.38;
+}
+.folio .medium.is-route .pick-card-name::before {
+  content: ""; position: absolute; left: 50%; top: 10px; width: var(--rt-dot); height: var(--rt-dot); margin-left: calc(var(--rt-dot) / -2);
+  box-sizing: border-box; border: var(--rt-rail) solid var(--rt-line); border-radius: 50%;
+  background:
+    linear-gradient(var(--rt-ink), var(--rt-ink)) center / 10px 2px no-repeat,
+    linear-gradient(var(--rt-ink), var(--rt-ink)) center / 2px 10px no-repeat,
+    #fff;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.folio .medium.is-route .pick-card:is(:hover, :focus-visible) .pick-card-name::before {
+  transform: scale(1.12);
+  background:
+    linear-gradient(#fff, #fff) center / 10px 2px no-repeat,
+    linear-gradient(#fff, #fff) center / 2px 10px no-repeat,
+    var(--rt-line);
+}
+.folio .medium.is-route .pick-card-skill {margin: 6px 0 0; font-size: 13px}
+/* "이어진 역량" 표시는 뺌(12/1 형락 님) */
+.folio .pick-card-transfer {display: none}
+.folio .medium.is-route .deck-plus {display: none}
+.folio .medium.is-route .pick-card.is-lifted {opacity: 1}
+
+@media (max-width: 1000px) {
+  /* 한 줄에 다 들어가면 폭을 채워 선이 끝까지 이어지고, 안 들어가면 옆으로 넘긴다 */
+  .medium.is-route .deck-row {grid-auto-columns: minmax(min(46vw, 150px), 1fr); padding-top: 14px}
+  .medium.is-route .records-block {padding-bottom: 22px}
+}
+@media print {.medium.is-route .pick-card-name {background: none}}
+
+/* ---------- 영화·책 구역에도 같은 모양 (12/1 "일단 전부 진행") ---------- */
+/* 표지가 너무 커지지 않게: 작품이 넷뿐인 영화 줄에서도 게임 줄과 비슷한 크기 */
+.folio .medium.is-route .pick-card-cover {width: min(100% - 2 * clamp(8px, 1vw, 16px), 176px); margin-inline: auto}
+/* 영화: 판이 .cinema-record */
+.medium.is-route .cinema-record {border: 0; border-top: 2px solid var(--rt-ink); background: none}
+.medium.is-route .cinema-capture {background: none; padding: 0}
+.medium.is-route .cinema-capture img {border: 1px solid var(--mp-line)}
+.medium.is-route .cinema-overview {padding-right: 0}
+@media (min-width: 1100px) {
+  .medium.is-route .cinema-record-body {padding: 30px 0 22px; align-items: start}
+  .medium.is-route .cinema-overview {padding-block: 0}
+}
+@media (max-width: 1099px) {
+  .medium.is-route .cinema-record-body {padding-block: 8px 24px; column-gap: clamp(24px, 3.4vw, 44px); align-items: start}
+  .medium.is-route .cinema-overview {padding: 0; align-content: start}
+}
+@media (max-width: 600px) {.medium.is-route .cinema-overview {padding-top: 20px}}
+/* 책: 펼치기 없는 줄(.picks-static) */
+.folio .medium.is-route .picks-static > .deck-rail {margin-top: clamp(20px, 2.2vw, 30px)}
+.medium-books.is-route .medium-head {padding-block: 26px}
+.folio .medium-books.is-route .pick-card-name {font-size: clamp(13.5px, 1vw, 15.5px); padding-inline: 5px}
+
+/* 캡처 크게 보기: 캡처 바로 아래 왼쪽에 붙인다 */
+.medium.is-route .cinema-capture {justify-content: flex-start}
+.medium.is-route .cinema-capture > span {justify-content: flex-start; padding: 8px 0 0}

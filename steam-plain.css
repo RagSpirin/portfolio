@@ -1,0 +1,8 @@
+/* 12/1 스팀 칸의 짙은 초록 상자를 걷고 선으로. 되돌리려면 index.html 에서 이 파일의 link 한 줄만 지운다. */
+.medium.is-route .steam-record {background: none; color: #1d2925}
+.medium.is-route .steam-shelf {padding-inline: 0; padding-bottom: 0; border-bottom: 0}
+.medium.is-route .steam-record h3 img {filter: none}
+.medium.is-route .steam-record .metric-label, .medium.is-route .steam-record .steam-games {color: #47554d}
+.medium.is-route .steam-games strong {color: #1d2925}
+.folio .medium.is-route .steam-shelf .steam-profile {background: #fff; color: #1d2925; border-color: #1d2925}
+.folio .medium.is-route .steam-shelf .steam-profile:hover {background: #1d2925; color: #fff}
