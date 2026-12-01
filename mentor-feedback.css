@@ -35,6 +35,8 @@ dl.intent dd {margin: 0; font-size: 16px; line-height: 1.7}
 .medium-head h4 {margin: 0; color: #fff; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.34; letter-spacing: -.05em; word-break: keep-all; text-wrap: balance}
 .medium-name {display: block; margin-bottom: 8px; color: var(--mp-band-label); font-size: clamp(14px, 1.05vw, 16px); font-weight: 600; line-height: 1.4; letter-spacing: -.01em}
 .medium-lead {margin: 0; color: var(--mp-band-soft); font-size: clamp(15px, 1.12vw, 17px); line-height: 1.78; word-break: keep-all; text-wrap: pretty}
+.medium-lead p {margin: 0}
+.medium-lead p + p {margin-top: .8em}
 
 /* 작품 줄: 표지 → 제목 → 배운 것 → 이어진 역량이나 사례 */
 .picks-block {grid-column: 1 / -1; padding: clamp(20px, 2.5vw, 34px) clamp(16px, 3.5vw, 52px) clamp(26px, 3vw, 42px); border-top: 1px solid var(--mp-line); background: var(--mp-paper)}
@@ -118,6 +120,11 @@ details.picks-block > summary:focus-visible {outline: 2px solid var(--mp-accent)
   .medium .device-records .record-total {font-size: 27px}
   .medium .device-records .library-generations, .medium .device-records .record-basis {font-size: 12px; line-height: 1.45}
   .medium .record-footnotes {margin-top: 8px}
+  /* 12/1 게임 머리글이 길어져(형락 님 글) 왼쪽 글을 넓히고 오른쪽 기록은 Steam 위, 콘솔 둘은 아래 나란히 */
+  .medium-games .media-panel {grid-template-columns: minmax(0, 47fr) minmax(0, 53fr)}
+  .medium-games .record-spread {grid-template-columns: 1fr}
+  .medium-games .steam-scene {aspect-ratio: 2.2}
+  .medium-games .device-records {grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 18px}
   /* 영화 기록: 왓챠 프로필과 감상 기록을 한 줄에 */
   .medium .cinema-record-body {grid-column: auto; grid-template-columns: minmax(0, 40%) minmax(0, 1fr)}
   .medium .cinema-overview {padding: 20px clamp(18px, 2vw, 30px); gap: 14px}
