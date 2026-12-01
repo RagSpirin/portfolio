@@ -74,6 +74,8 @@
         const line = it.aspect ? el('span', 'pick-card-skill pick-card-aspect', it.aspect)
           : it.toName ? skill(it, 'pick-card-skill') : el('span', 'pick-card-skill pick-card-by', it.by);
         b.append(coverBox(it, 'pick-card-cover'), el('span', 'pick-card-name', it.name), line);
+        /* 노선도 모양(route-line.css)에서만 보이는 이어진 역량 표시 */
+        if (it.toName) { b.classList.add('is-transfer'); b.append(el('span', 'pick-card-transfer', (it.toLabel || '이어진 역량') + ' · ' + it.toName)); }
         if (!still) b.append(open);
       },
       /* 큰 카드는 세로형: 표지(포스터)가 세로라 카드도 세로로 (11/27 18:30 형락 님) */
