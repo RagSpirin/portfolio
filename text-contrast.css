@@ -1,0 +1,17 @@
+/* 글자 명암 보정(12/1) 가운데 누르는 요소와 나중에 열리는 큰 카드 몫. 나머지는 text-contrast.js 가 맞춘다. */
+/* 왼쪽 이동 표시의 구역 이름 */
+@media (min-width: 1210px) {
+  .rail-nav .rail-name {color: #55625d}
+  .rail-nav li.is-passed .rail-name {color: #3d4a45}
+  .rail-nav li.is-current .rail-name, .rail-nav button:is(:hover, :focus-visible) .rail-name {color: #1d2925}
+}
+/* 큰 카드 안 보조 글 */
+.folio .deck-big .skill-figure figcaption, .folio .deck-big .pick-label, .folio .deck-pie small {color: #48524e}
+.folio .deck-big .skill-survey-num {color: #215443}
+/* 커튼콜: 고른 탭(어두운 바탕) 안의 작은 글자 */
+html.cp-cc main .deck-tabs [role="tab"][aria-selected="true"] small {color: #f1e6da !important}
+/* 커튼콜: 보조 글자색과 강조색을 한 단계 진하게(색조는 그대로) */
+html.cp-cc {--sub: #57433f; --acc: #862c20}
+/* 홈: 역량 카드 번호 */
+.folio .deck-no {color: #215443}
+.folio .career-card .card-label small {color: #3f4c48 !important}
