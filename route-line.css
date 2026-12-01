@@ -33,13 +33,14 @@
 .folio .medium.is-route .pick-card:focus-visible {outline: 2px solid var(--rt-line); outline-offset: 4px}
 .folio .medium.is-route .pick-card-cover {
   aspect-ratio: 2 / 3; margin: 0 clamp(8px, 1vw, 16px); background: none; border-radius: 0; overflow: visible;
-  box-shadow: 0 14px 22px -14px rgba(20, 30, 26, .55);
+  box-shadow: none;
   transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
 }
-.folio .medium.is-route .pick-card-cover img {inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none}
+/* 표지는 자르지 않는다: 틀(2:3) 안에 통째로 넣어 아래 선에 맞추고, 그림자는 그림에 건다 */
+.folio .medium.is-route .pick-card-cover img {inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 10px 12px rgba(20, 30, 26, .32))}
 /* 표지에서 선으로 내려오는 기둥 */
 .folio .medium.is-route .pick-card-cover::after {content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 22px; margin-left: -1px; background: var(--rt-line); transition: height .3s cubic-bezier(.2, .8, .2, 1)}
-.folio .medium.is-route .pick-card:is(:hover, :focus-visible) .pick-card-cover {transform: translateY(-8px); box-shadow: 0 24px 30px -16px rgba(20, 30, 26, .6)}
+.folio .medium.is-route .pick-card:is(:hover, :focus-visible) .pick-card-cover {transform: translateY(-8px)}
 .folio .medium.is-route .pick-card:is(:hover, :focus-visible) .pick-card-cover::after {height: 30px}
 /* 선과 정거장 점: 이름 칸 윗부분에 그린다. 칸이 옆 칸과 붙어 있어 선이 끝까지 이어진다 */
 .folio .medium.is-route .pick-card-name {
