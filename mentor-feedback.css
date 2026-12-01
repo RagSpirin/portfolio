@@ -694,3 +694,13 @@ html.cp-cc main .level-reference.ref-links li b span {display: inline}
 /* 구간별 의도 줄, 묘기 영상 안내 줄 */
 html.cp-cc main .zone-text li.zone-why b {display: block; margin-bottom: 2px; font-size: 13px; letter-spacing: .02em; color: var(--acc, #862c20)}
 .mechanic-lead {margin: 0 0 14px; font-size: 15px; line-height: 1.7}
+
+/* 근거 화면 줄 (팀 운영 타임라인, 외줄 이야기) */
+.tl-shots {display: flex; gap: 16px; align-items: flex-start; margin-top: 14px}
+.tl-shots > .shot {flex: var(--r) 1 0; min-width: 0; margin: 0}
+.tl-shots .shot a {display: block; border: 1px solid var(--line, #d5d6cf); border-radius: 3px; overflow: hidden; background: #fff; cursor: zoom-in}
+.tl-shots .shot img {display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: left top; background: #fff}
+.tl-shots.tl-one {max-width: 420px}
+.tl-shots.story-proof {max-width: 520px; margin-top: 20px}
+.pursuer-shots {grid-template-columns: repeat(2, minmax(0, 1fr))}
+@media (max-width: 700px) {.tl-shots {flex-wrap: wrap} .tl-shots > .shot {flex: 1 1 44%} .pursuer-shots {grid-template-columns: minmax(0, 1fr)}}
