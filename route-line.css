@@ -79,3 +79,22 @@
   .medium.is-route .deck-row {grid-auto-columns: min(46vw, 190px); padding-top: 14px}
 }
 @media print {.medium.is-route .pick-card-name {background: none}}
+
+/* ---------- 영화·책 구역에도 같은 모양 (12/1 "일단 전부 진행") ---------- */
+/* 표지가 너무 커지지 않게: 작품이 넷뿐인 영화 줄에서도 게임 줄과 비슷한 크기 */
+.folio .medium.is-route .pick-card-cover {width: min(100% - 2 * clamp(8px, 1vw, 16px), 176px); margin-inline: auto}
+/* 영화: 판이 .cinema-record */
+.medium.is-route .cinema-record {border: 0; border-top: 2px solid var(--rt-ink); background: none}
+.medium.is-route .cinema-capture {background: none; padding: 0}
+.medium.is-route .cinema-capture img {border: 1px solid var(--mp-line)}
+.medium.is-route .cinema-overview {padding-right: 0}
+@media (min-width: 1100px) {
+  .medium.is-route .cinema-record-body {padding: 30px 0 22px; align-items: center}
+  .medium.is-route .cinema-overview {padding-block: 0}
+}
+@media (max-width: 1099px) {.medium.is-route .cinema-record-body {padding-block: 8px 20px} .medium.is-route .cinema-overview {padding-inline: 0}}
+/* 책: 펼치기 없는 줄(.picks-static) */
+.folio .medium.is-route .picks-static > .deck-rail {margin-top: clamp(20px, 2.2vw, 30px)}
+.medium-books.is-route .medium-head {padding-block: 26px}
+.folio .medium-books.is-route .pick-card-name {font-size: clamp(13.5px, 1vw, 15.5px); padding-inline: 5px}
+.folio .medium-books.is-route .pick-card-transfer {font-size: 11px; padding-inline: 6px}
