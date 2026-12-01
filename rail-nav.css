@@ -5,7 +5,7 @@
   position: fixed; z-index: 40; left: clamp(14px, 2.2vw, 40px); top: 50%; transform: translateY(-50%);
   display: none; margin: 0; padding: 0;
 }
-@media (min-width: 1100px) {.rail-nav {display: block}}
+@media (min-width: 640px) {.rail-nav {display: block}}
 html.deck-lock .rail-nav, body:has(dialog[open]) .rail-nav {display: none}
 @media print {.rail-nav {display: none !important}}
 .rail-nav ol {position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; justify-items: start}
@@ -50,3 +50,11 @@ html.deck-lock .rail-nav, body:has(dialog[open]) .rail-nav {display: none}
 /* 구역이 바뀌는 순간: 새 구역 점에서 고리가 한 번 퍼진다 */
 .rail-nav li.is-current .rail-dot::after {content: ""; position: absolute; inset: -3px; border: 2px solid var(--rn-line); border-radius: 50%; opacity: 0; pointer-events: none; animation: rail-arrive .7s ease-out .12s 1}
 @keyframes rail-arrive {from {opacity: .7; transform: scale(1)} to {opacity: 0; transform: scale(2.4)}}
+/* 좁은 창: 이름 없이 점만. 이름은 점 옆에 떠서 올렸을 때만 보이고, 누르는 자리는 점 크기만 차지한다 */
+@media (max-width: 1209px) {
+  .rail-nav {left: 14px}
+  .rail-nav .rail-name {position: absolute; left: calc(100% + 10px); top: 50%; transform: translate(-6px, -50%)}
+  .rail-nav button:is(:hover, :focus-visible) .rail-name {transform: translate(0, -50%)}
+}
+/* 본문 축소(zoom)가 풀리는 폭에서는 표시만 따로 줄인다 */
+@media (max-width: 999px) {.rail-nav {zoom: .75; left: 12px} .rail-nav .rail-name {font-size: 16px}}
