@@ -691,3 +691,6 @@ html.cp-cc main .level-reference.ref-links li b span {display: inline}
 .closing-contact dd {margin: 0}
 .closing-contact a {color: var(--ink, #1f2a25); font-size: clamp(18px, 1.6vw, 22px); font-weight: 650; letter-spacing: -.01em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; overflow-wrap: anywhere}
 .closing-contact a:hover, .closing-contact a:focus-visible {text-decoration-thickness: 2px}
+/* 구간별 의도 줄, 묘기 영상 안내 줄 */
+html.cp-cc main .zone-text li.zone-why b {display: block; margin-bottom: 2px; font-size: 13px; letter-spacing: .02em; color: var(--acc, #862c20)}
+.mechanic-lead {margin: 0 0 14px; font-size: 15px; line-height: 1.7}
