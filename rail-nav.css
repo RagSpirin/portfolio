@@ -29,20 +29,14 @@ html.deck-lock .rail-nav, body:has(dialog[open]) .rail-nav {display: none}
 .rail-nav li.is-passed .rail-dot {border-color: var(--rn-line)}
 .rail-nav li.is-current .rail-dot {border-color: var(--rn-line); background: var(--rn-line); transform: scale(1.2)}
 /* 지금 구역 이름은 옆 여백이 넉넉할 때만 늘 보이고, 좁으면 올렸을 때만 보인다 */
-@media (min-width: 1210px) {
+/* 12/2: 1360 미만(창을 줄인 화면)에서는 목록이 본문·구분선과 붙어서 점만 보인다 */
+@media (min-width: 1360px) {
   /* 구역 이름 목록: 이름이 늘 보이고 지금 구역만 굵다. 뒤로 지나가는 구분선은 흰 바탕으로 가린다 */
   .rail-nav {padding: 12px 10px 12px 8px; margin-left: -8px; background: #fff}
   .rail-nav .rail-name {opacity: 1; transform: none; pointer-events: auto; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 500; color: #7b8a84; transition: color .2s ease}
   .rail-nav li.is-passed .rail-name {color: #4c5a55}
   .rail-nav li.is-current .rail-name {color: var(--rn-ink); font-weight: 800}
   .rail-nav button:is(:hover, :focus-visible) .rail-name {color: var(--rn-ink)}
-}
-/* 옆 여백이 좁은 폭: 왼쪽으로 붙이고 글자를 줄이며 긴 이름은 두 줄로 */
-@media (min-width: 1210px) and (max-width: 1359px) {
-  .rail-nav {left: 14px; padding-right: 4px}
-  .rail-nav ol {gap: 18px}
-  .folio .rail-nav button {gap: 8px}
-  .rail-nav .rail-name {font-size: 13px; white-space: normal; max-width: 6.2em; text-align: left; word-break: keep-all}
 }
 .rail-nav button:is(:hover, :focus-visible) .rail-name {opacity: 1; transform: none}
 .rail-nav button:is(:hover, :focus-visible) .rail-dot {border-color: var(--rn-ink); transform: scale(1.2)}
@@ -51,7 +45,7 @@ html.deck-lock .rail-nav, body:has(dialog[open]) .rail-nav {display: none}
 .rail-nav li.is-current .rail-dot::after {content: ""; position: absolute; inset: -3px; border: 2px solid var(--rn-line); border-radius: 50%; opacity: 0; pointer-events: none; animation: rail-arrive .7s ease-out .12s 1}
 @keyframes rail-arrive {from {opacity: .7; transform: scale(1)} to {opacity: 0; transform: scale(2.4)}}
 /* 좁은 창: 이름 없이 점만. 이름은 점 옆에 떠서 올렸을 때만 보이고, 누르는 자리는 점 크기만 차지한다 */
-@media (max-width: 1209px) {
+@media (max-width: 1359px) {
   .rail-nav {left: 14px}
   .rail-nav .rail-name {position: absolute; left: calc(100% + 10px); top: 50%; transform: translate(-6px, -50%)}
   .rail-nav button:is(:hover, :focus-visible) .rail-name {transform: translate(0, -50%)}

@@ -8,7 +8,7 @@
     ['게임', '.medium-games'],
     ['영화·시리즈', '.medium-films'],
     ['책', '.medium-books'],
-    ['앞으로 만들고 싶은 것', '.home-closing']
+    ['앞으로의 목표', '.home-closing']
   ].map(([name, sel]) => ({ name, node: document.querySelector(sel) })).filter(s => s.node);
   if (STOPS.length < 2) return;
 
