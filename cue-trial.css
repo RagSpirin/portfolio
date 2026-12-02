@@ -1,0 +1,25 @@
+/* 12/2 눌림 표시 시안 비교용. 주소 끝에 ?cue=1|2|3 을 붙이면 켜진다. 고른 뒤 정리한다. */
+html[data-cue="1"] .deck-hint, html[data-cue="2"] .deck-hint, html[data-cue="3"] .deck-hint {display: none}
+
+/* 1: 그림 귀퉁이의 펼침 단추 */
+html:is([data-cue="1"], [data-cue="3"]) .folio .pick-card-cover::before,
+html:is([data-cue="1"], [data-cue="3"]) .folio #capabilities .deck-art::after {
+  content: ""; position: absolute; right: 0; bottom: 0; z-index: 2; width: 30px; height: 30px;
+  background: #1d2925 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='square'%3E%3Cpath d='M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5l4.5-4.5'/%3E%3C/svg%3E") center / 15px no-repeat;
+  transition: background-color .2s ease, width .2s ease, height .2s ease;
+}
+html:is([data-cue="1"], [data-cue="3"]) .folio #capabilities .deck-art {position: relative}
+html:is([data-cue="1"], [data-cue="3"]) .folio .pick-card:is(:hover, :focus-visible) .pick-card-cover::before,
+html:is([data-cue="1"], [data-cue="3"]) .folio #capabilities .deck-card:is(:hover, :focus-visible) .deck-art::after {background-color: #2f6b55; width: 36px; height: 36px}
+html:is([data-cue="1"], [data-cue="3"]) .folio #capabilities .deck-plus {display: none}
+html:is([data-cue="1"], [data-cue="3"]) .folio #capabilities .deck-line {margin-bottom: 4px}
+
+/* 2: 화면에 들어올 때 차례로 한 번 들썩이고, 더하기 표시가 가끔 번진다 */
+@keyframes cue-lift {0%, 100% {transform: translateY(0)} 40% {transform: translateY(-12px)}}
+@keyframes cue-ring {0%, 70%, 100% {box-shadow: 0 0 0 0 rgba(47, 107, 85, 0)} 76% {box-shadow: 0 0 0 0 rgba(47, 107, 85, .55)} 96% {box-shadow: 0 0 0 9px rgba(47, 107, 85, 0)}}
+html:is([data-cue="2"], [data-cue="3"]) .cue-wave .pick-card-cover,
+html:is([data-cue="2"], [data-cue="3"]) #capabilities .cue-wave .deck-card {animation: cue-lift .7s cubic-bezier(.2, .8, .2, 1) calc(var(--cue-i, 0) * 110ms) 1 both}
+html:is([data-cue="2"], [data-cue="3"]) .folio .medium.is-route .pick-card-name::before,
+html:is([data-cue="2"], [data-cue="3"]) .folio #capabilities .deck-plus {animation: cue-ring 4.2s ease-out calc(var(--cue-i, 0) * 160ms) infinite}
+html[data-cue="3"] .folio .pick-card-cover::before, html[data-cue="3"] .folio #capabilities .deck-art::after {animation: none}
+@media print {.pick-card-cover::before, #capabilities .deck-art::after {display: none !important}}
