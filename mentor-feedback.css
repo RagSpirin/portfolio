@@ -752,3 +752,10 @@ html.cp-cc main .zone-text li.zone-why b {display: block; margin-bottom: 2px; fo
   .folio .skill-cards .skill-figure .skill-survey-q {display: block !important}
   .folio .skill-survey-q {font-size: 8pt !important; margin: 1mm 0 0 !important}
 }
+
+/* 12/2 눌러서 펼쳐진다는 안내 한 줄 (형락 님 시안 B) */
+.deck-hint {display: block; margin: 6px 0 14px; color: #3d4944; font-size: 14px; font-weight: 600; letter-spacing: -.01em; word-break: keep-all}
+.deck-hint::before {content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg)}
+.picks-head .deck-hint {margin: 0 0 0 auto; font-size: 13.5px}
+.folio .medium.is-route .picks-head {flex-wrap: wrap}
+@media print {.deck-hint {display: none}}

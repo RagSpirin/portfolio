@@ -340,6 +340,7 @@
       icon: card.querySelector('.practice-mark img').getAttribute('src'),
       name: card.querySelector('h4').textContent.trim(),
       line: card.querySelector('.skill-line').textContent.trim(),
+      front: card.querySelector('.skill-line').dataset.front || '',
       figure: card.querySelector('figure'),
       cases: card.querySelector('.skill-cases')
     };
@@ -363,7 +364,7 @@
       /* 번호 옆에 제목, 사진과 설명 사이 가운데에 아이콘, 그 아래 설명 (11/27 17:15·17:25 형락 님) */
       top.append(el('b', 'deck-no', it.no), el('span', 'deck-name', it.name));
       const sign = mark(it.icon); sign.classList.add('deck-sign');
-      b.append(top, art, sign, el('span', 'deck-line', it.line), open);
+      b.append(top, art, sign, el('span', 'deck-line', it.front || it.line), open);
     },
     big(it, i, big) {
       const head = el('header', 'deck-big-head');
