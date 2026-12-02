@@ -687,6 +687,11 @@ html.cp-cc main .level-reference.ref-links li b span {display: inline}
 .closing-lead + .closing-shots {margin-top: 10px}
 .closing-shots .closing-year {display: block; margin-bottom: 1px; color: #2f5d4c; font-size: 12px; font-style: normal; font-weight: 700; letter-spacing: .01em; font-variant-numeric: tabular-nums}
 .closing-source {margin: 14px 0 0; color: #6b7570; font-size: 12.5px; line-height: 1.5}
+html[data-goty="1"] .closing-shots {max-width: none; gap: 18px clamp(10px, 1.2vw, 18px)}
+html[data-goty="2"] .closing-shots {grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; gap: 20px 16px}
+html[data-goty="3"] .closing-shots {grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 940px; gap: 24px 18px}
+html[data-goty] .closing-shots figcaption b {font-size: 14.5px}
+html[data-goty] .closing-shots .closing-year {font-size: 12.5px}
 @media (max-width: 900px) {.closing-shots {grid-template-columns: repeat(3, minmax(0, 1fr))}}
 @media print {.closing-shots, .closing-source, .closing-lead {display: none}}
 .closing-contact {display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 4vw, 64px); margin: clamp(22px, 2.6vw, 34px) 0 0; padding-top: 20px; border-top: 1px solid var(--rule, #d9e0dd)}
