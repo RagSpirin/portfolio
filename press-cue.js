@@ -1,7 +1,5 @@
-/* 12/2 눌림 표시 시안 비교용(?cue=2, ?cue=3): 카드 줄이 화면에 들어오면 차례로 한 번 들썩인다. */
+/* 카드 줄이 화면에 들어오면 차례로 한 번 들썩인다. */
 (function () {
-  var cue = document.documentElement.dataset.cue;
-  if (cue !== '2' && cue !== '3') return;
   function arm() {
     var rows = document.querySelectorAll('.deck-row');
     if (!rows.length || !('IntersectionObserver' in window)) return;
