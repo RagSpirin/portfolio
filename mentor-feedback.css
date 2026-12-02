@@ -683,9 +683,12 @@ html.cp-cc main .level-reference.ref-links li b span {display: inline}
 .closing-shots img {display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; background: #1c2421}
 .closing-shots figcaption {margin-top: 9px; color: #55605b; font-size: 13.5px; line-height: 1.55; word-break: keep-all}
 .closing-shots figcaption b {display: block; margin-bottom: 2px; color: #1f2a25; font-size: 14px; font-weight: 650; letter-spacing: -.02em}
+.home-closing .closing-lead {margin: clamp(28px, 3.4vw, 46px) 0 0; color: #1f2a25; font-size: 15px; font-weight: 650; letter-spacing: -.01em; word-break: keep-all}
+.closing-lead + .closing-shots {margin-top: 14px}
+.closing-shots .closing-year {display: block; margin-bottom: 3px; color: #2f5d4c; font-size: 12.5px; font-style: normal; font-weight: 700; letter-spacing: .01em; font-variant-numeric: tabular-nums}
 .closing-source {margin: 14px 0 0; color: #6b7570; font-size: 12.5px; line-height: 1.5}
 @media (max-width: 760px) {.closing-shots {grid-template-columns: repeat(2, minmax(0, 1fr))}}
-@media print {.closing-shots, .closing-source {display: none}}
+@media print {.closing-shots, .closing-source, .closing-lead {display: none}}
 .closing-contact {display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 4vw, 64px); margin: clamp(32px, 4vw, 52px) 0 0; padding-top: 20px; border-top: 1px solid var(--rule, #d9e0dd)}
 .closing-contact dt {margin: 0 0 4px; color: #55605b; font-size: 14px; font-weight: 650}
 .closing-contact dd {margin: 0}
