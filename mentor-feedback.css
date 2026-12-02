@@ -678,20 +678,15 @@ html.cp-cc main .level-reference.ref-links li b span {display: inline}
 /* 홈 맨 끝: 앞으로 만들고 싶은 것 (11/30 밤, 형락 님이 추천안에 "진행"). 글 아래 인생 게임 장면 넷 (16:20 형락 님 "사진이나 시각 자료") */
 .folio .home-closing {padding-block: clamp(40px, 5vw, 76px) clamp(56px, 7vw, 104px); border-top: 1px solid var(--rule, #d9e0dd)}
 .home-closing .closing-copy {max-width: 40em; margin: 0; color: #1f2a25; font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; line-height: 1.8; word-break: keep-all; text-wrap: pretty}
-.closing-shots {list-style: none; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px clamp(8px, 1vw, 14px); max-width: 1080px}
+.closing-shots {list-style: none; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px clamp(10px, 1.2vw, 18px)}
 .closing-shots figure {margin: 0}
 .closing-shots img {display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; background: #1c2421}
 .closing-shots figcaption {margin-top: 7px; color: #55605b; font-size: 13.5px; line-height: 1.55; word-break: keep-all}
-.closing-shots figcaption b {display: block; margin-bottom: 0; color: #1f2a25; font-size: 13px; line-height: 1.4; font-weight: 650; letter-spacing: -.02em}
+.closing-shots figcaption b {display: block; margin-bottom: 0; color: #1f2a25; font-size: 14.5px; line-height: 1.4; font-weight: 650; letter-spacing: -.02em}
 .home-closing .closing-lead {margin: clamp(20px, 2.2vw, 30px) 0 0; color: #1f2a25; font-size: 15px; font-weight: 650; letter-spacing: -.01em; word-break: keep-all}
 .closing-lead + .closing-shots {margin-top: 10px}
-.closing-shots .closing-year {display: block; margin-bottom: 1px; color: #2f5d4c; font-size: 12px; font-style: normal; font-weight: 700; letter-spacing: .01em; font-variant-numeric: tabular-nums}
+.closing-shots .closing-year {display: block; margin-bottom: 1px; color: #2f5d4c; font-size: 12.5px; font-style: normal; font-weight: 700; letter-spacing: .01em; font-variant-numeric: tabular-nums}
 .closing-source {margin: 14px 0 0; color: #6b7570; font-size: 12.5px; line-height: 1.5}
-html[data-goty="1"] .closing-shots {max-width: none; gap: 18px clamp(10px, 1.2vw, 18px)}
-html[data-goty="2"] .closing-shots {grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; gap: 20px 16px}
-html[data-goty="3"] .closing-shots {grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 940px; gap: 24px 18px}
-html[data-goty] .closing-shots figcaption b {font-size: 14.5px}
-html[data-goty] .closing-shots .closing-year {font-size: 12.5px}
 @media (max-width: 900px) {.closing-shots {grid-template-columns: repeat(3, minmax(0, 1fr))}}
 @media print {.closing-shots, .closing-source, .closing-lead {display: none}}
 .closing-contact {display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 4vw, 64px); margin: clamp(22px, 2.6vw, 34px) 0 0; padding-top: 20px; border-top: 1px solid var(--rule, #d9e0dd)}
