@@ -678,14 +678,17 @@ html.cp-cc main .level-reference.ref-links li b span {display: inline}
 /* 홈 맨 끝: 앞으로 만들고 싶은 것 (11/30 밤, 형락 님이 추천안에 "진행"). 글 아래 인생 게임 장면 넷 (16:20 형락 님 "사진이나 시각 자료") */
 .folio .home-closing {padding-block: clamp(40px, 5vw, 76px) clamp(56px, 7vw, 104px); border-top: 1px solid var(--rule, #d9e0dd)}
 .home-closing .closing-copy {max-width: 40em; margin: 0; color: #1f2a25; font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; line-height: 1.8; word-break: keep-all; text-wrap: pretty}
-.closing-shots {list-style: none; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px)}
+.closing-shots {list-style: none; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px) clamp(12px, 1.6vw, 22px)}
 .closing-shots figure {margin: 0}
 .closing-shots img {display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; background: #1c2421}
 .closing-shots figcaption {margin-top: 9px; color: #55605b; font-size: 13.5px; line-height: 1.55; word-break: keep-all}
 .closing-shots figcaption b {display: block; margin-bottom: 2px; color: #1f2a25; font-size: 14px; font-weight: 650; letter-spacing: -.02em}
+.home-closing .closing-lead {margin: clamp(28px, 3.4vw, 46px) 0 0; color: #1f2a25; font-size: 15px; font-weight: 650; letter-spacing: -.01em; word-break: keep-all}
+.closing-lead + .closing-shots {margin-top: 14px}
+.closing-shots .closing-year {display: block; margin-bottom: 3px; color: #2f5d4c; font-size: 12.5px; font-style: normal; font-weight: 700; letter-spacing: .01em; font-variant-numeric: tabular-nums}
 .closing-source {margin: 14px 0 0; color: #6b7570; font-size: 12.5px; line-height: 1.5}
 @media (max-width: 760px) {.closing-shots {grid-template-columns: repeat(2, minmax(0, 1fr))}}
-@media print {.closing-shots, .closing-source {display: none}}
+@media print {.closing-shots, .closing-source, .closing-lead {display: none}}
 .closing-contact {display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 4vw, 64px); margin: clamp(32px, 4vw, 52px) 0 0; padding-top: 20px; border-top: 1px solid var(--rule, #d9e0dd)}
 .closing-contact dt {margin: 0 0 4px; color: #55605b; font-size: 14px; font-weight: 650}
 .closing-contact dd {margin: 0}
@@ -723,3 +726,51 @@ html.cp-cc main .zone-text li.zone-why b {display: block; margin-bottom: 2px; fo
 @media (max-width: 700px) {.split-fig {grid-template-columns: minmax(0, 1fr)} .split-col + .split-col {border-left: 0; border-top: 1px solid var(--line, #d5d6cf)} .split-lanes {grid-template-columns: minmax(0, 1fr)}}
 /* 12/2: 창을 줄인 폭에서 소개글 단이 좁아 사진과 사이가 비어 보여 단을 넓힌다 */
 @media screen and (min-width: 1000px) and (max-width: 1359px) {.folio .intro-copy {max-width: 70ch}}
+/* 12/2 현업자 피드백: 설문 숫자가 어떤 질문의 답인지 글로 적는다 */
+.folio #capabilities #skill-listen .skill-survey-q, .folio .deck-big .skill-survey-q {margin: 8px 0 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: #3d4a45; word-break: keep-all}
+.folio .deck-big .skill-survey-q {font-size: 15px}
+.folio .skill-cards .skill-figure .skill-survey-q {display: block !important}
+/* 12/2 현업자 피드백: 인쇄(PDF)에도 소개문 두 문단, 학력·병역 옆 날짜 간격, 도구 목록 구분은 쉼표 */
+@media print {
+  .folio .intro-copy {display: block !important; max-width: none !important; max-height: none !important; margin: 2mm 0 1mm !important; font-size: 8.6pt !important; line-height: 1.55 !important; color: #222 !important}
+  .folio .intro-copy > p {display: block !important; margin: 0 0 1.2mm !important; font-weight: 400 !important}
+  .folio .intro-copy > p:nth-child(n+3) {display: none !important}
+  .profile-facts dd span {margin-left: 2.5mm}
+  .folio .circus-hero {display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8mm; align-items: start}
+  .folio .hero-heading {display: contents}
+  .folio .hero-heading > p:first-child {grid-column: 1; grid-row: 1}
+  .folio .hero-heading > h1 {grid-column: 1; grid-row: 2}
+  .folio .circus-hero > .profile-portrait {grid-column: 2; grid-row: 1 / 3; flex: none; white-space: nowrap}
+  .folio .hero-heading > .intro-copy {grid-column: 1 / -1; grid-row: 3}
+  .folio .circus-hero > :not(.hero-heading):not(.profile-portrait) {display: none !important}
+  .folio .skill-cards > li {break-inside: avoid}
+  .folio .skill-cards .skill-figure-pair img {aspect-ratio: 2 / 1 !important}
+  .folio .skill-cards .skill-figure-portrait img {max-height: 26mm; width: auto !important}
+  .folio .home-closing {break-inside: avoid}
+  .career-tool-group .tool-marks li + li::before {content: ", " !important; margin-left: -.28em}
+  .folio .skills-frame {break-before: page}
+  .folio .skill-cards .skill-figure .skill-survey-q {display: block !important}
+  .folio .skill-survey-q {font-size: 8pt !important; margin: 1mm 0 0 !important}
+}
+
+
+
+/* 12/2 분석서와 제안서 구역 틀. 문서가 생기기 전에는 ?analysis=1 일 때만 보인다 */
+html:not([data-analysis="1"]) #analysis {display: none}
+.folio .analysis-shelf {padding-block: clamp(40px, 5vw, 76px)}
+.analysis-entry {display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 48px); align-items: start; margin-top: clamp(18px, 2vw, 30px); padding-top: clamp(18px, 2vw, 28px); border-top: 1px solid var(--rule, #d9e0dd)}
+.analysis-thumb {display: grid; place-items: center; aspect-ratio: 16 / 10; border: 1px dashed #9aa7a1; background: #f4f6f5; color: #55605b; font-size: 15px; font-weight: 650; text-align: center}
+.analysis-thumb small {display: block; margin-top: 6px; font-size: 13px; font-weight: 500}
+.analysis-kind {margin: 0 0 6px; color: #2f5d4c; font-size: 14px; font-weight: 700}
+.analysis-kind i {margin-left: 8px; padding: 1px 7px; border: 1px solid #9aa7a1; color: #55605b; font-size: 12px; font-style: normal; font-weight: 600}
+.folio .analysis-body h3 {margin: 0; font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -.05em; line-height: 1.2}
+.analysis-question {margin: 10px 0 18px; color: #1f2a25; font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; line-height: 1.7; word-break: keep-all}
+.analysis-body dl {margin: 0; border-top: 1px solid var(--rule, #d9e0dd)}
+.analysis-body dl > div {display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule, #d9e0dd)}
+.analysis-body dt {color: #55605b; font-size: 14px; font-weight: 650}
+.analysis-body dd {margin: 0; color: #1f2a25; font-size: 15.5px; line-height: 1.65; word-break: keep-all}
+.analysis-body .work-points {margin: 0; padding-left: 1.1em}
+.analysis-entry.is-empty :is(h3, .analysis-question, dd) {color: #6b7570}
+.analysis-link {display: inline-block; margin-top: 18px; padding: 9px 16px; border: 1px solid #1d2925; background: #1d2925; color: #fff; font-size: 15px; font-weight: 650; text-decoration: none}
+.analysis-link:is(:hover, :focus-visible) {background: #fff; color: #1d2925}
+@media (max-width: 820px) {.analysis-entry {grid-template-columns: 1fr}}
