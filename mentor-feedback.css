@@ -759,3 +759,23 @@ html.cp-cc main .zone-text li.zone-why b {display: block; margin-bottom: 2px; fo
 .picks-head .deck-hint {margin: 0 0 0 auto; font-size: 13.5px}
 .folio .medium.is-route .picks-head {flex-wrap: wrap}
 @media print {.deck-hint {display: none}}
+
+/* 12/2 분석서와 제안서 구역 틀. 문서가 생기기 전에는 ?analysis=1 일 때만 보인다 */
+html:not([data-analysis="1"]) #analysis {display: none}
+.folio .analysis-shelf {padding-block: clamp(40px, 5vw, 76px)}
+.analysis-entry {display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 48px); align-items: start; margin-top: clamp(18px, 2vw, 30px); padding-top: clamp(18px, 2vw, 28px); border-top: 1px solid var(--rule, #d9e0dd)}
+.analysis-thumb {display: grid; place-items: center; aspect-ratio: 16 / 10; border: 1px dashed #9aa7a1; background: #f4f6f5; color: #55605b; font-size: 15px; font-weight: 650; text-align: center}
+.analysis-thumb small {display: block; margin-top: 6px; font-size: 13px; font-weight: 500}
+.analysis-kind {margin: 0 0 6px; color: #2f5d4c; font-size: 14px; font-weight: 700}
+.analysis-kind i {margin-left: 8px; padding: 1px 7px; border: 1px solid #9aa7a1; color: #55605b; font-size: 12px; font-style: normal; font-weight: 600}
+.folio .analysis-body h3 {margin: 0; font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -.05em; line-height: 1.2}
+.analysis-question {margin: 10px 0 18px; color: #1f2a25; font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; line-height: 1.7; word-break: keep-all}
+.analysis-body dl {margin: 0; border-top: 1px solid var(--rule, #d9e0dd)}
+.analysis-body dl > div {display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule, #d9e0dd)}
+.analysis-body dt {color: #55605b; font-size: 14px; font-weight: 650}
+.analysis-body dd {margin: 0; color: #1f2a25; font-size: 15.5px; line-height: 1.65; word-break: keep-all}
+.analysis-body .work-points {margin: 0; padding-left: 1.1em}
+.analysis-entry.is-empty :is(h3, .analysis-question, dd) {color: #6b7570}
+.analysis-link {display: inline-block; margin-top: 18px; padding: 9px 16px; border: 1px solid #1d2925; background: #1d2925; color: #fff; font-size: 15px; font-weight: 650; text-decoration: none}
+.analysis-link:is(:hover, :focus-visible) {background: #fff; color: #1d2925}
+@media (max-width: 820px) {.analysis-entry {grid-template-columns: 1fr}}
