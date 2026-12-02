@@ -230,7 +230,7 @@
   .folio .cv .career-tools .career-tool-group h3 {display:inline; margin-right:1.8mm; font-size:8pt}
   .career-tool-group .tool-marks {display:inline; line-height:1.3}
   .career-tool-group .tool-marks li {display:inline; font-size:8pt; font-weight:500}
-  .career-tool-group .tool-marks li + li::before {content:" · "}
+  .career-tool-group .tool-marks li + li::before {content:", "}
   .career-tool-group .tool-marks img {display:none}
 }
 

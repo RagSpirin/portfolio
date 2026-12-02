@@ -6,7 +6,7 @@
     ['주요 역량', '#capabilities'],
     ['프로젝트', '#projects'],
     ['게임', '.medium-games'],
-    ['영화·시리즈', '.medium-films'],
+    ['영화와 시리즈', '.medium-films'],
     ['책', '.medium-books'],
     ['앞으로의 목표', '.home-closing']
   ].map(([name, sel]) => ({ name, node: document.querySelector(sel) })).filter(s => s.node);
