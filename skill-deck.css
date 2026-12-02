@@ -352,5 +352,5 @@ details.picks-block.is-decked > ul.picks, .picks-static.is-decked > ul.picks {di
 .folio .pick-big-about {border-left: 1px solid #d9ddd8; padding-left: 20px}
 .folio .pick-big-about p {margin: 0; font-size: 14.5px; line-height: 1.65; color: #3d4742; word-break: keep-all}
 .folio .pick-big-about ul {list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 13px; color: var(--pk-accent, #2f6b55); font-weight: 600}
-.folio .pick-big-about li + li::before {content: "·"; margin: 0 7px; color: #9aa39e}
+.folio .pick-big-about li + li::before {content: ","; margin: 0 6px 0 1px; color: #9aa39e}
 @media (max-width: 720px) {.folio .pick-big-top {grid-template-columns: minmax(0, 1fr); gap: 12px} .folio .pick-big-about {border-left: 0; padding-left: 0}}

@@ -1,7 +1,7 @@
 (() => {
   const editionNotes = {
-    '포켓몬스터 시리즈 (GBA·DS)': 'GBA에서 플레이한 버전은 포켓몬스터 파이어레드로 추정',
-    '리듬 천국 (リズム天国)': '리듬 세상 시리즈의 첫 작품 · GBA',
+    '포켓몬스터 시리즈 (GBA, DS)': 'GBA에서 플레이한 버전은 포켓몬스터 파이어레드로 추정',
+    '리듬 천국 (リズム天国)': '리듬 세상 시리즈의 첫 작품, GBA',
     '봄 잭 (Bomb Jack)': '아케이드 원작의 스테이지와 조작 규칙을 역기획'
   };
   const archive = {
@@ -32,13 +32,13 @@
       }
     },
     classic: {
-      title: '닌텐도·고전 콘솔 게임 목록',
+      title: '닌텐도와 고전 콘솔 게임 목록',
       groups: {
         '닌텐도 고전': [
-          '포켓몬스터 시리즈 (GBA·DS)', '별의 커비 도팡 일당의 습격', '리듬 천국 (リズム天国)',
+          '포켓몬스터 시리즈 (GBA, DS)', '별의 커비 도팡 일당의 습격', '리듬 천국 (リズム天国)',
           '젤다의 전설', '젤다 II 링크의 모험 (Zelda II: The Adventure of Link)', '젤다의 전설 몽환의 모래시계',
           '슈퍼 마리오브라더스', '슈퍼 마리오 USA (Super Mario Bros. 2)', '슈퍼 마리오브라더스 3',
-          '슈퍼 마리오 시리즈 (DS·Wii)', '와리오 랜드 4',
+          '슈퍼 마리오 시리즈 (DS, Wii)', '와리오 랜드 4',
           '젤다의 전설 신들의 트라이포스', '젤다의 전설 The Minish Cap (이상한 모자)', '젤다의 전설 황혼의 공주',
           '피크민 시리즈', '바이오하자드 시리즈 (Wii)'
         ],
@@ -85,7 +85,7 @@
       const gameName = document.createElement('span');
       const label = document.createElement('small');
       gameName.textContent = name;
-      label.textContent = groups.join(' · ');
+      label.textContent = groups.join(', ');
       item.append(gameName, label);
       if (editionNotes[name]) {
         const note = document.createElement('small');
@@ -96,7 +96,7 @@
       list.append(item);
     }
     empty.hidden = matches.length > 0;
-    status.textContent = pageCount ? `총 ${matches.length}개 · ${page + 1} / ${pageCount} 페이지` : '0개';
+    status.textContent = pageCount ? `총 ${matches.length}개, ${page + 1} / ${pageCount} 페이지` : '0개';
     prev.setAttribute('aria-disabled', String(page === 0));
     next.setAttribute('aria-disabled', String(page + 1 >= pageCount));
   }

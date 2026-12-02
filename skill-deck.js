@@ -177,7 +177,7 @@
       };
     }
 
-    /* 홈은 화면 폭에 맞춰 body 전체를 확대·축소한다(claude-polish.js). 큰 카드는 그 배율을 되돌려 화면 크기 그대로 보이게 한다. */
+    /* 홈은 화면 폭에 맞춰 body 전체를 확대와 축소한다(claude-polish.js). 큰 카드는 그 배율을 되돌려 화면 크기 그대로 보이게 한다. */
     function unzoom() {
       const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
       dlg.style.zoom = Math.abs(z - 1) < .01 ? '' : String(1 / z);
@@ -329,7 +329,7 @@
     'skill-reference': [
       { n: '2', src: 'assets/brutalist-interior.webp', w: 720, h: 769, cap: '여러 층의 콘크리트 통로가 트인 공간을 둘러싼 브루탈리즘 건축' },
       { n: '3', src: 'assets/hagia-sophia.webp', w: 512, h: 341, cap: '거대한 돔 아래로 빛이 쏟아지는 아야 소피아 내부' },
-      { n: '2·3', src: 'curtaincall/assets/m3-route.webp', w: 2560, h: 1440, cap: '육중한 콘크리트 공장으로 만든 탈출 구간' }
+      { n: '2, 3', src: 'curtaincall/assets/m3-route.webp', w: 2560, h: 1440, cap: '육중한 콘크리트 공장으로 만든 탈출 구간' }
     ]
   };
   const items = [...list.children].map((li, i) => {
@@ -361,7 +361,7 @@
         const im = img(a.src); if (a.pos) im.style.objectPosition = a.pos; art.append(im);
       }
       const open = el('span', 'deck-plus'); open.setAttribute('aria-hidden', 'true');
-      /* 번호 옆에 제목, 사진과 설명 사이 가운데에 아이콘, 그 아래 설명 (11/27 17:15·17:25 형락 님) */
+      /* 번호 옆에 제목, 사진과 설명 사이 가운데에 아이콘, 그 아래 설명 (11/27 17:15, 17:25 형락 님) */
       top.append(el('b', 'deck-no', it.no), el('span', 'deck-name', it.name));
       const sign = mark(it.icon); sign.classList.add('deck-sign');
       b.append(top, art, sign, el('span', 'deck-line', it.front || it.line), open);

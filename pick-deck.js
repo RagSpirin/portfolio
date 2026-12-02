@@ -27,7 +27,7 @@
         /* data-aspect: 작품이 영향을 준 부분(레벨 디자인, 스토리텔링 등). 있으면 앞면 카드와 큰 카드 글 제목에 쓴다 */
         aspect: li.dataset.aspect || '',
         cover: cover && { src: cover.getAttribute('src'), w: +cover.getAttribute('width'), h: +cover.getAttribute('height') },
-        /* 표지 그림이 아직 없는 책은 제목·저자를 적은 표지 자리 */
+        /* 표지 그림이 아직 없는 책은 제목과 저자를 적은 표지 자리 */
         slot: !cover && slot && { node: slot, bg: getComputedStyle(slot).backgroundColor },
         href: link && link.getAttribute('href'),
         note: (li.querySelector('.pick-note') || {}).textContent || '',
@@ -77,7 +77,7 @@
           : it.toName ? skill(it, 'pick-card-skill') : el('span', 'pick-card-skill pick-card-by', it.by);
         b.append(coverBox(it, 'pick-card-cover'), el('span', 'pick-card-name', it.name), line);
         /* 노선도 모양(route-line.css)에서만 보이는 이어진 역량 표시 */
-        if (it.toName) { b.classList.add('is-transfer'); b.append(el('span', 'pick-card-transfer', (it.toLabel || '이어진 역량') + ' · ' + it.toName)); }
+        if (it.toName) { b.classList.add('is-transfer'); b.append(el('span', 'pick-card-transfer', (it.toLabel || '이어진 역량') + ', ' + it.toName)); }
         if (!still) b.append(open);
       },
       /* 큰 카드는 세로형: 표지(포스터)가 세로라 카드도 세로로 (11/27 18:30 형락 님) */
