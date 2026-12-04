@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="갓 오브 워 라그나로크 리바이어던 도끼의 구조, 규칙, 연출, 설계 의도 분석.">
+  <meta name="description" content="갓 오브 워(2018)와 갓 오브 워 라그나로크의 리바이어던 도끼의 구조, 규칙, 연출, 설계 의도 분석.">
   <title>리바이어던 도끼 분석서, 주형락 포트폴리오</title>
   <link rel="stylesheet" href="../../typography.css"><link rel="stylesheet" href="../../golem/project.css">
   <link rel="stylesheet" href="../../resume-navigation.css"><link rel="stylesheet" href="axe.css">
@@ -13,11 +13,11 @@
   <main>
     <section class="cover" aria-labelledby="title">
       <div class="wrap axe-hero">
-        <p class="eyebrow">분석서, 갓 오브 워 라그나로크</p>
+        <p class="eyebrow">분석서, 갓 오브 워(2018)와 갓 오브 워 라그나로크</p>
         <h1 id="title">리바이어던 도끼</h1>
         <p class="lead">던지고, 박히고, 돌아오는 도끼 하나가 전투의 손맛을 만드는 방식을 구조, 규칙, 연출, 설계 의도로 나눈 분석</p>
         <dl class="byline">
-          <div><dt>대상</dt><dd>갓 오브 워 라그나로크의 무기 리바이어던 도끼</dd></div>
+          <div><dt>대상</dt><dd>갓 오브 워(2018)와 갓 오브 워 라그나로크의 무기 리바이어던 도끼</dd></div>
           <div><dt>범위</dt><dd>조작, 조준 보조, 근접, 투척, 회수, 서리, 룬 공격, 성장, 화면 정보</dd></div>
           <div><dt>표기</dt><dd>게임 안 이름은 한국어판 표기</dd></div>
         </dl>
@@ -32,6 +32,7 @@
     </section>
     <div class="wrap chapters">
       <p class="legendline">근거 표시: <b class="ev e-gong">공식</b> PlayStation 공식 <b class="ev e-scr">화면</b> 한국어판 화면 <b class="ev e-dev">개발자</b> GDC 강연, 개발 영상 <b class="ev e-ana">해외분석</b> 해외 분석 영상 <b class="ev e-wiki">영위키</b> 영문 위키 <b class="ev e-com">커뮤</b> 국내 공략 <b class="ev e-est">추정</b> 해석 <b class="ev e-as">가정</b> 구현용으로 정한 값(측정 안 함)</p>
+<p class="legendline">작품 표시: <b class="gw g18">2018</b> 갓 오브 워(2018) 자료 기준, 라그나로크 유지 여부 미확인 <b class="gw grk">라그나로크</b> 라그나로크 자료 기준 <b class="gw gboth">둘 다</b> 두 작품 자료 모두 확인. 표시 없는 줄은 구현용 가정</p>
 <section class="chapter" id="spec">
 <h2>여덟 개로 나뉘는 리바이어던 도끼</h2>
 <div class="chapter-body">
@@ -61,6 +62,24 @@
 </div>
 </section>
 
+<section class="chapter" id="diff">
+<h2>2018에서 라그나로크로 달라진 리바이어던 도끼</h2>
+<div class="chapter-body">
+<p>두 작품 자료를 함께 쓴 분석. 2018 자료만 있는 규칙은 라그나로크에서 그대로인지 확인 안 됨</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>항목</th><th>갓 오브 워(2018)</th><th>갓 오브 워 라그나로크</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td data-l="항목" class="k">무기 고유 기술</td><td data-l="2018">없음</td><td data-l="라그나로크">△ 길게, 깨어나는 서리. 날을 서리로 덮어 다음 공격 강화</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-scr">화면</b> <b class="ev e-dev">개발자</b> Game Informer 인터뷰</td></tr>
+<tr><td data-l="항목" class="k">스킬 성장</td><td data-l="2018">XP로 스킬 구매</td><td data-l="라그나로크">구매 뒤 사용 횟수로 등급(청동, 순은, 황금), 황금 등급에 개조 토큰</td><td data-l="근거"><b class="ev e-scr">화면</b></td></tr>
+<tr><td data-l="항목" class="k">카메라 보조</td><td data-l="2018">적을 맞히면 그 적 쪽으로 회전</td><td data-l="라그나로크">휘두르기만 해도 다른 적 쪽으로 천천히 회전. 뒤의 적도 공격만으로 돌아서 침</td><td data-l="근거"><b class="ev e-dev">개발자</b> GDC 2019, 2023 <b class="ev e-gong">공식</b> 비하인드 씬 #4</td></tr>
+<tr><td data-l="항목" class="k">접근성 설정</td><td data-l="2018">카메라 보조 끄기</td><td data-l="라그나로크">보조 고정, 회피 보조(무적 프레임 늘림) 등 설정 추가</td><td data-l="근거"><b class="ev e-dev">개발자</b> GDC 2023 <b class="ev e-gong">공식</b> 비하인드 씬 #4</td></tr>
+<tr><td data-l="항목" class="k">함께 쓰는 무기</td><td data-l="2018">혼돈의 블레이드</td><td data-l="라그나로크">혼돈의 블레이드, 드라우프니르 창. 도끼와 바꿔 들며 싸움</td><td data-l="근거"><b class="ev e-gong">공식</b></td></tr>
+<tr><td data-l="항목" class="k">기본 구조</td><td data-l="2018" colspan="2">약공격과 강공격, 약투척과 강투척, △ 회수, 서리 쌓임과 동결, 룬 공격 두 칸은 두 작품 공통</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-dev">개발자</b></td></tr>
+<tr><td data-l="항목" class="k">적 쪽 규칙</td><td data-l="2018">공격 토큰, 서 있을 자리, 화면 밖 경고 화살표(GDC 2019 강연)</td><td data-l="라그나로크">같은 방식 유지 여부를 공개 자료로 확인 못 함. 막을 수 없는 공격 고리 표시는 라그나로크 자료로 확인</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-gong">공식</b> <b class="ev e-est">추정</b></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
 <section class="chapter" id="core">
 <h2>장비: 도끼 레벨, 부착물, 룬 두 칸</h2>
 <div class="chapter-body">
@@ -72,7 +91,7 @@
 <div class="tag" style="left:8%;top:76%"><i>4</i><span>룬 공격 두 칸: 약(L1+R1), 강(L1+R2)</span></div>
 </figure>
 <ol class="legend"></ol>
-<p class="cap">한국어판 장비 화면 <b class="ev e-scr">화면</b> 출처: 별노스 「스킬과 유물을 쉴 새 없이 쓸 수 있는 꿀잼 빌드」 7:58 (PC판)</p>
+<p class="cap">한국어판 장비 화면 <b class="ev e-scr">화면</b> 출처: 별노스 「스킬과 유물을 쉴 새 없이 쓸 수 있는 꿀잼 빌드」 7:58 (PC판) <b class="gw grk">라그나로크</b></p>
 </div>
 </div>
 </section>
@@ -83,16 +102,16 @@
 <div class="scroll"><table class="stack">
 <thead><tr><th>입력</th><th>행동</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="입력" class="k">R1 / R2</td><td data-l="행동">약공격 / 강공격</td><td data-l="근거"><b class="ev e-gong">공식</b></td></tr>
-<tr><td data-l="입력" class="k">R1, R1, R1, R2</td><td data-l="행동">서리의 긍지 I (구매 후). 약공격 끝에 강공격 마무리, 적을 띄움</td><td data-l="근거"><b class="ev e-scr">화면</b></td></tr>
-<tr><td data-l="입력" class="k">L2 (누르고 있기)</td><td data-l="행동">조준. 화면 가운데 조준점</td><td data-l="근거"><b class="ev e-gong">공식</b></td></tr>
-<tr><td data-l="입력" class="k">L2 + R1</td><td data-l="행동">약투척. 가로로 돌며 빠르게 날아감</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-scr">화면</b></td></tr>
-<tr><td data-l="입력" class="k">L2 + R2</td><td data-l="행동">강투척. 세로로 돌며 날아감. 느리지만 맞은 적을 얼림</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="입력" class="k">△</td><td data-l="행동">던진 도끼 회수</td><td data-l="근거"><b class="ev e-gong">공식</b></td></tr>
-<tr><td data-l="입력" class="k">△ (길게)</td><td data-l="행동">깨어나는 서리. 날을 두꺼운 서리로 덮어 다음 공격을 강화</td><td data-l="근거"><b class="ev e-gong">공식</b></td></tr>
-<tr><td data-l="입력" class="k">L1 + R1 / L1 + R2</td><td data-l="행동">룬 공격(약) / 룬 공격(강)</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-scr">화면</b></td></tr>
-<tr><td data-l="입력" class="k">L1 + △</td><td data-l="행동">동결하는 빙하. 동결 게이지가 가득 찼을 때</td><td data-l="근거"><b class="ev e-scr">화면</b></td></tr>
-<tr><td data-l="입력" class="k">L1 / X</td><td data-l="행동">막기(타이밍 맞추면 쳐내기) / 횡이동, 두 번은 회피 구르기</td><td data-l="근거"><b class="ev e-gong">공식</b></td></tr>
+<tr><td data-l="입력" class="k">R1 / R2</td><td data-l="행동">약공격 / 강공격</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="입력" class="k">R1, R1, R1, R2</td><td data-l="행동">서리의 긍지 I (구매 후). 약공격 끝에 강공격 마무리, 적을 띄움</td><td data-l="근거"><b class="ev e-scr">화면</b> <b class="gw grk">라그나로크</b></td></tr>
+<tr><td data-l="입력" class="k">L2 (누르고 있기)</td><td data-l="행동">조준. 화면 가운데 조준점</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="입력" class="k">L2 + R1</td><td data-l="행동">약투척. 가로로 돌며 빠르게 날아감</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-scr">화면</b> <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="입력" class="k">L2 + R2</td><td data-l="행동">강투척. 세로로 돌며 날아감. 느리지만 맞은 적을 얼림</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-dev">개발자</b> <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="입력" class="k">△</td><td data-l="행동">던진 도끼 회수</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="입력" class="k">△ (길게)</td><td data-l="행동">깨어나는 서리. 날을 두꺼운 서리로 덮어 다음 공격을 강화</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="gw grk">라그나로크</b></td></tr>
+<tr><td data-l="입력" class="k">L1 + R1 / L1 + R2</td><td data-l="행동">룬 공격(약) / 룬 공격(강)</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-scr">화면</b> <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="입력" class="k">L1 + △</td><td data-l="행동">동결하는 빙하. 동결 게이지가 가득 찼을 때</td><td data-l="근거"><b class="ev e-scr">화면</b> <b class="gw grk">라그나로크</b></td></tr>
+<tr><td data-l="입력" class="k">L1 / X</td><td data-l="행동">막기(타이밍 맞추면 쳐내기) / 횡이동, 두 번은 회피 구르기</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="gw gboth">둘 다</b></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -107,14 +126,14 @@
 <div class="tag" style="left:34%;top:41%"><i>1</i><span>녹색 원: 범위 안에서 처음 고른 대상</span></div>
 <div class="tag" style="left:22%;top:72%"><i>2</i><span>바닥 색 구역: 거리와 방향별 후보 범위</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">근접 대상 고르기 디버그 화면 (GDC 2019 강연 24:40, 2018 개발 화면) <b class="ev e-dev">개발자</b></p>
+<p class="cap">근접 대상 고르기 디버그 화면 (GDC 2019 강연 24:40, 갓 오브 워(2018) 개발 화면) <b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></p>
 </div>
 <div>
 <figure class="shot" data-fig><img src="img/gdc-ranged.webp" alt="GDC 2019 개발 화면, 원거리 대상 판정 상자">
 <div class="tag" style="left:47%;top:40%"><i>1</i><span>적마다 붙은 판정 상자</span></div>
 <div class="tag" style="left:30%;top:66%"><i>2</i><span>던지기 전 도끼를 든 자세</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">투척 대상 판정 디버그 화면. 빨강과 초록은 판정 결과 표시 <b class="ev e-est">추정</b> (GDC 2019 강연 29:20, 2018 개발 화면) <b class="ev e-dev">개발자</b></p>
+<p class="cap">투척 대상 판정 디버그 화면. 빨강과 초록은 판정 결과 표시 <b class="ev e-est">추정</b> (GDC 2019 강연 29:20, 갓 오브 워(2018) 개발 화면) <b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></p>
 </div>
 </div>
 <figure class="shot" data-fig><img src="img/target-bar.webp" alt="한국어판 전투 화면, 대상 적 체력 막대">
@@ -122,64 +141,64 @@
 <div class="tag L" style="left:70%;top:35%"><i>2</i><span>뒤에서 다가오는 두 번째 적</span></div>
 <div class="tag" style="left:48%;top:76%"><i>3</i><span>손에 든 도끼</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">고정 없이 싸우는 중의 대상 표시 (해외 유튜브 Abel 영상 6:55, 한국어판) <b class="ev e-scr">화면</b></p>
+<p class="cap">고정 없이 싸우는 중의 대상 표시 (해외 유튜브 Abel 영상 6:55, 한국어판) <b class="ev e-scr">화면</b> <b class="gw grk">라그나로크</b></p>
 <h3>근접 대상 고르기</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>규칙</th><th>처리</th><th>값</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="규칙" class="k">후보</td><td data-l="처리">근접 사거리 안, 크레토스 정면 시야 범위 안의 적만. 화면 밖 적은 후보가 아님</td><td data-l="값">사거리 4m, 시야 범위 좌우 70도</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(값)</td></tr>
-<tr><td data-l="규칙" class="k">점수</td><td data-l="처리">왼쪽 스틱 방향이 가장 큰 몫. 화면 가운데에 가까운 정도(오른쪽 스틱), 거리 같은 여러 가중치를 섞음</td><td data-l="값">스틱 방향 0.5, 화면 중심 0.25, 거리 0.25</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(비율)</td></tr>
-<tr><td data-l="규칙" class="k">빈 곳 공격 금지</td><td data-l="처리">후보가 한 명이라도 있으면 반드시 그 적을 침</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">후보 없음</td><td data-l="처리">카메라 정면으로 공격. 스틱으로 좌우나 뒤로 휘두를 수 없음</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b>(2018, 2023 둘 다)</td></tr>
-<tr><td data-l="규칙" class="k">몸 돌리기</td><td data-l="처리">대상이 있으면 모든 공격이 대상 쪽으로 자동 회전</td><td data-l="값">공격 첫 4f 안에 회전 끝</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(4f)</td></tr>
+<tr><td data-l="규칙" class="k">후보</td><td data-l="처리">근접 사거리 안, 크레토스 정면 시야 범위 안의 적만. 화면 밖 적은 후보가 아님</td><td data-l="값">사거리 4m, 시야 범위 좌우 70도</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(값) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">점수</td><td data-l="처리">왼쪽 스틱 방향이 가장 큰 몫. 화면 가운데에 가까운 정도(오른쪽 스틱), 거리 같은 여러 가중치를 섞음</td><td data-l="값">스틱 방향 0.5, 화면 중심 0.25, 거리 0.25</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(비율) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">빈 곳 공격 금지</td><td data-l="처리">후보가 한 명이라도 있으면 반드시 그 적을 침</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">후보 없음</td><td data-l="처리">카메라 정면으로 공격. 스틱으로 좌우나 뒤로 휘두를 수 없음</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b>(2018, 2023 둘 다) <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="규칙" class="k">몸 돌리기</td><td data-l="처리">대상이 있으면 모든 공격이 대상 쪽으로 자동 회전</td><td data-l="값">공격 첫 4f 안에 회전 끝</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(4f) <b class="gw g18">2018</b></td></tr>
 </tbody></table></div>
 <h3>빨려 들기: 맞을 것처럼 보이는 적은 실제로 맞는 보정</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>규칙</th><th>처리</th><th>값</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="규칙" class="k">공격마다 세 값</td><td data-l="처리">빨려 드는 최대 거리, 속도, 멈출 거리를 공격 데이터에 적음</td><td data-l="값">약공격 2.5m, 12m/s, 0.9m</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(값)</td></tr>
-<tr><td data-l="규칙" class="k">도착 시점</td><td data-l="처리">애니메이션의 타격 프레임에 정확히 닿도록 속도를 맞춤. 다가가는 동안 적이 빠져나가 헛치는 일을 줄임</td><td data-l="값">타격 프레임 기준</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">옆의 적은 덜</td><td data-l="처리">크레토스 정면과 적 사이 각도가 클수록 최대 거리를 줄임. 옆으로 미끄러지는 어지러움을 막음</td><td data-l="값">0도 100%, 45도 50%, 90도 0%</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(비율)</td></tr>
-<tr><td data-l="규칙" class="k">최고 난이도</td><td data-l="처리">빨려 드는 거리를 크게 줄여 위치 선정을 요구</td><td data-l="값">×0.5</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(배율)</td></tr>
-<tr><td data-l="규칙" class="k">전진량</td><td data-l="처리">공격 자체의 전진량과 적의 밀림을 예전 시리즈보다 줄임. 닿는 일은 빨려 들기가 맡음</td><td data-l="값">근접 동작표의 "도달" 열</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
+<tr><td data-l="규칙" class="k">공격마다 세 값</td><td data-l="처리">빨려 드는 최대 거리, 속도, 멈출 거리를 공격 데이터에 적음</td><td data-l="값">약공격 2.5m, 12m/s, 0.9m</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(값) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">도착 시점</td><td data-l="처리">애니메이션의 타격 프레임에 정확히 닿도록 속도를 맞춤. 다가가는 동안 적이 빠져나가 헛치는 일을 줄임</td><td data-l="값">타격 프레임 기준</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">옆의 적은 덜</td><td data-l="처리">크레토스 정면과 적 사이 각도가 클수록 최대 거리를 줄임. 옆으로 미끄러지는 어지러움을 막음</td><td data-l="값">0도 100%, 45도 50%, 90도 0%</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(비율) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">최고 난이도</td><td data-l="처리">빨려 드는 거리를 크게 줄여 위치 선정을 요구</td><td data-l="값">×0.5</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(배율) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">전진량</td><td data-l="처리">공격 자체의 전진량과 적의 밀림을 예전 시리즈보다 줄임. 닿는 일은 빨려 들기가 맡음</td><td data-l="값">근접 동작표의 "도달" 열</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
 </tbody></table></div>
 <h3>투척 조준</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>규칙</th><th>처리</th><th>값</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="규칙" class="k">조준점 붙기</td><td data-l="처리">L2를 누르는 순간 가까운 적에 조준점이 바로 붙음</td><td data-l="값">조준점 둘레 6도 안</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(값)</td></tr>
-<tr><td data-l="규칙" class="k">조준점 느려짐</td><td data-l="처리">조준점이 적 위를 지날 때 움직임이 느려짐</td><td data-l="값">적 2도 안에서 속도 ×0.45</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(값)</td></tr>
-<tr><td data-l="규칙" class="k">넉넉하게</td><td data-l="처리">근접과 투척을 쉽게 섞으라고 두 보조 모두 후하게 맞춤</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">부위 노리기</td><td data-l="처리">머리 맞히면 돌아서 등을 보임, 다리 맞히면 넘어짐. 그 반응이 없는 적에게도 시도는 막지 않음</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b>(2023)</td></tr>
+<tr><td data-l="규칙" class="k">조준점 붙기</td><td data-l="처리">L2를 누르는 순간 가까운 적에 조준점이 바로 붙음</td><td data-l="값">조준점 둘레 6도 안</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(값) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">조준점 느려짐</td><td data-l="처리">조준점이 적 위를 지날 때 움직임이 느려짐</td><td data-l="값">적 2도 안에서 속도 ×0.45</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(값) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">넉넉하게</td><td data-l="처리">근접과 투척을 쉽게 섞으라고 두 보조 모두 후하게 맞춤</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">부위 노리기</td><td data-l="처리">머리 맞히면 돌아서 등을 보임, 다리 맞히면 넘어짐. 그 반응이 없는 적에게도 시도는 막지 않음</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b>(2023) <b class="gw grk">라그나로크</b></td></tr>
 </tbody></table></div>
 <h3>고정(락온)</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>규칙</th><th>처리</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="규칙" class="k">켜는 순간</td><td data-l="처리">지금의 근접 대상을 첫 고정 대상으로 써서 부드럽게 넘어감</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">대상 바꾸기</td><td data-l="처리">오른쪽 스틱을 튕긴 방향의 적(화면 기준). 목록 순서로 돌지 않음</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">카메라 높이</td><td data-l="처리">고정 중에도 위아래 높이는 플레이어가 조절</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">고정 중 조준</td><td data-l="처리">L2를 당기면 자유 조준, 놓으면 카메라가 고정 대상으로 돌아옴. 한 적은 붙잡고 다른 적에게 도끼를 던짐</td><td data-l="근거"><b class="ev e-dev">개발자</b>(2018, 2023)</td></tr>
-<tr><td data-l="규칙" class="k">보조 고정(설정)</td><td data-l="처리">대상이 죽으면 다음 대상 자동, 조준 중에도 고정 유지, 스틱을 위아래로 튕겨 머리나 다리로 조준점 이동</td><td data-l="근거"><b class="ev e-dev">개발자</b> Adam Oliver, GDC 2023</td></tr>
+<tr><td data-l="규칙" class="k">켜는 순간</td><td data-l="처리">지금의 근접 대상을 첫 고정 대상으로 써서 부드럽게 넘어감</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">대상 바꾸기</td><td data-l="처리">오른쪽 스틱을 튕긴 방향의 적(화면 기준). 목록 순서로 돌지 않음</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">카메라 높이</td><td data-l="처리">고정 중에도 위아래 높이는 플레이어가 조절</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">고정 중 조준</td><td data-l="처리">L2를 당기면 자유 조준, 놓으면 카메라가 고정 대상으로 돌아옴. 한 적은 붙잡고 다른 적에게 도끼를 던짐</td><td data-l="근거"><b class="ev e-dev">개발자</b>(2018, 2023) <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="규칙" class="k">보조 고정(설정)</td><td data-l="처리">대상이 죽으면 다음 대상 자동, 조준 중에도 고정 유지, 스틱을 위아래로 튕겨 머리나 다리로 조준점 이동</td><td data-l="근거"><b class="ev e-dev">개발자</b> Adam Oliver, GDC 2023 <b class="gw grk">라그나로크</b></td></tr>
 </tbody></table></div>
 <h3>맞은 적을 화면 안에 두기</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>규칙</th><th>처리</th><th>값</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="규칙" class="k">밀림 방향 보정</td><td data-l="처리">피격 반응이 시작될 때 날아갈 방향을 "원래 방향"과 "카메라 정면" 사이로 섞음. 화면 밖으로 나갈수록 많이 고침</td><td data-l="값">약공격 0.3, 강공격 0.6, 마무리 0.8</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(비율)</td></tr>
-<tr><td data-l="규칙" class="k">연속 공격</td><td data-l="처리">같은 적을 계속 치면 점점 화면 가운데로 옴. 그래서 조준점 붙기도 잘 됨</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">카메라로 방향 정하기</td><td data-l="처리">플레이어가 카메라를 돌려 적을 모으거나 낭떠러지로 날릴 수 있음</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">띄운 높이 제한</td><td data-l="처리">적마다 최대 높이를 두고 넘으면 되돌림. 낙하는 물리 대신 애니메이션. 도끼 근접 사거리 안에 머물게</td><td data-l="값">크레토스 기준 2.2m</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(높이)</td></tr>
-<tr><td data-l="규칙" class="k">공중 적 충돌</td><td data-l="처리">띄운 적의 충돌 판정을 땅 위보다 훨씬 크게 해서 주변 적을 같이 맞힘</td><td data-l="값">반지름 ×2.5</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(배율)</td></tr>
+<tr><td data-l="규칙" class="k">밀림 방향 보정</td><td data-l="처리">피격 반응이 시작될 때 날아갈 방향을 "원래 방향"과 "카메라 정면" 사이로 섞음. 화면 밖으로 나갈수록 많이 고침</td><td data-l="값">약공격 0.3, 강공격 0.6, 마무리 0.8</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(비율) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">연속 공격</td><td data-l="처리">같은 적을 계속 치면 점점 화면 가운데로 옴. 그래서 조준점 붙기도 잘 됨</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">카메라로 방향 정하기</td><td data-l="처리">플레이어가 카메라를 돌려 적을 모으거나 낭떠러지로 날릴 수 있음</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">띄운 높이 제한</td><td data-l="처리">적마다 최대 높이를 두고 넘으면 되돌림. 낙하는 물리 대신 애니메이션. 도끼 근접 사거리 안에 머물게</td><td data-l="값">크레토스 기준 2.2m</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(높이) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">공중 적 충돌</td><td data-l="처리">띄운 적의 충돌 판정을 땅 위보다 훨씬 크게 해서 주변 적을 같이 맞힘</td><td data-l="값">반지름 ×2.5</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(배율) <b class="gw g18">2018</b></td></tr>
 </tbody></table></div>
 <h3>카메라 보조</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>보조</th><th>처리</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="보조" class="k">좌우 이동 보조</td><td data-l="처리">좌우로 움직일 때 주변 적의 가중 중심으로 카메라를 맞춤</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="보조" class="k">공격 시 중심점 이동</td><td data-l="처리">적을 맞히면 그 적 쪽으로 카메라를 돌림(2018)</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="보조" class="k">스윙 시 중심점 이동</td><td data-l="처리">휘두르기만 해도 카메라가 천천히 다른 적을 향함(라그나로크). 적이 뒤에 있어도 공격만으로 돌아서 칠 수 있음</td><td data-l="근거"><b class="ev e-gong">공식</b> 비하인드 씬 #4 <b class="ev e-dev">개발자</b> GDC 2023</td></tr>
-<tr><td data-l="보조" class="k">끄기</td><td data-l="처리">모든 카메라 보조는 설정에서 끌 수 있음</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
+<tr><td data-l="보조" class="k">좌우 이동 보조</td><td data-l="처리">좌우로 움직일 때 주변 적의 가중 중심으로 카메라를 맞춤</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="보조" class="k">공격 시 중심점 이동</td><td data-l="처리">적을 맞히면 그 적 쪽으로 카메라를 돌림(2018)</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="보조" class="k">스윙 시 중심점 이동</td><td data-l="처리">휘두르기만 해도 카메라가 천천히 다른 적을 향함(라그나로크). 적이 뒤에 있어도 공격만으로 돌아서 칠 수 있음</td><td data-l="근거"><b class="ev e-gong">공식</b> 비하인드 씬 #4 <b class="ev e-dev">개발자</b> GDC 2023 <b class="gw grk">라그나로크</b></td></tr>
+<tr><td data-l="보조" class="k">끄기</td><td data-l="처리">모든 카메라 보조는 설정에서 끌 수 있음</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
 </tbody></table></div>
 <h3>대상 점수와 빨려 들기 계산 <b class="ev e-as">가정</b></h3>
 <pre class="code">// 근접 대상 고르기 (매 프레임)
@@ -209,15 +228,15 @@
 <div class="tag L" style="left:70%;top:36%"><i>3</i><span>서리를 맞은 적은 푸르게 빛남</span></div>
 </figure>
 <ol class="legend"></ol>
-<p class="cap">PlayStation 공식 전투 가이드 공격 영상 2.75초 <b class="ev e-gong">공식</b></p>
+<p class="cap">PlayStation 공식 전투 가이드 공격 영상 2.75초 <b class="ev e-gong">공식</b> <b class="gw grk">라그나로크</b></p>
 </div>
 <div>
 <h3>근접 규칙</h3>
 <table><tbody>
-<tr><td class="k">짧은 연속 공격</td><td>약공격 3타로 끝. 긴 연속 공격에 묶여 옆에서 맞지 않게 <b class="ev e-dev">개발자</b></td></tr>
-<tr><td class="k">박힘</td><td>맞으면 도끼만 3~5f 멈추고, 크레토스는 계속 움직이고 돌 수 있음 <b class="ev e-dev">개발자</b></td></tr>
-<tr><td class="k">박힘 구현</td><td>닿은 위치에 도끼를 고정(IK)하고, 크레토스와 적을 보간 없이 새 동작으로 바꿈. 몇 프레임 뒤 도끼가 팔을 따라잡음 <b class="ev e-ana">해외분석</b></td></tr>
-<tr><td class="k">밀어내기</td><td>맞은 적이 뒤 적과 부딪혀 같이 밀림. R1만 눌러도 앞쪽이 비워짐 <b class="ev e-dev">개발자</b></td></tr>
+<tr><td class="k">짧은 연속 공격</td><td>약공격 3타로 끝. 긴 연속 공격에 묶여 옆에서 맞지 않게 <b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td class="k">박힘</td><td>맞으면 도끼만 3~5f 멈추고, 크레토스는 계속 움직이고 돌 수 있음 <b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td class="k">박힘 구현</td><td>닿은 위치에 도끼를 고정(IK)하고, 크레토스와 적을 보간 없이 새 동작으로 바꿈. 몇 프레임 뒤 도끼가 팔을 따라잡음 <b class="ev e-ana">해외분석</b> <b class="gw g18">2018</b></td></tr>
+<tr><td class="k">밀어내기</td><td>맞은 적이 뒤 적과 부딪혀 같이 밀림. R1만 눌러도 앞쪽이 비워짐 <b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
 </tbody></table>
 </div>
 </div>
@@ -228,7 +247,7 @@
 <tbody>
 <tr><td data-l="동작" class="k">약공격 1, 2타</td><td data-l="준비">10f</td><td data-l="타격">4f</td><td data-l="회복">16f</td><td data-l="연계 입력">회복 2~14f</td><td data-l="회피 취소">준비, 회복</td><td data-l="도달">2.2m, 정면 120도</td></tr>
 <tr><td data-l="동작" class="k">약공격 3타</td><td data-l="준비">11f</td><td data-l="타격">5f</td><td data-l="회복">22f</td><td data-l="연계 입력">회복 2~18f</td><td data-l="회피 취소">준비, 회복</td><td data-l="도달">2.5m, 150도</td></tr>
-<tr><td data-l="동작" class="k">서리의 긍지 I</td><td data-l="준비">18f</td><td data-l="타격">6f</td><td data-l="회복">30f</td><td data-l="연계 입력">II 구매 시</td><td data-l="회피 취소">준비 앞 절반</td><td data-l="도달">2.8m, 띄움</td></tr>
+<tr><td data-l="동작" class="k">서리의 긍지 I</td><td data-l="준비">18f</td><td data-l="타격">6f</td><td data-l="회복">30f</td><td data-l="연계 입력">II 구매 시</td><td data-l="회피 취소">준비 앞 절반</td><td data-l="도달">2.8m, 띄움 <b class="gw grk">라그나로크</b></td></tr>
 <tr><td data-l="동작" class="k">강공격</td><td data-l="준비">22f</td><td data-l="타격">6f</td><td data-l="회복">28f</td><td data-l="연계 입력">회복 6~24f</td><td data-l="회피 취소">준비 전체</td><td data-l="도달">2.4m, 폭 1m</td></tr>
 <tr><td data-l="동작" class="k">박힘 고정</td><td data-l="준비">-</td><td data-l="타격">3~5f</td><td data-l="회복">-</td><td data-l="연계 입력">-</td><td data-l="회피 취소">-</td><td data-l="도달">도끼만 고정</td></tr>
 </tbody></table></div>
@@ -244,35 +263,35 @@
 <div class="tag" style="left:33%;top:60%"><i>1</i><span>던진 팔이 조준선 쪽으로 뻗은 채 남음</span></div>
 <div class="tag L" style="left:68%;top:46%"><i>2</i><span>목표: 화면 가운데 조준점 방향의 먼 적</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">던진 직후 (공식 원거리 영상 1.4초) <b class="ev e-gong">공식</b></p>
+<p class="cap">던진 직후 (공식 원거리 영상 1.4초) <b class="ev e-gong">공식</b> <b class="gw grk">라그나로크</b></p>
 </div>
 <div>
 <figure class="shot" data-fig><img src="img/throw-hit.webp" alt="도끼가 박힌 먼 적">
 <div class="tag L" style="left:68%;top:32%"><i>1</i><span>박힌 적이 크게 뒤로 젖혀짐</span></div>
 <div class="tag" style="left:30%;top:72%"><i>2</i><span>빈손. 이제 맨손 공격, 막기, 회피만</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">명중 (같은 영상 1.9초) <b class="ev e-gong">공식</b></p>
+<p class="cap">명중 (같은 영상 1.9초) <b class="ev e-gong">공식</b> <b class="gw grk">라그나로크</b></p>
 </div>
 </div>
 <div class="scroll"><table class="stack">
 <thead><tr><th>항목</th><th>약투척 (L2 + R1)</th><th>강투척 (L2 + R2)</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="항목" class="k">도는 방향</td><td data-l="약투척">가로</td><td data-l="강투척">세로</td><td data-l="근거"><b class="ev e-gong">공식</b></td></tr>
-<tr><td data-l="항목" class="k">던지는 동작</td><td data-l="약투척">짧음 (14f)</td><td data-l="강투척">김 (20f)</td><td data-l="근거"><b class="ev e-dev">개발자</b>(강투척이 느림) <b class="ev e-as">가정</b>(프레임)</td></tr>
-<tr><td data-l="항목" class="k">맞힌 곳에 따른 반응</td><td data-l="약투척">머리: 적이 돌아서 등을 보임. 다리: 넘어짐</td><td data-l="강투척">부위 구분 없음. 대신 적을 얼림</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-scr">화면</b>(머리나 다리 설명문)</td></tr>
-<tr><td data-l="항목" class="k">얼린 적</td><td data-l="약투척">-</td><td data-l="강투척">그대로 서 있음. 차면 다른 적이나 벽에 부딪혀 산산조각</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="항목" class="k">조준 보정</td><td data-l="약투척" colspan="2">조준점이 적 쪽으로 자석처럼 붙고, 조금 움직여 부위를 고를 수 있음</td><td data-l="근거"><b class="ev e-ana">해외분석</b></td></tr>
+<tr><td data-l="항목" class="k">도는 방향</td><td data-l="약투척">가로</td><td data-l="강투척">세로</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="항목" class="k">던지는 동작</td><td data-l="약투척">짧음 (14f)</td><td data-l="강투척">김 (20f)</td><td data-l="근거"><b class="ev e-dev">개발자</b>(강투척이 느림) <b class="ev e-as">가정</b>(프레임) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="항목" class="k">맞힌 곳에 따른 반응</td><td data-l="약투척">머리: 적이 돌아서 등을 보임. 다리: 넘어짐</td><td data-l="강투척">부위 구분 없음. 대신 적을 얼림</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-scr">화면</b>(머리나 다리 설명문) <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="항목" class="k">얼린 적</td><td data-l="약투척">-</td><td data-l="강투척">그대로 서 있음. 차면 다른 적이나 벽에 부딪혀 산산조각</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="항목" class="k">조준 보정</td><td data-l="약투척" colspan="2">조준점이 적 쪽으로 자석처럼 붙고, 조금 움직여 부위를 고를 수 있음</td><td data-l="근거"><b class="ev e-ana">해외분석</b> <b class="gw g18">2018</b></td></tr>
 <tr><td data-l="항목" class="k">비행 속도, 거리</td><td data-l="약투척">35 m/s, 40m</td><td data-l="강투척">28 m/s, 40m</td><td data-l="근거"><b class="ev e-as">가정</b></td></tr>
 </tbody></table></div>
 <h3>박힌 자리에 따라 달라지는 다음 선택</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>박힌 곳</th><th>일어나는 일</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="박힌 곳" class="k">약한 적</td><td data-l="일어나는 일">박힌 채 둘 수 있음. 강투척이면 얼어 있음. 그동안 다른 적을 맨손으로 상대</td><td data-l="근거"><b class="ev e-ana">해외분석</b> <b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="박힌 곳" class="k">장치, 흐르는 물</td><td data-l="일어나는 일">얼어서 제자리에 고정. 회수하면 풀림. 퍼즐에 씀</td><td data-l="근거"><b class="ev e-gong">공식</b></td></tr>
-<tr><td data-l="박힌 곳" class="k">방패 든 적의 뒤</td><td data-l="일어나는 일">적 뒤로 던져 두고 회수하면 돌아오는 도끼가 등을 침</td><td data-l="근거"><b class="ev e-gong">공식</b>(적절한 타이밍에 회수하면 적의 뒤) <b class="ev e-ana">해외분석</b></td></tr>
+<tr><td data-l="박힌 곳" class="k">약한 적</td><td data-l="일어나는 일">박힌 채 둘 수 있음. 강투척이면 얼어 있음. 그동안 다른 적을 맨손으로 상대</td><td data-l="근거"><b class="ev e-ana">해외분석</b> <b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="박힌 곳" class="k">장치, 흐르는 물</td><td data-l="일어나는 일">얼어서 제자리에 고정. 회수하면 풀림. 퍼즐에 씀</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="gw grk">라그나로크</b></td></tr>
+<tr><td data-l="박힌 곳" class="k">방패 든 적의 뒤</td><td data-l="일어나는 일">적 뒤로 던져 두고 회수하면 돌아오는 도끼가 등을 침</td><td data-l="근거"><b class="ev e-gong">공식</b>(적절한 타이밍에 회수하면 적의 뒤) <b class="ev e-ana">해외분석</b> <b class="gw gboth">둘 다</b></td></tr>
 <tr><td data-l="박힌 곳" class="k">벽, 바닥</td><td data-l="일어나는 일">꽂힌 채 대기</td><td data-l="근거"><b class="ev e-est">추정</b></td></tr>
-<tr><td data-l="박힌 곳" class="k">도끼 없는 동안</td><td data-l="일어나는 일">맨손 공격. 기절 수치를 도끼보다 빨리 쌓고, 서리가 안 통하는 얼음 적에게 유리</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-ana">해외분석</b></td></tr>
+<tr><td data-l="박힌 곳" class="k">도끼 없는 동안</td><td data-l="일어나는 일">맨손 공격. 기절 수치를 도끼보다 빨리 쌓고, 서리가 안 통하는 얼음 적에게 유리</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-ana">해외분석</b> <b class="gw g18">2018</b></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -286,14 +305,14 @@
 <div class="tag" style="left:44%;top:50%"><i>1</i><span>△: 손을 뻗어 부르는 동작</span></div>
 <div class="tag L" style="left:58%;top:42%"><i>2</i><span>도끼가 박힌 자리에서 잠깐 흔들린 뒤 빠짐</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">부르기 (공식 원거리 영상 2.5초) <b class="ev e-gong">공식</b></p>
+<p class="cap">부르기 (공식 원거리 영상 2.5초) <b class="ev e-gong">공식</b> <b class="gw grk">라그나로크</b></p>
 </div>
 <div>
 <figure class="shot" data-fig><img src="img/recall-fly.webp" alt="회전하며 돌아오는 도끼">
 <div class="tag L" style="left:64%;top:46%"><i>1</i><span>회전하며 곡선으로 날아옴. 오는 게 보이게</span></div>
 <div class="tag" style="left:42%;top:60%"><i>2</i><span>받을 손. 손 위치를 매 순간 따라감</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">돌아오는 중 (2.6초) <b class="ev e-gong">공식</b></p>
+<p class="cap">돌아오는 중 (2.6초) <b class="ev e-gong">공식</b> <b class="gw grk">라그나로크</b></p>
 </div>
 </div>
 <div class="two" style="margin-top:8px">
@@ -302,20 +321,20 @@
 <div class="tag" style="left:42%;top:36%"><i>1</i><span>잡는 순간 팔이 살짝 뒤로 밀림. 무겁지만 버겁지는 않게</span></div>
 <div class="tag" style="left:8%;top:60%"><i>2</i><span>잡자마자 다음 공격이 바로 나감</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">캐치 (2.7초) <b class="ev e-gong">공식</b></p>
+<p class="cap">캐치 (2.7초) <b class="ev e-gong">공식</b> <b class="gw grk">라그나로크</b></p>
 </div>
 <div>
 <h3>회수 연출 일곱 가지</h3>
 <table><tbody>
-<tr><td class="k">1 흔들림</td><td>돌아오기 전 박힌 자리에서 아주 짧게 흔들림. 정말 박혀 있었다는 느낌</td></tr>
-<tr><td class="k">2 곡선</td><td>직선이 아닌 곡선으로 와서 오는 모습이 보임</td></tr>
-<tr><td class="k">3 속도 보정</td><td>멀수록 빨라져 오래 기다리지 않음</td></tr>
-<tr><td class="k">4 경로 보정</td><td>가까이 있는 적은 돌아오는 길에 반드시 지나가도록 경로를 살짝 휨</td></tr>
-<tr><td class="k">5 소리</td><td>회전하는 소리가 도끼에 붙어 있어 다가오는 게 들림</td></tr>
-<tr><td class="k">6 진동 세 번</td><td>흔들릴 때, 날아올 때, 손에 잡힐 때</td></tr>
-<tr><td class="k">7 캐치</td><td>팔이 살짝 밀리고 화면이 흔들림. "늘 하는 일처럼 무심하게, 그래도 속도는 느껴지게"</td></tr>
+<tr><td class="k">1 흔들림</td><td>돌아오기 전 박힌 자리에서 아주 짧게 흔들림. 정말 박혀 있었다는 느낌 <b class="gw g18">2018</b></td></tr>
+<tr><td class="k">2 곡선</td><td>직선이 아닌 곡선으로 와서 오는 모습이 보임 <b class="gw g18">2018</b></td></tr>
+<tr><td class="k">3 속도 보정</td><td>멀수록 빨라져 오래 기다리지 않음 <b class="gw g18">2018</b></td></tr>
+<tr><td class="k">4 경로 보정</td><td>가까이 있는 적은 돌아오는 길에 반드시 지나가도록 경로를 살짝 휨 <b class="gw g18">2018</b></td></tr>
+<tr><td class="k">5 소리</td><td>회전하는 소리가 도끼에 붙어 있어 다가오는 게 들림 <b class="gw g18">2018</b></td></tr>
+<tr><td class="k">6 진동 세 번</td><td>흔들릴 때, 날아올 때, 손에 잡힐 때 <b class="gw g18">2018</b></td></tr>
+<tr><td class="k">7 캐치</td><td>팔이 살짝 밀리고 화면이 흔들림. "늘 하는 일처럼 무심하게, 그래도 속도는 느껴지게" <b class="gw g18">2018</b></td></tr>
 </tbody></table>
-<p class="cap"><b class="ev e-ana">해외분석</b> Game Maker's Toolkit 8:40~9:44, Vincent Napoli 인용</p>
+<p class="cap"><b class="ev e-ana">해외분석</b> Game Maker's Toolkit 8:40~9:44, Vincent Napoli 인용 <b class="gw g18">2018</b></p>
 </div>
 </div>
 <div class="wide"><img src="img/fig-return.webp" alt="회수 시점에 따른 귀환 경로 정리 그림"></div>
@@ -323,9 +342,9 @@
 <div class="scroll"><table class="stack">
 <thead><tr><th>조건</th><th>처리</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="조건" class="k">자동 귀환</td><td data-l="처리">없음. △로만 돌아옴. 도끼를 두고 다른 적부터 처리하는 선택을 남기려고</td><td data-l="근거"><b class="ev e-ana">해외분석</b> Cory Barlog 인용</td></tr>
-<tr><td data-l="조건" class="k">귀환 시간</td><td data-l="처리">거리와 상관없이 0.35~0.8초 안에 도착하도록 속도를 올림</td><td data-l="근거"><b class="ev e-ana">해외분석</b>(멀수록 빠름) <b class="ev e-as">가정</b>(수치)</td></tr>
-<tr><td data-l="조건" class="k">경로 위 적</td><td data-l="처리">타격. 한 번 돌아올 때 같은 적은 한 번만</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-as">가정</b>(1회)</td></tr>
+<tr><td data-l="조건" class="k">자동 귀환</td><td data-l="처리">없음. △로만 돌아옴. 도끼를 두고 다른 적부터 처리하는 선택을 남기려고</td><td data-l="근거"><b class="ev e-ana">해외분석</b> Cory Barlog 인용 <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="조건" class="k">귀환 시간</td><td data-l="처리">거리와 상관없이 0.35~0.8초 안에 도착하도록 속도를 올림</td><td data-l="근거"><b class="ev e-ana">해외분석</b>(멀수록 빠름) <b class="ev e-as">가정</b>(수치) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="조건" class="k">경로 위 적</td><td data-l="처리">타격. 한 번 돌아올 때 같은 적은 한 번만</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-as">가정</b>(1회) <b class="gw grk">라그나로크</b></td></tr>
 <tr><td data-l="조건" class="k">벽, 지형</td><td data-l="처리">통과. 돌아오다 막혀 잃어버리는 일이 없게</td><td data-l="근거"><b class="ev e-est">추정</b></td></tr>
 <tr><td data-l="조건" class="k">캐치 범위</td><td data-l="처리">손 반경 0.4m. 캐치 동작 8f, 3f부터 공격 입력 실행</td><td data-l="근거"><b class="ev e-as">가정</b></td></tr>
 </tbody></table></div>
@@ -341,14 +360,14 @@
 <div class="scroll"><table class="stack">
 <thead><tr><th>지금 하는 것</th><th>들어온 입력</th><th>처리</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="지금" class="k">아무 행동 (발차기 도중 포함)</td><td data-l="입력">△ 회수</td><td data-l="처리">즉시 회수. 모양이 좀 어색해도 원할 때 부르는 느낌이 더 중요</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="지금" class="k">회수 동작 중</td><td data-l="입력">회피</td><td data-l="처리">즉시 회피. 방어가 먼저. 도끼는 계속 손을 따라옴</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="지금" class="k">공격 직후, 동작 끝</td><td data-l="입력">L2 조준</td><td data-l="처리">끊고 조준. 공격 도중 전체를 끊게 하면 연속 공격이 어려워져서 이 구간에만 허용</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
+<tr><td data-l="지금" class="k">아무 행동 (발차기 도중 포함)</td><td data-l="입력">△ 회수</td><td data-l="처리">즉시 회수. 모양이 좀 어색해도 원할 때 부르는 느낌이 더 중요</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="지금" class="k">회수 동작 중</td><td data-l="입력">회피</td><td data-l="처리">즉시 회피. 방어가 먼저. 도끼는 계속 손을 따라옴</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="지금" class="k">공격 직후, 동작 끝</td><td data-l="입력">L2 조준</td><td data-l="처리">끊고 조준. 공격 도중 전체를 끊게 하면 연속 공격이 어려워져서 이 구간에만 허용</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
 <tr><td data-l="지금" class="k">약공격 준비</td><td data-l="입력">회피</td><td data-l="처리">즉시 회피</td><td data-l="근거"><b class="ev e-as">가정</b></td></tr>
 <tr><td data-l="지금" class="k">약공격 타격</td><td data-l="입력">회피</td><td data-l="처리">예약. 타격이 나간 뒤 실행</td><td data-l="근거"><b class="ev e-as">가정</b></td></tr>
 <tr><td data-l="지금" class="k">도끼 귀환 중</td><td data-l="입력">R1, R2</td><td data-l="처리">예약. 잡는 즉시 첫 공격</td><td data-l="근거"><b class="ev e-as">가정</b></td></tr>
 <tr><td data-l="지금" class="k">도끼 귀환 중</td><td data-l="입력">△ 다시</td><td data-l="처리">무시 (도끼는 하나)</td><td data-l="근거"><b class="ev e-as">가정</b></td></tr>
-<tr><td data-l="지금" class="k">도끼 귀환 중</td><td data-l="입력">△ 길게</td><td data-l="처리">깨어나는 서리 III 구매 시 잡으면서 바로 깨어나는 서리</td><td data-l="근거"><b class="ev e-scr">화면</b></td></tr>
+<tr><td data-l="지금" class="k">도끼 귀환 중</td><td data-l="입력">△ 길게</td><td data-l="처리">깨어나는 서리 III 구매 시 잡으면서 바로 깨어나는 서리</td><td data-l="근거"><b class="ev e-scr">화면</b> <b class="gw grk">라그나로크</b></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -362,41 +381,41 @@
 <div class="tag L" style="left:78%;top:58%"><i>2</i><span>양쪽에서 다가오는 적</span></div>
 <div class="tag" style="left:25%;top:17%"><i>3</i><span>공중에서 함께 싸우는 아트레우스</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">여러 적을 한 번에 상대하는 장면 (Steam 공식 스크린샷) <b class="ev e-gong">공식</b></p>
+<p class="cap">여러 적을 한 번에 상대하는 장면 (Steam 공식 스크린샷) <b class="ev e-gong">공식</b> <b class="gw grk">라그나로크</b></p>
 <h3>공격 토큰: 한 번에 공격하는 적의 수를 제한</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>규칙</th><th>처리</th><th>값</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="규칙" class="k">다시 나누는 주기</td><td data-l="처리">짧은 주기마다 모든 적에게 점수를 매겨 토큰을 다시 나눔</td><td data-l="값">0.5초마다</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(주기)</td></tr>
-<tr><td data-l="규칙" class="k">점수 순서</td><td data-l="처리">1) 지금 공격할 수 있는 상태인가(피격 중이면 제외) 2) 적 종류별 우선도와 그 우선도가 통하는 거리 3) 플레이어가 겨누는 적인가 4) 화면 안인지, 카메라 각도, 크레토스와 거리</td><td data-l="값">앞 조건일수록 무겁게</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">토큰 풀</td><td data-l="처리">고정 개수를 점수 순서로 나눠 줌. 다 떨어지면 나머지는 공격하지 않고 대기</td><td data-l="값">14개(강연 예시)</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">적마다 가져가는 수</td><td data-l="처리">크거나 중요한 적일수록 토큰을 많이 가져감</td><td data-l="값">작은 적 1, 중간 3, 큰 적 6</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(값)</td></tr>
-<tr><td data-l="규칙" class="k">맞은 적은 쥐고 있기</td><td data-l="처리">맞은 적은 토큰을 바로 내놓지 않고 잠깐 쥠. 피격 중이라 공격도 못 함. 그 사이 다른 적이 토큰을 못 가져가므로, 공격하는 쪽이 유리해짐</td><td data-l="값">1.0초</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(시간)</td></tr>
+<tr><td data-l="규칙" class="k">다시 나누는 주기</td><td data-l="처리">짧은 주기마다 모든 적에게 점수를 매겨 토큰을 다시 나눔</td><td data-l="값">0.5초마다</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(주기) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">점수 순서</td><td data-l="처리">1) 지금 공격할 수 있는 상태인가(피격 중이면 제외) 2) 적 종류별 우선도와 그 우선도가 통하는 거리 3) 플레이어가 겨누는 적인가 4) 화면 안인지, 카메라 각도, 크레토스와 거리</td><td data-l="값">앞 조건일수록 무겁게</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">토큰 풀</td><td data-l="처리">고정 개수를 점수 순서로 나눠 줌. 다 떨어지면 나머지는 공격하지 않고 대기</td><td data-l="값">14개(강연 예시)</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">적마다 가져가는 수</td><td data-l="처리">크거나 중요한 적일수록 토큰을 많이 가져감</td><td data-l="값">작은 적 1, 중간 3, 큰 적 6</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(값) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">맞은 적은 쥐고 있기</td><td data-l="처리">맞은 적은 토큰을 바로 내놓지 않고 잠깐 쥠. 피격 중이라 공격도 못 함. 그 사이 다른 적이 토큰을 못 가져가므로, 공격하는 쪽이 유리해짐</td><td data-l="값">1.0초</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(시간) <b class="gw g18">2018</b></td></tr>
 </tbody></table></div>
 <h3>서 있을 자리와 화면 밖 경고</h3>
 <figure class="shot" data-fig><img src="img/gdc-zone.webp" alt="GDC 2019 개발 화면, 공격하는 적의 자리 구역">
 <div class="tag" style="left:52%;top:50%"><i>1</i><span>노랑: 공격하는 적의 자리</span></div>
 <div class="tag" style="left:50%;top:70%"><i>2</i><span>빨간 초승달: 크레토스와의 거리, 각도 범위</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">공격하는 적이 서는 초승달 구역 (GDC 2019 강연 14:20, 2018 개발 화면) <b class="ev e-dev">개발자</b></p>
+<p class="cap">공격하는 적이 서는 초승달 구역 (GDC 2019 강연 14:20, 갓 오브 워(2018) 개발 화면) <b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></p>
 
 <div class="scroll"><table class="stack">
 <thead><tr><th>규칙</th><th>처리</th><th>값</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="규칙" class="k">공격하는 적</td><td data-l="처리">크레토스 앞 초승달 모양 구역에 섬. 화면 안에 보이게</td><td data-l="값">앞 2~6m, 좌우 100도</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(크기)</td></tr>
-<tr><td data-l="규칙" class="k">기다리는 적</td><td data-l="처리">크레토스 둘레 원 위에 서서 서로 겹치지 않게 퍼짐</td><td data-l="값">반지름 7m</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(크기)</td></tr>
-<tr><td data-l="규칙" class="k">경고 화살표</td><td data-l="처리">화면 밖 적을 화살표로 표시. 곧 공격하면 붉게 깜박임, 원거리 공격은 보라색, 가만히 있으면 흰색으로 눈에 덜 띄게</td><td data-l="값">공격 0.6초 전부터 깜박임</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(시간)</td></tr>
-<tr><td data-l="규칙" class="k">막을 수 없는 공격</td><td data-l="처리">고리 표시와 전용 소리로 알림. 피해야 함</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-gong">공식</b> Combat and Enemies Elevated</td></tr>
+<tr><td data-l="규칙" class="k">공격하는 적</td><td data-l="처리">크레토스 앞 초승달 모양 구역에 섬. 화면 안에 보이게</td><td data-l="값">앞 2~6m, 좌우 100도</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(크기) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">기다리는 적</td><td data-l="처리">크레토스 둘레 원 위에 서서 서로 겹치지 않게 퍼짐</td><td data-l="값">반지름 7m</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(크기) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">경고 화살표</td><td data-l="처리">화면 밖 적을 화살표로 표시. 곧 공격하면 붉게 깜박임, 원거리 공격은 보라색, 가만히 있으면 흰색으로 눈에 덜 띄게</td><td data-l="값">공격 0.6초 전부터 깜박임</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(시간) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">막을 수 없는 공격</td><td data-l="처리">고리 표시와 전용 소리로 알림. 피해야 함</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-gong">공식</b> Combat and Enemies Elevated <b class="gw grk">라그나로크</b></td></tr>
 </tbody></table></div>
 <h3>기절과 잡기, 회피 판정 (라그나로크)</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>규칙</th><th>처리</th><th>값</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="규칙" class="k">기절 게이지</td><td data-l="처리">공격마다 기절 수치가 쌓이고, 가득 차면 적이 휘청임</td><td data-l="값">휘청 3초</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(시간)</td></tr>
-<tr><td data-l="규칙" class="k">기절 잡기</td><td data-l="처리">R3 또는 ○ 길게. 남은 체력이 낮으면 처형, 아니면 큰 피해. 입력한 순간부터 잡는 동안 무적. 마무리할 무기를 고를 수 있음</td><td data-l="값">○ 길게 0.3초</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-gong">공식</b> <b class="ev e-as">가정</b>(시간)</td></tr>
-<tr><td data-l="규칙" class="k">일부러 미루기</td><td data-l="처리">휘청인 적을 더 때린 뒤 잡을 수 있음. 그래서 잡기를 자동으로 하지 않음</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="규칙" class="k">회피 두 단계</td><td data-l="처리">짧은 옆걸음과 구르기. 둘 다 앞부분만 무적이고 그 뒤 맞음. 방향도 봄(적 쪽으로 피하면 맞음)</td><td data-l="값">옆걸음 무적 6f, 구르기 무적 10f</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(프레임)</td></tr>
-<tr><td data-l="규칙" class="k">회피 보조(설정)</td><td data-l="처리">무적을 몇 프레임 늘림. 높은 난이도 둘에서는 잠김</td><td data-l="값">+4f</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(프레임)</td></tr>
+<tr><td data-l="규칙" class="k">기절 게이지</td><td data-l="처리">공격마다 기절 수치가 쌓이고, 가득 차면 적이 휘청임</td><td data-l="값">휘청 3초</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(시간) <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">기절 잡기</td><td data-l="처리">R3 또는 ○ 길게. 남은 체력이 낮으면 처형, 아니면 큰 피해. 입력한 순간부터 잡는 동안 무적. 마무리할 무기를 고를 수 있음</td><td data-l="값">○ 길게 0.3초</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-gong">공식</b> <b class="ev e-as">가정</b>(시간) <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="규칙" class="k">일부러 미루기</td><td data-l="처리">휘청인 적을 더 때린 뒤 잡을 수 있음. 그래서 잡기를 자동으로 하지 않음</td><td data-l="값">-</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="규칙" class="k">회피 두 단계</td><td data-l="처리">짧은 옆걸음과 구르기. 둘 다 앞부분만 무적이고 그 뒤 맞음. 방향도 봄(적 쪽으로 피하면 맞음)</td><td data-l="값">옆걸음 무적 6f, 구르기 무적 10f</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(프레임) <b class="gw grk">라그나로크</b></td></tr>
+<tr><td data-l="규칙" class="k">회피 보조(설정)</td><td data-l="처리">무적을 몇 프레임 늘림. 높은 난이도 둘에서는 잠김</td><td data-l="값">+4f</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-as">가정</b>(프레임) <b class="gw grk">라그나로크</b></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -410,27 +429,27 @@
 <div class="tag" style="left:5%;top:8%"><i>1</i><span>화면 가장자리 푸른 테두리: 충전 중 표시</span></div>
 <div class="tag" style="left:22%;top:66%"><i>2</i><span>팔과 날이 서리로 덮임</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">깨어나는 서리 발동 (공식 룬 공격 영상 1.25초) <b class="ev e-gong">공식</b></p>
+<p class="cap">깨어나는 서리 발동 (공식 룬 공격 영상 1.25초) <b class="ev e-gong">공식</b> <b class="gw grk">라그나로크</b></p>
 </div>
 <div>
 <figure class="shot" data-fig><img src="img/frost-blade.webp" alt="서리로 덮인 도끼와 적 상태 표시">
 <div class="tag" style="left:18%;top:30%"><i>1</i><span>얼음으로 두꺼워진 날</span></div>
 <div class="tag L" style="left:60%;top:84%"><i>2</i><span>적 체력 막대 위 눈송이: 서리 상태</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">한국어판 보스전 <b class="ev e-scr">화면</b> 정승근 「무스펠하임 발키리 곤둘 공략」 4:40</p>
+<p class="cap">한국어판 보스전 <b class="ev e-scr">화면</b> 정승근 「무스펠하임 발키리 곤둘 공략」 4:40 <b class="gw grk">라그나로크</b></p>
 </div>
 </div>
 <div class="scroll"><table class="stack">
 <thead><tr><th>단계</th><th>조건</th><th>효과</th><th>근거</th></tr></thead>
 <tbody>
-<tr><td data-l="단계" class="k">서리 쌓임</td><td data-l="조건">도끼 공격, 투척, 룬 공격이 맞을 때</td><td data-l="효과">체력 막대 위 서리 표시가 참. 적이 느려짐</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-scr">화면</b></td></tr>
-<tr><td data-l="단계" class="k">동결</td><td data-l="조건">서리가 가득 참 또는 강투척</td><td data-l="효과">그 자리에 굳음. 차서 다른 적에게 던질 수 있음</td><td data-l="근거"><b class="ev e-dev">개발자</b></td></tr>
-<tr><td data-l="단계" class="k">깨어나는 서리</td><td data-l="조건">△ 길게</td><td data-l="효과">다음 공격 1회가 강화 공격으로 바뀜 (얼어붙은 창: 조준 R2, 적을 밀어내고 방어를 무너뜨림)</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-scr">화면</b></td></tr>
-<tr><td data-l="단계" class="k">동결하는 빙하</td><td data-l="조건">동결 게이지 가득, L1 + △</td><td data-l="효과">일정 시간 모든 근접 공격에 먼 곳까지 닿는 서리 물결</td><td data-l="근거"><b class="ev e-scr">화면</b></td></tr>
+<tr><td data-l="단계" class="k">서리 쌓임</td><td data-l="조건">도끼 공격, 투척, 룬 공격이 맞을 때</td><td data-l="효과">체력 막대 위 서리 표시가 참. 적이 느려짐</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="ev e-scr">화면</b> <b class="gw gboth">둘 다</b></td></tr>
+<tr><td data-l="단계" class="k">동결</td><td data-l="조건">서리가 가득 참 또는 강투척</td><td data-l="효과">그 자리에 굳음. 차서 다른 적에게 던질 수 있음</td><td data-l="근거"><b class="ev e-dev">개발자</b> <b class="gw g18">2018</b></td></tr>
+<tr><td data-l="단계" class="k">깨어나는 서리</td><td data-l="조건">△ 길게</td><td data-l="효과">다음 공격 1회가 강화 공격으로 바뀜 (얼어붙은 창: 조준 R2, 적을 밀어내고 방어를 무너뜨림)</td><td data-l="근거"><b class="ev e-gong">공식</b> <b class="ev e-scr">화면</b> <b class="gw grk">라그나로크</b></td></tr>
+<tr><td data-l="단계" class="k">동결하는 빙하</td><td data-l="조건">동결 게이지 가득, L1 + △</td><td data-l="효과">일정 시간 모든 근접 공격에 먼 곳까지 닿는 서리 물결</td><td data-l="근거"><b class="ev e-scr">화면</b> <b class="gw grk">라그나로크</b></td></tr>
 </tbody></table></div>
 <div class="two">
 <div class="wide"><img src="img/fig-frost.webp" alt="깨어나는 서리 분기와 동결 게이지 정리 그림"><p class="cap">정리한 그림. 게임 화면 아님</p></div>
-<div><img src="img/ui-frozenspear.webp" alt="얼어붙은 창 스킬 설명" class="tall-shot"><p class="cap">「얼어붙은 창」 설명 <b class="ev e-scr">화면</b> 집마 홀릭 입문자 가이드 10:20. 깨어나는 서리 발동 중 조준하고 R2</p></div>
+<div><img src="img/ui-frozenspear.webp" alt="얼어붙은 창 스킬 설명" class="tall-shot"><p class="cap">「얼어붙은 창」 설명 <b class="ev e-scr">화면</b> 집마 홀릭 입문자 가이드 10:20. 깨어나는 서리 발동 중 조준하고 R2 <b class="gw grk">라그나로크</b></p></div>
 </div>
 </div>
 </section>
@@ -455,12 +474,12 @@
 <div class="tag L" style="left:92%;top:58%"><i>2</i><span>가로로 길게 뻗는 냉기 띠: 넓은 직선</span></div>
 </figure><ol class="legend"></ol><p class="cap">타무르의 숨결 (강)</p></div>
 </div>
-<p class="cap">이름 띠는 영상 자막 <b class="ev e-scr">화면</b> 별노스 「갓오브워 라그나로크 룬스킬 모음 (풀업그레이드)」</p>
+<p class="cap">이름 띠는 영상 자막 <b class="ev e-scr">화면</b> 별노스 「갓오브워 라그나로크 룬스킬 모음 (풀업그레이드)」 <b class="gw grk">라그나로크</b></p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>도끼 룬 공격</th><th>이름 (커뮤 목록, 일부 화면 확인)</th></tr></thead>
 <tbody>
-<tr><td data-l="칸" class="k">약 (L1 + R1)</td><td data-l="이름">뇨르드의 폭풍, 서리 고대상의 분노, 스카디의 경계, 헬의 손길, 겨울의 송곳니</td></tr>
-<tr><td data-l="칸" class="k">강 (L1 + R2)</td><td data-l="이름">이발디의 모루, 타무르의 숨결, 헬헤임의 안개, 리바이어던의 포효, 핌불의 겨울 안개</td></tr>
+<tr><td data-l="칸" class="k">약 (L1 + R1)</td><td data-l="이름">뇨르드의 폭풍, 서리 고대상의 분노, 스카디의 경계, 헬의 손길, 겨울의 송곳니 <b class="gw grk">라그나로크</b></td></tr>
+<tr><td data-l="칸" class="k">강 (L1 + R2)</td><td data-l="이름">이발디의 모루, 타무르의 숨결, 헬헤임의 안개, 리바이어던의 포효, 핌불의 겨울 안개 <b class="gw grk">라그나로크</b></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -476,22 +495,22 @@
 <div class="tag L" style="left:73%;top:57%"><i>5</i><span>설명문: 입력(R1)과 효과를 한 문장에</span></div>
 <div class="tag L" style="left:80%;top:72%"><i>6</i><span>황금이 되면 끼우는 개조 토큰</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">한국어판 도끼 스킬 화면 <b class="ev e-scr">화면</b> 나리나리빛나리 0:02</p>
+<p class="cap">한국어판 도끼 스킬 화면 <b class="ev e-scr">화면</b> 나리나리빛나리 0:02 <b class="gw grk">라그나로크</b></p>
 <div class="two">
 <div>
 <figure class="shot" data-fig><img src="img/ui-token.webp" alt="개조 토큰 선택 화면">
 <div class="tag L" style="left:46%;top:31%"><i>1</i><span>토큰 세 종류: 대미지, 기절, 원소</span></div>
 <div class="tag L" style="left:73%;top:57%"><i>2</i><span>복수의 낫 I: R1 길게 눌러 충전, 회전하며 여러 번 벰</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">개조 토큰 <b class="ev e-scr">화면</b> 같은 영상 0:12</p>
+<p class="cap">개조 토큰 <b class="ev e-scr">화면</b> 같은 영상 0:12 <b class="gw grk">라그나로크</b></p>
 </div>
 <div>
 <h3>성장 규칙</h3>
 <table><tbody>
-<tr><td class="k">열기</td><td>XP로 구매. 단, 자물쇠 숫자만큼 도끼 레벨이 있어야 함 <b class="ev e-scr">화면</b></td></tr>
-<tr><td class="k">등급</td><td>"전투 중 사용으로 등급 향상". 사용 횟수(예: 1/15)를 채우면 청동, 순은, 황금 <b class="ev e-scr">화면</b></td></tr>
-<tr><td class="k">개조</td><td>황금 스킬에 토큰 하나: 대미지, 기절, 원소 중 선택 <b class="ev e-scr">화면</b></td></tr>
-<tr><td class="k">장비</td><td>도끼 레벨, 부착물(자루), 룬 두 칸 <b class="ev e-scr">화면</b></td></tr>
+<tr><td class="k">열기</td><td>XP로 구매. 단, 자물쇠 숫자만큼 도끼 레벨이 있어야 함 <b class="ev e-scr">화면</b> <b class="gw grk">라그나로크</b></td></tr>
+<tr><td class="k">등급</td><td>"전투 중 사용으로 등급 향상". 사용 횟수(예: 1/15)를 채우면 청동, 순은, 황금 <b class="ev e-scr">화면</b> <b class="gw grk">라그나로크</b></td></tr>
+<tr><td class="k">개조</td><td>황금 스킬에 토큰 하나: 대미지, 기절, 원소 중 선택 <b class="ev e-scr">화면</b> <b class="gw grk">라그나로크</b></td></tr>
+<tr><td class="k">장비</td><td>도끼 레벨, 부착물(자루), 룬 두 칸 <b class="ev e-scr">화면</b> <b class="gw grk">라그나로크</b></td></tr>
 </tbody></table>
 </div>
 </div>
@@ -509,7 +528,7 @@
 <div class="tag D" style="left:50%;top:6%"><i>5</i><span>나침반</span></div>
 <div class="tag L" style="left:94%;top:90%"><i>6</i><span>유물과 동료 행동 아이콘</span></div>
 </figure><ol class="legend"></ol>
-<p class="cap">한국어판 전투 <b class="ev e-scr">화면</b> 정승근 「무스펠하임 발키리 곤둘 공략」 3:10</p>
+<p class="cap">한국어판 전투 <b class="ev e-scr">화면</b> 정승근 「무스펠하임 발키리 곤둘 공략」 3:10 <b class="gw grk">라그나로크</b></p>
 </div>
 </section>
 
@@ -526,13 +545,13 @@
 <tr><td class="k">준비, 타격, 회복</td><td>프레임 수</td><td>10, 4, 16</td></tr>
 <tr><td class="k">연계 창</td><td>다음 입력을 받는 구간</td><td>회복 2~14f</td></tr>
 <tr><td class="k">회피 취소 구간</td><td>회피로 끊을 수 있는 구간</td><td>준비, 회복</td></tr>
-<tr><td class="k">조준 취소 구간</td><td>L2로 끊을 수 있는 구간 <b class="ev e-dev">개발자</b></td><td>회복 뒤 40%</td></tr>
+<tr><td class="k">조준 취소 구간</td><td>L2로 끊을 수 있는 구간 <b class="ev e-dev">개발자</b></td><td>회복 뒤 40% <b class="gw g18">2018</b></td></tr>
 <tr><td class="k">피해 배율</td><td>도끼 힘에 곱함</td><td>1.0 (강공격 2.2, 투척 1.4, 귀환 1.0)</td></tr>
 <tr><td class="k">기절, 서리 수치</td><td>맞을 때 더하는 값</td><td>8, 6</td></tr>
-<tr><td class="k">빨려 들기</td><td>거리, 속도, 멈출 거리 <b class="ev e-dev">개발자</b></td><td>2.5m, 12m/s, 0.9m</td></tr>
-<tr><td class="k">화면 안 보정</td><td>밀림 방향 섞는 비율 <b class="ev e-dev">개발자</b></td><td>0.3</td></tr>
+<tr><td class="k">빨려 들기</td><td>거리, 속도, 멈출 거리 <b class="ev e-dev">개발자</b></td><td>2.5m, 12m/s, 0.9m <b class="gw g18">2018</b></td></tr>
+<tr><td class="k">화면 안 보정</td><td>밀림 방향 섞는 비율 <b class="ev e-dev">개발자</b></td><td>0.3 <b class="gw g18">2018</b></td></tr>
 <tr><td class="k">피격 반응</td><td>약, 강, 띄움, 넘어짐. 경직 시간과 밀림 거리</td><td>약: 0.25초, 0.3m (강: 0.8초, 1.5m)</td></tr>
-<tr><td class="k">박힘 고정</td><td>도끼만 멈추는 프레임 <b class="ev e-dev">개발자</b></td><td>4f</td></tr>
+<tr><td class="k">박힘 고정</td><td>도끼만 멈추는 프레임 <b class="ev e-dev">개발자</b></td><td>4f <b class="gw g18">2018</b></td></tr>
 </tbody></table></div>
 </div>
 <div>
@@ -544,10 +563,10 @@
 <tr><td class="k">약투척, 강투척</td><td>속도, 최대 거리, 도는 방향</td><td>35m/s 가로, 28m/s 세로, 40m</td></tr>
 <tr><td class="k">박힌 대상</td><td>적, 벽, 바닥, 장치, 없음</td><td>없음</td></tr>
 <tr><td class="k">귀환 시간</td><td>거리와 상관없이 이 범위 안에 도착</td><td>0.35~0.8초</td></tr>
-<tr><td class="k">경로 휨</td><td>가까운 적을 지나가게 경로를 트는 최대 거리 <b class="ev e-ana">해외분석</b></td><td>3m</td></tr>
+<tr><td class="k">경로 휨</td><td>가까운 적을 지나가게 경로를 트는 최대 거리 <b class="ev e-ana">해외분석</b></td><td>3m <b class="gw g18">2018</b></td></tr>
 <tr><td class="k">경로 위 판정</td><td>귀환 한 번에 같은 적은 한 번만</td><td>1회</td></tr>
 <tr><td class="k">캐치 범위</td><td>손에서 이 거리면 잡음</td><td>0.4m</td></tr>
-<tr><td class="k">진동</td><td>흔들림, 비행, 캐치 세 번 <b class="ev e-ana">해외분석</b></td><td>약, 약, 강</td></tr>
+<tr><td class="k">진동</td><td>흔들림, 비행, 캐치 세 번 <b class="ev e-ana">해외분석</b></td><td>약, 약, 강 <b class="gw g18">2018</b></td></tr>
 </tbody></table></div>
 <h3>서리와 룬</h3>
 <div class="scroll"><table>
@@ -556,7 +575,7 @@
 <tr><td class="k">서리 게이지</td><td>적마다 0~100, 시간이 지나면 줄어듦</td><td>초당 −10</td></tr>
 <tr><td class="k">느려짐</td><td>게이지에 따라 적 속도 배율</td><td>50에서 ×0.8</td></tr>
 <tr><td class="k">동결</td><td>100이 되면 얼고, 차면 날아가 다른 적에 부딪힘</td><td>4초</td></tr>
-<tr><td class="k">룬 칸</td><td>약(L1+R1), 강(L1+R2) 하나씩 <b class="ev e-scr">화면</b></td><td>쿨다운 약 20초, 강 45초</td></tr>
+<tr><td class="k">룬 칸</td><td>약(L1+R1), 강(L1+R2) 하나씩 <b class="ev e-scr">화면</b></td><td>쿨다운 약 20초, 강 45초 <b class="gw grk">라그나로크</b></td></tr>
 </tbody></table></div>
 </div>
 </div>

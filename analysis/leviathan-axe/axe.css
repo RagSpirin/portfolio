@@ -20,6 +20,10 @@ ol, ul { margin: 0; }
 .legendline { padding: 22px 0; border-bottom: 1px solid #ced9d5; color: #415858; font-size: 14px; line-height: 2.1; }
 .ev { display: inline-block; margin: 0 2px; padding: 0 6px; border: 1px solid currentColor; border-radius: 3px; font-size: 12px; font-weight: 700; line-height: 1.6; white-space: nowrap; vertical-align: 1px; }
 .e-gong { color: #155f4f; } .e-scr { color: #2f6b2f; } .e-dev { color: #5a3f9a; } .e-ana { color: #0d6672; }
+.legendline:has(+ .legendline) { padding-bottom: 0; border-bottom: 0; }
+.legendline + .legendline { padding-top: 0; }
+.gw { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid currentColor; border-radius: 3px; font-size: 11px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.g18 { color: #7a5a14; } .grk { color: #155f4f; } .gboth { color: #55605b; }
 .e-wiki { color: #7a5a14; } .e-com { color: #8a4a12; } .e-est { color: #55605b; } .e-as { color: #a3271f; }
 
 /* 장 */
