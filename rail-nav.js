@@ -5,6 +5,7 @@
     ['개인 이력', '#career'],
     ['주요 역량', '#capabilities'],
     ['프로젝트', '#projects'],
+    ['분석서', '#analysis'],
     ['게임', '.medium-games'],
     ['영화와 시리즈', '.medium-films'],
     ['책', '.medium-books'],
