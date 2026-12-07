@@ -54,3 +54,74 @@
 @keyframes ct-blink{to{opacity:.25}}
 @keyframes ct-pulse{0%{box-shadow:0 0 0 0 rgba(255,210,63,.65)}100%{box-shadow:0 0 0 18px rgba(255,210,63,0)}}
 @media print{.gs,.ct-top,.ct-toast,.ct-stage,.ct-play,.ct-acts{display:none!important}.ct .intro-copy{display:block!important}}
+
+/* ───────── 구역마다 다른 세계 (진하게). 글, 배치, 글꼴은 그대로 두고 배경과 장식만 그 세계로 ───────── */
+@font-face{font-family:Galmuri11;src:url(assets/fonts/Galmuri11-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+html:has(.ct2){overflow-x:clip}
+.ct2 .play-archive{border-top:0!important;padding-block:0!important}
+.wd{position:relative;isolation:isolate;background:#fff!important;padding:52px 56px 60px!important;margin:130px -56px!important}
+.wd + .wd{margin-top:260px!important}
+.wd-bleed,.wd-front{position:absolute;left:50%;width:var(--vw,100vw);transform:translateX(-50%);top:-130px;bottom:-130px;overflow:hidden;pointer-events:none}
+.wd-bleed{z-index:-1}.wd-front{z-index:4}
+.wd-bleed *,.wd-front *{position:absolute}
+.wd-panel{position:absolute;inset:0;z-index:-1;background:#fff}
+.px{image-rendering:pixelated}
+
+/* ── 게임 구역: 8비트 게임 속 밤 풍경 ── */
+.wd-nes .wd-panel{box-shadow:0 0 0 6px #0d0f2b,0 0 0 12px #fff,0 0 0 18px #0d0f2b,16px 16px 0 18px rgba(0,0,0,.4)}
+.nes-sky{inset:0;background:#1d2057}
+.nes-stars{inset:0;background-repeat:repeat;animation:nes-tw 1.4s steps(2,jump-none) infinite!important}
+.nes-stars.b{animation-delay:.7s!important;opacity:.7}
+@keyframes nes-tw{to{opacity:.25}}
+.nes-moon{right:3%;top:28px;width:96px;height:96px}
+.nes-hill{left:0;right:0;bottom:64px;height:200px;background-repeat:repeat-x;background-position:0 100%}
+.nes-hill.far{bottom:64px;opacity:.55;background-position:160px 100%;height:260px}
+.nes-ground{left:0;right:0;bottom:0;height:64px;background:
+  linear-gradient(#35d07f,#35d07f) 0 0/100% 8px no-repeat,
+  linear-gradient(#1e9e5a,#1e9e5a) 0 8px/100% 8px no-repeat,
+  repeating-linear-gradient(90deg,transparent 0 24px,#3e2618 24px 32px) 0 16px/100% 8px no-repeat,
+  repeating-linear-gradient(90deg,#3e2618 0 8px,transparent 8px 32px) 0 40px/100% 8px no-repeat,
+  #5b3a29}
+.nes-hud{left:0;right:0;top:26px;display:flex;justify-content:center;gap:70px;font:700 22px/1.25 Galmuri11,monospace;color:#fff;text-shadow:3px 3px 0 #0d0f2b;letter-spacing:.02em}
+.nes-hud div{position:static}.nes-hud small{display:block;position:static;font-size:15px;color:#ffd23f}
+.nes-coin{animation:nes-spin .9s steps(1) infinite!important}
+@keyframes nes-spin{0%{transform:scaleX(1)}25%{transform:scaleX(.55)}50%{transform:scaleX(.12)}75%{transform:scaleX(.55)}}
+.nes-isle{height:24px;background:linear-gradient(#35d07f 0 8px,#1e9e5a 8px 16px,#5b3a29 16px);box-shadow:8px 8px 0 rgba(0,0,0,.3)}
+.nes-bunny{bottom:64px;left:0;width:72px;height:84px;transition:left .25s steps(5)}
+.nes-bunny img{position:absolute;inset:0;width:100%;height:100%}
+.nes-bunny img+img{animation:nes-step .36s steps(1) infinite!important}
+@keyframes nes-step{0%{opacity:0}50%{opacity:1}}
+.nes-sign{right:9%;bottom:64px;width:10px;height:74px;background:#3e2618}
+.nes-sign span{left:-64px;top:0;width:150px;padding:8px 0;background:#f5e6b8;border:4px solid #3e2618;color:#3e2618;font:700 15px/1 Galmuri11,monospace;text-align:center;white-space:nowrap}
+.nes-start{left:0;right:0;top:50%;text-align:center;font:700 54px/1 Galmuri11,monospace;color:#fff;text-shadow:5px 5px 0 #0d0f2b;opacity:0}
+.wd.on .nes-start{animation:nes-start 1.5s steps(1) 1 both!important}
+@keyframes nes-start{0%,30%,60%{opacity:1}15%,45%,80%,100%{opacity:0}}
+.wd-nes .ct-stage{background:#0d0f2b;font-family:Galmuri11,monospace;letter-spacing:0}
+.wd-nes .ct-stage::before{background:#35d07f}
+
+/* ── 영화 구역: 영화관 ── */
+.wd-cine .wd-panel{box-shadow:0 0 0 10px #ece6da,0 0 0 13px #7d766a,0 0 110px 40px rgba(255,236,200,.18)}
+.cine-room{inset:0;background:#3b2a25;transition:background 1.4s ease .2s}
+.wd.on .cine-room{background:#120b0a}
+.cine-marquee{left:50%;top:18px;transform:translateX(-50%);padding:18px 54px 16px;background:#5d0e12;border:5px solid #2a0507;color:#ffe9b8;text-align:center;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.4)}
+.cine-marquee b{position:static;display:block;font-size:27px;font-weight:800;letter-spacing:.02em}
+.cine-marquee small{position:static;display:block;font-size:15px;font-weight:600;color:#f0c98a;margin-top:3px}
+.cine-marquee::before,.cine-marquee::after{content:"";position:absolute;left:8px;right:8px;height:10px;background:radial-gradient(circle,#ffe08a 0 4px,transparent 5px) 0 0/24px 10px repeat-x;opacity:.35}
+.cine-marquee::before{top:4px}.cine-marquee::after{bottom:4px}
+.wd.on .cine-marquee::before,.wd.on .cine-marquee::after{opacity:1;animation:cine-chase .5s steps(2,jump-none) infinite!important}
+.wd.on .cine-marquee::after{animation-direction:reverse!important}
+@keyframes cine-chase{to{background-position:12px 0}}
+.cine-seats{left:-40px;right:-40px;bottom:-34px;height:104px;background:radial-gradient(ellipse 46px 58px at 50% 100%,#2b0c0f 0 98%,transparent 100%) 0 0/108px 104px repeat-x}
+.cine-seats.back{bottom:8px;opacity:.55;background-position:54px 0;transform:scale(.92)}
+.cine-cur{top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#8a181d 0 22px,#6a1014 22px 40px,#9c2025 40px 52px,#560a0e 52px 66px,#7a1418 66px 84px);transition:transform 1.7s cubic-bezier(.65,0,.2,1) .35s}
+.cine-cur.l{left:0}.cine-cur.r{right:0}
+.cine-cur::after{content:"";top:0;bottom:0;width:26px;background:rgba(0,0,0,.28)}
+.cine-cur.l::after{right:0}.cine-cur.r::after{left:0}
+.wd.on .cine-cur.l{transform:translateX(calc(-1*(var(--vw)/2 - var(--mw) + 30px)))}
+.wd.on .cine-cur.r{transform:translateX(calc(var(--vw)/2 - var(--mw) + 30px))}
+.cine-val{left:0;right:0;top:0;height:74px;background:radial-gradient(ellipse 60px 34px at 50% 0,#6a1014 0 98%,transparent 100%) 0 46px/120px 34px repeat-x,linear-gradient(#4a090c,#4a090c) 0 0/100% 46px no-repeat}
+.cine-val::after{content:"";left:0;right:0;top:40px;height:6px;background:#d6a94a}
+.wd-cine .ct-stage{background:#7c1519;clip-path:polygon(0 0,100% 0,100% 35%,calc(100% - 6px) 50%,100% 65%,100% 100%,0 100%,0 65%,6px 50%,0 35%);padding-inline:16px}
+.wd-cine .ct-stage::before{background:#ffd98a;border-radius:50%}
+@media print{.wd{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}.wd-bleed,.wd-front{display:none!important}}
+.ct2 .wd + .medium-books{margin-top:200px!important}

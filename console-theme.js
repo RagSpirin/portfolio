@@ -42,4 +42,35 @@
     if (v) { const p = el('<button class="ct-btn k" type="button"><b>A</b>플레이 영상</button>'); p.onclick = () => play(v); acts.append(p); }
     acts.append(el(`<a class="ct-btn" href="${link.getAttribute('href')}"><b>B</b>${link.textContent.trim().replace(/\s*→$/, '')}</a>`));
   });
+  /* 구역마다 다른 세계: 먼저 게임과 영화 두 구역만 */
+  if (lv > 1) {
+    const root = document.documentElement;
+    const px = (rows, pal) => { const h = rows.length, w = rows[0].length; let r = ''; rows.forEach((row, y) => [...row].forEach((c, x) => { if (pal[c]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${pal[c]}"/>`; })); return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">${r}</svg>`); };
+    const BP = {k: '#0d0f2b', w: '#ffffff', p: '#ff9db5', r: '#e23b3b'};
+    const bun = ['..kk....kk..', '.kwwk..kwwk.', '.kwpk..kwpk.', '.kwpk..kwpk.', '.kwwkkkkwwk.', 'kwwwwwwwwwwk', 'kwwkwwwwkwwk', 'kwwwwppwwwwk', '.kwwwwwwwwk.', '..krrrrrrk..', '.kwwwwwwwwk.', '.kwwwwwwwwk.'];
+    const bunA = px([...bun, '..kwwkkwwk..', '..kkk..kkk..'], BP), bunB = px([...bun, '.kwwk..kwwk.', '.kkk....kkk.'], BP);
+    const coin = px(['..yyyy..', '.yYYYYy.', 'yYYyyYYy', 'yYYyYYYy', 'yYYyYYYy', 'yYYyyYYy', '.yYYYYy.', '..yyyy..'], {y: '#a8720a', Y: '#ffd23f'});
+    const moon = px(['...yyyyyy...', '..yyyyyyyy..', '.yyyyyyddyy.', 'yyyyyyyddyyy', 'yyddyyyyyyyy', 'yyddyyyyyyyy', 'yyyyyyyyyyyy', 'yyyyyyyddyyy', 'yyyyydyddyyy', '.yyyyyyyyyy.', '..yyyyyyyy..', '...yyyyyy...'], {y: '#fff3b0', d: '#e6d27a'});
+    const stars = seed => { let r = '', s = seed; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 26; i++) { const x = Math.floor(rnd() * 60) * 8, y = Math.floor(rnd() * 60) * 8, big = rnd() > .75; r += `<rect x="${x}" y="${y}" width="${big ? 8 : 4}" height="${big ? 8 : 4}" fill="${rnd() > .8 ? '#ffd23f' : '#fff'}"/>`; if (big) r += `<rect x="${x - 4}" y="${y + 2}" width="16" height="4" fill="#fff"/><rect x="${x + 2}" y="${y - 4}" width="4" height="16" fill="#fff"/>`; } return `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" shape-rendering="crispEdges">${r}</svg>`)}')`; };
+    const hill = (col, w, hts) => { let r = ''; const sw = w / hts.length; hts.forEach((h, i) => r += `<rect x="${i * sw}" y="${200 - h}" width="${sw + .5}" height="${h}" fill="${col}"/>`); return `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="200" shape-rendering="crispEdges">${r}</svg>`)}')`; };
+    const H1 = [16, 32, 48, 64, 80, 96, 104, 112, 112, 104, 96, 80, 64, 48, 32, 16, 8, 8, 24, 40, 56, 64, 64, 56, 40, 24, 8, 8], H2 = [40, 64, 88, 112, 136, 152, 168, 176, 176, 168, 152, 136, 112, 88, 64, 40, 24, 24, 24, 40];
+    const games = document.querySelector('.medium-games'), films = document.querySelector('.medium-films');
+    if (games) { games.classList.add('wd', 'wd-nes'); const gt = games.querySelector('.medium-title'); if (gt && gt.lastChild) gt.lastChild.textContent = '플레이 스토리';
+      const bl = el(`<div class="wd-bleed" aria-hidden="true"><div class="nes-sky"></div><div class="nes-stars" style="background-image:${stars(7)}"></div><div class="nes-stars b" style="background-image:${stars(31)};background-position:240px 160px"></div><img class="nes-moon px" src="${moon}" alt=""><div class="nes-hill far" style="background-image:${hill('#2c2f78', 640, H2)}"></div><div class="nes-hill" style="background-image:${hill('#3a3f9c', 448, H1)}"></div>
+        <div class="nes-hud"><div><small>PLAYER</small>주형락</div><div><small>PLAY TIME</small>5461H</div><div><small>LIBRARY</small>501</div><div><small>STAGE</small>플레이 스토리</div></div>
+        <div class="nes-isle" style="left:4%;top:44%;width:120px"></div><img class="nes-coin px" src="${coin}" style="left:calc(4% + 36px);top:calc(44% - 62px);width:48px;height:48px" alt="">
+        <div class="nes-isle" style="right:3.500%;top:30%;width:144px"></div><img class="nes-coin px" src="${coin}" style="right:calc(3.500% + 78px);top:calc(30% - 62px);width:48px;height:48px;animation-delay:.3s!important" alt=""><img class="nes-coin px" src="${coin}" style="right:calc(3.500% + 18px);top:calc(30% - 62px);width:48px;height:48px;animation-delay:.6s!important" alt="">
+        <div class="nes-isle" style="right:6%;top:66%;width:96px"></div><img class="nes-coin px" src="${coin}" style="right:calc(6% + 24px);top:calc(66% - 62px);width:48px;height:48px;animation-delay:.45s!important" alt="">
+        <div class="nes-ground"></div><div class="nes-sign"><span>영화관 ▼</span></div><div class="nes-bunny"><img class="px" src="${bunA}" alt=""><img class="px" src="${bunB}" alt=""></div></div>`.replace(/3\.500%/g, '3.5%'));
+      games.append(bl, el('<div class="wd-panel" aria-hidden="true"></div>'), el('<div class="wd-front" aria-hidden="true"><div class="nes-start">STAGE START!</div></div>'));
+      const bunny = bl.querySelector('.nes-bunny');
+      const walk = () => { const r = games.getBoundingClientRect(), vh = innerHeight; const t = Math.min(1, Math.max(0, (vh - r.top) / (r.height + vh * .6))); bunny.style.left = (4 + t * 78) + '%'; };
+      addEventListener('scroll', walk, {passive: true}); walk(); }
+    if (films) { films.classList.add('wd', 'wd-cine');
+      films.append(el('<div class="wd-bleed" aria-hidden="true"><div class="cine-room"></div><div class="cine-seats back"></div><div class="cine-seats"></div></div>'), el('<div class="wd-panel" aria-hidden="true"></div>'), el('<div class="wd-front" aria-hidden="true"><div class="cine-cur l"></div><div class="cine-cur r"></div><div class="cine-val"></div><div class="cine-marquee"><b>지금 상영 중</b><small>영화 814편, 시리즈 93편</small></div></div>')); }
+    const size = () => { const zoom = +getComputedStyle(B).zoom || 1; root.style.setProperty('--vw', (root.clientWidth / zoom) + 'px'); const w = document.querySelector('.wd'); if (w) root.style.setProperty('--mw', ((root.clientWidth / zoom - w.offsetWidth) / 2) + 'px'); };
+    size(); addEventListener('resize', size); addEventListener('load', size); [300, 1000, 2500].forEach(t => setTimeout(size, t));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }), {rootMargin: '0px 0px -40% 0px'});
+    document.querySelectorAll('.wd').forEach(w => io.observe(w));
+  }
 })();
