@@ -63,3 +63,14 @@
 @media print{.console-home .ch-menu,.ch-play,.ch-hint,.bm-bar,.ch-dialog{display:none!important}}
 
 html body.folio .console-home{margin-bottom:0}
+.ch-print{display:none}
+@media print{
+  .console-home{background:#fff!important;color:#17211d!important;box-shadow:none!important;padding:0 0 14px!important;min-height:0!important}
+  .console-home :is(.ch-stage,.ch-shelf,.ch-actions,.ch-menu){display:none!important}
+  .console-home .ch-top{padding:0 0 12px!important;border:0!important;background:none!important}
+  .console-home .ch-avatar{width:86px!important;height:auto!important}
+  .console-home .ch-id :is(h1,p){color:#17211d!important}
+  .console-home .ch-id h1{font-size:34px!important}
+  .ch-print{display:block;color:#17211d;font-size:13px;line-height:1.65}
+  .ch-print-contact{margin-top:8px;font-weight:700}
+}
