@@ -55,73 +55,71 @@
 @keyframes ct-pulse{0%{box-shadow:0 0 0 0 rgba(255,210,63,.65)}100%{box-shadow:0 0 0 18px rgba(255,210,63,0)}}
 @media print{.gs,.ct-top,.ct-toast,.ct-stage,.ct-play,.ct-acts{display:none!important}.ct .intro-copy{display:block!important}}
 
-/* ───────── 구역마다 다른 세계 (진하게). 글, 배치, 글꼴은 그대로 두고 배경과 장식만 그 세계로 ───────── */
-@font-face{font-family:Galmuri11;src:url(assets/fonts/Galmuri11-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+/* ───────── 게임기에서 실행되는 것처럼: 구역 내용은 그대로, 그 둘레에 기기를 그린다 ───────── */
 html:has(.ct2){overflow-x:clip}
+.ct2 .rail-nav{display:none!important}
 .ct2 .play-archive{border-top:0!important;padding-block:0!important}
-.wd{position:relative;isolation:isolate;background:#fff!important;padding:52px 56px 60px!important;margin:130px -56px!important}
-.wd + .wd{margin-top:260px!important}
-.wd-bleed,.wd-front{position:absolute;left:50%;width:var(--vw,100vw);transform:translateX(-50%);top:-130px;bottom:-130px;overflow:hidden;pointer-events:none}
-.wd-bleed{z-index:-1}.wd-front{z-index:4}
-.wd-bleed *,.wd-front *{position:absolute}
-.wd-panel{position:absolute;inset:0;z-index:-1;background:#fff}
-.px{image-rendering:pixelated}
+.wd{position:relative;isolation:isolate;background:none!important;padding:56px 60px 60px!important;margin:210px -60px 560px!important}
+.wd-bleed,.wd-front{position:absolute;pointer-events:none}
+.wd-bleed{z-index:-3;left:50%;width:calc(var(--vw,100vw) + 80px);transform:translateX(-50%);top:-210px;bottom:-560px;overflow:hidden}
+.wd-bleed *,.wd-set *{position:absolute}
+.wd-panel{position:absolute;inset:0;z-index:-1;background:#fff;border-radius:44px/38px}
+.wd-front{inset:0;z-index:4;border-radius:18px;overflow:hidden}
 
-/* ── 게임 구역: 8비트 게임 속 밤 풍경 ── */
-.wd-nes .wd-panel{box-shadow:0 0 0 6px #0d0f2b,0 0 0 12px #fff,0 0 0 18px #0d0f2b,16px 16px 0 18px rgba(0,0,0,.4)}
-.nes-sky{inset:0;background:#1d2057}
-.nes-stars{inset:0;background-repeat:repeat;animation:nes-tw 1.4s steps(2,jump-none) infinite!important}
-.nes-stars.b{animation-delay:.7s!important;opacity:.7}
-@keyframes nes-tw{to{opacity:.25}}
-.nes-moon{right:3%;top:28px;width:96px;height:96px}
-.nes-hill{left:0;right:0;bottom:64px;height:200px;background-repeat:repeat-x;background-position:0 100%}
-.nes-hill.far{bottom:64px;opacity:.55;background-position:160px 100%;height:260px}
-.nes-ground{left:0;right:0;bottom:0;height:64px;background:
-  linear-gradient(#35d07f,#35d07f) 0 0/100% 8px no-repeat,
-  linear-gradient(#1e9e5a,#1e9e5a) 0 8px/100% 8px no-repeat,
-  repeating-linear-gradient(90deg,transparent 0 24px,#3e2618 24px 32px) 0 16px/100% 8px no-repeat,
-  repeating-linear-gradient(90deg,#3e2618 0 8px,transparent 8px 32px) 0 40px/100% 8px no-repeat,
-  #5b3a29}
-.nes-hud{left:0;right:0;top:26px;display:flex;justify-content:center;gap:70px;font:700 22px/1.25 Galmuri11,monospace;color:#fff;text-shadow:3px 3px 0 #0d0f2b;letter-spacing:.02em}
-.nes-hud div{position:static}.nes-hud small{display:block;position:static;font-size:15px;color:#ffd23f}
-.nes-coin{animation:nes-spin .9s steps(1) infinite!important}
-@keyframes nes-spin{0%{transform:scaleX(1)}25%{transform:scaleX(.55)}50%{transform:scaleX(.12)}75%{transform:scaleX(.55)}}
-.nes-isle{height:24px;background:linear-gradient(#35d07f 0 8px,#1e9e5a 8px 16px,#5b3a29 16px);box-shadow:8px 8px 0 rgba(0,0,0,.3)}
-.nes-bunny{bottom:64px;left:0;width:72px;height:84px;transition:left .25s steps(5)}
-.nes-bunny img{position:absolute;inset:0;width:100%;height:100%}
-.nes-bunny img+img{animation:nes-step .36s steps(1) infinite!important}
-@keyframes nes-step{0%{opacity:0}50%{opacity:1}}
-.nes-sign{right:9%;bottom:64px;width:10px;height:74px;background:#3e2618}
-.nes-sign span{left:-64px;top:0;width:150px;padding:8px 0;background:#f5e6b8;border:4px solid #3e2618;color:#3e2618;font:700 15px/1 Galmuri11,monospace;text-align:center;white-space:nowrap}
-.nes-start{left:0;right:0;top:50%;text-align:center;font:700 54px/1 Galmuri11,monospace;color:#fff;text-shadow:5px 5px 0 #0d0f2b;opacity:0}
-.wd.on .nes-start{animation:nes-start 1.5s steps(1) 1 both!important}
-@keyframes nes-start{0%,30%,60%{opacity:1}15%,45%,80%,100%{opacity:0}}
-.wd-nes .ct-stage{background:#0d0f2b;font-family:Galmuri11,monospace;letter-spacing:0}
-.wd-nes .ct-stage::before{background:#35d07f}
+/* 방 */
+.rm-wall{inset:0;background:#262b36}
+.rm-glow{left:50%;top:60px;width:2200px;height:calc(100% - 420px);transform:translateX(-50%);background:radial-gradient(ellipse at 50% 45%,rgba(190,214,255,.20) 0,rgba(190,214,255,.08) 38%,transparent 68%);opacity:0;transition:opacity 1.2s ease 1s}
+.wd.on .rm-glow{opacity:1;animation:rm-flick 5s ease-in-out 2.4s infinite!important}
+@keyframes rm-flick{0%,100%{opacity:1}48%{opacity:.86}52%{opacity:.95}}
+.rm-base{left:0;right:0;bottom:0;height:150px;background:#1b1f27}
+.rm-base::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:#3a4150}
+.rm-floor{left:0;right:0;bottom:0;height:96px;background:#4a3528}
+.rm-floor::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 238px,rgba(0,0,0,.22) 238px 241px)}
 
-/* ── 영화 구역: 영화관 ── */
-.wd-cine .wd-panel{box-shadow:0 0 0 10px #ece6da,0 0 0 13px #7d766a,0 0 110px 40px rgba(255,236,200,.18)}
-.cine-room{inset:0;background:#3b2a25;transition:background 1.4s ease .2s}
-.wd.on .cine-room{background:#120b0a}
-.cine-marquee{left:50%;top:18px;transform:translateX(-50%);padding:18px 54px 16px;background:#5d0e12;border:5px solid #2a0507;color:#ffe9b8;text-align:center;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.4)}
-.cine-marquee b{position:static;display:block;font-size:27px;font-weight:800;letter-spacing:.02em}
-.cine-marquee small{position:static;display:block;font-size:15px;font-weight:600;color:#f0c98a;margin-top:3px}
-.cine-marquee::before,.cine-marquee::after{content:"";position:absolute;left:8px;right:8px;height:10px;background:radial-gradient(circle,#ffe08a 0 4px,transparent 5px) 0 0/24px 10px repeat-x;opacity:.35}
-.cine-marquee::before{top:4px}.cine-marquee::after{bottom:4px}
-.wd.on .cine-marquee::before,.wd.on .cine-marquee::after{opacity:1;animation:cine-chase .5s steps(2,jump-none) infinite!important}
-.wd.on .cine-marquee::after{animation-direction:reverse!important}
-@keyframes cine-chase{to{background-position:12px 0}}
-.cine-seats{left:-40px;right:-40px;bottom:-34px;height:104px;background:radial-gradient(ellipse 46px 58px at 50% 100%,#2b0c0f 0 98%,transparent 100%) 0 0/108px 104px repeat-x}
-.cine-seats.back{bottom:8px;opacity:.55;background-position:54px 0;transform:scale(.92)}
-.cine-cur{top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#8a181d 0 22px,#6a1014 22px 40px,#9c2025 40px 52px,#560a0e 52px 66px,#7a1418 66px 84px);transition:transform 1.7s cubic-bezier(.65,0,.2,1) .35s}
-.cine-cur.l{left:0}.cine-cur.r{right:0}
-.cine-cur::after{content:"";top:0;bottom:0;width:26px;background:rgba(0,0,0,.28)}
-.cine-cur.l::after{right:0}.cine-cur.r::after{left:0}
-.wd.on .cine-cur.l{transform:translateX(calc(-1*(var(--vw)/2 - var(--mw) + 30px)))}
-.wd.on .cine-cur.r{transform:translateX(calc(var(--vw)/2 - var(--mw) + 30px))}
-.cine-val{left:0;right:0;top:0;height:74px;background:radial-gradient(ellipse 60px 34px at 50% 0,#6a1014 0 98%,transparent 100%) 0 46px/120px 34px repeat-x,linear-gradient(#4a090c,#4a090c) 0 0/100% 46px no-repeat}
-.cine-val::after{content:"";left:0;right:0;top:40px;height:6px;background:#d6a94a}
-.wd-cine .ct-stage{background:#7c1519;clip-path:polygon(0 0,100% 0,100% 35%,calc(100% - 6px) 50%,100% 65%,100% 100%,0 100%,0 65%,6px 50%,0 35%);padding-inline:16px}
-.wd-cine .ct-stage::before{background:#ffd98a;border-radius:50%}
-@media print{.wd{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}.wd-bleed,.wd-front{display:none!important}}
-.ct2 .wd + .medium-books{margin-top:200px!important}
+/* 브라운관 TV */
+.tv-body{position:absolute;z-index:-2;inset:-58px -58px -128px -58px;background:#1b1c20;border-radius:34px 34px 26px 26px;box-shadow:inset 0 3px 0 #3a3c44,inset 0 -6px 0 #0c0d10,inset 6px 0 0 #24262c,inset -6px 0 0 #121317,0 34px 60px rgba(0,0,0,.55)}
+.tv-body::before{content:"";position:absolute;inset:38px 38px 108px 38px;border-radius:26px;background:#0a0a0c;box-shadow:inset 0 0 0 3px #000,0 2px 0 #34363d}
+.tv-chin{position:absolute;left:0;right:0;bottom:0;height:106px}
+.tv-chin *{position:absolute}
+.tv-grill{left:70px;top:36px;width:250px;height:40px;background:radial-gradient(circle,#07070a 0 3px,transparent 4px) 0 0/14px 14px}
+.tv-grill.r{left:auto;right:330px}
+.tv-plate{left:50%;top:38px;transform:translateX(-50%);padding:8px 22px;font:800 17px/1 Pretendard,sans-serif;letter-spacing:.34em;color:#8d919b;border:2px solid #33353c;border-radius:4px;text-indent:.34em}
+.tv-knob{right:76px;top:26px;width:58px;height:58px;border-radius:50%;background:#2a2c33;box-shadow:inset 0 3px 0 #474a53,inset 0 -4px 0 #111216,0 3px 0 #08080a}
+.tv-knob::after{content:"";position:absolute;left:26px;top:8px;width:6px;height:18px;border-radius:3px;background:#8d919b}
+.tv-btn{top:44px;width:38px;height:20px;border-radius:5px;background:#2a2c33;box-shadow:inset 0 2px 0 #474a53,0 3px 0 #08080a}
+.tv-led{right:160px;top:49px;width:11px;height:11px;border-radius:50%;background:#7a1b16;transition:background .15s .5s,box-shadow .15s .5s}
+.wd.on .tv-led{background:#49e07a;box-shadow:0 0 12px #49e07a}
+/* 화면 유리와 전원 켜짐 */
+.tv-glass{position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(0,8,30,.20),inset 0 0 0 2px rgba(0,0,0,.35);background:repeating-linear-gradient(0deg,rgba(0,0,0,.028) 0 1px,transparent 1px 4px)}
+.tv-glare{position:absolute;left:-10%;top:-30%;width:70%;height:90%;background:linear-gradient(115deg,rgba(255,255,255,.10),rgba(255,255,255,0) 55%);transform:rotate(-8deg)}
+.tv-glass,.tv-off,.tv-off::after{border-radius:44px/38px}
+.tv-front-clip{border-radius:44px/38px}
+.tv-osd{position:absolute;right:44px;top:30px;font:800 30px/1 Pretendard,sans-serif;letter-spacing:.06em;color:#5dff8f;text-shadow:0 0 10px rgba(93,255,143,.75),0 0 2px #0a3;opacity:0}
+.wd.on .tv-osd{animation:tv-osd 4.2s linear 1.3s both!important}
+@keyframes tv-osd{0%{opacity:0}4%,78%{opacity:1}100%{opacity:0}}
+.tv-off{position:absolute;inset:0;background:#050507}
+.tv-off::after{content:"";position:absolute;inset:0;background:#f4f8ff;transform:scale(0,.004)}
+.wd.on .tv-off{animation:tv-on 1.5s ease-out .35s both!important}
+.wd.on .tv-off::after{animation:tv-line 1.5s cubic-bezier(.3,.7,.2,1) .35s both!important}
+@keyframes tv-line{0%{transform:scale(0,.004)}28%{transform:scale(1,.004)}62%{transform:scale(1,1);opacity:1}100%{transform:scale(1,1);opacity:0}}
+@keyframes tv-on{0%,62%{opacity:1}100%{opacity:0;visibility:hidden}}
+
+/* 받침장, 게임기, 패드 */
+.wd-set{position:absolute;z-index:-2;left:-150px;right:-150px;top:calc(100% + 128px);height:400px;pointer-events:none}
+.st-feet{left:50%;top:0;width:520px;height:34px;transform:translateX(-50%);background:#131417;border-radius:0 0 10px 10px;box-shadow:inset 0 -5px 0 #08080a}
+.st-top{left:0;right:0;top:34px;height:26px;background:#8a6243;border-radius:4px;box-shadow:inset 0 3px 0 #a67a57,0 6px 0 rgba(0,0,0,.35)}
+.st-box{left:22px;right:22px;top:60px;height:250px;background:#6b4a34;box-shadow:inset 0 0 0 14px #7a5740}
+.st-hole{left:36px;right:36px;top:74px;height:222px;background:#17110d;box-shadow:inset 0 22px 30px rgba(0,0,0,.6)}
+.st-leg{top:310px;width:26px;height:56px;background:#3d2a1d}
+.cs{left:50%;bottom:104px;width:430px;height:92px;margin-left:-215px;background:#16171b;border-radius:6px;box-shadow:inset 0 3px 0 #33353d,inset 0 -5px 0 #08080a,0 10px 18px rgba(0,0,0,.6)}
+.cs::before{content:"";position:absolute;left:0;top:10px;width:206px;height:72px;background:repeating-linear-gradient(0deg,#0c0d10 0 5px,#202228 5px 11px);border-radius:0 4px 4px 0}
+.cs-tray{left:226px;top:22px;width:150px;height:8px;border-radius:4px;background:#07070a;box-shadow:0 1px 0 #3a3c44}
+.cs-port{top:48px;width:52px;height:24px;border-radius:5px;background:#07070a;box-shadow:inset 0 0 0 2px #2c2e35}
+.cs-led{right:16px;width:9px;height:9px;border-radius:50%}
+.cs-led.a{top:24px;background:#12331c;transition:background .2s .2s,box-shadow .2s .2s}.cs-led.b{top:42px;background:#1a2b55}
+.wd.on .cs-led.a{background:#49e07a;box-shadow:0 0 10px #49e07a}
+.wd.on .cs-led.b{background:#4d8dff;box-shadow:0 0 10px #4d8dff}
+.cs-disc{left:calc(50% - 215px - 250px);bottom:104px;width:190px;height:160px}
+.cs-disc i{width:190px;height:22px;border-radius:2px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),inset 30px 0 0 rgba(255,255,255,.12)}
+.cs-pad{left:calc(50% + 215px + 54px);bottom:98px;width:230px;height:150px;overflow:visible}
+@media print{.wd{padding:0!important;margin:0!important}.wd-bleed,.wd-front,.wd-panel,.wd-set,.tv-body{display:none!important}}
