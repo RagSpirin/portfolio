@@ -1,6 +1,6 @@
 /* 게임기 테마 층. 시안 확인용으로 주소 끝 ?theme=1 (가볍게) 또는 ?theme=2 (진하게) 일 때만 켠다. */
 (() => {
-  const lv = +(new URLSearchParams(location.search).get('theme') || 0); if (!lv) return;
+  const lv = +(new URLSearchParams(location.search).get('theme') || 0); if (!lv || lv === 3) return;
   const B = document.body; B.classList.add('ct'); if (lv > 1) B.classList.add('ct2');
   const el = h => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
   const GAMES = [{t: '커튼콜', v: 'curtaincall/assets/curtaincall-play.mp4', l: 'curtaincall/index.html'}, {t: 'DOLL EYE PINBALL', v: 'pinball/gameplay.mp4', l: 'pinball/index.html'}];

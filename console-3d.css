@@ -1,0 +1,90 @@
+/* ?theme=3: 3D 방 안 브라운관 TV에서 실행되는 플레이 스토리 */
+html:has(.c3){overflow-x:clip}
+.c3 .rail-nav{display:none!important}
+.s3{position:relative}
+.s3-stage{position:sticky;top:0;overflow:hidden;background:linear-gradient(#20242e,#2a2f3b 60%,#252a35)}
+.s3-world,.s3-objs,.b3{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.s3-objs,.b3{left:0;top:0}
+.b3>i,.p3{position:absolute;left:0;top:0;backface-visibility:hidden}
+.p3{transform-style:preserve-3d}
+/* 방 */
+.p3.wall{background:linear-gradient(#20242e,#2a2f3b 70%,#252a35)}
+.p3 b,.p3 svg.cable{position:absolute;display:block}
+.wglow{background:radial-gradient(closest-side,rgba(160,190,255,.22),transparent);opacity:0;transition:opacity .5s .7s}
+.lampglow{background:radial-gradient(closest-side,rgba(255,190,110,.30),transparent)}
+.base{background:#14161c;box-shadow:0 -3px 0 #343a48}
+.p3.floor{background:repeating-linear-gradient(90deg,#5a3d28 0 296px,#3c2819 296px 300px);overflow:hidden}
+.shade2{inset:0;background:linear-gradient(rgba(10,10,16,.7),rgba(10,10,16,.12) 45%,rgba(10,10,16,.5))}
+.rug{width:3000px;height:1500px;background:#263a52;border-radius:40px;box-shadow:inset 0 0 0 26px #1d2d41,inset 0 0 0 34px #c9a45a}
+.fglow{width:2400px;height:1300px;background:radial-gradient(closest-side,rgba(170,200,255,.30),transparent);opacity:0;transition:opacity .5s .7s}
+.s3.on .wglow,.s3.on .fglow{opacity:1}
+svg.cable{width:700px;height:700px}
+/* TV */
+.tv>i{background:#1b1c20}
+.tv>.f{background:linear-gradient(#26272d,#1a1b1f 30%,#141518);border-radius:40px;box-shadow:inset 0 3px 0 #3b3d46,inset 0 -6px 0 #0a0a0c}
+.tv>.t{background:#2c2e35}.tv>.l{background:#141518}.tv>.r{background:#101114}.tv>.u{background:#08080a}
+.tv.hump>.t{background:#24262c}.tv.hump>.r,.tv.hump>.l{background:repeating-linear-gradient(0deg,#121316 0 14px,#0a0a0c 14px 22px)}
+.s3-scr{position:absolute;left:0;top:0;overflow:hidden;border-radius:46px/40px;background:#fff;box-shadow:0 0 0 14px #08080a,0 0 0 17px #2e3038}
+.s3-in{transform-origin:0 0;will-change:transform}
+.s3-in>.medium-games{margin:0!important;padding:52px 60px 80px!important;max-width:none!important;width:auto!important;background:#fff!important;border:0!important}
+.s3-glass{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 80px rgba(0,8,30,.22);background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 38%),repeating-linear-gradient(0deg,rgba(0,0,0,.022) 0 1px,transparent 1px 4px)}
+.s3-off{position:absolute;inset:0;pointer-events:none;background:#050507;border-radius:inherit}
+.s3-off::after{content:"";position:absolute;inset:0;background:#f4f8ff;transform:scale(0,.004)}
+.s3.on .s3-off{animation:s3-on 1.4s ease-out both!important}
+.s3.on .s3-off::after{animation:s3-line 1.4s cubic-bezier(.3,.7,.2,1) both!important}
+@keyframes s3-line{0%{transform:scale(0,.004)}28%{transform:scale(1,.004)}62%{transform:scale(1,1);opacity:1}100%{transform:scale(1,1);opacity:0}}
+@keyframes s3-on{0%,62%{opacity:1}100%{opacity:0;visibility:hidden}}
+.s3-osd{position:absolute;right:48px;top:30px;pointer-events:none;font:800 30px/1 Pretendard,sans-serif;letter-spacing:.06em;color:#5dff8f;text-shadow:0 0 10px rgba(93,255,143,.75);opacity:0}
+.s3.on .s3-osd{animation:s3-osd 4.5s linear 1s both!important}
+@keyframes s3-osd{0%{opacity:0}4%,78%{opacity:1}100%{opacity:0}}
+/* TV 앞판: 채널 단추 */
+.s3-panel{position:absolute;left:0;display:flex;align-items:center;gap:22px;padding:0 6px}
+.pn-grill{flex:0 0 150px;height:46px;background:radial-gradient(circle,#050506 2.6px,transparent 3.2px) 0 0/11px 11px}
+.pn-led{flex:0 0 12px;height:12px;border-radius:50%;background:#7a1b16;transition:.2s}
+.s3.on .pn-led{background:#49e07a;box-shadow:0 0 12px #49e07a}
+.pn-keys{flex:1;display:flex;gap:10px;justify-content:center}
+.pn-keys button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:7px;min-width:108px;padding:0 4px}
+.pn-keys button i{font:700 12px/1 Pretendard,sans-serif;font-style:normal;color:#8d909b;width:100%;height:26px;display:grid;place-items:center;border-radius:5px;background:linear-gradient(#3a3c45,#25262c);box-shadow:inset 0 1px 0 #5a5d68,0 4px 0 #060607,0 5px 0 #000;transition:transform .08s,box-shadow .08s}
+.pn-keys button span{font:600 15px/1 Pretendard,sans-serif;color:#c9ccd6;letter-spacing:-.01em;white-space:nowrap}
+.pn-keys button:hover i{background:linear-gradient(#4a4d58,#2e3037);color:#fff}
+.pn-keys button:active i{transform:translateY(3px);box-shadow:inset 0 1px 0 #5a5d68,0 1px 0 #060607}
+.pn-keys button.on i{color:#10240f;background:linear-gradient(#7df09c,#3fc468);box-shadow:inset 0 1px 0 #c6ffd6,0 4px 0 #0c3b1c,0 0 14px rgba(93,255,143,.45)}
+.pn-keys button.on span{color:#fff}
+.pn-keys button:focus-visible{outline:2px solid #5dff8f;outline-offset:4px;border-radius:4px}
+.pn-plain{flex:0 0 auto;font:600 14px/1 Pretendard,sans-serif;color:#9a9da8!important;text-decoration:none!important;padding:9px 14px;border-radius:20px;box-shadow:inset 0 0 0 1.5px #4a4d58}
+.pn-plain:hover{color:#fff!important;box-shadow:inset 0 0 0 1.5px #c9ccd6}
+/* 받침장 */
+.wood>i{background:#6e4a30}.wood>.t{background:#8a5f3f}.wood>.f{background:#7a5336}.wood>.r,.wood>.l{background:#523621}.wood>.u{background:#2f1f13}
+.wood.side>.l,.wood.side>.r{background:#5e3f28}
+.p3.woodback{background:linear-gradient(#1c130c,#2a1c12)}
+/* 게임기 */
+.cs>i{background:#17181c}.cs>.t{background:repeating-linear-gradient(90deg,#26272d 0 10px,#1b1c20 10px 16px)}.cs>.r{background:#0c0c0f}.cs>.l{background:#111216}
+.cs>.f{background:linear-gradient(#24252b,#141518);box-shadow:inset 0 2px 0 #3a3c44}
+.cs .f span{position:absolute}
+.cs-tray{left:44px;top:22px;width:300px;height:10px;border-radius:5px;background:#050506;box-shadow:0 1px 0 #3a3c44}
+.cs-port{left:56px;top:52px;width:70px;height:26px;border-radius:4px;background:#07070a;box-shadow:inset 0 0 0 2px #2b2d34}.cs-port.b{left:142px}
+.cs-led{right:40px;top:30px;width:10px;height:10px;border-radius:50%;background:#49e07a;box-shadow:0 0 10px #49e07a}.cs-led.b{top:52px;background:#3d7fe0;box-shadow:0 0 10px #3d7fe0}
+.case>i{background:var(--c)}.case>.t{filter:brightness(1.25)}.case>.r,.case>.l{filter:brightness(.6)}.case>.f{box-shadow:inset 22px 0 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.3)}
+.p3.pad svg{width:100%;height:100%;display:block}
+.p3.pad.dk svg{filter:brightness(.45)}
+/* 벽 소품 */
+.spines>i{background:#1c1d21}.spines>.f{background:repeating-linear-gradient(90deg,#b3261e 0 38px,#111 38px 40px,#1f4a3b 40px 84px,#111 84px 86px,#e0a526 86px 118px,#111 118px 120px,#2b4bd8 120px 168px,#111 168px 170px,#d9d4c8 170px 204px,#111 204px 206px,#6a5fa8 206px 250px,#111 250px 252px)}
+.spines>.t{background:#3a3c44}.spines>.r{background:#6a5fa8}
+.frame>i{background:#15161a}.frame>.f{box-shadow:inset 0 0 0 16px #15161a,inset 0 0 0 20px #3a3c44}
+.frame.a>.f{background:radial-gradient(circle at 50% 38%,#e0a526 0 70px,transparent 71px),linear-gradient(#27405f 62%,#17263a 62%)}
+.frame.b>.f{background:conic-gradient(from 45deg,#b3261e 25%,#d9d4c8 0 50%,#2b4bd8 0 75%,#1f4a3b 0)}
+.pole>i{background:#0d0e11}
+.shade>i{background:#e9b877}.shade>.f{background:linear-gradient(#f3cf98,#d99a52);box-shadow:0 0 260px 90px rgba(255,190,110,.22)}.shade>.r,.shade>.l{background:#c98a45}.shade>.u{background:#fff1cf}
+/* 안내 */
+.s3-hud{position:absolute;left:0;right:0;bottom:56px;display:grid;justify-items:center;gap:16px;pointer-events:none}
+.s3-hud p{margin:0;font:600 18px/1 Pretendard,sans-serif;color:#c9ccd6}
+.s3-go{all:unset;pointer-events:auto;cursor:pointer;font:700 19px/1 Pretendard,sans-serif;color:#10240f;padding:15px 26px;border-radius:8px;background:linear-gradient(#7df09c,#3fc468);box-shadow:inset 0 1px 0 #c6ffd6,0 5px 0 #0c3b1c}
+.s3-go:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #c6ffd6,0 1px 0 #0c3b1c}
+.s3-go:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media print{.s3{height:auto!important}.s3-stage{position:static;height:auto!important;width:auto!important;margin:0!important;background:none}.s3-world{position:static;transform:none!important}.s3-objs,.s3-glass,.s3-off,.s3-osd,.s3-panel,.s3-hud{display:none!important}.s3-scr{position:static;width:auto!important;height:auto!important;margin:0!important;box-shadow:none;overflow:visible}.s3-in{transform:none!important;width:auto!important}}
+
+/* 화면 안 단추: TV 앞판 단추와 같은 결 */
+.s3 .library-launch,.s3 .steam-profile{background:#1b1c20!important;color:#fff!important;border:0!important;border-radius:6px!important;box-shadow:inset 0 1px 0 #4a4d58,0 4px 0 #000!important;padding:8px 14px!important;transition:transform .08s!important}
+.s3 .library-launch::before,.s3 .steam-profile::before{content:"▸";color:#5dff8f;margin-right:7px}
+.s3 .library-launch:hover,.s3 .steam-profile:hover{background:#2e3037!important}
+.s3 .library-launch:active,.s3 .steam-profile:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #4a4d58,0 1px 0 #000!important}
