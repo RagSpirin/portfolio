@@ -1,0 +1,56 @@
+/* 게임기 테마: 기존 사이트 위에 얹는 층. 색과 글꼴은 기존 것을 그대로 쓴다. */
+:root{--ct-ink:#17251f;--ct-green:#1f4a3b;--ct-key:#ffd23f}
+.ct .intro-copy,.ct .intro-link,.ct .circus-hero .cp-more{display:none!important}
+/* 게임기 화면 */
+.gs{margin:18px 0 22px;max-width:620px}
+.gs-body{background:var(--ct-ink);padding:14px 14px 0;position:relative}
+.gs-screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;cursor:pointer}
+.gs-screen video{width:100%;height:100%;object-fit:cover;display:block}
+.gs-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);pointer-events:none}
+.gs-now{position:absolute;left:10px;top:10px;z-index:1;background:var(--ct-ink);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;display:flex;align-items:center;gap:8px}
+.gs-now i{width:9px;height:9px;border-radius:50%;background:#ff5a4d;animation:ct-blink 1.2s steps(2,jump-none) infinite!important}
+.gs-big{position:absolute;right:14px;bottom:14px;z-index:1;width:64px;height:64px;border-radius:50%;background:var(--ct-key);color:var(--ct-ink);display:grid;place-items:center;font-size:24px;padding-left:4px;border:0;cursor:pointer;animation:ct-pulse 1.7s ease-out infinite!important}
+.gs-bar{display:flex;align-items:center;gap:10px;padding:10px 2px 12px;color:#cfe0d8;font-size:13px;font-weight:600}
+.gs-bar .led{width:8px;height:8px;border-radius:50%;background:#5cff8a;margin-right:2px;animation:ct-blink 2.4s steps(2,jump-none) infinite!important}
+.gs-tabs{margin-left:auto;display:flex;gap:6px}
+.gs-tabs button{font:700 13px/1 inherit;color:#cfe0d8;background:none;border:2px solid #4c6359;padding:7px 10px;cursor:pointer}
+.gs-tabs button.on{background:var(--ct-key);border-color:var(--ct-key);color:var(--ct-ink)}
+.gs-acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ct-btn{display:inline-flex;align-items:center;gap:9px;font:700 16px/1 inherit;padding:11px 16px 11px 11px;background:#fff;color:var(--ct-ink);border:2px solid var(--ct-ink);cursor:pointer;text-decoration:none;transition:transform .1s,box-shadow .1s;box-shadow:0 4px 0 var(--ct-ink)}
+.ct-btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ct-ink)}
+.ct-btn.k{background:var(--ct-green);color:#fff}
+.ct-btn b,.ct-a{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ct-key);color:var(--ct-ink);font:800 13px/1 inherit;flex:none}
+/* 2단계: 휴대용 게임기 몸체 */
+.ct2 .gs{max-width:700px}
+.ct2 .gs-body{padding:16px 84px 0;border-radius:18px}
+.ct2 .gs-body::before{content:"";position:absolute;left:22px;top:50%;width:42px;height:42px;margin-top:-34px;background:
+  linear-gradient(#3d5249,#3d5249) 50% 0/14px 100% no-repeat,linear-gradient(#3d5249,#3d5249) 0 50%/100% 14px no-repeat}
+.ct2 .gs-body::after{content:"";position:absolute;right:20px;top:50%;width:46px;height:46px;margin-top:-36px;background:
+  radial-gradient(circle,var(--ct-key) 0 7px,transparent 8px) 50% 0/16px 16px no-repeat,radial-gradient(circle,#3d5249 0 7px,transparent 8px) 0 50%/16px 16px no-repeat,
+  radial-gradient(circle,#3d5249 0 7px,transparent 8px) 100% 50%/16px 16px no-repeat,radial-gradient(circle,#3d5249 0 7px,transparent 8px) 50% 100%/16px 16px no-repeat}
+/* 책갈피 목차 */
+.ct-top{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:flex-start;gap:6px;padding:0 28px;transform:translateY(-110%);transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ct-top.on{transform:none}
+.ct-top>*{pointer-events:auto}
+.ct-tab{font:700 15px/1 inherit;color:#fff;background:var(--ct-green);border:0;padding:14px 14px 20px;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 9px),0 100%);transition:padding .15s}
+.ct-tab:hover{padding-top:20px}
+.ct-tab[aria-current=true]{background:var(--ct-key);color:var(--ct-ink);padding-top:22px}
+.ct-top .sp{flex:1}
+.ct-top .ct-btn{margin-top:10px;font-size:14px;padding:9px 13px;box-shadow:0 3px 0 var(--ct-ink)}
+/* 구역 제목 꼬리표, 프로젝트 화면 */
+.ct-stage{display:flex;width:max-content;line-height:1;font-family:inherit;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--ct-green);padding:6px 10px;margin-bottom:10px}
+.ct-stage::before{content:"";width:8px;height:8px;background:var(--ct-key)}
+.ct .resume-project .ct-play{position:absolute;right:16px;bottom:56px;z-index:3;width:64px;height:64px;border-radius:50%;background:var(--ct-key);color:var(--ct-ink);border:0;font-size:24px;padding-left:4px;cursor:pointer;animation:ct-pulse 1.7s ease-out infinite!important}
+.ct .resume-project .ct-acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.ct .resume-project .ct-acts .spec-link{display:none}
+/* 2단계: 도착 알림 */
+.ct-toast{position:fixed;right:28px;bottom:28px;z-index:70;display:flex;align-items:center;gap:12px;background:var(--ct-ink);color:#fff;padding:12px 18px 12px 12px;font-size:15px;font-weight:700;transform:translateX(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ct-toast.on{transform:none}.ct-toast small{display:block;font-size:12px;font-weight:600;color:#a9c4b8}
+.ct-toast i{width:38px;height:38px;background:var(--ct-key);display:grid;place-items:center;color:var(--ct-ink);font-style:normal;font-size:18px}
+/* 영상 창 */
+.ct-dlg{border:0;padding:0;background:#000;max-width:92vw}.ct-dlg::backdrop{background:rgba(10,16,13,.85)}.ct-dlg video{display:block;max-width:92vw;max-height:84vh}
+.ct-dlg button{position:absolute;right:0;top:-44px;font:700 14px/1 inherit;color:#fff;background:none;border:2px solid #fff;padding:8px 12px;cursor:pointer}
+.ct-dlg{overflow:visible}
+@keyframes ct-blink{to{opacity:.25}}
+@keyframes ct-pulse{0%{box-shadow:0 0 0 0 rgba(255,210,63,.65)}100%{box-shadow:0 0 0 18px rgba(255,210,63,0)}}
+@media print{.gs,.ct-top,.ct-toast,.ct-stage,.ct-play,.ct-acts{display:none!important}.ct .intro-copy{display:block!important}}
