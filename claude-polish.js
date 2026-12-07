@@ -2,7 +2,7 @@
 // Everything here only adjusts style and adds motion. "모션 끄기" (bottom right) turns the motion off.
 (() => {
   const html = document.documentElement;
-  const isHome = !!document.querySelector('body.folio .circus-hero');
+  const isHome = !!document.querySelector('body.folio .circus-hero, body.folio .console-home');
   if (/\/curtaincall\//.test(location.pathname)) html.classList.add('cp-cc');
   const EASE = 'cubic-bezier(.2,.8,.2,1)';
   let off = false;
