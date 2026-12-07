@@ -1,0 +1,153 @@
+/* 구역별 게임기 결과 구역 틀 (12/7 피드백). 로고와 실제 메뉴 화면은 쓰지 않고 색, 모양, 분위기만 가져온다.
+   프로젝트 = 스위치 결, 개인 이력 = PS2 결, 주요 역량 = DS 결, 플레이 스토리 = 패미컴 결,
+   영화와 책 = 슈퍼 패미컴 결, 앞으로의 목표 = 게임보이 결. 화면에서만 적용하고 인쇄는 원래 모양을 쓴다. */
+@font-face{font-family:Galmuri11;src:url(assets/fonts/Galmuri11.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Galmuri11;src:url(assets/fonts/Galmuri11-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+@media screen {
+/* 구역을 창 폭 끝까지 칠하는 띠 */
+html body.folio :is(#projects,#career,.skills-frame,.medium-games,.medium-films,.medium-books,.home-closing){
+  background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);border-top:0}
+html body.folio .play-archive{padding-block:0;border-top:0}
+html body.folio .play-archive > .medium{margin:0;padding-block:72px}
+
+/* ───────── 프로젝트: 스위치 결 (밝은 회색, 흰 타일, 고르면 하늘색 틀) ───────── */
+html body.folio #projects{--band:#ebebeb}
+html body.folio #projects :is(.resume-project,.analysis-shelf){background:#fff;border:0;margin:22px 0 0;padding:34px 38px;outline:4px solid transparent;transition:outline-color .15s;box-shadow:0 3px 0 #d2d2d2}
+html body.folio #projects :is(.resume-project,.analysis-shelf):is(:hover,:focus-within){outline-color:#00c3e3}
+html body.folio #projects .analysis-shelf{grid-column:1/-1;width:auto;padding-block:34px}
+html body.folio #projects .analysis-entry{margin:0;padding:0;border:0}
+#project-curtaincall{--pj:#c62828}#project-pinball{--pj:#1e5bb8}#project-golem{--pj:#2e7d32}#projects .analysis-shelf{--pj:#5b4bc4}
+html body.folio #projects :is(.resume-project,.analysis-entry) h3{color:var(--pj)!important}
+html body.folio #projects :is(.resume-project,.analysis-entry) h3::before{content:"";display:inline-block;width:.42em;height:.42em;background:var(--pj);margin-right:.32em;vertical-align:.18em}
+html body.folio #projects h3 small{color:#555}
+.proj-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.proj-actions .spec-link{margin:0}
+.proj-btn{display:inline-flex;align-items:center;font:700 15px/1 var(--portfolio-font,inherit);padding:12px 16px;border:2px solid #2d2d2d;background:#fff;color:#2d2d2d;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.proj-btn:is(:hover,:focus-visible){background:#2d2d2d;color:#fff}
+.proj-btn.proj-play{background:var(--pj,#2d2d2d);border-color:var(--pj,#2d2d2d);color:#fff}
+.proj-btn.proj-play:is(:hover,:focus-visible){background:#fff;color:var(--pj,#2d2d2d)}
+
+/* ───────── 개인 이력: PS2 결 (짙은 남색, 빛나는 칸, 아래로 이어지는 화살표) ───────── */
+html body.folio #career{--band:#05081c;color:#cfe0ff}
+html body.folio #career h2{color:#e9f0ff}
+html body.folio #career .section-top{border-color:#28407f}
+html body.folio #career .career-timeline > div{position:relative;border:1px solid #5d86e6;background:rgba(27,58,138,.34);box-shadow:0 0 20px rgba(60,109,255,.3);margin:0 0 34px;padding:24px 28px}
+html body.folio #career .career-timeline > div:last-child{margin-bottom:0}
+html body.folio #career .career-timeline > div:not(:last-child)::after{content:"";position:absolute;left:72px;top:100%;height:34px;border-left:2px solid #5d86e6}
+html body.folio #career .career-timeline > div:not(:last-child)::before{content:"";position:absolute;left:66px;top:calc(100% + 24px);border:7px solid transparent;border-top:10px solid #8fb0ff;z-index:1}
+html body.folio #career .career-timeline dt{color:#8fb0ff;font-weight:700}
+#career .tl-when{display:block;margin-top:8px;font-size:19px;font-weight:800;color:#e9f0ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body.folio #career .career-timeline :is(h3,h3 span){color:#fff}
+html body.folio #career .career-timeline :is(small,time){color:#a9c2ff}
+html body.folio #career .career-timeline li{color:#dbe6ff}
+html body.folio #career .career-timeline > div:first-child .tl-when::after{content:"진행 중";display:inline-block;margin-left:10px;padding:3px 7px;font-size:12px;font-weight:800;color:#05081c;background:#8fb0ff;vertical-align:2px}
+html body.folio #career .career-card{background:#0d1a4a;border:1px solid #8fb0ff;border-radius:0;color:#fff}
+html body.folio #career .career-card :is(strong,small,.card-arrow){color:#fff}
+html body.folio #career .career-card small{color:#a9c2ff}
+html body.folio #career .career-card .card-glyph{background:#1b3a8a;color:#cfe0ff}
+html body.folio #career .career-card:is(:hover,:focus-visible){background:#8fb0ff}
+html body.folio #career .career-card:is(:hover,:focus-visible) :is(strong,small,.card-arrow){color:#05081c}
+html body.folio #career .award-cert figcaption{color:#a9c2ff}
+html body.folio #career .career-icon{background:#fff;padding:3px}
+
+/* ───────── 주요 역량: DS 결 (은색 바탕, 위아래 두 화면과 경첩) ───────── */
+html body.folio .skills-frame{--band:#cfd3d6}
+html body.folio .skills-frame > .practice{background:#3b3e44;padding:20px 24px 24px;border-radius:14px;box-shadow:0 6px 0 #2a2c31}
+html body.folio .skills-frame #capabilities-title{color:#f6f6f0;margin:4px 6px 16px}
+html body.folio .skills-frame .deck-rail{background:#f6f6f0;padding:22px 22px 18px;border:3px solid #23252a}
+.ds-hinge{position:relative;height:16px;margin:16px -24px;background:#26282c}
+.ds-hinge::before,.ds-hinge::after{content:"";position:absolute;top:3px;width:64px;height:10px;background:#4a4d54}
+.ds-hinge::before{left:40px}.ds-hinge::after{right:40px}
+html body.folio .skills-frame .ds-lower{display:block;background:#f6f6f0;padding:20px 24px 22px;border:3px solid #23252a}
+html body.folio .skills-frame .ds-lower-title{margin:0 0 14px;font-size:17px;font-weight:800;color:#23252a}
+html body.folio .skills-frame .career-tool-groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px}
+html body.folio .skills-frame .career-tool-group{border:0;padding:0}
+
+/* ───────── 플레이 스토리: 패미컴 결 (검은 화면, 흰 픽셀 테두리, 8비트 글자) ───────── */
+html body.folio .medium-games{--band:#0c0c0c;color:#f4efe6}
+html body.folio .medium-games :is(.medium-title,.medium-name,h4,.picks-head h4,#steam-record-title){font-family:Galmuri11,var(--portfolio-font,sans-serif);letter-spacing:0}
+html body.folio .medium-games .medium-title{color:#f4efe6;padding-bottom:16px;border-bottom:0;background:repeating-linear-gradient(90deg,#c84c0c 0 14px,#fc9838 14px 28px) left bottom/100% 8px no-repeat}
+html body.folio .medium-games .medium-name{color:#fc9838}
+html body.folio .medium-games .medium-head h4{color:#f4efe6}
+html body.folio .medium-games .medium-lead{color:#e3dccf}
+html body.folio .medium-games :is(.steam-record,.device-records > li){border:4px solid #f4efe6;border-radius:0;background:#0c0c0c;padding:12px}
+html body.folio .medium-games .device-records{gap:12px}
+html body.folio .medium-games :is(.steam-record,.device-records) :is(h3,strong,b,dd,dt,span,p,small){color:#f4efe6}
+html body.folio .medium-games .picks-head h4{color:#f4efe6}
+html body.folio .medium-games .picks-head{border-color:#f4efe6}
+html body.folio .medium-games :is(a,button):not(.deck-card):not(.press-cue-btn){border-radius:0}
+
+/* ───────── 영화와 책: 슈퍼 패미컴 결 (연회색 몸체, 네 가지 단추 색) ───────── */
+html body.folio .medium-films,html body.folio .medium-books{--band:#dcdce2}
+html body.folio .medium-books{padding-top:0}
+html body.folio :is(.medium-films,.medium-books) .medium-title{color:#3c3c50;border-bottom:0;padding-bottom:18px;background:
+  linear-gradient(#d83a3a,#d83a3a) 0 100%/34px 8px no-repeat,linear-gradient(#e8b820,#e8b820) 42px 100%/34px 8px no-repeat,
+  linear-gradient(#2f9e4a,#2f9e4a) 84px 100%/34px 8px no-repeat,linear-gradient(#2f6fd0,#2f6fd0) 126px 100%/34px 8px no-repeat}
+html body.folio :is(.medium-films,.medium-books) :is(.cinema-record,.media-panel){background:#f4f4f7;border:0;border-left:8px solid #5a5a8c;padding:28px 30px;box-shadow:0 3px 0 #c2c2cc}
+
+/* ───────── 앞으로의 목표: 게임보이 결 (녹색 네 단계 화면) ───────── */
+html body.folio .home-closing{--band:#9bbc0f;color:#0f380f}
+html body.folio .home-closing :is(.medium-title,.closing-copy,.closing-lead,.closing-year,figcaption b){font-family:Galmuri11,var(--portfolio-font,sans-serif);letter-spacing:0;color:#0f380f}
+html body.folio .home-closing .medium-title{border-color:#0f380f}
+html body.folio .home-closing .closing-copy{border:6px solid #0f380f;background:#8bac0f;padding:26px 30px;font-size:26px;font-weight:700;line-height:1.5;max-width:none}
+html body.folio .home-closing .closing-lead{color:#306230}
+html body.folio .home-closing .closing-shots img{border:4px solid #0f380f;border-radius:0}
+html body.folio .home-closing .closing-year{color:#306230}
+.closing-cta{display:inline-flex;margin:26px 0 6px;font:700 20px/1 Galmuri11,var(--portfolio-font,sans-serif);padding:16px 26px;border:4px solid #0f380f;background:#0f380f;color:#9bbc0f;cursor:pointer;box-shadow:6px 6px 0 #306230;transition:transform .1s,box-shadow .1s}
+.closing-cta:is(:hover,:focus-visible){transform:translate(3px,3px);box-shadow:3px 3px 0 #306230}
+html body.folio .home-closing .closing-contact :is(dt,dd,a){color:#0f380f}
+html body.folio .home-closing .closing-contact{border-color:#0f380f}
+
+/* ───────── 눌리는 표시: 깜박이는 꼬리표 ───────── */
+.tap-cue{position:relative}
+.tap-cue::after{content:"눌러 보기";position:absolute;right:-6px;top:-12px;z-index:2;padding:4px 7px;font:800 11px/1 var(--portfolio-font,sans-serif);color:#101214;background:#f5d90a;box-shadow:0 0 0 0 rgba(245,217,10,.6);animation:tap-cue 1.6s ease-out infinite!important;pointer-events:none;white-space:nowrap}
+@keyframes tap-cue{0%{box-shadow:0 0 0 0 rgba(245,217,10,.7)}70%{box-shadow:0 0 0 10px rgba(245,217,10,0)}100%{box-shadow:0 0 0 0 rgba(245,217,10,0)}}
+
+/* 검은 바탕에서 묻히던 글자 */
+html body.folio .medium-games :is(.pick-card-name,.pick-card-transfer,.picks-toggle span){color:#f4efe6!important}
+html body.folio .medium-games .pick-card-skill{color:#fc9838!important}
+html body.folio #career .career-card small{color:#a9c2ff!important}
+html body.folio #career .career-card:is(:hover,:focus-visible) small{color:#05081c!important}
+
+/* ───────── 움직임: 게임기마다 다른 결. 형락 님 PC는 동작 줄이기가 켜져 있어 !important 로 살린다 ───────── */
+/* 첫 화면: 고른 타일이 떠오르고, 무대 그림이 천천히 다가온다 */
+.ch-stage-bg{animation:ch-drift 18s ease-in-out infinite alternate!important}
+@keyframes ch-drift{from{transform:scale(1)}to{transform:scale(1.07) translateX(-1.2%)}}
+.ch-shelf li[aria-selected="true"],.ch-shelf li.is-on{animation:ch-bob 2.4s ease-in-out infinite!important}
+@keyframes ch-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* 프로젝트(스위치 결): 고른 타일의 하늘색 틀이 숨 쉰다 */
+html body.folio #projects :is(.resume-project,.analysis-shelf):is(:hover,:focus-within){animation:sw-breathe 1.2s ease-in-out infinite!important}
+@keyframes sw-breathe{0%,100%{outline-color:#00c3e3}50%{outline-color:#7fe6f5}}
+/* 개인 이력(PS2 결): 어둠 속에 빛 알갱이가 떠다니고, 화살표가 아래로 흐른다 */
+html body.folio #career{position:relative}
+html body.folio #career::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle,#8fb0ff 0 2px,transparent 3px) 0 0/190px 230px,
+  radial-gradient(circle,#5d86e6 0 3px,transparent 4px) 80px 120px/270px 310px;opacity:.35;animation:ps-float 26s linear infinite!important}
+@keyframes ps-float{to{background-position:190px -230px,350px -190px}}
+html body.folio #career > *{position:relative}
+html body.folio #career .career-timeline > div:not(:last-child)::before{animation:ps-arrow 1.3s ease-in-out infinite!important}
+@keyframes ps-arrow{0%,100%{transform:translateY(-5px);opacity:.5}50%{transform:translateY(2px);opacity:1}}
+html body.folio #career .career-timeline > div:first-child{animation:ps-glow 2.6s ease-in-out infinite!important}
+@keyframes ps-glow{0%,100%{box-shadow:0 0 20px rgba(60,109,255,.3)}50%{box-shadow:0 0 34px rgba(110,150,255,.65)}}
+/* 주요 역량(DS 결): 경첩의 전원 등이 켜져 있다 */
+.ds-hinge i{position:absolute;right:124px;top:4px;width:8px;height:8px;border-radius:50%;background:#5cff6a;animation:ds-led 2s steps(2,jump-none) infinite!important}
+@keyframes ds-led{0%{opacity:1}100%{opacity:.35}}
+/* 플레이 스토리(패미컴 결): 제목 앞 깜박이는 커서, 체크 줄이 흐른다 */
+html body.folio .medium-games .medium-title::before{content:"▶";margin-right:.4em;color:#fc9838;animation:fc-blink 1s steps(1) infinite!important}
+@keyframes fc-blink{50%{opacity:0}}
+html body.folio .medium-games .medium-title{animation:fc-run .8s steps(4) infinite!important}
+@keyframes fc-run{to{background-position:28px 100%}}
+/* 앞으로의 목표(게임보이 결): 글 상자 끝의 다음 표시가 까딱인다 */
+html body.folio .home-closing .closing-copy{position:relative}
+html body.folio .home-closing .closing-copy::after{content:"▼";position:absolute;right:16px;bottom:8px;font-size:16px;animation:gb-next .9s steps(2,jump-none) infinite!important}
+@keyframes gb-next{to{transform:translateY(5px)}}
+/* 구역에 들어올 때 게임기를 켜듯 한 번 번쩍인다 */
+.boot-in > :is(.section-top,.medium-head,.medium-title,h2):first-child{animation:boot-in .7s steps(6) 1!important}
+@keyframes boot-in{0%{opacity:0;transform:translateY(-14px)}60%{opacity:1}100%{opacity:1;transform:none}}
+}
+
+@media print {
+  .ds-hinge,.closing-cta,.proj-btn{display:none!important}
+  .tl-when{display:none}
+}

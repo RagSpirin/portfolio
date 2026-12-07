@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>주형락 포트폴리오</title>
+<link rel="stylesheet" href="console.css">
+<body>
+<div id="boot" aria-hidden="true">
+  <div class="boot-mark"><i></i><b>JOO</b><span>GAME DESIGNER</span></div>
+  <div class="who">
+    <p>누가 플레이합니까?</p>
+    <button type="button" id="enter"><img src="../assets/joo-portrait.webp" alt=""><strong>주형락</strong><small>게임 기획자</small></button>
+    <em>프로필을 누르면 시작합니다</em>
+  </div>
+</div>
+
+<div id="sys">
+  <div id="bg"><img id="bgimg" alt=""><video id="bgvid" muted playsinline loop></video></div>
+
+  <header id="bar">
+    <button class="chip" data-app="profile" type="button"><img src="../assets/joo-portrait.webp" alt=""><span><b>주형락</b><small>재미가 먼저인 게임 기획자</small></span></button>
+    <nav id="tabs" aria-label="종류"><button class="on" data-row="games" type="button">프로젝트</button><button data-row="apps" type="button">내 정보</button></nav>
+    <div class="right">
+      <a class="sbtn" href="../pdf/joo-hyungrak-portfolio-landscape.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>PDF</a>
+      <button class="sbtn key" data-app="contact" type="button"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>연락하기</button>
+      <time id="clock"></time>
+    </div>
+  </header>
+
+  <main id="home">
+    <div id="rows">
+      <ul class="row" id="games"></ul>
+      <ul class="row" id="apps"></ul>
+    </div>
+    <section id="info" aria-live="polite"></section>
+  </main>
+
+  <footer id="hints"><span><kbd>←</kbd><kbd>→</kbd>이동</span><span><kbd>↑</kbd><kbd>↓</kbd>줄 바꾸기</span><span><kbd>Enter</kbd>열기</span><span><kbd>Esc</kbd>뒤로</span></footer>
+
+  <section id="app" hidden>
+    <header><button id="back" type="button">◀ 홈으로</button><h2 id="app-title"></h2><span id="app-sub"></span></header>
+    <div id="app-body"></div>
+  </section>
+
+  <div id="player" hidden><video id="pv" controls playsinline></video><button id="pclose" type="button">✕ 닫기 <kbd>Esc</kbd></button></div>
+</div>
+<script src="console.js"></script>
+</body>
+</html>
