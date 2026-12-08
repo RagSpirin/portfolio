@@ -27,12 +27,24 @@ def _build_page():
         n, l, bl, im, cp = x
         return '<article class="sk"><h3>%s</h3><p class="ln">%s</p>%s<figure class="ev n%d">%s<figcaption>%s</figcaption></figure></article>' % (e(n), e(l), ul(bl, 'pts'), len(im), ''.join('<span class="shot bld"><img src="%s%s" alt=""></span>' % (K, i) for i in im), e(cp))
     skills = '<section class="sec" id="skills"><h2>주요 역량</h2>%s</section>' % ''.join(sk(x) for x in SK)
+    def career(c):
+        kind, org, role, when, pts, lk = c
+        return '<article class="cr"><p class="ck">%s</p><div><h3>%s</h3><p class="cw">%s</p>%s%s</div></article>' % (e(kind), e(org), e(', '.join(x for x in (role, when) if x)), ul(pts, 'pts'), ('<a class="lk" href="%s%s">%s 보기</a>' % (K, lk[1], e(lk[0]))) if lk else '')
+    car = '<section class="sec" id="career"><h2>개인 이력</h2>%s</section>' % ''.join(career(c) for c in CAREER)
+    def shelf(items, book=False):
+        o = '<div class="shelf%s"><div class="cv">%s</div>' % (' bk' if book else '', ''.join('<button type="button" data-i="%d" aria-pressed="%s" aria-label="%s"><img src="%s%s" alt="" loading="lazy"></button>' % (i, 'true' if i == 0 else 'false', e(g['name']), K, g['img']) for i, g in enumerate(items)))
+        for i, g in enumerate(items):
+            o += '<div class="note"%s><p class="kd">%s</p><h3>%s</h3><p class="ab">%s</p><p class="nt">%s</p></div>' % ('' if i == 0 else ' hidden', e(g['aspect']), e(g['name'] + ((', ' + g['by']) if g['by'] else '')), e(g['about']), e(g['note']))
+        return o + '</div>'
+    play = '<section class="sec" id="play"><h2>플레이 스토리</h2><p class="lead">%s</p>%s</section>' % (e(PLAY_T), shelf(P_GAMES))
+    media = '<section class="sec" id="media"><h2>영화와 책</h2><p class="lead">%s</p>%s<p class="lead l2">%s</p>%s</section>' % (e(FILM_T), shelf(P_FILMS), e(BOOK_T), shelf(P_BOOKS, True))
+    goty = '<ul class="goty">%s</ul>' % ''.join('<li><img src="%sassets/play-records/%s.webp" alt="" loading="lazy"><span>%s</span><b>%s</b></li>' % (K, im, e(y), e(n)) for y, n, im in GOTY)
     side = ('<aside class="side"><div class="who"><p class="role">%s</p><h1>%s</h1><p class="one">%s</p></div>'
             '<div class="sc"><p class="tab"><b>커튼콜</b> 외줄타기 묘기</p><div class="fr" id="fr">%s<img class="ly" src="%sm1-rope.webp" alt="커튼콜 첫 빌드의 외줄타기 화면"><img class="ly" src="%sm2-rope.webp" alt="커튼콜 두 번째 빌드의 외줄타기 화면"><span class="scan" id="scan"></span></div>'
             '<ol class="steps" id="steps">%s</ol></div>'
-            '<nav class="nv"><a href="#projects">프로젝트</a><a href="#skills">주요 역량</a><a href="#fin">목표와 연락</a></nav></aside>') % (e(ROLE), e(NAME), e(ONE), svg, A, A, track)
+            '<nav class="nv"><a href="#projects">프로젝트</a><a href="#skills">주요 역량</a><a href="#career">개인 이력</a><a href="#play">플레이 스토리</a><a href="#media">영화와 책</a><a href="#fin">목표와 연락</a></nav></aside>') % (e(ROLE), e(NAME), e(ONE), svg, A, A, track)
     fin = ('<section class="fin" id="fin"><div class="stage"><video src="%s%s" poster="%sm3-rope.webp" muted loop playsinline preload="metadata"></video><button type="button" class="snd" data-v="%s%s">소리 켜고 보기</button></div>'
-           '<div class="fw"><p class="lb">완성</p><p class="goal">%s</p><div class="ct"><a class="bt inv" href="mailto:%s">%s</a><a class="bt inv" href="tel:%s">%s</a><a class="bt inv" href="%scurtaincall/index.html">커튼콜 자세히 보기</a></div></div></section>') % (K, cc['v'], A, K, cc['v'], e(GOAL), mail, mail, tel.replace('-', ''), tel, K)
-    body = '<main><div class="split" id="split">%s<div class="main">%s%s</div></div>%s</main><dialog class="vd" id="vd"><button type="button" data-x>닫기</button><video controls playsinline></video></dialog>' % (side, proj, skills, fin)
+           '<div class="fw"><p class="lb">완성</p><p class="goal">%s</p><div class="gw"><p class="gl">그 무대에 먼저 선 올해의 게임 수상작</p>%s</div><div class="ct"><a class="bt inv" href="mailto:%s">%s</a><a class="bt inv" href="tel:%s">%s</a><a class="bt inv" href="%scurtaincall/index.html">커튼콜 자세히 보기</a></div></div></section>') % (K, cc['v'], A, K, cc['v'], e(GOAL), goty, mail, mail, tel.replace('-', ''), tel, K)
+    body = '<main><div class="split" id="split">%s<div class="main">%s%s%s%s%s</div></div>%s</main><dialog class="vd" id="vd"><button type="button" data-x>닫기</button><video controls playsinline></video></dialog>' % (side, proj, skills, car, play, media, fin)
     return page('주형락, 게임 기획자 포트폴리오', '<link rel="stylesheet" href="build.css">', body + '<script src="build.js"></script>')
 write('build', _build_page())

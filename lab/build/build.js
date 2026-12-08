@@ -1,8 +1,8 @@
 (() => {
   const sp = document.getElementById('split'), fr = document.getElementById('fr'), ly = [...fr.querySelectorAll('.ly')], scan = document.getElementById('scan');
   const stepsEl = document.getElementById('steps'), steps = [...stepsEl.children], fin = document.getElementById('fin'), fv = fin.querySelector('video'), root = document.documentElement;
-  const secs = ['projects', 'skills', 'fin'].map(id => document.getElementById(id)), nav = [...document.querySelectorAll('.nv a')];
-  const cl = x => Math.min(1, Math.max(0, x)), A = [.22, .62], W = .14;
+  const secs = ['projects', 'skills', 'career', 'play', 'media', 'fin'].map(id => document.getElementById(id)), nav = [...document.querySelectorAll('.nv a')];
+  const cl = x => Math.min(1, Math.max(0, x)), A = [.2, .55], W = .12;
   let tick = false;
   function frame() {
     tick = false; const vh = innerHeight;
