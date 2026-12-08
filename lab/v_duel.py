@@ -17,9 +17,17 @@ for _a, _b in [('#33353b', 'var(--t2)'), ('#55575e', 'var(--t3)'), ('#6b6d74', '
 _c = _re.sub(r'rgba\(21,22,26,(\.\d+)\)', lambda m: 'color-mix(in srgb,var(--ink) %d%%,transparent)' % round(float(m.group(1)) * 100), _c)
 os.makedirs(os.path.join(ROOT, 'duel'), exist_ok=True); open(os.path.join(ROOT, 'duel', 'base.css'), 'w', encoding='utf-8').write(_c)
 _h = _PG[:_PG.index('<main>')].replace('<link rel="stylesheet" href="build.css">', '<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="duel.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>')
+_ST = [('스케치', '이 구역을 읽는 동안 양옆에 <b>스케치</b>가 그려집니다.', '주요 역량 다섯 가지가 한 판의 밑그림이 됐습니다.', '다음은 개인 이력으로 메커니즘을 세웁니다.'),
+       ('메커니즘', '이 구역을 읽는 동안 밑그림이 <b>메커니즘</b>으로 섭니다.', '개인 이력 네 가지가 움직이는 규칙이 됐습니다.', '다음은 플레이 스토리로 그래픽을 입힙니다.'),
+       ('그래픽', '이 구역을 읽는 동안 <b>그래픽</b>이 입혀집니다.', '플레이한 게임 여섯 편이 색과 배경이 됐습니다.', '다음은 영화와 책으로 연출을 넣습니다.'),
+       ('연출', '이 구역을 읽는 동안 <b>연출</b>이 들어갑니다.', '영화 여섯 편과 책 여덟 권이 빛과 분위기가 됐습니다.', '이제 양옆이 합쳐져 한 판이 완성됩니다.')]
+def _mk(i):
+    x = _sec(_SN[i][0]); a = x.index('</h2>') + 5
+    return (x[:a] + '<p class="makes">%s</p>' % _ST[i][1] + x[a:]
+            + '<div class="gate" data-s="%d"><b>%s 완성</b><span>%s</span><em>%s</em></div>' % (i, _ST[i][0], _ST[i][2], _ST[i][3]))
 _o = (_h + '<canvas id="bg" aria-hidden="true"></canvas>'
       + '<header class="top"><a class="me" href="#top">%s</a><nav class="nv">%s<a href="#fin">목표와 연락</a></nav><ol class="hud" id="hud"><li>스케치</li><li>메커니즘</li><li>그래픽</li><li>연출</li><li>완성</li></ol><p class="dl">PDF <a href="../../pdf/joo-hyungrak-portfolio-landscape.pdf" download>가로</a><a href="../../pdf/joo-hyungrak-portfolio-portrait.pdf" download>세로</a></p></header>' % (e(NAME), ''.join('<a href="#%s">%s</a>' % x for x in _SN + [('projects', '프로젝트')]))
       + '<main id="top"><section class="hero col"><p class="role">%s</p><h1>%s</h1><p class="one">%s</p><p class="how">지금 양옆은 빈 종이입니다. 읽어 내려가면 스케치, 메커니즘, 그래픽, 연출 순서로 게임 한 판이 만들어집니다.</p></section>' % (e(ROLE), e(NAME), e(ONE))
-      + '<div class="col main">' + ''.join(_sec(x[0]) for x in _SN) + '</div>' + _fin + '</main>' + _tail)
+      + '<div class="col main">' + ''.join(_mk(i) for i in range(4)) + '</div>' + _fin + '</main>' + _tail)
 assert 'duel.js' in _o and 'id="stage"' in _o
 write('duel', _o)

@@ -6,6 +6,13 @@ const SEC = ['skills', 'career', 'play', 'media'].map(i => document.getElementBy
 const cl = x => Math.min(1, Math.max(0, x)), ease = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t, back = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 const rnd = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
 document.querySelectorAll('img[loading]').forEach(im => im.removeAttribute('loading'));
+// 재료: 구역의 항목들. 읽는 선을 지나면 하나씩 그 단계의 부품이 된다
+const items = [], gates = [...document.querySelectorAll('.gate')];
+const art = (sel, s) => document.querySelectorAll(sel).forEach(el => items.push({el, s, at: () => { const r = el.getBoundingClientRect(); return r.top + Math.min(r.height * .45, 220); }}));
+art('#skills .sk', 0); art('#career .cr', 1);
+[['#play .shelf', 2], ['#media .shelf', 3]].forEach(([q, s]) => document.querySelectorAll(q).forEach(sh => [...sh.querySelectorAll('.cv button')].forEach((b, j) => items.push({el: b, s, at: () => sh.getBoundingClientRect().top + 60 + j * 16}))));
+const CNT = [0, 0, 0, 0], TOT = [0, 0, 0, 0]; items.forEach(it => { it.k = TOT[it.s]++; it.el.classList.add('it'); });
+const TH = [[.2, .36, .68, .8, 1], [.27, .5, .72, 1], [.24, .36, .48, .7, .83, 1]], th = (s, n) => n <= 0 ? 0 : TH[s] && TH[s].length === TOT[s] ? TH[s][n - 1] : n / TOT[s];
 
 // ── 한 장면: 캐릭터와 보스의 한 판. 옆에서 본다. 왼쪽이 캐릭터, 오른쪽이 보스 ──
 let R = null; try { R = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: false}); } catch (e) { root.classList.add('nogl', 'dk'); }
@@ -73,7 +80,11 @@ function burst(x, y, z, t) { sT = t; sSeed++; for (let i = 0; i < SN; i++) { spo
 const coreL = new THREE.PointLight(0xff5a2a, 0, 26, 1.4), swordL = new THREE.PointLight(0xffc27a, 0, 12, 1.5), rim = new THREE.DirectionalLight(0x6f8cff, 0), keyL = new THREE.SpotLight(0xffd9a8, 0, 60, .5, .8, 1.1);
 torso.add(coreL); coreL.position.set(-2.4, 1.75, 0); swordP.add(swordL); swordL.position.set(0, 1.4, 0); rim.position.set(-6, 7, -12); keyL.position.set(-2, 16, 9); keyL.target.position.set(0, 0, 0); scene.add(rim, keyL, keyL.target);
 
-// ── 진행: 구역을 읽은 만큼 그 단계가 올라간다. 한 번 올라간 것은 내려가지 않는다 ──
+// 항목마다 선이 닿는 자리(장면 속 부품)
+const TP = [[[-6, .1, 2.5], [HX, 1.2, 0], [BX, 3.6, 0], [8.2, 4, -6.6], [SLAM.x, .1, SLAM.z]], [[HX, 1.1, 0], [BX, 3.2, 0], [BX - 1, 4.4, 2], [HX + .4, 2.4, .5]],
+  [[-8, 8.5, -10], [3.5, 0, 2.5], [-3, 3.5, -6.6], [HX, 1.2, 0], [BX, 3.6, 0], [BX - 1.5, 3.45, 0]],
+  [[8, 9, -10], [BX + 1.4, 5.2, 0], [BX - 1.5, 3.45, 0], [HX + .4, 2.6, .5], [-6.5, 5, 0], [6.5, 6, 0], [SLAM.x, .2, SLAM.z], [HX, 1.2, 0], [BX, 2, 0], [-8.4, 6, -6.6], [8.2, 5, -6.6], [-5, .1, 3], [5, .1, 3], [BX - 1.5, 3.45, 0]]];
+// ── 진행: 항목을 지난 만큼 그 단계가 올라간다. 한 번 올라간 것은 내려가지 않는다 ──
 const P = [0, 0, 0, 0], PS = [0, 0, 0, 0];
 let CW = 1, CH = 1, W = 1, Hh = 1, wide = true, pr = 0, rv = 0, rvS = 0, camK = 60, camJ = 40, last = 0, prevU = 0, shockT = -9, flinchT = -9, hp = 1, hpShown = -1;
 const PAD = 24, GAP = 400, pv = new THREE.Vector3(), T = 4.4;
@@ -120,22 +131,34 @@ function apply(t, dt) {
 }
 // 넓은 화면에서는 장면을 가운데에서 갈라 본문 양옆에 그린다. 끝에서 둘이 합쳐진다
 const gapNow = () => wide ? GAP * (1 - ease(rvS)) : 0;
+function toScreen(p) { cam.setViewOffset(CW, CH, 0, 0, CW, CH); pv.set(p[0], p[1], p[2]).project(cam); let x = (pv.x * .5 + .5) * CW - PAD; const y = (-pv.y * .5 + .5) * CH - PAD, gp = gapNow(); if (gp > 1) x += (x < W / 2 ? -1 : 1) * gp; return [Math.min(W - 6, Math.max(6, x)), Math.min(Hh - 6, Math.max(58, y))]; }
+// 항목에서 장면 속 부품으로 뻗는 선. 닿은 자리에서 그 부품이 생긴다
+function pulse(it) { const r = it.el.getBoundingClientRect(); if (!R || r.bottom < 0 || r.top > Hh) return false;
+  const [tx, ty] = toScreen(TP[it.s][it.k % TP[it.s].length]), sx = tx < r.left + r.width / 2 ? r.left : r.right, sy = Math.min(Math.max(Hh * .6, r.top + 10), r.bottom - 10), len = Math.hypot(tx - sx, ty - sy), an = Math.atan2(ty - sy, tx - sx);
+  const l = document.createElement('i'); l.className = 'pl'; l.style.cssText = `left:${sx}px;top:${sy}px;width:${len}px`; document.body.append(l); const tr = `rotate(${an}rad)`;
+  l.animate([{transform: tr + ' scaleX(0)', opacity: 1}, {transform: tr + ' scaleX(1)', opacity: 1, offset: .5, easing: 'ease-out'}, {transform: tr + ' scaleX(1)', opacity: 0}], {duration: 700, fill: 'forwards'}).onfinish = () => l.remove();
+  const d = document.createElement('i'); d.className = 'pd'; d.style.cssText = `left:${tx}px;top:${ty}px`; document.body.append(d);
+  d.animate([{transform: 'translate(-50%,-50%) scale(0)', opacity: 0}, {transform: 'translate(-50%,-50%) scale(0)', opacity: 1, offset: .44}, {transform: 'translate(-50%,-50%) scale(1)', opacity: 0}], {duration: 800, fill: 'forwards'}).onfinish = () => d.remove(); return true; }
+let K = 0, target = 0, stepT = 0;
+function use(it) { const s = it.s; CNT[s]++; P[s] = Math.max(P[s], th(s, CNT[s])); it.el.classList.add('used'); if (CNT[s] >= TOT[s]) gates[s] && gates[s].classList.add('done'); }
+function trigger(i) { const it = items[i]; if (pulse(it)) setTimeout(use, 350, it); else use(it); }
 function draw() { const gp = gapNow(); R.setScissorTest(false);
   if (gp < 1) { cam.setViewOffset(CW, CH, 0, 0, CW, CH); R.render(scene, cam); return; }
   R.setClearColor(scene.background, 1); R.clear(); R.setScissorTest(true);
   cam.setViewOffset(CW, CH, gp, 0, CW, CH); R.setScissor(0, 0, CW / 2 - gp, CH); R.render(scene, cam);
   cam.setViewOffset(CW, CH, -gp, 0, CW, CH); R.setScissor(CW / 2 + gp, 0, CW / 2 - gp, CH); R.render(scene, cam); }
 function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, rdt = Math.min(.12, t - last), dt = Math.min(.05, rdt); last = t;
-  for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < 1) break; PS[i] = Math.min(P[i], PS[i] + rdt / 1.5); }
+  if (K < target && ms - stepT > 130) { stepT = ms; trigger(K++); }
+  for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < 1) break; const was = PS[i]; PS[i] = Math.min(P[i], PS[i] + rdt / 1.5); if (was < 1 && PS[i] >= 1) { cv.classList.remove('pop'); void cv.offsetWidth; cv.classList.add('pop'); } }
   rvS += (rv - rvS) * Math.min(1, rdt * 1.8); if (Math.abs(rv - rvS) < .002) rvS = rv;
   const done = rv && PS[3] >= 1; if (done) fin.classList.add('done');
-  let cur = -1; PS.forEach((p, i) => { if (p > 0) cur = i; }); if (done && rvS > .6) cur = 4; hud.forEach((li, i) => { li.classList.toggle('on', i === cur); li.classList.toggle('was', i < cur); });
+  let cur = -1; PS.forEach((p, i) => { if (p > 0) cur = i; }); if (done && rvS > .6) cur = 4; hud.forEach((li, i) => { li.classList.toggle('on', i === cur); li.classList.toggle('was', i < cur); const n = i < 4 && i === cur ? CNT[i] + '/' + TOT[i] : ''; if (li.dataset.n !== n) li.dataset.n = n; });
   if (!R || document.hidden) return; apply(t, dt); draw(); }
 function frame() { const vh = innerHeight;
-  SEC.forEach((s, i) => { const r = s.getBoundingClientRect(); P[i] = Math.max(P[i], cl((vh * .72 - r.top) / Math.max(200, r.height - vh * .12))); });
-  rv = reveal.getBoundingClientRect().top < vh * .34 ? 1 : 0; if (rv) P.fill(1); const top = scrollY < vh * .45;
-  const bl = rv ? 0 : wide ? 1.2 : top ? 2.5 : 5;
-  root.style.setProperty('--blur', bl + 'px'); root.style.setProperty('--scr', rv ? 0 : wide ? 1 : top ? .4 : .78);
+  const ln = vh * .62; let k = target; while (k < items.length && items[k].at() < ln) k++; target = k;
+  rv = reveal.getBoundingClientRect().top < vh * .34 ? 1 : 0; if (rv) { P.fill(1); gates.forEach(g => g.classList.add('done')); }
+  const atGate = gates.some(g => { const r = g.getBoundingClientRect(); return r.top < vh * .7 && r.bottom > vh * .45; }), bl = rv || atGate ? 0 : wide ? 1.6 : 5;
+  root.style.setProperty('--blur', bl + 'px'); root.style.setProperty('--scr', rv ? 0 : 1);
   const p = Math.min(devicePixelRatio || 1, 2) * (bl >= 4 ? .5 : 1); if (p !== pr) { pr = p; size(); }
   let a = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < vh * .5) a = i; }); nav.forEach((n, i) => n.classList.toggle('on', i === a));
   if (!R && rv) fin.classList.add('done'); }
