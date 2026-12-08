@@ -22,11 +22,13 @@ def _build_page():
     def card(p):
         t, r, d = meta(p)
         return '<a class="cd" href="%s%s"><span class="shot bld"><img src="%s%s" alt=""></span><p class="kd">%s</p><h3>%s</h3><p class="ds">%s</p><p class="mt">%s, %s</p></a>' % (K, p['link'], K, p['img'], e(p['s']), e(p['t']), e(p['d']), e(t), e(r))
-    proj = '<section class="sec" id="projects"><h2>프로젝트</h2>%s<div class="cds">%s</div></section>' % (feat, ''.join(card(p) for p in PR[1:]))
+    axe = '<a class="cd" href="%s%s"><span class="shot bld"><img src="%s%s" alt=""></span><p class="kd">분석서, %s</p><h3>%s</h3><p class="ds">%s</p><p class="mt">개인</p></a>' % (K, AXE['link'], K, AXE['img'], e(AXE['s']), e(AXE['t']), e(AXE['d']))
+    tools = '<div class="tools">%s</div>' % ''.join('<div><h4>%s</h4><ul>%s</ul></div>' % (e(c), ''.join('<li><img src="%sassets/skills/%s" alt="">%s</li>' % (K, f, e(n)) for n, f in it)) for c, it in TOOLS)
+    proj = '<section class="sec" id="projects"><h2>프로젝트</h2>%s<div class="cds">%s</div></section>' % (feat, ''.join(card(p) for p in PR[1:]) + axe)
     def sk(x):
         n, l, bl, im, cp = x
         return '<article class="sk"><h3>%s</h3><p class="ln">%s</p>%s<figure class="ev n%d">%s<figcaption>%s</figcaption></figure></article>' % (e(n), e(l), ul(bl, 'pts'), len(im), ''.join('<span class="shot bld"><img src="%s%s" alt=""></span>' % (K, i) for i in im), e(cp))
-    skills = '<section class="sec" id="skills"><h2>주요 역량</h2>%s</section>' % ''.join(sk(x) for x in SK)
+    skills = '<section class="sec" id="skills"><h2>주요 역량</h2>%s<h3 class="th">다루는 도구</h3>%s</section>' % (''.join(sk(x) for x in SK), tools)
     def career(c):
         kind, org, role, when, pts, lk = c
         return '<article class="cr"><p class="ck">%s</p><div><h3>%s</h3><p class="cw">%s</p>%s%s</div></article>' % (e(kind), e(org), e(', '.join(x for x in (role, when) if x)), ul(pts, 'pts'), ('<a class="lk" href="%s%s">%s 보기</a>' % (K, lk[1], e(lk[0]))) if lk else '')
@@ -42,7 +44,7 @@ def _build_page():
     side = ('<aside class="side"><div class="who"><p class="role">%s</p><h1>%s</h1><p class="one">%s</p></div>'
             '<div class="sc"><p class="tab"><b>커튼콜</b> 외줄타기 묘기</p><div class="fr" id="fr">%s<img class="ly" src="%sm1-rope.webp" alt="커튼콜 첫 빌드의 외줄타기 화면"><img class="ly" src="%sm2-rope.webp" alt="커튼콜 두 번째 빌드의 외줄타기 화면"><span class="scan" id="scan"></span></div>'
             '<ol class="steps" id="steps">%s</ol></div>'
-            '<nav class="nv"><a href="#projects">프로젝트</a><a href="#skills">주요 역량</a><a href="#career">개인 이력</a><a href="#play">플레이 스토리</a><a href="#media">영화와 책</a><a href="#fin">목표와 연락</a></nav></aside>') % (e(ROLE), e(NAME), e(ONE), svg, A, A, track)
+            '<nav class="nv"><a href="#projects">프로젝트</a><a href="#skills">주요 역량</a><a href="#career">개인 이력</a><a href="#play">플레이 스토리</a><a href="#media">영화와 책</a><a href="#fin">목표와 연락</a></nav><p class="dl">PDF로 받기 <a href="%spdf/joo-hyungrak-portfolio-landscape.pdf" download>가로</a><a href="%spdf/joo-hyungrak-portfolio-portrait.pdf" download>세로</a></p></aside>') % (e(ROLE), e(NAME), e(ONE), svg, A, A, track, K, K)
     fin = ('<section class="fin" id="fin"><div class="stage"><video src="%s%s" poster="%sm3-rope.webp" muted loop playsinline preload="metadata"></video><button type="button" class="snd" data-v="%s%s">소리 켜고 보기</button></div>'
            '<div class="fw"><p class="lb">완성</p><p class="goal">%s</p><div class="gw"><p class="gl">그 무대에 먼저 선 올해의 게임 수상작</p>%s</div><div class="ct"><a class="bt inv" href="mailto:%s">%s</a><a class="bt inv" href="tel:%s">%s</a><a class="bt inv" href="%scurtaincall/index.html">커튼콜 자세히 보기</a></div></div></section>') % (K, cc['v'], A, K, cc['v'], e(GOAL), goty, mail, mail, tel.replace('-', ''), tel, K)
     body = '<main><div class="split" id="split">%s<div class="main">%s%s%s%s%s</div></div>%s</main><dialog class="vd" id="vd"><button type="button" data-x>닫기</button><video controls playsinline></video></dialog>' % (side, proj, skills, car, play, media, fin)
