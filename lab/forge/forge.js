@@ -20,7 +20,7 @@ scene.background = BG0.clone(); scene.fog = new THREE.Fog(BG0.clone(), 34, 150);
 const hemi = new THREE.HemisphereLight(0xffffff, 0x9a9890, 1.25), sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6, 12, 8); scene.add(hemi, sun);
 const tint = []; // [재질, 마지막 색, 빛나는 색, 금속]
 function mat(base, final, o = {}) { const m = new THREE.MeshStandardMaterial({color: base, roughness: .9, metalness: 0, flatShading: !!o.flat}); tint.push([m, new THREE.Color(final), o.em ? new THREE.Color(o.em) : null, o.metal || 0, new THREE.Color(base)]); return m; }
-const mRope = mat(0x55544f, 0xd0a36a), mDeck = mat(0xa2a19b, 0x6e4630), mSteel = mat(0x85847f, 0xb83a28, {flat: true}), mSaw = mat(0x6d6c68, 0xdfe3e8, {metal: .85, flat: true}), mRing = mat(0x62615d, 0xff7a2a, {em: 0xff4a10}), mFar = mat(0xc3c2bc, 0xa01626);
+const mRope = mat(0x8a8882, 0xe2b06e), mDeck = mat(0xa2a19b, 0x6e4630), mSteel = mat(0x85847f, 0xb83a28, {flat: true}), mSaw = mat(0x6d6c68, 0xdfe3e8, {metal: .85, flat: true}), mRing = mat(0x62615d, 0xff7a2a, {em: 0xff4a10}), mFar = mat(0xc3c2bc, 0xa01626);
 const mPlayer = new THREE.MeshStandardMaterial({color: 0xf0562b, roughness: .55, emissive: 0xf0562b, emissiveIntensity: .12});
 const add = (g, m, x, y, z, p = scene) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); p.add(o); return o; };
 const floor = add(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({color: 0xf6f5ee, roughness: 1}), 0, -14, -40); floor.rotation.x = -Math.PI / 2;
@@ -28,7 +28,11 @@ const floor = add(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMater
 const PZ = 4.4, PX = 4.5, RX = -4.5, RZ = -24, player = add(new THREE.CapsuleGeometry(.42, 1.05, 6, 14), mPlayer, PX, 1.05, PZ);
 add(new THREE.BoxGeometry(1.7, .24, 1.7), new THREE.MeshStandardMaterial({color: 0xa9a8a2, roughness: .9}), PX, -.02, PZ);
 // 뼈대: 줄 다섯, 출발대와 도착대, 철골 탑과 보, 뒤의 막
-const ropes = [-7.5, -4.5, -1.5, 1.5, 4.5, 7.5].map(x => { const r = add(new THREE.CylinderGeometry(.17, .17, 62, 10), mRope, x, 0, -27); r.rotation.x = Math.PI / 2; return r; });
+// 줄: 꼬인 가닥이 보이게 사선 무늬와 요철을 입힌다
+{ const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 64, 64); g.lineCap = 'butt';
+  for (let k = -2; k < 4; k++) { const x = k * 32; g.strokeStyle = '#4a4640'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, 64); g.lineTo(x + 64, 0); g.stroke(); g.strokeStyle = '#bdb6aa'; g.lineWidth = 4; g.beginPath(); g.moveTo(x + 9, 64); g.lineTo(x + 73, 0); g.stroke(); }
+  const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(2, 26); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; mRope.map = tx; const bp = tx.clone(); bp.colorSpace = THREE.NoColorSpace; mRope.bumpMap = bp; mRope.bumpScale = 2.2; }
+const ropes = [-7.5, -4.5, -1.5, 1.5, 4.5, 7.5].map(x => { const r = add(new THREE.CylinderGeometry(.2, .2, 62, 14), mRope, x, 0, -27); r.rotation.x = Math.PI / 2; return r; });
 const decks = [add(new THREE.BoxGeometry(21, .7, 5), mDeck, 0, -.4, 6), add(new THREE.BoxGeometry(21, .7, 5), mDeck, 0, -.4, -60)];
 const G1 = new THREE.Group(); scene.add(G1);
 function tower(x, z) { const g = new THREE.Group(), h = 22, w = 1.6, b = .16;
