@@ -9,7 +9,7 @@ def _con_page():
     s2 = '<h2>주요 역량</h2><div class="sks">%s</div>' % ''.join('<div class="skr"><b>%s</b><p>%s</p>%s</div>' % (e(n), e(l), ul(bl[:2], 'pts')) for n, l, bl, im, cp in SK)
     body = '<canvas id="gl"></canvas><header class="top"><b>%s</b><span>게임 기획자 포트폴리오</span></header>' % e(NAME)
     body += '<div id="win"><div class="layer" data-con="sw"><div class="inner">%s</div></div><div class="layer" data-con="psp"><div class="inner">%s</div></div></div>' % (s1, s2)
-    body += '<main><section class="hero"><div><p class="role">%s</p><h1>%s</h1><p class="one">%s</p><p class="hint">아래로 내리면 게임기 화면 안으로 들어갑니다</p></div></section><div class="track" data-con="sw"></div><div class="track" data-con="psp"></div><section class="end"><p>여기까지가 조각입니다.</p></section></main>' % (e(ROLE), e(NAME), e(ONE))
+    body += '<main><section class="hero"><div><p class="role">%s</p><h1>%s</h1><p class="one">%s</p><p class="hint">아래로 내리면 게임기 화면 안으로 들어갑니다</p></div></section><div class="track" data-con="sw"></div><div class="track" data-con="psp"></div><section class="end"><div><p>여기까지가 첫 조각입니다. 나머지 구역은 방향이 정해지면 이어 붙입니다.</p><p class="cr">3D 모델: Nintendo Switch by 3dvachevsky, Sony PSP by Ilya Ostrovsky (Sketchfab, CC BY 4.0). 재질은 바꿔서 썼습니다.</p></div></section></main>' % (e(ROLE), e(NAME), e(ONE))
     head = '<link rel="stylesheet" href="con3d.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>'
     return page('주형락, 게임 기획자 포트폴리오', head, body + '<script type="module" src="con3d.js"></script>')
 write('con3d', _con_page())
