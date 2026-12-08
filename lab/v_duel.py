@@ -1,0 +1,25 @@
+# lab/duel: 본문은 가운데, 양옆 여백에서 캐릭터와 보스의 한 판이 스케치, 메커니즘, 그래픽, 연출 순서로 만들어지고 끝에서 합쳐져 완성된다.
+import re as _re
+_s = open(os.path.join(ROOT, 'm_build.py'), encoding='utf-8').read()
+_s = _s.replace("write('build', _build_page())", "_PG = _build_page()")
+exec(_s)
+def _sec(i):
+    a = _PG.index('<section class="sec" id="%s">' % i); return _PG[a:_PG.index('</section>', a) + 10]
+_fin = _PG[_PG.index('<section class="fin"'):_PG.index('</main>')]
+assert '<div class="stage"><video ' in _fin
+_fin = _fin.replace('<div class="stage"><video ', '<div class="reveal" id="reveal"><div class="bhp" aria-hidden="true"><i id="bhp"></i></div><p class="rv"><b>완성</b><span>스케치 한 장에서 시작한 한 판입니다. 아래는 이 순서로 실제로 만든 게임입니다.</span></p></div><div class="stage" id="stage"><video id="fv" ')
+assert '<div class="fw">' in _fin
+_fin = _fin.replace('<div class="fw">', '<div class="col main pj">' + _sec('projects') + '</div><div class="fw">', 1)
+_tail = _PG[_PG.index('</main>') + 7:].replace('<script src="build.js"></script>', '<script type="module" src="duel.js"></script>')
+_SN = [('skills', '주요 역량'), ('career', '개인 이력'), ('play', '플레이 스토리'), ('media', '영화와 책')]
+_c = open(os.path.join(ROOT, 'build', 'build.css'), encoding='utf-8').read()
+for _a, _b in [('#33353b', 'var(--t2)'), ('#55575e', 'var(--t3)'), ('#6b6d74', 'var(--t3)'), ('#77797f', 'var(--t4)'), ('#dddcd6', 'var(--ph)'), ('#24262b', 'var(--t2)'), ('.bt.pri{background:var(--ink);color:#fff}', '.bt.pri{background:var(--ink);color:var(--bg)}')]: _c = _c.replace(_a, _b)
+_c = _re.sub(r'rgba\(21,22,26,(\.\d+)\)', lambda m: 'color-mix(in srgb,var(--ink) %d%%,transparent)' % round(float(m.group(1)) * 100), _c)
+os.makedirs(os.path.join(ROOT, 'duel'), exist_ok=True); open(os.path.join(ROOT, 'duel', 'base.css'), 'w', encoding='utf-8').write(_c)
+_h = _PG[:_PG.index('<main>')].replace('<link rel="stylesheet" href="build.css">', '<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="duel.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>')
+_o = (_h + '<canvas id="bg" aria-hidden="true"></canvas>'
+      + '<header class="top"><a class="me" href="#top">%s</a><nav class="nv">%s<a href="#fin">목표와 연락</a></nav><ol class="hud" id="hud"><li>스케치</li><li>메커니즘</li><li>그래픽</li><li>연출</li><li>완성</li></ol><p class="dl">PDF <a href="../../pdf/joo-hyungrak-portfolio-landscape.pdf" download>가로</a><a href="../../pdf/joo-hyungrak-portfolio-portrait.pdf" download>세로</a></p></header>' % (e(NAME), ''.join('<a href="#%s">%s</a>' % x for x in _SN + [('projects', '프로젝트')]))
+      + '<main id="top"><section class="hero col"><p class="role">%s</p><h1>%s</h1><p class="one">%s</p><p class="how">지금 양옆은 빈 종이입니다. 읽어 내려가면 스케치, 메커니즘, 그래픽, 연출 순서로 게임 한 판이 만들어집니다.</p></section>' % (e(ROLE), e(NAME), e(ONE))
+      + '<div class="col main">' + ''.join(_sec(x[0]) for x in _SN) + '</div>' + _fin + '</main>' + _tail)
+assert 'duel.js' in _o and 'id="stage"' in _o
+write('duel', _o)
