@@ -1,3 +1,4 @@
+exec(open(os.path.join(ROOT, 'f_console.py'), encoding='utf-8').read())
 # E. 무대(12/8): 어두운 바탕, 구역마다 배경과 색이 바뀌고 커서가 조명이 된다. 참고 결: annapurnainteractive.com, brittanychiang.com, contralabs 보고서(세기는 낮춤)
 _cssE = BASE + '''
 @property --ac{syntax:"<color>";inherits:true;initial-value:#ff5b45}
@@ -180,5 +181,5 @@ def _e():
     b += '<div class="ct" id="contact"><div><small>전화</small><a href="tel:%s">%s</a></div><div><small>이메일</small><a href="mailto:%s">%s</a></div><div class="pd"><a class="pill" href="%s" download>%s PDF 가로</a><a class="pill" href="%s" download>%s PDF 세로</a></div></div></section></main>' % (tel.replace('-', ''), tel, mail, mail, PDF_L, _dl, PDF_P, _dl)
     b += '<dialog class="cd"><h3>연락하기<button type="button" data-cx>닫기</button></h3><dl><div><dt>전화</dt><dd><a href="tel:%s">%s</a></dd><button type="button" class="pill" data-copy="%s">복사</button></div><div><dt>이메일</dt><dd><a href="mailto:%s">%s</a></dd><button type="button" class="pill" data-copy="%s">복사</button></div></dl></dialog>' % (tel.replace('-', ''), tel, tel, mail, mail, mail)
     s = page('주형락, 게임 기획자 포트폴리오', '<style>%s</style>' % _cssE, b).replace('</body>', _jsE + '</body>')
-    write('stage', s)
+    write('stage', _con(s))
 _e()
