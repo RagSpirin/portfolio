@@ -80,3 +80,4 @@ img{max-width:100%;display:block}h1,h2,h3,h4,p,ul,dl,dd{margin:0}ul{padding:0;li
 exec(open(os.path.join(ROOT, 'a_greybox.py'), encoding='utf-8').read())
 exec(open(os.path.join(ROOT, 'b_notebook.py'), encoding='utf-8').read())
 exec(open(os.path.join(ROOT, 'c_quest.py'), encoding='utf-8').read())
+exec(open(os.path.join(ROOT, 'd_home.py'), encoding='utf-8').read())
