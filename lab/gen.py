@@ -36,6 +36,23 @@ PLAY_H, PLAY_T = '꿈이 시작된 곳', re.search(r'여덟 살 때 아버지가
 GAMES = [('젤다의 전설 브레스 오브 더 와일드', '레벨 디자인', 'cover-zelda-botw-full'), ('언더테일', '스토리텔링', 'cover-undertale'), ('갓 오브 워 라그나로크', '연출', 'cover-god-of-war-ragnarok'), ('발더스 게이트 3', '개발 철학', 'cover-baldurs-gate-3'), ('보더랜드 2', '수집과 성장', 'cover-borderlands-2'), ('슈퍼 마리오 갤럭시', '공간과 장치', 'cover-super-mario-galaxy')]
 GOAL = '플레이어의 기억에 오래 남는 게임을 만들어, 올해의 게임(GOTY) 무대에 서는 것이 목표입니다.'
 SEC = [('career', '개인 이력'), ('skills', '주요 역량'), ('projects', '프로젝트'), ('play', '플레이 스토리'), ('goal', '앞으로의 목표')]
+
+def _picks(cls):
+    i = src.find(cls); j = src.find('</section>', i); seg = src[i:j]; out = []
+    for m in re.finditer(r'<li class="pick"([^>]*)>([\s\S]*?)</li>', seg):
+        at, body = m.group(1), m.group(2)
+        g = lambda k: (re.search(k + r'="([^"]*)"', at) or [None, ''])[1]
+        t = lambda r: html.unescape(re.sub(r'<[^>]+>', '', (re.search(r, body) or [None, ''])[1])).strip()
+        out.append(dict(about=html.unescape(g('data-about')), keys=[k for k in html.unescape(g('data-keys')).split('|') if k], aspect=html.unescape(g('data-aspect')), img=(re.search(r'<img[^>]*src="([^"]+)"', body) or [None, ''])[1], name=t(r'<h5>([\s\S]*?)</h5>'), by=t(r'class="pick-by">([\s\S]*?)</p>'), note=t(r'class="pick-note">([\s\S]*?)</p>'), href=(re.search(r'class="pick-top" href="([^"]+)"', body) or [None, ''])[1]))
+    return out
+P_GAMES, P_FILMS, P_BOOKS = _picks('medium-games'), _picks('medium-films'), _picks('medium-books')
+FILM_T = re.search(r'아버지가 모으시던 DVD[^<]+', src).group(0).strip()
+BOOK_T = re.search(r'다른 의견을 듣는 걸 좋아하지만[^<]+', src).group(0).strip()
+TOOLS = [('게임 개발', [('Unity', 'unity.svg'), ('Godot', 'godot.svg'), ('C#', 'csharp.svg'), ('GDScript', 'gdscript.svg')]), ('기획과 문서', [('Confluence', 'confluence.svg'), ('Notion', 'notion.svg'), ('PowerPoint', 'powerpoint.svg'), ('한글', 'hwp.png'), ('스프레드시트', 'spreadsheet.svg')]), ('일정, 이슈, 소통', [('Jira', 'jira.svg'), ('Discord', 'discord.svg')]), ('버전 관리', [('Git', 'git.svg'), ('GitHub', 'github.svg'), ('Perforce', 'perforce.svg')]), ('아트와 사운드', [('Blender', 'blender.svg'), ('Canva', 'canva.svg'), ('Adobe Firefly', 'firefly.svg'), ('Leonardo.Ai', 'leonardo.png'), ('ElevenLabs', 'elevenlabs.svg')]), ('AI 개발 보조', [('ChatGPT', 'chatgpt.svg'), ('Claude', 'claude.svg'), ('Claude Code', 'claude-code.svg'), ('Codex', 'codex.svg'), ('Unity MCP', 'mcp.svg')])]
+AXE = dict(t='리바이어던 도끼 분석서', s='갓 오브 워(2018), 라그나로크', d='던지고, 박히고, 돌아오는 도끼 하나가 전투의 손맛을 어떻게 만드는지 구조, 규칙, 연출, 설계 의도로 나눠 분석했습니다.', img='analysis/leviathan-axe/img/axe-hero.webp', link='analysis/leviathan-axe/index.html',
+  rows=[('대상', ['갓 오브 워(2018)와 갓 오브 워 라그나로크의 무기 리바이어던 도끼']), ('범위', ['조작, 조준 보조, 근접, 투척, 회수, 서리, 룬 공격, 성장, 화면 정보']), ('찾은 것', ['고정 없이 여러 적을 상대하게 만드는 조준 보조', '맞을 것처럼 보이는 적은 실제로 맞게 하는 빨려 들기 보정', '손맛의 절반을 만드는 돌아오는 1초, 회수']), ('정리한 것', ['도끼를 여덟 부품으로 나눈 구조, 데이터 구조, 아홉 단계 구현 순서'])])
+GOTY = [('2017', '젤다의 전설 브레스 오브 더 와일드', 'closing-zelda-botw'), ('2018', '갓 오브 워', 'closing-god-of-war-2018'), ('2019', '세키로: 섀도우 다이 트와이스', 'closing-sekiro'), ('2022', '엘든 링', 'closing-elden-ring'), ('2023', '발더스 게이트 3', 'closing-baldurs-gate-3'), ('2025', '클레르 옵스퀴르: 33 원정대', 'closing-clair-obscur')]
+SEC7 = [('career', '개인 이력'), ('skills', '주요 역량'), ('projects', '프로젝트'), ('play', '플레이 스토리'), ('films', '영화와 시리즈'), ('books', '책'), ('goal', '앞으로의 목표')]
 e = html.escape
 def ul(items, cls=''): return '<ul class="%s">%s</ul>' % (cls, ''.join('<li>%s</li>' % e(i) for i in items)) if items else ''
 FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">'
@@ -48,6 +65,7 @@ const nav=[...document.querySelectorAll('[data-go]')];nav.forEach(b=>b.onclick=(
 const ids=[...new Set(nav.map(b=>b.dataset.go))].map(i=>document.getElementById(i));let r=0;
 const mark=()=>{r=0;let cur='';ids.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});nav.forEach(b=>b.classList.toggle('on',b.dataset.go===cur));document.body.dataset.cur=cur;window.onCur&&window.onCur(cur)};
 addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(mark)},{passive:true});mark();
+document.querySelectorAll('.shelf').forEach(sh=>{const bs=[...sh.querySelectorAll('[data-i]')],ns=[...sh.querySelectorAll('.note')];const set=i=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));ns.forEach((n,k)=>n.hidden=k!==i)};bs.forEach((b,i)=>b.onclick=()=>set(i));set(0)});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});document.querySelectorAll('[data-in]').forEach(x=>io.observe(x));
 })();
 </script>'''

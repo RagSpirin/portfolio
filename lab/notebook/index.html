@@ -81,6 +81,7 @@ const nav=[...document.querySelectorAll('[data-go]')];nav.forEach(b=>b.onclick=(
 const ids=[...new Set(nav.map(b=>b.dataset.go))].map(i=>document.getElementById(i));let r=0;
 const mark=()=>{r=0;let cur='';ids.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});nav.forEach(b=>b.classList.toggle('on',b.dataset.go===cur));document.body.dataset.cur=cur;window.onCur&&window.onCur(cur)};
 addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(mark)},{passive:true});mark();
+document.querySelectorAll('.shelf').forEach(sh=>{const bs=[...sh.querySelectorAll('[data-i]')],ns=[...sh.querySelectorAll('.note')];const set=i=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));ns.forEach((n,k)=>n.hidden=k!==i)};bs.forEach((b,i)=>b.onclick=()=>set(i));set(0)});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});document.querySelectorAll('[data-in]').forEach(x=>io.observe(x));
 })();
 </script></body></html>
