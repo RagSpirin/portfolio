@@ -71,3 +71,61 @@ def _con(s):
     js = _jsF.replace('__SYS__', json.dumps({k: list(v) for k, v in SYS.items()}, ensure_ascii=False)).replace('__ICON__', json.dumps(_ICON)).replace('__NAMES__', json.dumps(names, ensure_ascii=False))
     i = s.rfind('<script>'); s = s[:i] + js + s[i:]   # onZone을 먼저 정의
     return s
+
+# 화면 틀(12/8 12:29 형락 님 "게임기에서 실행되는 것처럼"): 창 전체가 그 게임기의 화면이 된다. 가장자리 두께, 색, 모서리, 양옆 조작부가 구역마다 바뀐다. 내용 배치와 스크롤은 그대로.
+_cssG = '''
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+@property --bt{syntax:"<length>";inherits:true;initial-value:12px}@property --bb{syntax:"<length>";inherits:true;initial-value:12px}@property --bl{syntax:"<length>";inherits:true;initial-value:12px}@property --br{syntax:"<length>";inherits:true;initial-value:12px}@property --bc{syntax:"<color>";inherits:true;initial-value:#000}@property --rad{syntax:"<length>";inherits:true;initial-value:22px}
+body{--bt:12px;--bb:12px;--bl:12px;--br:12px;--bc:#000;--rad:22px;--rim:rgba(120,170,255,.5);transition:--bt .5s cubic-bezier(.2,.7,.2,1),--bb .5s cubic-bezier(.2,.7,.2,1),--bl .5s cubic-bezier(.2,.7,.2,1),--br .5s cubic-bezier(.2,.7,.2,1),--bc .5s,--rad .5s}
+body[data-dev=ds]{--bt:28px;--bb:28px;--bl:58px;--br:58px;--bc:#cfd4db;--rad:8px;--rim:rgba(0,0,0,.55)}
+body[data-dev=ps2]{--bt:16px;--bb:16px;--bl:16px;--br:16px;--bc:#07070d;--rad:4px;--rim:rgba(90,110,255,.7)}
+body[data-dev=nes]{--bt:30px;--bb:30px;--bl:34px;--br:34px;--bc:#e7e0d2;--rad:44px;--rim:#a3212b}
+body[data-dev=sw]{--bt:16px;--bb:16px;--bl:66px;--br:66px;--bc:#141416;--rad:10px;--rim:rgba(255,255,255,.14)}
+body[data-dev=psp]{--bt:18px;--bb:18px;--bl:84px;--br:84px;--bc:#0d0d11;--rad:6px;--rim:rgba(255,255,255,.22)}
+body[data-dev=gb]{--bt:36px;--bb:40px;--bl:50px;--br:50px;--bc:#bfc2c6;--rad:10px;--rim:rgba(0,0,0,.6)}
+.bz{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.bz::before{content:"";position:absolute;inset:var(--bt) var(--br) var(--bb) var(--bl);border-radius:var(--rad);box-shadow:0 0 0 3px var(--rim),0 0 0 240px var(--bc),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 60px rgba(0,0,0,.45)}
+body[data-dev=gb] .bz::before{border-bottom-right-radius:54px}
+.bz .sd{position:absolute;top:0;bottom:0;display:grid;place-items:center;align-content:center;gap:38px;opacity:0;transition:opacity .35s}.bz .sd.l{left:0;width:var(--bl)}.bz .sd.r{right:0;width:var(--br)}
+body[data-dev=ds] .bz .ds,body[data-dev=nes] .bz .nes,body[data-dev=sw] .bz .sw,body[data-dev=psp] .bz .psp,body[data-dev=gb] .bz .gb,body[data-dev=ps5] .bz .ps5,body[data-dev=ps2] .bz .ps2{opacity:1;transition-delay:.25s}
+.bz .sd.ds{align-content:end;padding-bottom:20vh}.bz .sw.l{background:#ff3b4e;border-radius:0 0 0 0}.bz .sw.r{background:#16c3e2}
+.bz svg{display:block}.bz .mk{position:absolute;opacity:0;transition:opacity .35s}
+.bz .hinge{left:0;right:0;top:50%;height:0}.bz .hinge::before,.bz .hinge::after{content:"";position:absolute;top:-54px;width:var(--bl);height:108px;background:#aab0b9;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}.bz .hinge::before{left:0;border-radius:0 10px 10px 0}.bz .hinge::after{right:0;border-radius:10px 0 0 10px}
+.bz .lbl{left:0;right:0;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-align:center}
+.bz .lbl.t{top:0;height:var(--bt);line-height:var(--bt)}.bz .lbl.b{bottom:0;height:var(--bb);line-height:var(--bb)}
+.bz .led{left:16px;top:38%;width:9px;height:9px;border-radius:50%;background:#ff3030;box-shadow:0 0 10px #ff3030;animation:ledb 2.4s ease-in-out infinite!important}@keyframes ledb{50%{background:#a31818;box-shadow:0 0 3px #ff3030}}
+.bz .bar5{left:50%;bottom:3px;width:180px;height:4px;margin-left:-90px;border-radius:2px;background:#9cc4ff;box-shadow:0 0 14px #6fa8ff}
+.bz .ps2l{right:26px;bottom:2px;display:flex;gap:7px;align-items:center}.bz .ps2l i{width:7px;height:7px;border-radius:50%;background:#35e06a;box-shadow:0 0 8px #35e06a}.bz .ps2l i+i{background:#3b6cff;box-shadow:0 0 8px #3b6cff}
+.top{top:var(--bt);left:var(--bl);right:var(--br);inset-inline:var(--bl) var(--br);transition:background .3s,padding .3s,top .5s,left .5s,right .5s}
+.hud{left:var(--bl);right:var(--br);bottom:var(--bb);transition:left .5s,right .5s,bottom .5s}
+.nav{left:calc(36px + var(--bl))}.toc{padding-bottom:78px}
+.swt{bottom:calc(70px + var(--bb))}
+main{padding-left:max(40px,calc(250px - (100vw - 1160px)/2 + 40px))}
+@media(max-width:1280px){main{padding-left:calc(40px + var(--bl));padding-right:calc(40px + var(--br))}}
+@media(max-width:860px){.bz{display:none}.top{top:0;left:0;right:0}.hud{left:0;right:0;bottom:0}main{padding:0 22px}}
+'''
+def _pad(dark):  # 십자 단추
+    c = '#2a2a30' if dark else '#3a3d44'
+    return '<svg width="40" height="40" viewBox="0 0 40 40"><path d="M14 2h12v12h12v12H26v12H14V26H2V14h12z" fill="%s" stroke="rgba(0,0,0,.35)"/></svg>' % c
+def _btn4(cols, r=6, line=False):  # 네 단추
+    pts = [(20, 6), (34, 20), (20, 34), (6, 20)]
+    return '<svg width="40" height="40" viewBox="0 0 40 40">%s</svg>' % ''.join(('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="%s" stroke-width="1.6"/>' if line else '<circle cx="%d" cy="%d" r="%d" fill="%s" stroke="rgba(0,0,0,.3)"/>') % (x, y, r, col) for (x, y), col in zip(pts, cols))
+def _stick(c='#1b1b1f'): return '<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="%s" stroke="rgba(0,0,0,.4)" stroke-width="2"/><circle cx="20" cy="20" r="8" fill="none" stroke="rgba(255,255,255,.18)"/></svg>' % c
+def _two(c, w=34): return '<svg width="%d" height="64" viewBox="0 0 %d 64"><circle cx="%d" cy="14" r="11" fill="%s" stroke="rgba(0,0,0,.3)"/><circle cx="%d" cy="50" r="11" fill="%s" stroke="rgba(0,0,0,.3)"/></svg>' % (w, w, w // 2, c, w // 2, c)
+_BZ = ('<div class="bz" aria-hidden="true">'
+ '<div class="sd l ds">%s</div><div class="sd r ds">%s</div><div class="mk hinge ds"></div>'
+ '<div class="sd l sw">%s%s</div><div class="sd r sw">%s%s</div>'
+ '<div class="sd l psp">%s%s</div><div class="sd r psp">%s</div>'
+ '<div class="sd l gb"></div><div class="mk led gb"></div><div class="sd r gb"></div>'
+ '<div class="mk lbl t nes" style="color:#a3212b">1 PLAYER</div>'
+ '<div class="mk bar5 ps5"></div><div class="mk ps2l ps2"><i></i><i></i></div>'
+ '</div>') % (_pad(False), _btn4(['#4b4f57'] * 4, 5),
+              _stick('#c9202f'), _btn4(['#a9182a'] * 4, 5), _btn4(['#0e98b3'] * 4, 5), _stick('#0e9ab5'),
+              _pad(True), '<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="#1c1c22" stroke="rgba(255,255,255,.15)"/></svg>', _btn4(['rgba(255,255,255,.55)'] * 4, 6, True))
+_con0 = _con
+def _con(s):
+    s = _con0(s)
+    s = s.replace('<body>', '<body data-dev="ps5">', 1).replace('<canvas id="sys"', _BZ + '<canvas id="sys"', 1)
+    s = s.replace('</style>', _cssG + '</style>', 1)
+    s = s.replace("hud.dataset.fam=s[2];", "hud.dataset.fam=s[2];document.body.dataset.dev=s[0];")
+    return s
