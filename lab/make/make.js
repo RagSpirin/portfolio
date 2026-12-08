@@ -16,4 +16,6 @@
   }
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, {passive: true});
   addEventListener('resize', frame); frame();
+  const bl = [...document.querySelectorAll('.bld')];
+  if ('IntersectionObserver' in window) { bl.forEach(b => b.classList.add('pre')); const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const b = en.target; io.unobserve(b); const go = () => { b.classList.remove('pre'); b.classList.add('built'); }; const im = b.querySelector('img'); if (im.complete) go(); else { im.addEventListener('load', go); im.addEventListener('error', go); } } }), {rootMargin: '0px 0px -12% 0px'}); bl.forEach(b => io.observe(b)); }
 })();

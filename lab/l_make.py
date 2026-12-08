@@ -14,6 +14,21 @@ def _make_page():
     steps = [('설계', '외줄 위에서 균형을 잡고 건너는 묘기'), ('첫 빌드', '캡슐 캐릭터로 규칙부터 플레이'), ('다듬기', '톱날과 무대가 들어온 두 번째 빌드'), ('최종 빌드', '지금 플레이할 수 있는 커튼콜')]
     track = ''.join('<li><i></i><b>%s</b></li>' % e(a) for a, b in steps)
     caps = ''.join('<p>%s</p>' % e(b) for a, b in steps)
+    K = '../../'
+    def meta(p):
+        team, role = p['meta'][-1 if len(p['meta']) == 3 else 2][1].split(' / ', 1)
+        return team, role, p['meta'][0][1]
+    cc = PR[0]; t, r, d = meta(cc)
+    feat = ('<article class="ft"><button type="button" class="shot bld" data-v="%s%s" aria-label="커튼콜 영상 보기"><img src="%s%s" alt="커튼콜 플레이 화면"><span>영상 보기</span></button>'
+            '<div><p class="kd">%s</p><h3>%s</h3><p class="ds">%s</p><dl><dt>맡은 역할</dt><dd>%s</dd><dt>팀</dt><dd>%s</dd><dt>기간</dt><dd>%s</dd></dl><a class="bt pri" href="%s%s">자세히 보기</a></div></article>') % (K, cc['v'], K, cc['img'], e(cc['s']), e(cc['t']), e(cc['d']), e(r), e(t), e(d), K, cc['link'])
+    def card(p):
+        t, r, d = meta(p)
+        return '<a class="cd" href="%s%s"><span class="shot bld"><img src="%s%s" alt=""></span><p class="kd">%s</p><h3>%s</h3><p class="ds">%s</p><p class="mt">%s, %s</p></a>' % (K, p['link'], K, p['img'], e(p['s']), e(p['t']), e(p['d']), e(t), e(r))
+    proj = '<section class="sec" id="projects"><h2>프로젝트</h2>%s<div class="cds">%s</div></section>' % (feat, ''.join(card(p) for p in PR[1:]))
+    def sk(x):
+        n, l, bl, im, cp = x
+        return '<article class="sk"><div><h3>%s</h3><p class="ln">%s</p>%s</div><figure class="ev n%d">%s<figcaption>%s</figcaption></figure></article>' % (e(n), e(l), ul(bl, 'pts'), len(im), ''.join('<span class="shot bld"><img src="%s%s" alt=""></span>' % (K, i) for i in im), e(cp))
+    skills = '<section class="sec" id="skills"><h2>주요 역량</h2>%s</section>' % ''.join(sk(x) for x in SK)
     body = ('<main><div class="trk" id="trk"><section class="st">'
             '<div class="who"><p class="role">%s</p><h1>%s</h1><p class="one">%s</p>'
             '<div class="acts"><button type="button" class="bt pri" data-v="%sm3-tightrope.mp4">커튼콜 영상 보기</button><a class="bt" href="../../index.html#projects">프로젝트 보기</a></div></div>'
@@ -21,7 +36,7 @@ def _make_page():
             '<img class="ly" src="%sm1-rope.webp" alt="커튼콜 첫 빌드의 외줄타기 화면"><img class="ly" src="%sm2-rope.webp" alt="커튼콜 두 번째 빌드의 외줄타기 화면">'
             '<video class="ly" src="%sm3-tightrope.mp4" poster="%sm3-rope.webp" muted loop playsinline preload="metadata"></video><span class="scan" id="scan"></span></div>'
             '<ol class="steps" id="steps">%s</ol><div class="caps" id="caps">%s</div></div>'
-            '</section></div><section class="end"><p>여기까지가 조각입니다. 아래 구역은 방향이 정해지면 같은 방식으로 잇습니다.</p></section></main>'
-            '<dialog class="vd" id="vd"><button type="button" data-x>닫기</button><video controls playsinline></video></dialog>') % (e(ROLE), e(NAME), e(ONE), A, svg, A, A, A, A, track, caps)
+            '</section></div>%s%s<section class="end"><p>여기까지가 조각입니다. 아래 구역은 방향이 정해지면 같은 방식으로 잇습니다.</p></section></main>'
+            '<dialog class="vd" id="vd"><button type="button" data-x>닫기</button><video controls playsinline></video></dialog>') % (e(ROLE), e(NAME), e(ONE), A, svg, A, A, A, A, track, caps, proj, skills)
     return page('주형락, 게임 기획자 포트폴리오', '<link rel="stylesheet" href="make.css">', body + '<script src="make.js"></script>')
 write('make', _make_page())
