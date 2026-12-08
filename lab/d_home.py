@@ -1,3 +1,4 @@
+exec(open(os.path.join(ROOT, 'd_live.py'), encoding='utf-8').read())
 # D. 재디자인 홈(12/8): 그레이박스 테마 + 팀장님 피드백 순서(영상 먼저, 프로젝트 먼저, 타임라인, 연락, PDF)
 _css2 = _css + '''
 .top{gap:12px}.top .btn.g{background:transparent;color:#fff}.top .btn.g:hover{background:#33383f}.top .btn.k{border-color:var(--or)}
@@ -39,7 +40,7 @@ _css2 = _css + '''
 .shelf .row button[aria-pressed=true]::before{content:"";background:var(--or)}
 .shelf .row button:hover img{outline:3px solid var(--bl);outline-offset:2px}
 /* 목표와 연락 */
-.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}.end .iso{width:100%;margin:0}
+.end{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:34px;align-items:center}.end .iso{width:100%;margin:0}
 .ctb{margin-top:40px;display:grid;grid-template-columns:1fr 1fr auto;align-items:stretch}.ctb>div{padding:20px 26px;border-right:2px solid var(--ink)}.ctb small{display:block;font-size:14px;font-weight:700;color:#5d626b}.ctb>div>a{font-size:22px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
 .ctb .pd{border-right:0;display:flex;gap:12px;align-items:center;background:var(--slab)}
 .cd{border:2px solid var(--ink);padding:0;width:min(460px,92vw);box-shadow:0 8px 0 var(--slab2),0 8px 0 2px var(--ink);color:var(--ink)}.cd::backdrop{background:rgba(29,32,36,.6)}
@@ -81,5 +82,5 @@ def _d():
     b += '<div class="blk ctb" id="contact"><div><small>전화</small><a href="tel:%s">%s</a></div><div><small>이메일</small><a href="mailto:%s">%s</a></div><div class="pd"><a class="btn" href="%s" download>%s PDF 가로</a><a class="btn" href="%s" download>%s PDF 세로</a></div></div></section></main>' % (tel.replace('-', ''), tel, mail, mail, PDF_L, _dl, PDF_P, _dl)
     b += '<dialog class="cd"><h3>연락하기<button type="button" data-cx>닫기</button></h3><dl><div><dt>전화</dt><dd><a href="tel:%s">%s</a></dd><button type="button" class="btn" data-copy="%s">복사</button></div><div><dt>이메일</dt><dd><a href="mailto:%s">%s</a></dd><button type="button" class="btn" data-copy="%s">복사</button></div></dl></dialog>' % (tel.replace('-', ''), tel, tel, mail, mail, mail)
     b += '<script>(()=>{const c=document.querySelector(".cd");document.querySelectorAll("[data-contact]").forEach(x=>x.addEventListener("click",()=>c.showModal()));c.querySelector("[data-cx]").onclick=()=>c.close();c.addEventListener("click",e=>{if(e.target===c)c.close()});c.querySelectorAll("[data-copy]").forEach(x=>x.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(x.dataset.copy);x.textContent="복사됨"})})()</script>'
-    write('home', page('주형락, 게임 기획자 포트폴리오', '<style>%s</style>' % _css2, b))
+    write('home', _live(page('주형락, 게임 기획자 포트폴리오', '<style>%s</style>' % _css2, b)))
 _d()
