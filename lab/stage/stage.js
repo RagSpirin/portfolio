@@ -87,14 +87,10 @@ function loop(ms) { requestAnimationFrame(loop); if (!R || !vis || document.hidd
 const pcs = [...document.querySelectorAll('.pc')], st = document.getElementById('st'), MAT = ['구조물', '스케치', '장치', '연출', '색과 분위기'];
 let ready = false; const got = [false, false, false, false, false];
 function prog(i) { const vh = innerHeight, top0 = secs[i].getBoundingClientRect().top + scrollY, end0 = pcs[i].getBoundingClientRect().top + scrollY, s0 = Math.max(0, top0 - vh * .6), s1 = Math.max(s0 + 1, end0 - vh * .74); return cl((scrollY - s0) / (s1 - s0)); }
-function fly(i) { const a = pcs[i].getBoundingClientRect(), b = fr.getBoundingClientRect(); if (b.width < 10 || innerWidth <= 1100) return; const el = document.createElement('div'); el.className = 'fly'; el.textContent = MAT[i]; document.body.appendChild(el);
-  const x0 = a.left + 16, y0 = a.top + 6, x1 = b.left + b.width / 2 - el.offsetWidth / 2, y1 = b.top + b.height / 2 - 20;
-  el.animate([{transform: `translate(${x0}px,${y0}px) scale(1)`, opacity: 1}, {transform: `translate(${x1}px,${y1}px) scale(1.25)`, opacity: 1, offset: .8}, {transform: `translate(${x1}px,${y1}px) scale(1.8)`, opacity: 0}], {duration: 620, easing: 'cubic-bezier(.5,0,.2,1)'}).onfinish = () => el.remove();
-  setTimeout(() => { fr.classList.add('hit'); requestAnimationFrame(() => requestAnimationFrame(() => fr.classList.remove('hit'))); }, 480); }
 function frame() {
   const vh = innerHeight; T = [0, 1, 2, 3, 4].map(prog);
   const done = fin.getBoundingClientRect().top < vh * .55; let cur = T.findIndex(v => v < 1); if (cur < 0 || done) cur = 5;
-  T.forEach((v, i) => { const g = v >= 1; if (g !== got[i]) { got[i] = g; pcs[i].classList.toggle('got', g); if (g && ready) fly(i); } });
+  T.forEach((v, i) => { const g = v >= 1; if (g !== got[i]) { got[i] = g; pcs[i].classList.toggle('got', g); } });
   steps.forEach((s, i) => { const v = i < 5 ? T[i] : done ? 1 : 0; s.style.setProperty('--f', v.toFixed(3)); s.classList.toggle('on', v >= 1); s.classList.toggle('cur', i === cur); });
   st.textContent = cur < 5 ? MAT[cur] + ' ' + Math.round(T[cur] * 100) + '%' : done ? '완성' : '재료 5 / 5';
   const p = cl(scrollY / Math.max(1, sp.offsetHeight - vh)); root.style.setProperty('--p', p.toFixed(3)); document.body.classList.toggle('s1', T[0] > .3);
