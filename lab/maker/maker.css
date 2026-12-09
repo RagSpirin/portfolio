@@ -99,3 +99,7 @@ body::before,#bg{display:none}
 .sec.gone{clip-path:circle(0% at 50% calc(100% - 40px));opacity:0}
 .ball{position:fixed;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;z-index:6;pointer-events:none}
 .reveal{height:46vh}
+/* 가운데 정보 전체를 크게: 단 전체를 확대, 양옆은 물러남 */
+.col>*{zoom:1.3}
+#cl,#cr,:root.end #cr{width:min(230px,calc(50% - 506px));height:270px}
+#cl{left:max(6px,calc(25% - 370px))}#cr{right:max(6px,calc(25% - 370px))}
