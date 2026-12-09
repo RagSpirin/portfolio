@@ -56,3 +56,26 @@
 #cr{right:max(0px,calc(25% - 372px))}
 .wire{position:fixed;left:0;top:0;height:2px;background:var(--or);transform-origin:0 50%;z-index:5;pointer-events:none}
 .wire::after{content:'';position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--or)}
+
+/* ── 디자인 방향 시안: 주소 끝 ?d=a 또는 ?d=b 일 때만 켜진다 ── */
+/* a 사진과 검은 띠: 첫 화면에 본인 사진, 구역 머리는 검은 띠 */
+.da .hero{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 48px;align-content:center;text-align:left}
+.da .hero .pt{grid-row:1/5;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05);align-self:center}
+.da .hero h1{margin-left:0;font-size:clamp(84px,10vw,150px)}
+.da .hero .one,.da .hero .how{margin-left:0;text-align:left}
+.da .hero .role{align-self:end}
+.da .sh{background:var(--ink);border:0;padding:20px 24px 18px;align-items:center}
+.da .sh h2{color:var(--bg);font-size:40px}
+.da .sh .pg,.da .sh .pg span{color:var(--bg)}
+.da .sh .pg i{background:color-mix(in srgb,var(--bg) 26%,transparent)}
+/* b 단계가 페이지를 칠한다: 스케치는 종이와 남색 펜, 메커니즘은 회색 덩어리, 그래픽은 색, 연출은 어둠 */
+:root.db[data-st="0"]{--bg:#f3f0e6;--ink:#1c2a5e;--t2:#2a3a70;--t3:#56648f;--t4:#6c789c;--ph:#e2ddcf;--or:#1c2a5e}
+:root.db[data-st="1"]{--bg:#c6c7ca;--ink:#16171b;--t2:#2c2e34;--t3:#4b4d55;--t4:#5d5f67;--ph:#aeb0b4;--or:#16171b}
+:root.db[data-st="2"]{--bg:#dcecf6;--ink:#0f2238;--t2:#22384f;--t3:#48607a;--t4:#5d748c;--ph:#c4dcec;--or:#e8481c}
+.db[data-st="0"] .sh h2,.db[data-st="0"] .hero h1{color:transparent;-webkit-text-stroke:1.6px var(--ink)}
+.db[data-st="0"] #skills .shot img{filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply;opacity:.85}
+.db[data-st="0"] #skills .shot{outline:1.6px solid var(--ink);background:none}
+.db[data-st="0"] .tools li{background:none;border:1.4px solid var(--ink)}
+.db[data-st="1"] #career .cr>div{background:#b4b6ba;margin:10px 0 10px 28px;padding:20px 24px 24px}
+.db[data-st="1"] .cr .ck::after{border-radius:0}
+.db .hero h1{transition:color .6s}
