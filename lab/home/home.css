@@ -216,3 +216,20 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 .sheet .sv dt{font-size:11px;font-weight:600;color:var(--t4)}
 .sheet .sv dd{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
 .sheet .sv dd{font-size:14px;white-space:nowrap}
+
+/* 2: 항목마다 따로 반응 */
+.sheet .bar li.on u{width:34%}
+.sheet .bar li.full u{width:100%;box-shadow:0 0 10px var(--ga)}
+.sheet .bar li span{transition:color .3s}
+.sheet .bar li.full span{color:#fff;font-weight:700}
+.sheet .slot li:nth-child(2),.sheet .chip li:nth-child(2),.sheet .dot li:nth-child(2){transition-delay:.07s}
+.sheet .chip li:nth-child(3),.sheet .dot li:nth-child(3){transition-delay:.14s}
+.sheet .chip li:nth-child(4),.sheet .dot li:nth-child(4){transition-delay:.21s}
+.sheet .chip li:nth-child(5),.sheet .dot li:nth-child(5){transition-delay:.28s}
+.sheet .chip li:nth-child(n+6),.sheet .dot li:nth-child(n+6){transition-delay:.35s}
+.sheet .chip li.sel{background:var(--pc,var(--ga));border-color:transparent;color:#0b0c12;font-weight:700;transition-delay:0s}
+.sheet .dot li.sel{background:#fff;border-color:#fff;box-shadow:0 0 10px #fff;transform:scale(1.35);transition-delay:0s}
+.sheet .dot li{transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}
+:root[data-st="2"] #cc{filter:drop-shadow(0 0 34px color-mix(in srgb,var(--pc,transparent) 38%,transparent))}
+#cc{transition:opacity .7s,filter .6s}
+#play .cv button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--pc,var(--or)),0 0 26px color-mix(in srgb,var(--pc,var(--or)) 55%,transparent)}
