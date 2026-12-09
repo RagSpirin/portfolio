@@ -9,7 +9,7 @@ const lab = document.querySelector('.chp'), lB = lab.querySelector('b'), lS = la
 let cur = -1;
 // 장을 지난 만큼 배경 단계(0~4): 외줄타기, 인간 대포, 탈출로, 팀 운영
 window.pfStage = () => { const k = cur; return k < 4 ? 0 : Math.min(4, k - 3); };
-const readCh = () => { const y = innerHeight * .72; let k = -1; CH.forEach(([el], i) => { if (el.getBoundingClientRect().top < y) k = i; });
+const readCh = () => { const y = innerHeight * .62; let k = -1; CH.forEach(([el], i) => { if (el.getBoundingClientRect().top < y) k = i; });
   const top = document.querySelector('.cover'); root.classList.toggle('in', !!top && top.getBoundingClientRect().bottom < innerHeight * .5);
   if (k !== cur) { const was = cur; cur = k; if (k >= 0) { lB.textContent = CH[k][1]; lS.textContent = (k + 1) + ' / ' + CH.length; lU.style.width = ((k + 1) / CH.length * 100) + '%'; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); if (was >= -1) hop = 1; } } };
 addEventListener('scroll', readCh, {passive: true}); readCh();

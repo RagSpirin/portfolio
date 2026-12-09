@@ -90,7 +90,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   window.pfItem = {has: s => s >= 0 && s < items.length};
   const read = () => { const RC = root.classList, vis = RC.contains('in') && !RC.contains('end'); let cur = -1;
     items.forEach((it, i) => { const gone = it.sec.classList.contains('gone'), u = it.els.filter(x => x.classList.contains('used')).length; if (!gone && cur < 0) cur = i;
-      it.parts.forEach((p, k) => { p.t = gone || (u > k && (!k || it.parts[k - 1].v > .15 || !armed)) ? 1 : 0; });
+      it.parts.forEach((p, k) => { p.t = gone || (u > k && (!k || it.parts[k - 1].v > .32 || !armed)) ? 1 : 0; });
       if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; } else if (gone !== it.gp) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; }
       it.u = u; it.gone = gone; });
     items.forEach((it, i) => { it.want = vis && (i === cur || it.fly) ? 1 : 0; });
@@ -103,9 +103,9 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     const r = ccr(), A = [r ? Math.max(118, w - (r.left + r.width / 2)) : 130, h * .5 + 6]; let any = false, lead = null;
     items.forEach(it => {
       it.sh += (it.want - it.sh) * Math.min(1, dt * 4);
-      if (it.fly) { it.ft += it.dir * dt / (it.dir > 0 ? .9 : .6); if (it.ft >= 1 || it.ft <= 0) { it.ft = cl(it.ft); it.fly = 0; } }
+      if (it.fly) { it.ft += it.dir * dt / (it.dir > 0 ? 1.3 : .9); if (it.ft >= 1 || it.ft <= 0) { it.ft = cl(it.ft); it.fly = 0; } }
       const on = it.sh > .01 && !(it.ft >= 1 && !it.fly); it.G.visible = on; if (!on) return; any = true; if (!lead || it.fly) lead = it;
-      let full = 1; it.parts.forEach(p => { const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 7); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
+      let full = 1; it.parts.forEach(p => { const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 4.8); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
         const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)); p.g.visible = p.v > .01; p.g.position.copy(p.from).multiplyScalar(f); p.g.rotation.set(f * 2.4, f * 3.2, f * 1.2); p.g.scale.setScalar(Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12));
         p.ghost.children.forEach(c => { c.material.opacity = .34 * (1 - cl(p.v * 1.6)) * (1 - it.ft); }); if (p.v < .999) full = 0; });
       it.done += (full - it.done) * Math.min(1, dt * 3); it.sn = it.parts.reduce((a, p) => a + p.snap, 0);

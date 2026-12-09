@@ -101,11 +101,11 @@ function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.
   flag.g.position.y = 1.55 + .5 * (done ? ease(cl(rvS * 1.3)) : cl(s1));
   W.rotation.y = Math.sin(t * .25) * .22 - .25 + rvS * .25; pop = Math.max(0, pop - dt * 2); W.scale.setScalar(1 + Math.sin(pop * Math.PI) * .14);
   Rv.need[0] = 5.4; Rv.size(); Rv.R.render(Rv.scene, Rv.cam); }
-function frame() { const vh = innerHeight, ln = vh * .82, c = [0, 0, 0, 0];
-  items.forEach(it => { const r = it.el.getBoundingClientRect(), on = r.top + Math.min(r.height * .25, 60) < ln; if (on) c[it.s]++; it.el.classList.toggle('used', on); });
-  c.forEach((n, s) => { let k = 0; while (CNT[s] < n) { CNT[s]++; setTimeout(orb, 60 * k++, s); }
+function frame() { const vh = innerHeight, ln = vh * .74, c = [0, 0, 0, 0];
+  items.forEach(it => { const r = it.el.getBoundingClientRect(), on = r.top + Math.min(r.height * .35, 110) < ln; if (on) c[it.s]++; it.el.classList.toggle('used', on); });
+  c.forEach((n, s) => { let k = 0; while (CNT[s] < n) { CNT[s]++; setTimeout(orb, 95 * k++, s); }
     while (CNT[s] > n) { CNT[s]--; for (let i = think.length - 1; i >= 0; i--) if (think[i].s === s) { head.remove(think[i].m); think.splice(i, 1); break; } } });
-  gates.forEach((g, s) => { const gt = g.getBoundingClientRect().top, gone = gt < vh * .72 ? 1 : 0; g.classList.toggle('done', gt < vh * .82); if (gone !== GONE[s]) { GONE[s] = gone; secEl[s].classList.toggle('gone', !!gone); ball(s, gone); }
+  gates.forEach((g, s) => { const gt = g.getBoundingClientRect().top, gone = gt < vh * .62 ? 1 : 0; g.classList.toggle('done', gt < vh * .74); if (gone !== GONE[s]) { GONE[s] = gone; secEl[s].classList.toggle('gone', !!gone); ball(s, gone); }
     P[s] = GONE[s] ? 1 : CNT[s] / TOT[s] * .7; });
   rv = reveal.getBoundingClientRect().top < vh * .4 ? 1 : 0; }
 let tick = false; addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; frame(); }); } }, {passive: true}); addEventListener('resize', frame); frame(); requestAnimationFrame(loop);
