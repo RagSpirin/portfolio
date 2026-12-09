@@ -77,3 +77,19 @@ main .docs-card[aria-expanded=true]{border-color:var(--accent)!important}
 main .docs-card-toggle{color:var(--accent)!important}
 main button:not(.primary):not([role=tab]):not(.docs-card){color:var(--ink)!important}
 main [aria-pressed=true]:not(#_z),main [aria-pressed=true]:not(#_z) *,main [aria-selected=true]:not(#_z),main [aria-selected=true]:not(#_z) *{color:#0b0c12!important}
+
+/* 페이지 주제 색(lab/sub/theme.js, body data-kit): 강조색. 빛과 파티클은 lab/home/bg.js 의 KPAL */
+body[data-kit=cc],body[data-kit=cc] *{--accent:#ff6b6b!important;--acc:#ff6b6b!important}
+body[data-kit=pinball],body[data-kit=pinball] *{--accent:#ff7ab8!important;--acc:#ff7ab8!important}
+body[data-kit=golem],body[data-kit=golem] *{--accent:#4fe3a1!important;--acc:#4fe3a1!important}
+body[data-kit=council],body[data-kit=council] *{--accent:#ffb547!important;--acc:#ffb547!important}
+body[data-kit=qa],body[data-kit=qa] *{--accent:#a6ff7a!important;--acc:#a6ff7a!important}
+body[data-kit=axe],body[data-kit=axe] *{--accent:#86d6ff!important;--acc:#86d6ff!important}
+/* 왼쪽 아이템: 전체 화면 캔버스(끝에서 오른쪽 캐릭터로 건너갈 때 글 위를 짧게 지난다). 이름표는 아이템 바로 아래(자리는 theme.js) */
+#ci{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none}
+:root.itm .chp{transform:none;width:176px}
+.chp em{line-height:1.35}
+.chp.nw em{animation:chpin .7s cubic-bezier(.2,.8,.2,1)!important}
+.chp.full u{box-shadow:0 0 12px var(--accent)}
+/* 눌린 단추는 어떤 묶음이든 밝은 바탕에 어두운 글자(글자만 어두워져 안 보이던 것) */
+main button[aria-pressed=true]:not(:has(img,picture,video)):not(#_z),main [role=tab][aria-selected=true]:not(#_z){background:var(--ink)!important;border-color:var(--ink)!important}

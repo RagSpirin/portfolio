@@ -1,6 +1,6 @@
 # lab/sub: 핀볼, G'olem, 학생회장 활동, QA 근무일지, 분석서 하위 페이지 시안. lab/cc(x_cc.py)와 같은 방식.
 # 공개 원본 index.html 의 글과 구성은 그대로 두고 <base> 로 원본 자원을 읽는다.
-# 겉모습: lab/cc/cc.css(공용 어두운 테마) + lab/sub/sub.css(+ 페이지별 덧칠), 양옆: lab/sub/sub.js 와 lab/home/bg.js.
+# 겉모습: lab/cc/cc.css(공용 어두운 테마) + lab/sub/sub.css(+ 페이지별 덧칠), 양옆: lab/sub/theme.js(왼쪽 페이지 아이템 조립, 오른쪽 캐릭터) 와 lab/home/bg.js(페이지별 물체와 색).
 # 쓰는 법: python3 lab/x_sub.py
 import os, re
 H = os.path.dirname(os.path.abspath(__file__))
@@ -32,14 +32,14 @@ for key, sd, name, top, pics, wide, back in PAGES:
     s = re.sub(r'<script[^>]*claude-polish\.js[^>]*></script>', '', s)
     s = re.sub(r'<script[^>]*text-contrast\.js[^>]*></script>', '', s)
     s = s.replace('</head>', IMAP + '<link rel="stylesheet" href="%scc/cc.css"><link rel="stylesheet" href="%ssub/sub.css"></head>' % (lab, lab), 1)
-    s = re.sub(r'<body([^>]*)>', lambda m: '<body%s data-page="%s" data-top="%s" data-pics="%s" data-wide="%s">'
+    s = re.sub(r'<body([^>]*)>', lambda m: '<body%s data-page="%s" data-kit="%s" data-top="%s" data-pics="%s" data-wide="%s">'
                '<canvas id="bg" aria-hidden="true"></canvas><canvas id="fg" aria-hidden="true"></canvas>'
                '<p class="chp" aria-hidden="true"><em>%s</em><b></b><span></span><i><u></u></i></p>'
-               % (m.group(1), key, top, pics, wide, name), s, count=1)
+               % (m.group(1), key, key, top, pics, wide, name), s, count=1)
     # 공개 홈으로 돌아가는 링크는 lab 홈으로
     s, n = re.subn(r'href="(?:\.\./)+index\.html#[a-z-]+"', 'href="%shome/index.html#%s"' % (lab, back), s)
     assert n >= 1, key
-    s = s.replace('</body>', '<script type="module" src="%shome/bg.js"></script><script type="module" src="%ssub/sub.js"></script></body>' % (lab, lab), 1)
+    s = s.replace('</body>', '<script type="module" src="%shome/bg.js"></script><script type="module" src="%ssub/theme.js"></script></body>' % (lab, lab), 1)
     os.makedirs(out_dir, exist_ok=True)
     open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write(s)
     print('lab/sub/%s/index.html' % key, len(s), 'back', n)

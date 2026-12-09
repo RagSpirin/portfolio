@@ -7,7 +7,17 @@ if (cv) {
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(46, 1, .1, 80); cam.position.set(0, 0, 9);
   scene.fog = new T.Fog(0x0b0c12, 9, 30);
   // 단계별 색: [빛 하나, 빛 둘, 파티클]
-  const PAL = [[0x3d6bff, 0x8a5bff, 0x9fb6ff], [0x4fd2ff, 0x3d6bff, 0xbfe9ff], [0xa9b0c4, 0x6674ff, 0xd9dcea], [0x34d28c, 0x2aa7ff, 0xb6f5d6], [0xff9a3d, 0xff3d6a, 0xffd9a8]].map(p => p.map(c => new T.Color(c)));
+  // 하위 페이지(body data-kit)는 페이지 주제의 색으로: 커튼콜 붉은 막과 금빛, 핀볼 청록과 분홍, G'olem 초록 돌, 학생회장 호박색과 파랑, QA 연두와 빨강, 분석서 얼음 파랑
+  const KIT = document.body.dataset.kit || '';
+  const KPAL = {
+    cc: [[0xd8283a, 0x7a2bff, 0xffc9b0], [0xff4d4d, 0xe0aa3e, 0xffd9a8], [0xe0aa3e, 0xd8283a, 0xffe6b0], [0x34d28c, 0xd8283a, 0xc8f5dc], [0xffd34f, 0xff3d6a, 0xfff0c0]],
+    pinball: [[0x2ad4c8, 0xff5fa2, 0xbff7f2], [0xff5fa2, 0x2ad4c8, 0xffd0e6], [0xffd34f, 0xff5fa2, 0xfff0b0], [0x4fd2ff, 0x8a5bff, 0xcfe9ff], [0xff9a3d, 0x2ad4c8, 0xffe0b8]],
+    golem: [[0x34d28c, 0x6674ff, 0xb6f5d6], [0x4fe3a1, 0x2aa7ff, 0xc8fbe2], [0x9fe870, 0x34d28c, 0xe0ffd0], [0xa9b0c4, 0x34d28c, 0xdfe6ea], [0xffd34f, 0x34d28c, 0xfff0b8]],
+    council: [[0x3d6bff, 0xffb03a, 0xcfe0ff], [0xffb03a, 0x3d6bff, 0xffe2b0], [0xff5fa2, 0xffb03a, 0xffd0e6], [0x4fd2ff, 0xffb03a, 0xcfeeff], [0xffd34f, 0x3d6bff, 0xfff0b8]],
+    qa: [[0x9aff6a, 0x3d6bff, 0xe0ffd0], [0xff5b5b, 0x9aff6a, 0xffd0d0], [0xffd34f, 0x9aff6a, 0xfff0b8], [0x4fd2ff, 0x9aff6a, 0xcfeeff], [0x9aff6a, 0xff5b5b, 0xe8ffd8]],
+    axe: [[0x6fb6ff, 0x9fe8ff, 0xdff6ff], [0x9fe8ff, 0x3d6bff, 0xe8faff], [0xd8f4ff, 0x6fb6ff, 0xffffff], [0x6fb6ff, 0xff6a3d, 0xdff6ff], [0x9fe8ff, 0xff6a3d, 0xffffff]],
+  };
+  const PAL = (KPAL[KIT] || [[0x3d6bff, 0x8a5bff, 0x9fb6ff], [0x4fd2ff, 0x3d6bff, 0xbfe9ff], [0xa9b0c4, 0x6674ff, 0xd9dcea], [0x34d28c, 0x2aa7ff, 0xb6f5d6], [0xff9a3d, 0xff3d6a, 0xffd9a8]]).map(p => p.map(c => new T.Color(c)));
   const amb = new T.AmbientLight(0xffffff, .22), la = new T.PointLight(0xffffff, 260, 60), lb = new T.PointLight(0xffffff, 220, 60); la.position.set(-9, 5, 2); lb.position.set(9, -4, 0); scene.add(amb, la, lb);
   const M = () => new T.MeshStandardMaterial({color: 0xe8eaf2, roughness: .5, metalness: .1, emissive: 0x8a93c0, emissiveIntensity: .38});
   const box = (w, h, d) => new T.Mesh(new T.BoxGeometry(w, h, d), M()), cyl = (r, h, s = 28) => new T.Mesh(new T.CylinderGeometry(r, r, h, s), M());
@@ -56,16 +66,19 @@ if (cv) {
   const FLAT = new Set([102, 105, 107]), HID = new T.MeshBasicMaterial({visible: false});
   CON.forEach(([w, h, d], i) => mk[100 + i] = () => new T.Mesh(new T.BoxGeometry(w, h, d), HID));
   const FIG = new URLSearchParams(location.search).get('fig') !== '0';
-  const ORD = FIG ? [100, 106, 102, 4, 109, 111, 104, 8, 105, 101, 112, 5, 103, 108, 107, 110, 12, 106, 100, 109, 4, 111] : [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
+  // 하위 페이지: 그 페이지 주제의 물체 열둘(lab/sub/kits/<페이지>.glb 의 b0 ~ b11, 번호 200 + i)을 두 바퀴
+  if (KIT) for (let i = 0; i < 12; i++) mk[200 + i] = () => new T.Mesh(new T.BoxGeometry(1.3, 1.3, 1.3), HID);
+  const ORD = KIT ? [200, 205, 201, 206, 202, 207, 203, 208, 204, 209, 210, 211, 205, 200, 207, 202, 209, 204, 211, 201, 203, 206] : FIG ? [100, 106, 102, 4, 109, 111, 104, 8, 105, 101, 112, 5, 103, 108, 107, 110, 12, 106, 100, 109, 4, 111] : [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
   ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 || FLAT.has(k) ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * (k >= 100 ? .5 : .8)); o.scale.setScalar(k >= 100 ? .78 + rnd() * .42 : (big ? .95 : .55) + rnd() * .5);
     scene.add(o); objs.push({o, k, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
   // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
-  const swap = (file, pre, off) => new GLTFLoader().load(new URL('items/' + file, import.meta.url).href, g => {
+  const swap = (url, pre, off) => new GLTFLoader().load(url, g => {
     g.scene.traverse(m => { if (m.isMesh && m.material && !m.material.__e) { const M_ = m.material; M_.__e = 1; if (M_.emissive && M_.emissive.getHex() === 0) { M_.emissive.copy(M_.color).multiplyScalar(.28); M_.emissiveIntensity = 1; } } });
     const HIDE = new T.MeshBasicMaterial({visible: false});
     objs.forEach(b => { if (b.k === undefined || (b.k >= 100) !== !!off) return; const n = g.scene.getObjectByName(pre + (b.k - off)); if (!n) return; const c = n.clone(); c.position.set(0, 0, 0);
       if (b.o.isMesh) b.o.material = HIDE; else [...b.o.children].forEach(x => b.o.remove(x)); b.o.add(c); }); });
-  if (FIG) { swap("bgkit.glb", "k", 0); swap("consoles.glb", "c", 100); }
+  if (KIT) swap(new URL('../sub/kits/' + KIT + '.glb', import.meta.url).href, 'b', 200);
+  else if (FIG) { swap(new URL('items/bgkit.glb', import.meta.url).href, 'k', 0); swap(new URL('items/consoles.glb', import.meta.url).href, 'c', 100); }
   objs.forEach(b => { b.z = b.o.position.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
