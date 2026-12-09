@@ -102,12 +102,16 @@ function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.
   W.rotation.y = Math.sin(t * .25) * .22 - .25 + rvS * .25; pop = Math.max(0, pop - dt * 2); W.scale.setScalar(1 + Math.sin(pop * Math.PI) * .14);
   Rv.need[0] = 5.4; Rv.size(); Rv.R.render(Rv.scene, Rv.cam); }
 // 발동 시점(형락 님 12/10): 구역 머리와 항목은 화면 가운데쯤 왔을 때. 구역 머리(구역의 시작) 자체도 재료라 왼쪽 아이템에 받침대가 놓인다.
-// 플레이 스토리는 구역에 들어서자마자 준비 장면이 나온다. 부품은 어느 구역이든 항목(줄)의 가운데가 화면 정중앙을 지날 때(형락 님 12/10 02:02).
+// 플레이 스토리는 구역에 들어서자마자 준비 장면이 나온다. 부품은 항목의 가운데가 화면 정중앙을 지날 때부터(형락 님 12/10 02:02).
 const HEAD = SEC.map(i => document.querySelector('#' + i + ' > .sh')), HT = [0, 0, 0, 0], NOW = () => performance.now();
 function frame() { const vh = innerHeight, ln = vh * .5, c = [0, 0, 0, 0];
   HEAD.forEach((hd, s) => { if (!hd) return; const on = s === 2 && gates[1] ? gates[1].getBoundingClientRect().top < vh * .62 : hd.getBoundingClientRect().top < vh * .55; if (on && !HT[s]) HT[s] = NOW(); if (!on) HT[s] = 0; hd.classList.toggle('used', on); });
-  items.forEach(it => { const r = it.el.getBoundingClientRect();
-    const on = r.height > 0 && r.top + r.height / 2 < ln;
+  // 한 줄에 나란한 항목(역량 카드 다섯, 표지 여섯, 책 여덟)은 스크롤에 묶어 하나씩(형락 님 12/10 02:10 "스크롤할 때마다 추가"):
+  // 첫 항목은 줄 가운데가 화면 정중앙에 올 때, 다음 항목부터는 조금 더 내릴 때마다 하나씩. 올리면 하나씩 빠진다.
+  const R = items.map(it => it.el.getBoundingClientRect()); let g0 = 0;
+  items.forEach((it, i) => { if (i && (items[i - 1].s !== it.s || Math.abs(R[i - 1].top - R[i].top) > 8)) g0 = i; it.g0 = g0; });
+  items.forEach((it, i) => { let n = 0; for (let j = it.g0; j < items.length && items[j].g0 === it.g0; j++) n++; const k = i - it.g0, step = n > 1 ? Math.min(.08, .34 / (n - 1)) : 0, r = R[i];
+    const on = r.height > 0 && r.top + r.height / 2 < vh * (.5 - k * step);
     if (on) c[it.s]++; it.el.classList.toggle('used', on); });
   c.forEach((n, s) => { let k = 0; while (CNT[s] < n) { CNT[s]++; setTimeout(orb, 95 * k++, s); }
     while (CNT[s] > n) { CNT[s]--; for (let i = think.length - 1; i >= 0; i--) if (think[i].s === s) { head.remove(think[i].m); think.splice(i, 1); break; } } });

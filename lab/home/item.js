@@ -101,12 +101,12 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   }, 'media');
 
   // 게임과 영화와 책(형락 님 12/10 "하나하나 무언가 부품이 되게"): 작품 하나가 부품 하나. 그 작품의 표지가 왼쪽에 떠올라 자기 부품 자리로 줄어 들어가고,
-  // 이어서 부품이 끼워진다. 아래 이름표에 "작품 → 부품"이 남는다. 다음 작품은 앞 작품이 들어가기 시작하고 0.55초 뒤.
+  // 이어서 부품이 끼워진다. 아래 이름표에 "작품 → 부품"이 남는다. 다음 작품은 스크롤로 차례가 와도 앞 작품이 들어가기 시작하고 0.38초는 지나야 시작.
   const PN = {play: ['몸체', '손잡이 홈', '라벨 판', '라벨 그림', '단자', '불빛'], media: ['릴 뒤판', '릴 몸통', '릴 앞판', '릴 심', '필름 띠', '필름 칸', '책 1', '책 2', '책 3', '책 4', '책 5', '책 6', '책 7', '책 8']};
   items.forEach(it => { const id = it.sec.id; if (PN[id]) { it.pn = PN[id]; it.cards = []; } });
   const spawn = (it, k) => { const c = document.createElement('i'); c.className = 'ipc'; c.setAttribute('aria-hidden', 'true'); if (it.pics[k]) c.innerHTML = `<img src="${it.pics[k]}" alt="">`; else c.classList.add('nop'); document.body.append(c);
     it.cards.push({el: c, k, t0: performance.now()}); lE.textContent = (it.names[k] || '') + ' → ' + (it.pn[k] || ''); lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); };
-  const LIFT = 620, GAP = 550;
+  const LIFT = 520, GAP = 380;
   let w = 0, h = 0, upp = 1, last = 0, armed = false, labCur = -2; setTimeout(() => armed = true, 400);
   const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
