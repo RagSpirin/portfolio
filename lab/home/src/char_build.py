@@ -1,6 +1,6 @@
-# lab/home 캐릭터를 Blender(bpy)로 만든다: 찰흙 인형 느낌의 한 덩어리 몸, 앞머리, 둥근 안경, 검은 후드, 흰 운동화.
+# lab/home 캐릭터를 Blender(bpy)로 만든다: 찰흙 인형 느낌의 한 덩어리 몸, 앞머리, 검은 후드, 흰 운동화.
 # 쓰는 법: python3 char_build.py [render.png] [out.glb]
-import bpy, bmesh, math, sys
+import bpy, bmesh, math, sys, os
 from mathutils import Vector
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -20,7 +20,7 @@ def mat(name, rgb, rough=.6, metal=0, sss=0, emit=None):
 M = dict(
     skin=mat('skin', (.78, .5, .38), .5, 0, .35), hair=mat('hair', (.012, .012, .016), .38), hood=mat('hood', (.022, .024, .03), .82),
     pants=mat('pants', (.06, .066, .085), .75), shoe=mat('shoe', (.9, .9, .88), .45), sole=mat('sole', (1, .28, .1), .5),
-    glass=mat('glass', (.02, .02, .025), .25, .6), eye=mat('eye', (.008, .008, .01), .12), mouth=mat('mouth', (.42, .14, .12), .5),
+    tee=mat('tee', (.82, .82, .8), .8), acc=mat('acc', (1, .42, .12), .45), dark=mat('dark', (.03, .03, .04), .4), eye=mat('eye', (.008, .008, .01), .12), mouth=mat('mouth', (.42, .14, .12), .5),
     cord=mat('cord', (.85, .85, .83), .6), base=mat('base', (.03, .034, .05), .7), ring=mat('ring', (1, .6, .25), .4, 0, 0, (1, .5, .15)))
 
 
@@ -53,10 +53,11 @@ def simple(o, name, m):
     o.name = name; sel([o]); bpy.ops.object.transform_apply(location=False, rotation=True, scale=True); bpy.ops.object.shade_smooth(); o.data.materials.clear(); o.data.materials.append(m); return o
 
 
+ST = int(os.environ.get('ST', 4))  # 성장 단계 0~4: 0 흰 티, 1 후드와 패드, 2 가방과 배지, 3 헤드폰, 4 완성(손 들기, 고리 빛)
 HZ = 2.02  # 머리 가운데 높이. 얼굴은 -Y 를 본다
 # 피부: 머리, 볼, 귀, 코, 목, 손
 skin = [sph((0, 0, HZ), (.5, .47, .5)), sph((0, -.02, HZ - .16), (.47, .44, .36)), sph((-.5, .02, HZ - .04), (.06, .09, .11)), sph((.5, .02, HZ - .04), (.06, .09, .11)),
-        sph((0, -.47, HZ - .1), (.055, .06, .05)), sph((0, .02, 1.52), (.15, .15, .18)), sph((-.6, -.08, .8), (.1, .1, .115)), sph((.6, -.08, .8), (.1, .1, .115))]
+        sph((0, -.47, HZ - .1), (.055, .06, .05)), sph((0, .02, 1.52), (.15, .15, .18)), ]
 fuse(skin, 'skin', M['skin'], .02, 8)
 
 # 머리카락: 큰 덮개를 비스듬히 잘라 이마를 드러내고, 앞머리와 옆, 뒤 덩어리를 붙인다
@@ -73,30 +74,44 @@ fuse(hair, 'hair', M['hair'], .02, 6)
 
 # 눈, 눈썹, 입
 for sx in (-1, 1):
-    simple(sph((sx * .18, -.455, HZ - .02), (.042, .02, .055), 20), 'eye' + ('L' if sx < 0 else 'R'), M['eye'])
+    simple(sph((sx * .18, -.455, HZ - .02), (.05, .022, .066), 20), 'eye' + ('L' if sx < 0 else 'R'), M['eye'])
     b = sph((sx * .18, -.455, HZ + .12), (.075, .018, .016), 16); b.rotation_euler = (0, sx * .12, sx * -.2); simple(b, 'brow' + ('L' if sx < 0 else 'R'), M['hair'])
 cu = bpy.data.curves.new('m', 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('BEZIER'); sp.bezier_points.add(2)
-for p, co in zip(sp.bezier_points, [(-.1, -.43, HZ - .24), (0, -.455, HZ - .285), (.1, -.43, HZ - .24)]): p.co = co; p.handle_left_type = p.handle_right_type = 'AUTO'
+for p, co in zip(sp.bezier_points, [(-.1, -.43, HZ - .25 + ST * .004), (0, -.455, HZ - .258 - ST * .009), (.1, -.43, HZ - .25 + ST * .004)]): p.co = co; p.handle_left_type = p.handle_right_type = 'AUTO'
 cu.bevel_depth = .013; cu.bevel_resolution = 4; cu.use_fill_caps = True; mo = bpy.data.objects.new('mouth', cu); col.objects.link(mo); sel([mo]); bpy.ops.object.convert(target='MESH'); simple(bpy.context.object, 'mouth', M['mouth'])
-
-# 안경: 둥근 테 둘, 다리, 코걸이
-gl = []
-for sx in (-1, 1):
-    bpy.ops.mesh.primitive_torus_add(major_radius=.135, minor_radius=.013, major_segments=40, minor_segments=10, location=(sx * .18, -.5, HZ - .02), rotation=(math.pi / 2, 0, 0)); gl.append(bpy.context.object)
-    bpy.ops.mesh.primitive_cylinder_add(radius=.011, depth=.5, vertices=10, location=(sx * .4, -.26, HZ - .0), rotation=(math.pi / 2, 0, sx * .36)); gl.append(bpy.context.object)
-bpy.ops.mesh.primitive_cylinder_add(radius=.011, depth=.1, vertices=10, location=(0, -.5, HZ), rotation=(0, math.pi / 2, 0)); gl.append(bpy.context.object)
-sel(gl); bpy.ops.object.join(); simple(bpy.context.object, 'glasses', M['glass'])
 
 # 후드: 몸통, 어깨, 팔, 목 둘레의 후드 말림, 아랫단
 hood = [sph((0, 0, 1.2), (.41, .31, .4)), sph((0, -.01, .98), (.4, .3, .3)), sph((-.36, 0, 1.36), (.17, .17, .16)), sph((.36, 0, 1.36), (.17, .17, .16))]
-for sx in (-1, 1): hood += chain((sx * .44, 0, 1.32), (sx * .6, -.07, .9), .135, .115, 9)
-bpy.ops.mesh.primitive_torus_add(major_radius=.27, minor_radius=.1, location=(0, .07, 1.5), rotation=(.3, 0, 0)); hood.append(bpy.context.object)
-hood.append(sph((0, .3, 1.42), (.26, .16, .2)))
+HAND = {}
+for sx in (-1, 1):
+    e = (sx * .78, -.1, 1.72) if (ST >= 4 and sx > 0) else ((sx * .5, -.3, 1.02) if (ST >= 1 and ST < 4 and sx > 0) else (sx * .6, -.07, .9)); HAND[sx] = e
+    hood += chain((sx * .44, 0, 1.32), e, .135, .115, 9)
+if ST >= 1:
+    bpy.ops.mesh.primitive_torus_add(major_radius=.27, minor_radius=.1, location=(0, .07, 1.5), rotation=(.3, 0, 0)); hood.append(bpy.context.object)
+    hood.append(sph((0, .3, 1.42), (.26, .16, .2)))
 bpy.ops.mesh.primitive_torus_add(major_radius=.37, minor_radius=.055, location=(0, -.005, .82)); bpy.context.object.scale = (1, .76, 1); hood.append(bpy.context.object)
-for sx in (-1, 1): bpy.ops.mesh.primitive_torus_add(major_radius=.105, minor_radius=.03, location=(sx * .598, -.068, .9), rotation=(.1, sx * .28, 0)); hood.append(bpy.context.object)
-fuse(hood, 'hoodie', M['hood'], .02, 8)
-for sx in (-1, 1):  # 후드 끈
+fuse(hood, 'hoodie', M['hood'] if ST >= 1 else M['tee'], .02, 8)
+for sx in ((-1, 1) if ST >= 1 else ()):  # 후드 끈
     bpy.ops.mesh.primitive_cylinder_add(radius=.012, depth=.26, vertices=10, location=(sx * .09, -.315, 1.27), rotation=(.1, 0, sx * .05)); simple(bpy.context.object, 'cord' + ('L' if sx < 0 else 'R'), M['cord'])
+
+
+# 손과 단계별 장비
+for sx in (-1, 1):
+    e = HAND[sx]; d = (Vector(e) - Vector((sx * .44, 0, 1.32))).normalized() * .1
+    simple(sph(tuple(Vector(e) + d), (.105, .105, .115), 20), 'hand' + ('L' if sx < 0 else 'R'), M['skin'])
+if 1 <= ST < 4:  # 패드를 든 손
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(.5, -.47, 1.0)); o = bpy.context.object; o.scale = (.3, .07, .17); bv = o.modifiers.new('b', 'BEVEL'); bv.width = .03; bv.segments = 4; sel([o]); bpy.ops.object.modifier_apply(modifier='b'); simple(o, 'pad', M['dark'])
+    for dx, m in ((-.09, 'acc'), (.09, 'cord')): simple(sph((.5 + dx, -.51, 1.0), (.035, .02, .035), 14), 'padbtn' + m, M[m])
+if ST >= 2:  # 가방 끈과 가슴 배지
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_torus_add(major_radius=.3, minor_radius=.035, location=(sx * .25, .0, 1.2), rotation=(0, math.pi / 2, 0)); bpy.context.object.scale = (1, 1.02, 1.05); simple(bpy.context.object, 'strap' + ('L' if sx < 0 else 'R'), M['pants'])
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, .36, 1.15)); o = bpy.context.object; o.scale = (.5, .22, .56); bv = o.modifiers.new('b', 'BEVEL'); bv.width = .08; bv.segments = 5; sel([o]); bpy.ops.object.modifier_apply(modifier='b'); simple(o, 'bag', M['pants'])
+    bpy.ops.mesh.primitive_cylinder_add(radius=.06, depth=.02, vertices=24, location=(-.2, -.3, 1.3), rotation=(math.pi / 2 - .15, 0, 0)); simple(bpy.context.object, 'badge', M['acc'])
+if ST >= 3:  # 헤드폰
+    bpy.ops.mesh.primitive_torus_add(major_radius=.56, minor_radius=.03, location=(0, .04, HZ + .06), rotation=(0, math.pi / 2, math.pi / 2)); o = bpy.context.object; simple(o, 'band', M['dark'])
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_cylinder_add(radius=.15, depth=.1, vertices=28, location=(sx * .56, .04, HZ - .04), rotation=(0, math.pi / 2, 0)); simple(bpy.context.object, 'cup' + ('L' if sx < 0 else 'R'), M['dark'])
+        bpy.ops.mesh.primitive_torus_add(major_radius=.1, minor_radius=.015, location=(sx * .615, .04, HZ - .04), rotation=(0, math.pi / 2, 0)); simple(bpy.context.object, 'cupr' + ('L' if sx < 0 else 'R'), M['acc'])
 
 # 바지와 신발
 legs = [sph((0, 0, .8), (.37, .27, .2))]
@@ -108,7 +123,7 @@ for sx in (-1, 1):
 
 # 받침
 bpy.ops.mesh.primitive_cylinder_add(radius=.95, depth=.08, vertices=64, location=(0, 0, -.045)); simple(bpy.context.object, 'base', M['base'])
-bpy.ops.mesh.primitive_torus_add(major_radius=.95, minor_radius=.018, major_segments=64, location=(0, 0, 0)); simple(bpy.context.object, 'ring', M['ring'])
+bpy.ops.mesh.primitive_torus_add(major_radius=.95, minor_radius=.018, major_segments=64, location=(0, 0, 0)); simple(bpy.context.object, 'ring', M['ring'] if ST >= 4 else M['base'])
 
 out_png = sys.argv[1] if len(sys.argv) > 1 else ''
 out_glb = sys.argv[2] if len(sys.argv) > 2 else ''
