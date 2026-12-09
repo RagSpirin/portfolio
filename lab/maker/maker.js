@@ -14,8 +14,8 @@ function view(id, need) { const cv = document.getElementById(id), R = new T.WebG
 function lights(scene, k = 1) { const h = new T.HemisphereLight(0xffffff, 0x8a8880, .9 * k), d = new T.DirectionalLight(0xfff4e6, 1.5 * k); d.position.set(4, 8, 5); d.castShadow = true; d.shadow.mapSize.set(1024, 1024); const c = d.shadow.camera; c.left = c.bottom = -6; c.right = c.top = 6; scene.add(h, d); return {h, d}; }
 
 // ───── 왼쪽: 컴퓨터 앞에서 작업하는 사람
-const L = view('cl', [2.7, 3.3]); L.dir.set(.78, .32, .54).normalize(); L.look.set(0, 1.25, -.25); lights(L.scene);
-const wood = mat(0xb9a58c), dark = mat(0x23252b), cloth = mat(0x2f3a4d), skin = mat(0xe2b594), hairM = mat(0x18181b), metal = mat(0x8d9096, {roughness: .5, metalness: .4});
+const L = view('cl', [2.5, 2.9]); L.dir.set(.78, .32, .54).normalize(); L.look.set(0, 1.25, -.25); lights(L.scene);
+const wood = mat(0xb9a58c), dark = mat(0x23252b), cloth = mat(0x1c1d22), skin = mat(0xe2b594), hairM = mat(0x18181b), metal = mat(0x8d9096, {roughness: .5, metalness: .4});
 const G = new T.Group(); L.scene.add(G);
 const floor = new T.Mesh(new T.CylinderGeometry(2.3, 2.3, .08, 64), mat(0xc9c7c0)); floor.position.y = -.04; floor.receiveShadow = true; G.add(floor);
 const sh = o => { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
@@ -40,10 +40,10 @@ const glow = new T.PointLight(0xff8a3d, 0, 3); glow.position.set(0, 1.9, -.1); G
 const orbG = new T.SphereGeometry(.07, 16, 12), orbs = [], COL = [0x2f6df6, 0x8d9096, 0x2fbf71, 0xffb43a], hp = new T.Vector3();
 function orb(s) { const m = new T.Mesh(orbG, new T.MeshBasicMaterial({color: COL[s]})), a = new T.Vector3(3.2, 1 + Math.random() * 1.8, .9 + Math.random() * .8), c = new T.Vector3(1.4, 2.6 + Math.random() * .5, .2); L.scene.add(m); orbs.push({m, a, c, t: 0, s}); }
 // 머리 둘레에 모인 생각: 읽은 만큼 작은 점이 돈다
-const think = []; function addThink(s) { const m = new T.Mesh(new T.SphereGeometry(.035, 10, 8), new T.MeshBasicMaterial({color: COL[s]})); head.add(m); think.push({m, a: Math.random() * 6.28, r: .34 + Math.random() * .12, y: .1 + Math.random() * .25, v: .6 + Math.random() * .7}); }
+const think = []; function addThink(s) { const m = new T.Mesh(new T.SphereGeometry(.035, 10, 8), new T.MeshBasicMaterial({color: COL[s]})); head.add(m); think.push({m, s, a: Math.random() * 6.28, r: .34 + Math.random() * .12, y: .1 + Math.random() * .25, v: .6 + Math.random() * .7}); }
 
 // ───── 오른쪽: 만들어지는 게임 한 판 (작은 발판 건너기 판)
-const Rv = view('cr', [4.7, 4.4]); Rv.dir.set(.6, .5, .62).normalize(); Rv.look.set(0, .7, 0); const RL = lights(Rv.scene);
+const Rv = view('cr', [5.4, 5.2]); Rv.dir.set(.6, .5, .62).normalize(); Rv.look.set(0, .7, 0); const RL = lights(Rv.scene);
 const W = new T.Group(); Rv.scene.add(W); const ink = 0x1d2a55;
 const parts = [];   // {mesh, edge, col, st}: 스케치 선 → 회색 덩어리 → 색
 function part(geo, x, y, z, col, i) { const g = new T.Group(); g.position.set(x, y, z); const m = new T.Mesh(geo, mat(0xb5b6ba, {transparent: true})); m.castShadow = m.receiveShadow = true; const e = new T.LineSegments(new T.EdgesGeometry(geo, 20), new T.LineBasicMaterial({color: ink, transparent: true})); g.add(m, e); W.add(g); const p = {g, m, e, col: new T.Color(col), grey: new T.Color(0xb5b6ba), i}; parts.push(p); return p; }
@@ -70,13 +70,16 @@ function drawScreen(t) { const x = scrX, w = 320, h = 180, s0 = PS[0], s1 = PS[1
   x.fillStyle = s3 > .3 ? '#f4f1ea' : '#15161a'; x.fillRect(10, 10, 60 + 60 * (.5 + .5 * Math.sin(t * 2)), 4); x.fillRect(10, 20, 40, 4); if (Math.sin(t * 6) > 0) x.fillRect(12, 160, 8, 10); scrT.needsUpdate = true; }
 
 let last = 0, rv = 0, rvS = 0, tHero = 0, flash = 0; const queue = []; let qT = 0;
-function use(it) { if (it.used) return; it.used = true; CNT[it.s]++; P[it.s] = CNT[it.s] / TOT[it.s]; it.el.classList.add('used'); orb(it.s); if (CNT[it.s] >= TOT[it.s] && gates[it.s]) gates[it.s].classList.add('done'); }
+const GONE = [0, 0, 0, 0], secEl = SEC.map(i => document.getElementById(i)), CSS = ['#2f6df6', '#8d9096', '#2fbf71', '#ffb43a']; let pop = 0;
+// 구역을 넘어가면 그 구역이 원 하나로 뭉쳐져 오른쪽 게임으로 들어간다. 위로 올리면 되돌아온다
+function ball(s, go) { const r = Rv.cv.getBoundingClientRect(), a = [innerWidth / 2, innerHeight * .42], b = [r.left + r.width / 2, r.top + r.height / 2], el = document.createElement('i'); el.className = 'ball'; el.style.background = CSS[s]; document.body.append(el);
+  const A = `translate(${a[0]}px,${a[1]}px) scale(1)`, B = `translate(${b[0]}px,${b[1]}px) scale(.25)`;
+  el.animate(go ? [{transform: A + ' scale(0)', opacity: 0}, {transform: A, opacity: 1, offset: .35}, {transform: B, opacity: 1}] : [{transform: B, opacity: 1}, {transform: A, opacity: 1, offset: .65}, {transform: A + ' scale(0)', opacity: 0}], {duration: 900, easing: 'cubic-bezier(.4,0,.3,1)'}).onfinish = () => { el.remove(); if (go) pop = 1; }; }
 function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
-  if (queue.length && ms - qT > 140) { qT = ms; use(queue.shift()); }
-  for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * 3.2); if (P[i] - PS[i] < .003) PS[i] = P[i]; }
-  rvS += (rv - rvS) * Math.min(1, dt * 1.6); const done = rv && PS[3] >= 1;
+  for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * 3.2); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
+  rvS += (rv - rvS) * Math.min(1, dt * 1.6); const done = rv && PS[3] >= .999;
   let cur = -1; PS.forEach((p, i) => { if (P[i] > 0) cur = i; }); if (done) cur = 4; hud.forEach((li, i) => { li.classList.toggle('on', i === cur); li.classList.toggle('was', i < cur); const n = i < 4 && i === cur ? CNT[i] + '/' + TOT[i] : ''; if (li.dataset.n !== n) li.dataset.n = n; });
-  root.classList.toggle('dk', PS[3] > .35); root.classList.toggle('end', !!rv); if (done) fin.classList.add('done');
+  root.classList.toggle('dk', PS[3] > .35); root.classList.toggle('end', !!rv); fin.classList.toggle('done', !!done);
   if (document.hidden) return;
   // 왼쪽
   head.getWorldPosition(hp); for (let i = orbs.length - 1; i >= 0; i--) { const o = orbs[i]; o.t += dt / .9; const k = ease(cl(o.t)), q = 1 - k; o.m.position.set(q * q * o.a.x + 2 * q * k * o.c.x + k * k * hp.x, q * q * o.a.y + 2 * q * k * o.c.y + k * k * hp.y, q * q * o.a.z + 2 * q * k * o.c.z + k * k * hp.z); o.m.scale.setScalar(1 - k * .6);
@@ -96,9 +99,14 @@ function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.
   mover.g.position.y = 1.0 + (s1 > .5 ? Math.sin(t * 1.6) * .18 : 0);
   if (s1 > .6) tHero = (tHero + dt * (done ? .34 : .22)) % 1.25; heroAt(tHero, s1 > .6); spot.target.position.copy(hero.g.position);
   flag.g.position.y = 1.55 + .5 * (done ? ease(cl(rvS * 1.3)) : cl(s1));
-  W.rotation.y = Math.sin(t * .25) * .22 - .25 + rvS * .25;
-  Rv.need[0] = 4.7 + rvS * 1.6; Rv.size(); Rv.R.render(Rv.scene, Rv.cam); }
-function frame() { const vh = innerHeight, ln = vh * .6; items.forEach(it => { if (it.used || it.q) return; const r = it.el.getBoundingClientRect(); if (r.top + Math.min(r.height * .5, 170) < ln) { it.q = true; queue.push(it); } });
-  rv = reveal.getBoundingClientRect().top < vh * .4 ? 1 : 0; if (rv) items.forEach(it => { if (!it.used) { it.q = true; use(it); } }); }
+  W.rotation.y = Math.sin(t * .25) * .22 - .25 + rvS * .25; pop = Math.max(0, pop - dt * 2); W.scale.setScalar(1 + Math.sin(pop * Math.PI) * .14);
+  Rv.need[0] = 5.4; Rv.size(); Rv.R.render(Rv.scene, Rv.cam); }
+function frame() { const vh = innerHeight, ln = vh * .6, c = [0, 0, 0, 0];
+  items.forEach(it => { const r = it.el.getBoundingClientRect(), on = r.top + Math.min(r.height * .5, 170) < ln; if (on) c[it.s]++; it.el.classList.toggle('used', on); });
+  c.forEach((n, s) => { let k = 0; while (CNT[s] < n) { CNT[s]++; setTimeout(orb, 130 * k++, s); }
+    while (CNT[s] > n) { CNT[s]--; for (let i = think.length - 1; i >= 0; i--) if (think[i].s === s) { head.remove(think[i].m); think.splice(i, 1); break; } } });
+  gates.forEach((g, s) => { const gone = g.getBoundingClientRect().top < vh * .42 ? 1 : 0; if (gone !== GONE[s]) { GONE[s] = gone; secEl[s].classList.toggle('gone', !!gone); g.classList.toggle('done', !!gone); ball(s, gone); }
+    P[s] = GONE[s] ? 1 : CNT[s] / TOT[s] * .7; });
+  rv = reveal.getBoundingClientRect().top < vh * .4 ? 1 : 0; }
 let tick = false; addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; frame(); }); } }, {passive: true}); addEventListener('resize', frame); frame(); requestAnimationFrame(loop);
 if ('IntersectionObserver' in window && fv) new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) fv.play().catch(() => {}); else fv.pause(); }), {threshold: .35}).observe(stage);

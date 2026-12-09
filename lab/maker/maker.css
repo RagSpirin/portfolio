@@ -90,3 +90,12 @@ body::before,#bg{display:none}
 .reveal{background:none;align-items:flex-end}
 @media (max-width:1100px){#cl,#cr{display:none}}
 .reveal{align-items:flex-start;padding:9vh 0 0}
+
+/* 1단계: 양옆은 작게, 가운데 글이 주인공. 넘어간 구역은 원으로 뭉쳐져 오른쪽으로 */
+#cl,#cr{top:calc(50% + 26px);height:300px;width:min(250px,calc(50% - 430px));transform:translateY(-50%)}
+#cl{left:max(16px,calc(25% - 335px))}#cr{right:max(16px,calc(25% - 335px))}
+:root.end #cr{width:min(250px,calc(50% - 430px))}:root.end #cl{opacity:1}
+.sec{transition:clip-path .7s cubic-bezier(.5,0,.3,1),opacity .3s .45s;clip-path:circle(150% at 50% 100%)}
+.sec.gone{clip-path:circle(0% at 50% calc(100% - 40px));opacity:0}
+.ball{position:fixed;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;z-index:6;pointer-events:none}
+.reveal{height:46vh}
