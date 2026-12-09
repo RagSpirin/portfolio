@@ -32,6 +32,15 @@
   $$('#career .cr').forEach(el => AC.push({el, n: [txt(el, 'h3'), txt(el, '.cw')].filter(Boolean).join(' '), s: txt(el, '.ck b') || H2('career'), im: pic(el, '.lg')}));
   ['play', 'media'].forEach(id => $$('#' + id + ' .cv button').forEach(el => AC.push({el, n: el.getAttribute('aria-label'), s: H2(id), im: pic(el, 'img'), tall: 1})));
   const PJ = $$('#projects .ft, #projects .cd'); PJ.forEach((el, i) => { el.classList.add('mk' + i); AC.push({el, n: txt(el, 'h3'), s: H2('projects'), im: pic(el, '.shot img'), pj: 1}); });
+  // 프로젝트는 화면 가운데에 잠깐 멈춰 서서 만들어진다(형락 님 12/10 02:19 "빠르게 내리면 프로젝트 넘어가져"). 프로젝트마다 뒤에 빈 칸을 두고
+  // sticky 로 화면(.shot) 가운데가 화면 50%에 오면 그 칸만큼 스크롤하는 동안 그 자리에 선다. 스크롤을 막지는 않는다.
+  $$('#projects img[loading=lazy]').forEach(im => im.loading = 'eager');   // 숨겨진(접힌) 동안에도 그림을 미리 받아, 펼쳐질 때 높이가 바뀌며 밀리지 않게
+  const PIN = [.55, .4, .4, .4];
+  PJ.forEach((el, i) => { const w = document.createElement('div'); w.className = 'pin'; el.before(w); w.append(el); const sp = document.createElement('i'); sp.className = 'pin-sp'; sp.setAttribute('aria-hidden', 'true'); sp.style.height = (PIN[i] || .34) * 100 + 'vh'; w.append(sp); });
+  let pinK = '';
+  const pinTop = () => { const k = PJ.map(el => { const sh = el.querySelector('.shot, .ph') || el, h = Math.min(sh.offsetHeight, innerHeight * .8); let off = 0; for (let n = sh; n && n !== el; n = n.offsetParent) off += n.offsetTop; return Math.round(innerHeight * .5 - h / 2 - off); });
+    const key = k.join(','); if (key === pinK) return; pinK = key; PJ.forEach((el, i) => el.style.top = k[i] + 'px'); };
+  pinTop(); addEventListener('load', pinTop); addEventListener('resize', pinTop); setInterval(pinTop, 500);
   // 재료 선반(왼쪽): 읽은 항목의 실제 그림이 하나씩 놓여 쌓이고, 구역이 끝나면 그 줄의 재료가 빛으로 풀려 오른쪽 대상으로 건너간다
   const TVON = true, mats = document.createElement('aside'), slot = new Map(); mats.className = 'mats'; mats.setAttribute('aria-hidden', 'true');
   const MID = ['skills', 'career', 'play', 'media'];
@@ -55,20 +64,28 @@
     const sec = el.closest('.sec'), sid = sec ? sec.id : '', i = sec ? $$('.it', sec).indexOf(el) : -1; setTimeout(() => dispatchEvent(new CustomEvent('pf:hit', {detail: {sec: sid, i}})), 800); };
   const got = new WeakSet(); let cnt = -1;
   // 프로젝트는 그 화면(영상, 그림)의 가운데가 화면 55% 선에 왔을 때 만든다. 상자가 펼쳐지는 순간 화면이 통째로 보이는 자리(형락 님 12/10)
-  const made = el => { const sh = el.querySelector('.shot, .ph') || el, r = sh.getBoundingClientRect(); return r.top + Math.min(r.height, innerHeight * .8) / 2 < innerHeight * .55; };
-  const achUp = () => { let k = 0; const fresh = []; AC.forEach(a => { const on = a.pj ? made(a.el) : a.el.classList.contains('used'); if (a.pj && on !== !!a.md) { a.md = on; if (on && armed) { cast(a.el); setTimeout(() => { if (a.md) a.el.classList.add('made'); }, 950); } else a.el.classList.toggle('made', on); } if (on) { k++; if (!got.has(a.el)) { got.add(a.el); fresh.push(a); } } else got.delete(a.el); });
+  // 빠르게 내릴 때(형락 님 12/10 02:19 "빠르게 내리면 프로젝트 넘어가져"): 화면에 들어온 프로젝트는 가운데까지 기다리지 않고 바로 짧게 만든다.
+  // 천천히 내리다 멈춰도 화면에 0.6초 넘게 보이면 만든다. 이미 위로 지나간 것은 연출 없이 만들어 둔다. 빈 상자가 화면에 남는 순간이 없게.
+  let sy0 = scrollY, st0 = performance.now(), spd = 0; const seen = new Map();
+  addEventListener('scroll', () => { const n = performance.now(), d = Math.abs(scrollY - sy0) / Math.max(8, n - st0); spd = Math.max(d, spd * Math.exp(-(n - st0) / 180) * .8); sy0 = scrollY; st0 = n; }, {passive: true});
+  const fast = () => spd * Math.exp(-(performance.now() - st0) / 220) > .8;
+  const made = (el, was) => { const sh = el.querySelector('.shot, .ph') || el, r = sh.getBoundingClientRect(), vh = innerHeight, now = performance.now();
+    if (r.bottom < vh * .2 || r.top + Math.min(r.height, vh * .8) / 2 < vh * .55 || was && r.top < vh * .9) return true;
+    if (r.top > vh * .82) { seen.delete(el); return false; } if (!seen.has(el)) seen.set(el, now);
+    return spd * Math.exp(-(now - st0) / 220) > .35 || now - seen.get(el) > 600; };
+  const achUp = () => { let k = 0; const fresh = []; AC.forEach(a => { const on = a.pj ? made(a.el, a.md) : a.el.classList.contains('used'); if (a.pj && on !== !!a.md) { a.md = on; if (on && armed) { const qk = fast() || a.el.getBoundingClientRect().bottom < innerHeight * .5; a.el.classList.toggle('qk', qk); cast(a.el, qk ? 420 : 820); setTimeout(() => { if (a.md) a.el.classList.add('made'); }, qk ? 90 : 720); } else { a.el.classList.toggle('made', on); if (!on) a.el.classList.remove('qk'); } } if (on) { k++; if (!got.has(a.el)) { got.add(a.el); fresh.push(a); } } else got.delete(a.el); });
     if (armed) fresh.filter(a => !a.pj).forEach((a, i) => setTimeout(react, i * 150, a));
     if (armed && fresh.length) { if (fresh.length > 6) { fresh.slice(0, 3).forEach(a => q.push(a)); q.push({n: fresh[0].s + ' ' + (fresh.length - 3) + '개 더 달성', s: '', im: '', more: 1}); } else fresh.forEach(a => q.push(a)); pump(); }
     if (k !== cnt) { cnt = k; const full = k === AC.length; an.textContent = full ? '달성률 100%' : k + ' / ' + AC.length; au.style.width = k / AC.length * 100 + '%'; ach.classList.toggle('full', full); }
     const pr = document.getElementById('projects').getBoundingClientRect().top; root.classList.toggle('mk', pr < innerHeight * .92); };
   // 프로젝트: 다 진화한 캐릭터가 하나씩 만들어 낸다. 캐릭터에서 빛이 날아가 그 프로젝트의 화면을 연다
   // 완성된 캐릭터가 프로젝트를 만들어 낸다: 캐릭터에서 블록 하나가 나와 자리에 놓이고 그 자리에서 프로젝트가 펼쳐진다
-  const cast = el => { dispatchEvent(new CustomEvent('pf:make', {detail: {i: PJ.indexOf(el)}})); const sh = el.querySelector('.shot'); if (!cc || !sh) return; const a = cc.getBoundingClientRect(), b = sh.getBoundingClientRect(); if (!a.width) return;
+  const cast = (el, D = 1050) => { dispatchEvent(new CustomEvent('pf:make', {detail: {i: PJ.indexOf(el)}})); const sh = el.querySelector('.shot'); if (!cc || !sh) return; const a = cc.getBoundingClientRect(), b = sh.getBoundingClientRect(); if (!a.width) return;
     const im = sh.querySelector('img'), src = im ? im.getAttribute('src') : '', col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#ff9a3d';
     const s = document.createElement('i'); s.className = 'pc pj'; s.style.setProperty('--c', col); s.style.setProperty('--c2', col);
     s.innerHTML = '<span class="cb">' + ['f', 'r', 'b', 'l', 't', 'd'].map(k => `<b class="${k}">${src ? `<img src="${src}" alt="">` : ''}</b>`).join('') + '</span>'; document.body.append(s);
     const A = [a.left + a.width / 2, a.top + a.height * .5], tf = (p, sc, o) => { s.style.transform = `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%) scale(${sc})`; s.style.opacity = o; };
-    const E1 = x => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2), EI = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, L = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k], t0 = performance.now(), D = 1050;
+    const E1 = x => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2), EI = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, L = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k], t0 = performance.now();
     const step = now => { const u = Math.min(1, (now - t0) / D), r = sh.getBoundingClientRect(), B = [r.left + r.width / 2, r.top + Math.min(r.height / 2, 170)], M = [(A[0] + B[0]) / 2, Math.min(A[1], B[1]) - 90];
       if (u < .22) { const k = E1(u / .22); tf(A, .1 + .7 * k, Math.min(1, k)); } else if (u < .6) { const k = EI((u - .22) / .38); tf(L(A, M, k), .8 + .25 * k, 1); }
       else if (u < .9) { const k = EI((u - .6) / .3); tf(L(M, B, k), 1.05 + .2 * k, 1); } else { const k = (u - .9) / .1; tf(B, 1.25 + 1.35 * k, 1 - k); }
@@ -92,8 +109,9 @@
     if (hit) { dn.textContent = hit[0].querySelector('b').textContent; dn.style.top = (52 + (hit[1] - 52) / 2) + 'px'; } dn.classList.toggle('on', !!hit); };
   const pgs = $$('.pg').map(p => ({sec: p.closest('.sec'), u: p.querySelector('u'), n: p.querySelector('span'), v: -1}));
   const up = () => pgs.forEach(g => {
-    const its = $$('.it', g.sec), k = its.filter(x => x.classList.contains('used')).length;
-    if (k !== g.v) { g.v = k; g.u.style.width = (its.length ? k / its.length * 100 : 0) + '%'; g.n.textContent = k + ' / ' + its.length; }
+    // 왼쪽 아이템이 있으면 덩어리 수로 센다(item.js 가 구역에 data-bu / data-bn 을 적는다)
+    const its = $$('.it', g.sec), bn = +g.sec.dataset.bn || 0, k = bn ? +g.sec.dataset.bu || 0 : its.filter(x => x.classList.contains('used')).length, n = bn || its.length;
+    if (k + '/' + n !== g.v) { g.v = k + '/' + n; g.u.style.width = (n ? k / n * 100 : 0) + '%'; g.n.textContent = k + ' / ' + n; }
   });
   // 구역이 끝나면 선반 한 줄이 부품 하나로 뭉쳐 오른쪽 캐릭터에게 건너간다 (위로 올리면 되돌아온다)
   const PSV = [

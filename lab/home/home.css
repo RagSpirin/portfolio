@@ -473,3 +473,11 @@ main{z-index:2}
 .ipc img{display:block;width:100%;height:100%;object-fit:cover}
 .itl em{top:auto;bottom:-26px;font-size:13.5px;color:color-mix(in srgb,var(--ga) 60%,#fff)}
 .ipc{width:70px}
+
+/* 빠르게 내릴 때 만들어지는 프로젝트는 짧게(형락 님 12/10 02:19) */
+:root.mt #projects .ft.qk,:root.mt #projects .cd.qk{transition:opacity .22s,transform .3s cubic-bezier(.2,1.2,.3,1),clip-path .32s cubic-bezier(.3,0,.2,1)}
+#projects .ft.qk .shot::before,#projects .ft.qk .shot::after{transition:transform .45s cubic-bezier(.7,0,.2,1) .05s}
+.pin>.ft,.pin>.cd{position:sticky}
+.pin-sp{display:block;pointer-events:none}
+/* 영상 단추 글씨: 어두운 테마에서 --ink 가 밝아져 흰 바탕에 안 보이던 것 */
+.ft .shot span{color:#111}.ft .shot:hover span{color:#fff}

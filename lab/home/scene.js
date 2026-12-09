@@ -106,13 +106,9 @@ function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.
 const HEAD = SEC.map(i => document.querySelector('#' + i + ' > .sh')), HT = [0, 0, 0, 0], NOW = () => performance.now();
 function frame() { const vh = innerHeight, ln = vh * .5, c = [0, 0, 0, 0];
   HEAD.forEach((hd, s) => { if (!hd) return; const on = s === 2 && gates[1] ? gates[1].getBoundingClientRect().top < vh * .62 : hd.getBoundingClientRect().top < vh * .55; if (on && !HT[s]) HT[s] = NOW(); if (!on) HT[s] = 0; hd.classList.toggle('used', on); });
-  // 한 줄에 나란한 항목(역량 카드 다섯, 표지 여섯, 책 여덟)은 스크롤에 묶어 하나씩(형락 님 12/10 02:10 "스크롤할 때마다 추가"):
-  // 첫 항목은 줄 가운데가 화면 정중앙에 올 때, 다음 항목부터는 조금 더 내릴 때마다 하나씩. 올리면 하나씩 빠진다.
-  const R = items.map(it => it.el.getBoundingClientRect()); let g0 = 0;
-  items.forEach((it, i) => { if (i && (items[i - 1].s !== it.s || Math.abs(R[i - 1].top - R[i].top) > 8)) g0 = i; it.g0 = g0; });
-  items.forEach((it, i) => { let n = 0; for (let j = it.g0; j < items.length && items[j].g0 === it.g0; j++) n++; const k = i - it.g0, step = n > 1 ? Math.min(.08, .34 / (n - 1)) : 0, r = R[i];
-    const on = r.height > 0 && r.top + r.height / 2 < vh * (.5 - k * step);
-    if (on) c[it.s]++; it.el.classList.toggle('used', on); });
+  // 한 줄에 나란한 항목(역량 카드 다섯, 표지 여섯, 책 여덟)은 줄 가운데가 화면 정중앙을 지날 때 한꺼번에(형락 님 12/10 02:19).
+  // 왼쪽 아이템은 이 줄을 덩어리 하나로 보고 부품을 차례로 저절로 모은다(item.js).
+  items.forEach(it => { const r = it.el.getBoundingClientRect(), on = r.height > 0 && r.top + r.height / 2 < vh * .5; if (on) c[it.s]++; it.el.classList.toggle('used', on); });
   c.forEach((n, s) => { let k = 0; while (CNT[s] < n) { CNT[s]++; setTimeout(orb, 95 * k++, s); }
     while (CNT[s] > n) { CNT[s]--; for (let i = think.length - 1; i >= 0; i--) if (think[i].s === s) { head.remove(think[i].m); think.splice(i, 1); break; } } });
   gates.forEach((g, s) => { const gt = g.getBoundingClientRect().top, gone = gt < vh * .62 ? 1 : 0; g.classList.toggle('done', gt < vh * .74); if (gone !== GONE[s]) { GONE[s] = gone; secEl[s].classList.toggle('gone', !!gone); ball(s, gone); }
