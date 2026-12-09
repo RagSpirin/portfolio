@@ -15,9 +15,9 @@ function lights(scene, k = 1) { const h = new T.HemisphereLight(0xffffff, 0x8a88
 
 // ───── 왼쪽: 컴퓨터 앞에서 작업하는 사람
 const L = view('cl', [3.5, 3.3]); L.dir.set(.78, .32, .54).normalize(); L.look.set(0, 1.25, -.25); lights(L.scene);
-const wood = mat(0xb9a58c), dark = mat(0x23252b), cloth = mat(0x1c1d22), skin = mat(0xe2b594), hairM = mat(0x18181b), metal = mat(0x8d9096, {roughness: .5, metalness: .4});
+const wood = mat(0xb9a58c), dark = mat(0x23252b), cloth = mat(0x2a2c36), skin = mat(0xe2b594), hairM = mat(0x18181b), metal = mat(0x8d9096, {roughness: .5, metalness: .4});
 const G = new T.Group(); L.scene.add(G);
-const floor = new T.Mesh(new T.CylinderGeometry(1.45, 1.45, .05, 64), mat(0xd6d4cd)); floor.position.y = -.04; floor.receiveShadow = true; G.add(floor);
+const floor = new T.Mesh(new T.CylinderGeometry(1.45, 1.45, .05, 64), mat(0x262935)); floor.position.y = -.04; floor.receiveShadow = true; G.add(floor);
 const sh = o => { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
 const desk = new T.Group(); desk.add(at(box(2.3, .07, 1, wood), 0, .92, -1.05)); [[-1.05, -.65], [1.05, -.65], [-1.05, -1.45], [1.05, -1.45]].forEach(([x, z]) => desk.add(at(box(.07, .9, .07, dark), x, .45, z))); G.add(sh(desk));
 const mon = new T.Group(); mon.add(box(1.25, .74, .05, dark)); const scrC = document.createElement('canvas'); scrC.width = 320; scrC.height = 180; const scrX = scrC.getContext('2d'), scrT = new T.CanvasTexture(scrC); scrT.colorSpace = T.SRGBColorSpace;
@@ -44,7 +44,7 @@ const think = []; function addThink(s) { const m = new T.Mesh(new T.SphereGeomet
 
 // ───── 오른쪽: 만들어지는 게임 한 판 (작은 발판 건너기 판)
 const Rv = view('cr', [5.4, 5.2]); Rv.dir.set(.6, .5, .62).normalize(); Rv.look.set(0, .7, 0); const RL = lights(Rv.scene);
-const W = new T.Group(); Rv.scene.add(W); const ink = 0x1d2a55;
+const W = new T.Group(); Rv.scene.add(W); const ink = 0xa9c4ff;
 const parts = [];   // {mesh, edge, col, st}: 스케치 선 → 회색 덩어리 → 색
 function part(geo, x, y, z, col, i) { const g = new T.Group(); g.position.set(x, y, z); const m = new T.Mesh(geo, mat(0xb5b6ba, {transparent: true})); m.castShadow = m.receiveShadow = true; const e = new T.LineSegments(new T.EdgesGeometry(geo, 20), new T.LineBasicMaterial({color: ink, transparent: true})); g.add(m, e); W.add(g); const p = {g, m, e, col: new T.Color(col), grey: new T.Color(0xb5b6ba), i}; parts.push(p); return p; }
 const base = part(new T.BoxGeometry(4.6, .3, 3), 0, -.15, 0, 0x5aa867, 0);
@@ -53,7 +53,7 @@ const mover = part(new T.BoxGeometry(.7, .16, .7), .7, 1.0, .1, 0x4f8fe8, 3); pa
 const hero = part(new T.CapsuleGeometry(.16, .22, 6, 16), -1.5, .78, .5, 0xe8481c, 5); const flagP = part(new T.CylinderGeometry(.03, .03, .9, 8), 1.85, 1.75, -.5, 0xf4f1ea, 6);
 const flag = part(new T.BoxGeometry(.4, .24, .02), 1.63, 2.05, -.5, 0xe8481c, 7); const spike = part(new T.ConeGeometry(.16, .34, 4), .25, .17, .9, 0x444851, 8);
 const trees = [[-1.9, -.9], [-.9, -1.1], [.3, -1.15], [2, .9], [-2, 1.1], [1.1, 1.1]].map(([x, z], k) => { const t = new T.Group(); const tr = new T.Mesh(new T.CylinderGeometry(.05, .07, .3, 8), mat(0x7a5a3c)); tr.position.y = .15; const lf = new T.Mesh(new T.IcosahedronGeometry(.28, 1), mat(k % 2 ? 0x3f9458 : 0x57b06a, {flatShading: true})); lf.position.y = .5; t.add(tr, lf); t.position.set(x, 0, z); t.scale.setScalar(0); sh(t); W.add(t); return t; });
-const sky = new T.Mesh(new T.CircleGeometry(2.3, 64), new T.MeshBasicMaterial({color: 0x9fd0f5, transparent: true, opacity: 0})); sky.position.set(-.9, 1.5, -2.2); sky.lookAt(Rv.dir.clone().multiplyScalar(20)); Rv.scene.add(sky);
+const sky = new T.Mesh(new T.CircleGeometry(2.3, 64), new T.MeshBasicMaterial({color: 0x2c4f86, transparent: true, opacity: 0})); sky.position.set(-.9, 1.5, -2.2); sky.lookAt(Rv.dir.clone().multiplyScalar(20)); Rv.scene.add(sky);
 // 연출: 등불, 어둠, 따라가는 조명, 반짝임
 const lamps = []; for (let k = 0; k < 8; k++) { const a = k / 8 * 6.28, m = new T.Mesh(new T.SphereGeometry(.07, 12, 8), new T.MeshBasicMaterial({color: 0xffd28a})); m.position.set(Math.cos(a) * 2.1, .5 + (k % 2) * .35, Math.sin(a) * 1.35); m.scale.setScalar(0); const pl = new T.PointLight(0xffb060, 0, 2.6); m.add(pl); m.pl = pl; W.add(m); lamps.push(m); }
 const spot = new T.SpotLight(0xfff0d8, 0, 12, .32, .5); spot.position.set(0, 6, 2.5); spot.castShadow = true; Rv.scene.add(spot, spot.target);
@@ -70,9 +70,9 @@ function drawScreen(t) { const x = scrX, w = 320, h = 180, s0 = PS[0], s1 = PS[1
   x.fillStyle = s3 > .3 ? '#f4f1ea' : '#15161a'; x.fillRect(10, 10, 60 + 60 * (.5 + .5 * Math.sin(t * 2)), 4); x.fillRect(10, 20, 40, 4); if (Math.sin(t * 6) > 0) x.fillRect(12, 160, 8, 10); scrT.needsUpdate = true; }
 
 let last = 0, rv = 0, rvS = 0, tHero = 0, flash = 0; const queue = []; let qT = 0;
-const GONE = [0, 0, 0, 0], secEl = SEC.map(i => document.getElementById(i)), CSS = ['#2f6df6', '#8d9096', '#2fbf71', '#ffb43a']; let pop = 0;
+const GONE = [0, 0, 0, 0], secEl = SEC.map(i => document.getElementById(i)), CSS = ['#4fd2ff', '#a9b0c4', '#34d28c', '#ff9a3d']; let pop = 0;
 // 구역을 넘어가면 그 구역이 원 하나로 뭉쳐져 오른쪽 게임으로 들어간다. 위로 올리면 되돌아온다
-function ball(s, go) { const r = Rv.cv.getBoundingClientRect(), gr = gates[s].getBoundingClientRect(), a = [innerWidth / 2, Math.max(90, gr.top + 40)], b = [r.left + r.width / 2, r.top + r.height / 2], el = document.createElement('i'); el.className = 'ball'; el.style.background = CSS[s]; document.body.append(el);
+function ball(s, go) { const r = Rv.cv.getBoundingClientRect(), gr = gates[s].getBoundingClientRect(), a = [innerWidth / 2, Math.max(90, gr.top + 40)], b = [r.left + r.width / 2, r.top + r.height / 2], el = document.createElement('i'); el.className = 'ball'; el.style.setProperty('--c', CSS[s]); document.body.append(el);
   const A = `translate(${a[0]}px,${a[1]}px) scale(1)`, B = `translate(${b[0]}px,${b[1]}px) scale(.25)`;
   el.animate(go ? [{transform: A + ' scale(0)', opacity: 0}, {transform: A, opacity: 1, offset: .35}, {transform: B, opacity: 1}] : [{transform: B, opacity: 1}, {transform: A, opacity: 1, offset: .65}, {transform: A + ' scale(0)', opacity: 0}], {duration: 900, easing: 'cubic-bezier(.4,0,.3,1)'}).onfinish = () => { el.remove(); if (go) pop = 1; }; }
 function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.min(.05, t - last); last = t;

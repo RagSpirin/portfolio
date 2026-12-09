@@ -57,25 +57,61 @@
 .wire{position:fixed;left:0;top:0;height:2px;background:var(--or);transform-origin:0 50%;z-index:5;pointer-events:none}
 .wire::after{content:'';position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--or)}
 
-/* ── 디자인 방향 시안: 주소 끝 ?d=a 또는 ?d=b 일 때만 켜진다 ── */
-/* a 사진과 검은 띠: 첫 화면에 본인 사진, 구역 머리는 검은 띠 */
-.da .hero{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 48px;align-content:center;text-align:left}
-.da .hero .pt{grid-row:1/5;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05);align-self:center}
-.da .hero h1{margin-left:0;font-size:clamp(84px,10vw,150px)}
-.da .hero .one,.da .hero .how{margin-left:0;text-align:left}
-.da .hero .role{align-self:end}
-.da .sh{background:var(--ink);border:0;padding:20px 24px 18px;align-items:center}
-.da .sh h2{color:var(--bg);font-size:40px}
-.da .sh .pg,.da .sh .pg span{color:var(--bg)}
-.da .sh .pg i{background:color-mix(in srgb,var(--bg) 26%,transparent)}
-/* b 단계가 페이지를 칠한다: 스케치는 종이와 남색 펜, 메커니즘은 회색 덩어리, 그래픽은 색, 연출은 어둠 */
-:root.db[data-st="0"]{--bg:#f3f0e6;--ink:#1c2a5e;--t2:#2a3a70;--t3:#56648f;--t4:#6c789c;--ph:#e2ddcf;--or:#1c2a5e}
-:root.db[data-st="1"]{--bg:#c6c7ca;--ink:#16171b;--t2:#2c2e34;--t3:#4b4d55;--t4:#5d5f67;--ph:#aeb0b4;--or:#16171b}
-:root.db[data-st="2"]{--bg:#dcecf6;--ink:#0f2238;--t2:#22384f;--t3:#48607a;--t4:#5d748c;--ph:#c4dcec;--or:#e8481c}
-.db[data-st="0"] .sh h2,.db[data-st="0"] .hero h1{color:transparent;-webkit-text-stroke:1.6px var(--ink)}
-.db[data-st="0"] #skills .shot img{filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply;opacity:.85}
-.db[data-st="0"] #skills .shot{outline:1.6px solid var(--ink);background:none}
-.db[data-st="0"] .tools li{background:none;border:1.4px solid var(--ink)}
-.db[data-st="1"] #career .cr>div{background:#b4b6ba;margin:10px 0 10px 28px;padding:20px 24px 24px}
-.db[data-st="1"] .cr .ck::after{border-radius:0}
-.db .hero h1{transition:color .6s}
+/* ── 3D 공간 배경과 앰비언트. 어두운 바탕 위에서 단계마다 빛의 색이 바뀐다 ── */
+:root,:root.dk{--bg:#0b0c12;--ink:#f3f2ee;--t2:#d9d8d2;--t3:#a6a7af;--t4:#878892;--ph:#191b24;--or:#ff6a3d;--ga:#3d6bff;--gb:#8a5bff}
+#bg{display:block!important;position:fixed;inset:0;width:100%;height:100%;z-index:-1;filter:blur(2.5px);pointer-events:none}
+body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;background:radial-gradient(40% 46% at 10% 28%,color-mix(in srgb,var(--ga) 36%,transparent),transparent 70%),radial-gradient(44% 50% at 92% 74%,color-mix(in srgb,var(--gb) 32%,transparent),transparent 70%)}
+.main .sec{background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sh{background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom-color:color-mix(in srgb,var(--ga) 70%,var(--ink))}
+.pg b{color:color-mix(in srgb,var(--ga) 60%,#fff)}
+.pg u{background:linear-gradient(90deg,var(--ga),var(--gb))}
+.wire,.wire::after{background:color-mix(in srgb,var(--ga) 70%,#fff)}
+.wire{box-shadow:0 0 10px var(--ga)}
+/* 첫 화면: 사진과 이름 */
+.hero{display:grid;grid-template-columns:330px minmax(0,560px);gap:0 60px;justify-content:center;align-content:center;text-align:left}
+.hero>*{zoom:1;max-width:none;margin-left:0;margin-right:0}
+.hero .pt{grid-row:1/5;align-self:center;position:relative}
+.hero .pt img{display:block;width:100%;-webkit-mask:url(../../assets/joo-portrait-mask.svg) center/100% 100% no-repeat;mask:url(../../assets/joo-portrait-mask.svg) center/100% 100% no-repeat}
+.hero .pt::before{content:'';position:absolute;inset:-8% -14% 0;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ga) 60%,transparent),transparent);filter:blur(18px)}
+.hero .pt::after{content:'';position:absolute;left:-10%;right:-10%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--ink),transparent);opacity:.5}
+.hero .role{align-self:end;color:color-mix(in srgb,var(--ga) 55%,#fff)}
+.hero h1{font-size:clamp(84px,9.5vw,150px);margin:6px 0 24px}
+.hero .one,.hero .how{margin-left:0;margin-right:0;text-align:left;max-width:none}
+/* 반응: 가리키면 빛이 따라오고, 누를 수 있는 것은 움직여서 알린다 */
+.sk,.cr,.cd{position:relative;transition:background .3s}
+.sk::before,.cr>div::before,.cd::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ga) 22%,transparent),transparent 70%)}
+.cr>div{position:relative}
+.sk:hover::before,.cr:hover>div::before,.cd:hover::before{opacity:1}
+.shot{overflow:hidden}
+.shot img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sk:hover .shot img,.cd:hover .shot img,.ft .shot:hover img{transform:scale(1.05)}
+.sk.it.used .skl h3{color:color-mix(in srgb,var(--ga) 55%,#fff)}
+.cr.it.used .ck::after{background:var(--ga);border-color:var(--ga);box-shadow:0 0 12px var(--ga)}
+.cr .ck b{color:color-mix(in srgb,var(--ga) 55%,#fff)}
+.tools li{transition:transform .2s,border-color .2s}
+.tools li:hover{transform:translateY(-3px);border-color:var(--ga)}
+.shelf button{transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s}
+.shelf button:hover{transform:translateY(-10px) rotate(-2deg) scale(1.05);box-shadow:0 14px 30px -8px var(--ga)}
+.shelf button[aria-pressed=true]{outline-color:var(--ga);box-shadow:0 0 22px -2px var(--ga)}
+.pk .bigc{box-shadow:0 20px 50px -18px var(--ga)}
+.cd{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.cd:hover{transform:translateX(10px)}
+.cd h3::after{content:'보기';display:inline-block;margin-left:12px;font-size:13px;font-weight:700;letter-spacing:0;padding:2px 9px;border:1.4px solid currentColor;vertical-align:middle;opacity:.55;transition:opacity .2s,background .2s,color .2s}
+.cd:hover h3::after{opacity:1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lk{transition:color .2s}.lk:hover{color:color-mix(in srgb,var(--ga) 55%,#fff)}
+.ft .shot span{animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,#fff 60%,transparent)}50%{box-shadow:0 0 0 12px transparent}}
+.bt{transition:transform .2s,background .2s,color .2s}.bt:hover{transform:translateY(-3px)}
+/* 구역이 뭉쳐진 공: 입체로 보이게 */
+.ball{background:radial-gradient(circle at 32% 28%,#fff 0,var(--c) 36%,color-mix(in srgb,var(--c) 35%,#000) 100%);box-shadow:0 0 46px 10px color-mix(in srgb,var(--c) 70%,transparent)}
+.gate::before{background:linear-gradient(90deg,transparent,var(--ga),var(--gb),transparent)}
+.gate.done b{color:color-mix(in srgb,var(--ga) 55%,#fff)}
+/* 끝: 한 판의 제목 */
+.rv em{font-style:normal;font-size:16px;font-weight:800;letter-spacing:.02em;color:color-mix(in srgb,var(--ga) 55%,#fff)}
+.rv b{text-shadow:0 0 60px var(--ga)}
+/* 첫 화면은 사진과 이름만. 양옆 장면은 내려가기 시작하면 나타난다 */
+#cl,#cr{opacity:0;transition:opacity .7s}
+:root.in #cl,:root.in #cr{opacity:1}
+.sh{background:color-mix(in srgb,var(--bg) 95%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hero .how{color:var(--t3)}
+.hero .pt i{position:absolute;left:40%;width:20%;top:58%;bottom:0;background:#171a26;z-index:-1}

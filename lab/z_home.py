@@ -16,5 +16,12 @@ def _crf(m):
 _hm, _n = _re.subn(r'<article class="cr"><p class="ck">(.*?)</p>(.*?)</article>', _crf, _hm, flags=_re.S); assert _n == 4
 _hm = _hm.replace('<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="maker.css">', '<link rel="stylesheet" href="../maker/base.css"><link rel="stylesheet" href="../maker/maker.css"><link rel="stylesheet" href="home.css">')
 _hm = _hm.replace('<script type="module" src="maker.js"></script>', '<script type="module" src="scene.js"></script><script src="home.js" defer></script>')
+_a = '<canvas id="cl" aria-hidden="true">'; assert _a in _hm
+_hm = _hm.replace(_a, '<canvas id="bg" aria-hidden="true"></canvas>' + _a)
+_a = '<section class="hero col">'; assert _a in _hm
+_hm = _hm.replace(_a, _a + '<div class="pt"><img src="../../assets/joo-portrait.webp" alt="주형락"><i></i></div>')
+_a = '<b>한 판 완성</b>'; assert _a in _hm
+_hm = _hm.replace(_a, '<em>한 판 완성</em><b>%s</b>' % e(NAME))
+_hm = _hm.replace('<script src="home.js" defer></script>', '<script type="module" src="bg.js"></script><script src="home.js" defer></script>')
 assert 'home.css' in _hm and 'home.js' in _hm
 write('home', _hm)
