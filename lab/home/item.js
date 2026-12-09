@@ -1,5 +1,6 @@
 // lab/home 왼쪽: 이번 구역의 아이템 하나. 구역을 읽는 만큼 부품이 끼워져 완성되고,
-// 구역이 끝나면 완성된 아이템이 가운데 글 뒤로 건너가 오른쪽 캐릭터가 받는다. (지금은 주요 역량 = 패드)
+// 구역이 끝나면 완성된 아이템이 가운데 글 뒤로 건너가 오른쪽 캐릭터가 받는다.
+// 주요 역량 = 패드, 개인 이력 = 배지, 플레이 스토리 = 게임 팩, 영화와 책 = 필름과 책
 import * as T from 'three';
 const root = document.documentElement, q = new URLSearchParams(location.search);
 if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 1100) {
@@ -12,62 +13,104 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), D = 40; cam.position.set(0, 0, D);
   const hemi = new T.HemisphereLight(0xffffff, 0x262a3c, 1.0), key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(-4, 7, 9);
   const glow = new T.PointLight(0x4fd2ff, 0, 30), fill = new T.PointLight(0xffffff, 0, 30); scene.add(hemi, key, glow, fill);
-  const G = new T.Group(); scene.add(G);
 
-  // 둥근 판(패드 몸체)을 만드는 도형
   const rr = (w, h, r) => { const s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
-  const slab = (w, h, r, d, bv) => { const g = new T.ExtrudeGeometry(rr(w, h, r), {depth: d, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 5, curveSegments: 18}); g.translate(0, 0, -d / 2); return g; };
+  const ext = (shape, d, bv) => { const g = new T.ExtrudeGeometry(shape, {depth: d, bevelEnabled: bv > 0, bevelThickness: bv, bevelSize: bv, bevelSegments: 4, curveSegments: 22}); g.translate(0, 0, -d / 2); return g; };
+  const slab = (w, h, r, d, bv) => ext(rr(w, h, r), d, bv);
+  const cyl = (r, d, n = 40) => { const g = new T.CylinderGeometry(r, r, d, n); g.rotateX(Math.PI / 2); return g; };
   const std = (c, o = {}) => new T.MeshPhysicalMaterial(Object.assign({color: c, roughness: .42, metalness: .08, clearcoat: .6, clearcoatRoughness: .35}, o));
-  const parts = [];
-  // 부품 하나: 여러 메시의 묶음. 읽히기 전에는 옅은 선으로만 자리가 보인다
-  function part(meshes, from) { const g = new T.Group(), ghost = new T.Group(); meshes.forEach(m => { g.add(m); const e = new T.LineSegments(new T.EdgesGeometry(m.geometry, 24), new T.LineBasicMaterial({color: 0x9fb6ff, transparent: true, opacity: .34})); e.position.copy(m.position); e.rotation.copy(m.rotation); e.scale.copy(m.scale); ghost.add(e); });
-    G.add(ghost, g); parts.push({g, ghost, from: new T.Vector3(...from), t: 0, v: 0, snap: 0}); }
   const mesh = (geo, mat, p, r, s) => { const m = new T.Mesh(geo, mat); if (p) m.position.set(...p); if (r) m.rotation.set(...r); if (s) m.scale.set(...s); return m; };
-  const SH = std(0x2b2f3d), SH2 = std(0x20232e), WH = std(0xf1f1ee, {roughness: .5}), DK = std(0x14161d, {roughness: .6});
-  // 0 몸체: 가운데 판과 양쪽 손잡이
-  part([mesh(slab(4.2, 2.1, .9, .7, .16), SH, [0, .2, 0]), mesh(new T.CapsuleGeometry(.74, 1.5, 10, 24), SH, [-1.86, -.55, 0], [0, 0, -.28]), mesh(new T.CapsuleGeometry(.74, 1.5, 10, 24), SH, [1.86, -.55, 0], [0, 0, .28]), mesh(slab(1.5, .5, .2, .5, .08), SH2, [-1.5, 1.32, -.12]), mesh(slab(1.5, .5, .2, .5, .08), SH2, [1.5, 1.32, -.12])], [0, 0, -9]);
-  // 1 십자 단추
-  part([mesh(new T.CylinderGeometry(.62, .62, .1, 36), SH2, [-1.6, .5, .5], [Math.PI / 2, 0, 0]), mesh(slab(.9, .3, .07, .2, .04), WH, [-1.6, .5, .62]), mesh(slab(.3, .9, .07, .2, .04), WH, [-1.6, .5, .62])], [-7, 3, 5]);
-  // 2 단추 넷
-  const BC = [0xff6a3d, 0x34d28c, 0x4fa8ff, 0xffd34f], BP = [[0, .34], [.34, 0], [0, -.34], [-.34, 0]];
-  part([mesh(new T.CylinderGeometry(.66, .66, .1, 36), SH2, [1.6, .5, .5], [Math.PI / 2, 0, 0])].concat(BP.map((p, i) => mesh(new T.CylinderGeometry(.17, .17, .22, 24), std(BC[i], {emissive: BC[i], emissiveIntensity: .22}), [1.6 + p[0], .5 + p[1], .6], [Math.PI / 2, 0, 0]))), [7, 4, 5]);
-  // 3 조종 막대 둘
-  const stick = x => [mesh(new T.CylinderGeometry(.4, .46, .12, 32), SH2, [x, -.5, .5], [Math.PI / 2, 0, 0]), mesh(new T.CylinderGeometry(.14, .16, .3, 20), DK, [x, -.5, .66], [Math.PI / 2, 0, 0]), mesh(new T.SphereGeometry(.3, 28, 18), DK, [x, -.5, .86], 0, [1, 1, .5])];
-  part(stick(-.72).concat(stick(.72)), [0, -6, 6]);
-  // 4 가운데 빛 띠와 작은 단추 둘
+  const SH = std(0x2b2f3d), SH2 = std(0x20232e), WH = std(0xf1f1ee, {roughness: .5}), DK = std(0x14161d, {roughness: .6}), GOLD = std(0xe0aa3e, {metalness: .65, roughness: .3}), STEEL = std(0xb9bfcc, {metalness: .5, roughness: .35});
   const LB = std(0xffffff, {emissive: 0x4fd2ff, emissiveIntensity: 1.6, roughness: .3});
-  part([mesh(slab(1.3, .2, .09, .12, .03), LB, [0, .92, .5]), mesh(new T.CapsuleGeometry(.07, .22, 6, 12), WH, [-.42, .42, .52], [0, 0, Math.PI / 2]), mesh(new T.CapsuleGeometry(.07, .22, 6, 12), WH, [.42, .42, .52], [0, 0, Math.PI / 2])], [0, 7, 4]);
 
-  const sec = document.getElementById('skills'), sks = sec ? [...sec.querySelectorAll('.sk')] : [], names = sks.map(x => (x.querySelector('h3') || {}).textContent || ''), h2 = sec && sec.querySelector('h2');
-  lB.textContent = h2 ? h2.textContent.trim() : '';
-  let w = 0, h = 0, upp = 1, last = 0, uPrev = -1, tick = 0, fly = 0, flyDir = 0, flyT = 0, gonePrev = null, show = 0, done = 0, noteT = 0, armed = false; setTimeout(() => armed = true, 900);
+  const items = [];
+  // 아이템 하나: sec = 구역, sel = 그 구역의 항목, wu = 폭(단위), ty = 캐릭터에게 닿는 높이
+  function item(id, sel, wu, ty, build) { const sec = document.getElementById(id); if (!sec) return; const G = new T.Group(), parts = []; scene.add(G);
+    const part = (meshes, from) => { const g = new T.Group(), ghost = new T.Group(); meshes.forEach(m => { g.add(m); const e = new T.LineSegments(new T.EdgesGeometry(m.geometry, 24), new T.LineBasicMaterial({color: 0x9fb6ff, transparent: true, opacity: .34})); e.position.copy(m.position); e.rotation.copy(m.rotation); e.scale.copy(m.scale); ghost.add(e); });
+      G.add(ghost, g); parts.push({g, ghost, from: new T.Vector3(...from), t: 0, v: 0, snap: 0}); };
+    build(part); const els = [...sec.querySelectorAll(sel)], h2 = sec.querySelector('h2');
+    const nm = el => el.getAttribute('aria-label') || ((el.querySelector('h3') || {}).textContent || '').trim();
+    items.push({sec, G, parts, els, names: els.map(nm), title: h2 ? h2.textContent.trim() : '', wu, ty, fly: 0, dir: 0, ft: 0, gp: null, up: -1, sh: 0, done: 0}); G.visible = false; }
+
+  // 주요 역량: 패드 (부품 5)
+  item('skills', '.sk', 5.6, .56, part => {
+    part([mesh(slab(4.2, 2.1, .9, .7, .16), SH, [0, .2, 0]), mesh(new T.CapsuleGeometry(.74, 1.5, 10, 24), SH, [-1.86, -.55, 0], [0, 0, -.28]), mesh(new T.CapsuleGeometry(.74, 1.5, 10, 24), SH, [1.86, -.55, 0], [0, 0, .28]), mesh(slab(1.5, .5, .2, .5, .08), SH2, [-1.5, 1.32, -.12]), mesh(slab(1.5, .5, .2, .5, .08), SH2, [1.5, 1.32, -.12])], [0, 0, -9]);
+    part([mesh(cyl(.62, .1, 36), SH2, [-1.6, .5, .5]), mesh(slab(.9, .3, .07, .2, .04), WH, [-1.6, .5, .62]), mesh(slab(.3, .9, .07, .2, .04), WH, [-1.6, .5, .62])], [-7, 3, 5]);
+    const BC = [0xff6a3d, 0x34d28c, 0x4fa8ff, 0xffd34f], BP = [[0, .34], [.34, 0], [0, -.34], [-.34, 0]];
+    part([mesh(cyl(.66, .1, 36), SH2, [1.6, .5, .5])].concat(BP.map((p, i) => mesh(cyl(.17, .22, 24), std(BC[i], {emissive: BC[i], emissiveIntensity: .22}), [1.6 + p[0], .5 + p[1], .6]))), [7, 4, 5]);
+    const stick = x => [mesh(new T.CylinderGeometry(.4, .46, .12, 32), SH2, [x, -.5, .5], [Math.PI / 2, 0, 0]), mesh(new T.CylinderGeometry(.14, .16, .3, 20), DK, [x, -.5, .66], [Math.PI / 2, 0, 0]), mesh(new T.SphereGeometry(.3, 28, 18), DK, [x, -.5, .86], 0, [1, 1, .5])];
+    part(stick(-.72).concat(stick(.72)), [0, -6, 6]);
+    part([mesh(slab(1.3, .2, .09, .12, .03), LB, [0, .92, .5]), mesh(new T.CapsuleGeometry(.07, .22, 6, 12), WH, [-.42, .42, .52], [0, 0, Math.PI / 2]), mesh(new T.CapsuleGeometry(.07, .22, 6, 12), WH, [.42, .42, .52], [0, 0, Math.PI / 2])], [0, 7, 4]);
+  });
+
+  // 개인 이력: 배지 (부품 4: 리본, 금 원판, 안쪽 판, 별)
+  item('career', '.cr', 4.4, .44, part => {
+    const star = new T.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .36 : .82; star[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } star.closePath();
+    const tail = (x, rot, c) => { const s = new T.Shape(); s.moveTo(-.5, 1.1); s.lineTo(.5, 1.1); s.lineTo(.5, -1.1); s.lineTo(0, -.7); s.lineTo(-.5, -1.1); s.closePath(); return mesh(ext(s, .12, .03), std(c, {roughness: .7, clearcoat: .1}), [x, 1.55, -.22], [0, 0, rot]); };
+    part([tail(-.62, .32, 0xff6a3d), tail(.62, -.32, 0x3a55c8), mesh(slab(1.9, .5, .12, .3, .06), GOLD, [0, 2.45, -.1])], [0, 8, -4]);
+    part([mesh(cyl(1.55, .32, 56), GOLD, [0, -.5, 0]), mesh(new T.TorusGeometry(1.55, .13, 12, 56), GOLD, [0, -.5, .12])], [-8, -2, 4]);
+    part([mesh(cyl(1.2, .12, 48), std(0x1f2a4a), [0, -.5, .2]), mesh(new T.TorusGeometry(1.2, .05, 8, 48), WH, [0, -.5, .27])], [8, 0, 5]);
+    part([mesh(ext(star, .16, .05), std(0xffffff, {emissive: 0xffd9a0, emissiveIntensity: .5}), [0, -.52, .38])], [0, -7, 7]);
+  });
+
+  // 플레이 스토리: 게임 팩 (부품 6: 몸체, 손잡이 홈, 라벨 판, 라벨 그림, 단자, 빛)
+  item('play', '.cv button', 4.6, .56, part => {
+    part([mesh(slab(3.5, 3.9, .32, .62, .12), std(0x8d93a6), [0, .1, 0]), mesh(slab(2.5, .5, .1, .5, .06), std(0x7b8194), [0, -2.05, 0])], [0, 0, -9]);
+    part([0, 1, 2].map(i => mesh(slab(2.5, .1, .04, .1, .02), SH2, [0, 1.72 - i * .22, .37])), [0, 8, 3]);
+    part([mesh(slab(2.9, 2.3, .14, .08, .03), WH, [0, -.1, .38])], [-8, 0, 5]);
+    part([mesh(slab(2.6, 1.0, .08, .06, .02), std(0xff7a3d, {emissive: 0xff7a3d, emissiveIntensity: .18}), [0, .4, .44]), mesh(cyl(.36, .08, 32), std(0x34d28c), [-.82, -.68, .44]), mesh(slab(1.4, .16, .06, .06, .01), std(0x3a55c8), [.45, -.52, .44]), mesh(slab(1.0, .16, .06, .06, .01), std(0x3a55c8), [.25, -.84, .44])], [8, 2, 6]);
+    part([mesh(slab(2.3, .34, .03, .16, .01), std(0x1f6b4a), [0, -2.34, 0])].concat([0, 1, 2, 3, 4, 5].map(i => mesh(new T.BoxGeometry(.2, .3, .2), GOLD, [-.9 + i * .36, -2.34, 0]))), [0, -8, 3]);
+    part([mesh(new T.CapsuleGeometry(.08, .5, 6, 12), LB, [1.1, 1.72, .38], [0, 0, Math.PI / 2]), mesh(cyl(.12, .1, 20), DK, [-1.35, 1.6, .36])], [6, 7, 5]);
+  });
+
+  // 영화와 책: 필름과 책 (부품 14: 필름 릴 6 + 책 8)
+  item('media', '.cv button', 6.2, .2, part => {
+    const ry = 1.55, fl = new T.Shape(); fl.absarc(0, 0, 1.5, 0, Math.PI * 2, false); for (let i = 0; i < 5; i++) { const a = Math.PI / 2 + i * Math.PI * 2 / 5, h = new T.Path(); h.absarc(Math.cos(a) * .9, Math.sin(a) * .9, .34, 0, Math.PI * 2, true); fl.holes.push(h); }
+    part([mesh(cyl(1.5, .08, 56), STEEL, [0, ry, -.24])], [0, 4, -9]);
+    part([mesh(cyl(1.08, .38, 48), DK, [0, ry, 0])], [-8, 4, 3]);
+    part([mesh(ext(fl, .08, .02), STEEL, [0, ry, .24])], [8, 5, 5]);
+    part([mesh(cyl(.3, .66, 28), std(0xff9a3d, {emissive: 0xff9a3d, emissiveIntensity: .3}), [0, ry, 0]), mesh(new T.SphereGeometry(.2, 20, 12), WH, [0, ry, .36], 0, [1, 1, .4])], [0, 9, 6]);
+    const a = -.62, cx = 2.0, cy = .95, ca = Math.cos(a), sa = Math.sin(a);
+    part([mesh(slab(2.5, .56, .04, .06, .01), DK, [cx, cy, 0], [0, 0, a])], [9, 0, 2]);
+    part([0, 1, 2, 3].map(k => mesh(slab(.42, .34, .04, .04, .01), std(0xffe9c4, {emissive: 0xffd9a0, emissiveIntensity: .45}), [cx + ca * (k - 1.5) * .58, cy + sa * (k - 1.5) * .58, .05], [0, 0, a])), [9, -3, 6]);
+    const BH = [2.1, 2.5, 1.9, 2.4, 2.2, 2.6, 2.0, 2.3], BCc = [0x3a55c8, 0xff6a3d, 0xf1f1ee, 0x34d28c, 0x7c4dff, 0xffd34f, 0xe2506a, 0x2b9fd8];
+    BH.forEach((h, i) => { const x = -1.96 + i * .56, y = -2.62 + h / 2; part([mesh(slab(.5, h, .05, 1.1, .03), std(BCc[i], {roughness: .65, clearcoat: .2}), [x, y, 0]), mesh(new T.BoxGeometry(.5, .16, .02), i === 2 || i === 5 ? DK : WH, [x, y + h * .28, .59]), mesh(new T.BoxGeometry(.3, .07, .02), i === 2 || i === 5 ? DK : WH, [x, y - h * .3, .59])], [(i - 3.5) * 2.4, -8, 4]); });
+  });
+
+  let w = 0, h = 0, upp = 1, last = 0, armed = false, labCur = -2; setTimeout(() => armed = true, 900);
   const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
-  const home = () => { const cc = document.getElementById('cc'), r = cc && cc.getBoundingClientRect(); const x = r && r.width ? Math.max(118, w - (r.left + r.width / 2)) : 130; return [x, h * .5 + 6]; };
-  const dest = () => { const cc = document.getElementById('cc'), r = cc && cc.getBoundingClientRect(); return r && r.width ? [r.left + r.width / 2, r.top + r.height * .56] : [w - 140, h * .5]; };
-  // home.js 가 구역이 끝난 순간 부른다(go = 건너감, 아니면 되돌아옴)
-  window.pfItem = {send: go => { fly = 1; flyDir = go ? 1 : -1; flyT = go ? 0 : 1; }, has: s => s === 0};
-  const read = () => { const u = sks.filter(x => x.classList.contains('used')).length, gone = sec.classList.contains('gone');
-    parts.forEach((p, i) => { p.t = (u > i || gone) && (!i || parts[i - 1].v > .55 || !armed) ? 1 : 0; });
-    if (u !== uPrev) { if (u > uPrev && uPrev >= 0 && armed && u >= 1) { lE.textContent = names[u - 1] || ''; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); } uPrev = u; lS.textContent = u + ' / ' + sks.length; lU.style.width = (sks.length ? u / sks.length * 100 : 0) + '%'; lab.classList.toggle('full', u >= sks.length); }
-    if (gonePrev === null) { gonePrev = gone; flyT = gone ? 1 : 0; } else if (gone !== gonePrev) { gonePrev = gone; if (!fly) { fly = 1; flyDir = gone ? 1 : -1; } else flyDir = gone ? 1 : -1; }
-    const RC = root.classList; const vis = RC.contains('in') && !(RC.contains('end')) ? 1 : 0; lab.classList.toggle('on', !!vis && !gone && !fly); return vis; };
-  function loop(ms) { requestAnimationFrame(loop); if (document.hidden || !sec) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size();
-    const vis = read(); show += (vis - show) * Math.min(1, dt * 4);
-    if (fly) { flyT += flyDir * dt / (flyDir > 0 ? 1.75 : 1.2); if (flyT >= 1 || flyT <= 0) { flyT = cl(flyT); fly = 0; } }
-    if (show < .01 || (flyT >= 1 && !fly)) { if (cv.style.visibility !== 'hidden') { R.clear(); cv.style.visibility = 'hidden'; } return; } cv.style.visibility = '';
-    let full = 1; parts.forEach((p, i) => { const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 3.2); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
-      const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)); p.g.visible = p.v > .01; p.g.position.copy(p.from).multiplyScalar(f); p.g.rotation.set(f * 2.4, f * 3.2, f * 1.2); p.g.scale.setScalar(Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12));
-      p.ghost.children.forEach(c => { c.material.opacity = .34 * (1 - cl(p.v * 1.6)) * (1 - flyT); }); if (p.v < .999) full = 0; });
-    done += (full - done) * Math.min(1, dt * 3);
-    // 자리: 왼쪽 여백 가운데 → (글 뒤로) → 캐릭터의 손
-    const A = home(), B = dest(), k = ease(flyT), px = A[0] + (B[0] - A[0]) * k, py = A[1] + (B[1] - A[1]) * k - Math.sin(k * Math.PI) * 70;
-    G.position.copy(W2(px, py)); const base = Math.min(210, A[0] * 2 - 34) * upp / 5.6, sc = base * (1 - .66 * k) * (flyT > .9 ? 1 - (flyT - .9) / .1 : 1) * ease(show);
-    G.scale.setScalar(Math.max(.0001, sc * (1 + Math.sin(cl(done) * Math.PI) * .0)));
-    G.rotation.set(-.32 + Math.sin(t * .8) * .06 + k * .5, Math.sin(t * .55) * .42 + k * Math.PI * 2, Math.sin(t * .7) * .05); G.position.y += Math.sin(t * 1.3) * .12 * (1 - k);
-    const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) { glow.color.lerp(new T.Color(ga), .1); LB.emissive.lerp(new T.Color(ga), .1); }
-    glow.position.set(G.position.x - 3, G.position.y + 2, 6); glow.intensity = 30 + done * 140 + parts.reduce((a, p) => a + p.snap, 0) * 160; fill.position.set(G.position.x + 4, G.position.y - 3, 8); fill.intensity = 26;
-    LB.emissiveIntensity = .5 + done * 2.2 + Math.sin(t * 3) * .25 * done;
+  const ccr = () => { const cc = document.getElementById('cc'), r = cc && cc.getBoundingClientRect(); return r && r.width ? r : null; };
+  window.pfItem = {has: s => s >= 0 && s < items.length};
+  const read = () => { const RC = root.classList, vis = RC.contains('in') && !RC.contains('end'); let cur = -1;
+    items.forEach((it, i) => { const gone = it.sec.classList.contains('gone'), u = it.els.filter(x => x.classList.contains('used')).length; if (!gone && cur < 0) cur = i;
+      it.parts.forEach((p, k) => { p.t = gone || (u > k && (!k || it.parts[k - 1].v > (it.parts.length > 8 ? .22 : .55) || !armed)) ? 1 : 0; });
+      if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; } else if (gone !== it.gp) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; }
+      it.u = u; it.gone = gone; });
+    items.forEach((it, i) => { it.want = vis && (i === cur || it.fly) ? 1 : 0; });
+    const it = items[cur]; lab.classList.toggle('on', !!(vis && it && !it.fly));
+    if (it) { if (labCur !== cur) { labCur = cur; lB.textContent = it.title; it.up = -1; lab.classList.remove('nw'); }
+      if (it.u !== it.up) { if (it.u > it.up && it.up >= 0 && armed && it.u >= 1) { lE.textContent = it.names[it.u - 1] || ''; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); } it.up = it.u; lS.textContent = it.u + ' / ' + it.els.length; lU.style.width = (it.els.length ? it.u / it.els.length * 100 : 0) + '%'; lab.classList.toggle('full', it.u >= it.els.length); } } };
+  let tick = 0, gaC = new T.Color(0x4fd2ff), blank = false;
+  function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size();
+    if (!(tick++ % 4)) { read(); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga); }
+    const r = ccr(), A = [r ? Math.max(118, w - (r.left + r.width / 2)) : 130, h * .5 + 6]; let any = false, lead = null;
+    items.forEach(it => {
+      it.sh += (it.want - it.sh) * Math.min(1, dt * 4);
+      if (it.fly) { it.ft += it.dir * dt / (it.dir > 0 ? 1.75 : 1.2); if (it.ft >= 1 || it.ft <= 0) { it.ft = cl(it.ft); it.fly = 0; } }
+      const on = it.sh > .01 && !(it.ft >= 1 && !it.fly); it.G.visible = on; if (!on) return; any = true; if (!lead || it.fly) lead = it;
+      let full = 1; it.parts.forEach(p => { const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 3.2); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
+        const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)); p.g.visible = p.v > .01; p.g.position.copy(p.from).multiplyScalar(f); p.g.rotation.set(f * 2.4, f * 3.2, f * 1.2); p.g.scale.setScalar(Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12));
+        p.ghost.children.forEach(c => { c.material.opacity = .34 * (1 - cl(p.v * 1.6)) * (1 - it.ft); }); if (p.v < .999) full = 0; });
+      it.done += (full - it.done) * Math.min(1, dt * 3); it.sn = it.parts.reduce((a, p) => a + p.snap, 0);
+      // 자리: 왼쪽 여백 가운데 → (글 뒤로) → 캐릭터
+      const B = r ? [r.left + r.width / 2, r.top + r.height * it.ty] : [w - 140, h * .5], k = ease(it.ft), px = A[0] + (B[0] - A[0]) * k, py = A[1] + (B[1] - A[1]) * k - Math.sin(k * Math.PI) * 70;
+      it.G.position.copy(W2(px, py)); const base = Math.min(210, A[0] * 2 - 34) * upp / it.wu, sc = base * (1 - .66 * k) * (it.ft > .9 ? 1 - (it.ft - .9) / .1 : 1) * ease(cl(it.sh));
+      it.G.scale.setScalar(Math.max(.0001, sc)); it.G.rotation.set(-.3 + Math.sin(t * .8) * .06 + k * .5, Math.sin(t * .55) * .42 + k * Math.PI * 2, Math.sin(t * .7) * .05); it.G.position.y += Math.sin(t * 1.3) * .12 * (1 - k); });
+    if (!any) { if (!blank) { R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }
+    glow.color.lerp(gaC, .1); LB.emissive.lerp(gaC, .1); const P = lead.G.position;
+    glow.position.set(P.x - 3, P.y + 2, 6); glow.intensity = 30 + lead.done * 140 + (lead.sn || 0) * 160; fill.position.set(P.x + 4, P.y - 3, 8); fill.intensity = 26;
+    LB.emissiveIntensity = .5 + lead.done * 2.2 + Math.sin(t * 3) * .25 * lead.done;
     R.render(scene, cam); }
   requestAnimationFrame(loop);
 }
