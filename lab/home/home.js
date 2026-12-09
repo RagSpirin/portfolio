@@ -26,7 +26,7 @@
   // 도전 과제: 읽은 항목 하나가 과제 하나. 왼쪽 아래에 달성 알림이 뜨고, 끝까지 읽으면 달성률 100%
   const root = document.documentElement, txt = (el, q) => { const x = el.querySelector(q); return x ? x.textContent.trim() : ''; }, pic = (el, q) => { const x = el.querySelector(q); return x ? x.getAttribute('src') : ''; };
   const H2 = id => txt(document.getElementById(id), 'h2');
-  const AC = [], cc = document.getElementById('cc');
+  const AC = [], cc = document.getElementById('cc'), TV = (new URLSearchParams(location.search).get('t') || '').toLowerCase(); if (TV && 'abd'.includes(TV)) root.classList.add('tv', 'tv-' + TV);
   $$('#skills .sk').forEach(el => AC.push({el, n: txt(el, 'h3'), s: H2('skills'), im: pic(el, 'img')}));
   $$('#career .cr').forEach(el => AC.push({el, n: [txt(el, 'h3'), txt(el, '.cw')].filter(Boolean).join(' '), s: txt(el, '.ck b') || H2('career'), im: pic(el, '.lg')}));
   ['play', 'media'].forEach(id => $$('#' + id + ' .cv button').forEach(el => AC.push({el, n: el.getAttribute('aria-label'), s: H2(id), im: pic(el, 'img'), tall: 1})));
@@ -54,7 +54,8 @@
   // 진화: 구역이 뭉쳐 들어간 순간 캐릭터가 번쩍이고, 무엇을 얻었는지 아래에 한 줄씩 남는다
   const SID = ['skills', 'career', 'play', 'media'], evo = document.createElement('ul'); evo.className = 'evo'; evo.setAttribute('aria-hidden', 'true'); evo.innerHTML = SID.map(id => `<li>${H2(id)}</li>`).join(''); document.body.append(evo);
   $$('.gate').forEach((g, i) => { const b = g.querySelector('b'); if (b && SID[i]) b.textContent = H2(SID[i]) + ' 획득'; });
-  $$('.pg b').forEach(b => b.textContent = '도전 과제');
+  $$('.pg b').forEach(b => b.textContent = root.classList.contains('tv') ? '읽음' : '도전 과제');
+  if (root.classList.contains('tv')) { const em = document.querySelector('.rv em'), sp = document.querySelector('.rv span'); if (em) em.textContent = '완성'; if (sp) sp.textContent = sp.textContent.replace('아래는 이 캐릭터가 만든 것들입니다.', '아래는 그렇게 만든 것들입니다.'); }
   addEventListener('pf:evo', () => { if (!cc) return; cc.classList.remove('fl'); void cc.offsetWidth; cc.classList.add('fl'); });
   const evoUp = () => SID.forEach((id, i) => evo.children[i].classList.toggle('on', document.getElementById(id).classList.contains('gone')));
   const sheetUp = () => { achUp(); evoUp(); };

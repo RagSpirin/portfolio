@@ -311,3 +311,10 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 @keyframes itimg{0%{filter:brightness(1)}25%{filter:brightness(1.5)}100%{filter:brightness(1)}}
 .ach li{animation-duration:.8s}
 .evo li.on{transition-delay:1.5s}
+
+/* 비교판(?t=a|b|d): 진화 캐릭터와 도전 과제 알림 대신 빛이 모이는 대상 하나 */
+:root.tv .ach,:root.tv .evo{display:none}
+:root.tv #cc{height:440px}
+:root.tv.end:not(.mk) #cc{right:calc(50% - 300px);width:600px;height:min(560px,60vh);top:38%}
+:root.tv-b.end:not(.mk) #cc{right:calc(50% - 200px);width:400px;height:min(600px,64vh)}
+:root.tv #cc.fl{animation:none}
