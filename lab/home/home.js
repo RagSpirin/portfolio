@@ -26,7 +26,7 @@
   // 도전 과제: 읽은 항목 하나가 과제 하나. 왼쪽 아래에 달성 알림이 뜨고, 끝까지 읽으면 달성률 100%
   const root = document.documentElement, txt = (el, q) => { const x = el.querySelector(q); return x ? x.textContent.trim() : ''; }, pic = (el, q) => { const x = el.querySelector(q); return x ? x.getAttribute('src') : ''; };
   const H2 = id => txt(document.getElementById(id), 'h2');
-  const AC = [];
+  const AC = [], cc = document.getElementById('cc');
   $$('#skills .sk').forEach(el => AC.push({el, n: txt(el, 'h3'), s: H2('skills'), im: pic(el, 'img')}));
   $$('#career .cr').forEach(el => AC.push({el, n: [txt(el, 'h3'), txt(el, '.cw')].filter(Boolean).join(' '), s: txt(el, '.ck b') || H2('career'), im: pic(el, '.lg')}));
   ['play', 'media'].forEach(id => $$('#' + id + ' .cv button').forEach(el => AC.push({el, n: el.getAttribute('aria-label'), s: H2(id), im: pic(el, 'img'), tall: 1})));
@@ -36,14 +36,19 @@
   const show = a => { const li = document.createElement('li'); if (a.tall) li.className = 'tall'; li.innerHTML = (a.im ? `<img src="${a.im}" alt="">` : '<i class="tr"></i>') + `<p><em>${a.more ? '도전 과제' : '도전 과제 달성'}</em><b></b><span></span></p>`; li.querySelector('b').textContent = a.n; li.querySelector('span').textContent = a.s; al.prepend(li);
     [...al.children].slice(3).forEach(x => x.remove()); setTimeout(() => { li.classList.add('out'); setTimeout(() => li.remove(), 500); }, 3200); };
   const pump = () => { if (busy || !q.length) return; busy = 1; show(q.shift()); setTimeout(() => { busy = 0; pump(); }, 420); };
+  // 읽은 항목 자체가 먼저 빛나고, 거기서 빛이 흘러나와 캐릭터로 들어간다
+  const react = a => { const el = a.el, r = el.getBoundingClientRect(); if (!r.width || r.bottom < 60 || r.top > innerHeight) return; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+    const c = cc && cc.getBoundingClientRect(); if (!c || !c.width || !window.pfx) return; const col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#9fb6ff';
+    window.pfx.flow({left: r.left, top: r.top, width: r.width, height: Math.min(r.height, 220)}, [c.left + c.width / 2, c.top + c.height * .45], col, 16, false, 260);
+    const sec = el.closest('.sec'), sid = sec ? sec.id : '', i = sec ? $$('.it', sec).indexOf(el) : -1; setTimeout(() => dispatchEvent(new CustomEvent('pf:hit', {detail: {sec: sid, i}})), 1250); };
   const got = new WeakSet(); let cnt = -1;
   const made = el => el.getBoundingClientRect().top < innerHeight * .74;
   const achUp = () => { let k = 0; const fresh = []; AC.forEach(a => { const on = a.pj ? made(a.el) : a.el.classList.contains('used'); if (a.pj && on !== a.el.classList.contains('made')) { a.el.classList.toggle('made', on); if (on && armed) cast(a.el); } if (on) { k++; if (!got.has(a.el)) { got.add(a.el); fresh.push(a); } } else got.delete(a.el); });
+    if (armed) fresh.filter(a => !a.pj).forEach((a, i) => setTimeout(react, i * 150, a));
     if (armed && fresh.length) { if (fresh.length > 6) { fresh.slice(0, 3).forEach(a => q.push(a)); q.push({n: fresh[0].s + ' ' + (fresh.length - 3) + '개 더 달성', s: '', im: '', more: 1}); } else fresh.forEach(a => q.push(a)); pump(); }
     if (k !== cnt) { cnt = k; const full = k === AC.length; an.textContent = full ? '달성률 100%' : k + ' / ' + AC.length; au.style.width = k / AC.length * 100 + '%'; ach.classList.toggle('full', full); }
     const pr = document.getElementById('projects').getBoundingClientRect().top; root.classList.toggle('mk', pr < innerHeight * .7); };
   // 프로젝트: 다 진화한 캐릭터가 하나씩 만들어 낸다. 캐릭터에서 빛이 날아가 그 프로젝트의 화면을 연다
-  const cc = document.getElementById('cc');
   const cast = el => { dispatchEvent(new CustomEvent('pf:make', {detail: {i: PJ.indexOf(el)}})); const sh = el.querySelector('.shot'); if (!cc || !sh) return; const a = cc.getBoundingClientRect(), b = sh.getBoundingClientRect(); if (!a.width) return; const s = document.createElement('i'); s.className = 'spark'; document.body.append(s);
     const A = `translate(${a.left + a.width / 2}px,${a.top + a.height * .42}px)`, B = `translate(${b.left + b.width / 2}px,${b.top + Math.min(b.height / 2, 160)}px)`; s.animate([{transform: A + ' scale(.3)', opacity: 0}, {transform: A + ' scale(1)', opacity: 1, offset: .2}, {transform: B + ' scale(1.6)', opacity: 1, offset: .9}, {transform: B + ' scale(5)', opacity: 0}], {duration: 620, easing: 'cubic-bezier(.5,0,.2,1)'}).onfinish = () => s.remove(); };
   // 진화: 구역이 뭉쳐 들어간 순간 캐릭터가 번쩍이고, 무엇을 얻었는지 아래에 한 줄씩 남는다
@@ -55,6 +60,7 @@
   const sheetUp = () => { achUp(); evoUp(); };
   // 가리킨 자리로 빛이 따라온다
   $$('.sk,.cr>div,.cd').forEach(el => el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) / r.width * 100 + '%'); el.style.setProperty('--my', (e.clientY - r.top) / r.height * 100 + '%'); }, {passive: true}));
+  const bgc = document.getElementById('bg'); if (bgc) { const v = document.createElement('div'); v.className = 'veil'; v.setAttribute('aria-hidden', 'true'); bgc.after(v); }
   const inn = () => document.documentElement.classList.toggle('in', scrollY > innerHeight * .4);
   // 사라진 구역의 빈 자리에 완성 문구
   const dn = document.createElement('p'); dn.className = 'dn'; document.body.append(dn); const gts = $$('.gate');

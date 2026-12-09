@@ -41,7 +41,8 @@ if (cv) {
   // 고른 것마다 다른 반응: 역량은 몸의 그 부분, 게임은 주위 빛의 색, 영화와 책은 도는 표지
   const FL = [[0, 1], [5, 7, 8], [2], [3, 4], [6]]; let pc = null, pcP = 0;
   const onPick = d => { if (!d) return; if (d.sec === 'skills') (FL[d.i] || []).forEach(j => { if (parts[j]) parts[j].fl = 1; }); else if (d.sec === 'play' && d.color) { pc = new T.Color(d.color); pcP = 1; } else if (d.sec === 'media') film(d); };
-  let mk = 0; addEventListener('pf:make', () => { mk = 1; });
+  let mk = 0, hit = 0; addEventListener('pf:make', () => { mk = 1; });
+  addEventListener('pf:hit', e => { const d = e.detail; hit = 1; if (d.sec === 'skills') (FL[d.i] || []).forEach(j => { if (parts[j]) parts[j].fl = 1; }); });
   addEventListener('pf:pick', e => onPick(e.detail)); [...document.querySelectorAll('#media .cv img')].slice(0, 4).forEach(im => film({src: im.getAttribute('src')})); orb.forEach(o => o.p = 0);
   if (window.__pk) ['play', 'media'].forEach(k => onPick(window.__pk[k]));
   const LINE = new T.Color(0xbcd2ff), HOT = new T.Color(0xffffff);
@@ -50,11 +51,11 @@ if (cv) {
   let spin = 0, w = 0, h = 0, last = 0, pop = 0, popAt = 0, gonePrev = 0, tick = 0;
   const size = () => { const a = cv.clientWidth, b = cv.clientHeight; if (!a || !b) return false; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(2.5 / 2 / (tv * cam.aspect), 3.5 / 2 / tv); cam.position.set(0, 1.7, d); cam.lookAt(0, 1.42, 0); } return true; };
   function read() { let gone = 0; SEC.forEach((s, i) => { if (!s) return; const its = s.querySelectorAll('.it'); let u = 0; its.forEach(x => { if (x.classList.contains('used')) u++; }); const g = s.classList.contains('gone'); if (g) gone++; P[i] = g ? 1 : (its.length ? u / its.length * .7 : 0); });
-    if (gone > gonePrev) popAt = performance.now() + 850; gonePrev = gone;
+    if (gone > gonePrev) popAt = performance.now() + 1350; gonePrev = gone;
     if (SEC[1]) { const ci = SEC[1].querySelectorAll('.it'), cg = SEC[1].classList.contains('gone'); gear.forEach((q, k) => { q.t = cg || (ci[k] && ci[k].classList.contains('used')) ? 1 : 0; }); } }
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
     if (!(tick++ % 6)) read(); if (popAt && ms > popAt) { pop = 1; popAt = 0; dispatchEvent(new Event('pf:evo')); }
-    for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999 && P[i - 1] >= 1) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * 3); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
+    for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999 && P[i - 1] >= 1) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * (P[i] >= 1 && popAt ? 0 : 2.2)); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
     if (!size()) return;
     const [s0, s1, s2, s3] = PS, n = parts.length, RC = document.documentElement.classList, end = RC.contains('end') && !RC.contains('mk') && s3 >= .999;
     // 진화 단계(구역이 다 들어온 정도): g1 얼굴과 머리, g2 옷, g3 장비 색과 빛나는 안경, g4 머리 위 고리와 떠오름
@@ -70,11 +71,11 @@ if (cv) {
     const st = PS.filter(x => x >= .999).length; const tint = st === 2 && pc; rim.color.lerp(tint ? pc : RIM[st], Math.min(1, dt * 3)); rim.intensity = 14 + s3 * 60 + pop * 120 + (tint ? 40 + pcP * 110 : 0); under.color.lerp(tint ? pc : RIM[4], Math.min(1, dt * 3)); under.intensity = s3 * 16 + (tint ? 9 + pcP * 14 : 0); pcP = Math.max(0, pcP - dt * 1.4);
     ring.material.opacity = .15 + s3 * .7 + (tint ? .5 : 0); ring.material.color.copy(rim.color); ring.scale.setScalar(1 + Math.sin(pop * Math.PI) * .25);
     orb.forEach(o => { const a = ease(cl(s3 * 5 - o.k)); o.m.scale.setScalar(a * (1 + Math.sin(o.p * Math.PI) * .45)); o.p = Math.max(0, o.p - dt * 1.6); const ang = t * .7 + o.k * Math.PI / 2; o.m.position.set(Math.cos(ang) * 1.25, 1.5 + Math.sin(t * 1.2 + o.k) * .25 + (o.k - 1.5) * .28, Math.sin(ang) * 1.25); o.m.rotation.set(0, Math.sin(t * .7 + o.k) * .55, Math.sin(t * .9 + o.k * 2) * .08); });
-    pop = Math.max(0, pop - dt * 1.8);
+    pop = Math.max(0, pop - dt * .9);
     spin += ((end ? 1 : 0) - spin) * Math.min(1, dt * 2); mk = Math.max(0, mk - dt * 1.5); const up = Math.sin(mk * Math.PI);
     parts[3].g.rotation.z = .16 - up * 2.5; parts[4].g.rotation.z = -.16 + up * 2.5; parts[3].g.position.y = parts[4].g.position.y = 1.42 + up * .42;
     W.rotation.y = Math.sin(t * .45) * .55 * (1 - up) + spin * Math.sin(t * .5) * .5 - (RC.contains('mk') ? .45 : 0); W.position.y = Math.sin(t * 1.3) * .025 + g4 * .1 + up * .22;
-    W.scale.setScalar((.8 + .06 * (g1 + g2) + .04 * (g3 + g4)) * (1 + Math.sin(pop * Math.PI) * .14)); rim.intensity += up * 160;
+    W.scale.setScalar((.8 + .06 * (g1 + g2) + .04 * (g3 + g4)) * (1 + Math.sin(pop * Math.PI) * .14)); rim.intensity += up * 160 + hit * 70; hit = Math.max(0, hit - dt * 1.6);
     R.render(scene, cam); }
   requestAnimationFrame(loop);
 }

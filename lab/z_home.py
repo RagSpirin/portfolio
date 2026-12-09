@@ -57,6 +57,6 @@ _hm = _hm.replace(_a, '읽는 항목마다 도전 과제가 달성되고, 구역
 for _i in range(4):
     _a = '<b>%s 완성</b>' % _ST[_i][0]; assert _a in _hm
     _hm = _hm.replace(_a, '<b>%s 완성</b>' % _ST2[_i])
-_hm = _hm.replace('<script src="home.js" defer></script>', '<script type="module" src="bg.js"></script><script type="module" src="char.js"></script><script src="home.js" defer></script>')
+_hm = _hm.replace('<script src="home.js" defer></script>', '<script src="fx.js" defer></script><script type="module" src="bg.js"></script><script type="module" src="char.js"></script><script src="home.js" defer></script>')
 assert 'home.css' in _hm and 'home.js' in _hm
 write('home', _hm)
