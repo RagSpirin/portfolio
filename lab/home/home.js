@@ -20,12 +20,16 @@
   // 가리킨 자리로 빛이 따라온다
   $$('.sk,.cr>div,.cd').forEach(el => el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) / r.width * 100 + '%'); el.style.setProperty('--my', (e.clientY - r.top) / r.height * 100 + '%'); }, {passive: true}));
   const inn = () => document.documentElement.classList.toggle('in', scrollY > innerHeight * .4);
+  // 사라진 구역의 빈 자리에 완성 문구
+  const dn = document.createElement('p'); dn.className = 'dn'; document.body.append(dn); const gts = $$('.gate');
+  const note = () => { let hit = null; gts.forEach(g => { const t = g.getBoundingClientRect().top; if (t > innerHeight * .14 && t < innerHeight * .5 && g.previousElementSibling.classList.contains('gone')) hit = [g, t]; });
+    if (hit) { dn.textContent = hit[0].querySelector('b').textContent; dn.style.top = (52 + (hit[1] - 52) / 2) + 'px'; } dn.classList.toggle('on', !!hit); };
   const pgs = $$('.pg').map(p => ({sec: p.closest('.sec'), u: p.querySelector('u'), n: p.querySelector('span'), v: -1}));
   const up = () => pgs.forEach(g => {
     const its = $$('.it', g.sec), k = its.filter(x => x.classList.contains('used')).length;
     if (k !== g.v) { g.v = k; g.u.style.width = (its.length ? k / its.length * 100 : 0) + '%'; g.n.textContent = k + ' / ' + its.length; }
   });
   let t = 0;
-  addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; up(); wires(); inn(); }); }, {passive: true});
+  addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; up(); wires(); inn(); note(); }); }, {passive: true});
   inn(); setTimeout(() => { up(); wires(); }, 300); setInterval(up, 600);
 })();

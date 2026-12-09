@@ -105,7 +105,7 @@ function frame() { const vh = innerHeight, ln = vh * .6, c = [0, 0, 0, 0];
   items.forEach(it => { const r = it.el.getBoundingClientRect(), on = r.top + Math.min(r.height * .5, 170) < ln; if (on) c[it.s]++; it.el.classList.toggle('used', on); });
   c.forEach((n, s) => { let k = 0; while (CNT[s] < n) { CNT[s]++; setTimeout(orb, 130 * k++, s); }
     while (CNT[s] > n) { CNT[s]--; for (let i = think.length - 1; i >= 0; i--) if (think[i].s === s) { head.remove(think[i].m); think.splice(i, 1); break; } } });
-  gates.forEach((g, s) => { const gt = g.getBoundingClientRect().top, gone = gt < vh * .2 ? 1 : 0; g.classList.toggle('done', gt < vh * .66); if (gone !== GONE[s]) { GONE[s] = gone; secEl[s].classList.toggle('gone', !!gone); ball(s, gone); }
+  gates.forEach((g, s) => { const gt = g.getBoundingClientRect().top, gone = gt < vh * .5 ? 1 : 0; g.classList.toggle('done', gt < vh * .66); if (gone !== GONE[s]) { GONE[s] = gone; secEl[s].classList.toggle('gone', !!gone); ball(s, gone); }
     P[s] = GONE[s] ? 1 : CNT[s] / TOT[s] * .7; });
   rv = reveal.getBoundingClientRect().top < vh * .4 ? 1 : 0; }
 let tick = false; addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; frame(); }); } }, {passive: true}); addEventListener('resize', frame); frame(); requestAnimationFrame(loop);
