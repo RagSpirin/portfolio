@@ -1,6 +1,10 @@
 // lab/home: 펼치는 역량 줄, 고른 표지 크게, 구역 머리의 진행 막대
 (() => {
   const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  // 주요 역량: 카드를 고르면 그 근거가 아래에 펼쳐진다
+  const sks = $$('.skc .sk'), sps = $$('.skd .skp');
+  const pick = i => { sks.forEach((c, k) => c.setAttribute('aria-pressed', k === i)); sps.forEach((p, k) => p.hidden = k !== i); };
+  sks.forEach((c, i) => { c.onclick = () => pick(i); c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } }; });
   $$('.shelf').forEach(sh => {
     const pk = document.createElement('div'), im = document.createElement('img'), w = document.createElement('div');
     pk.className = 'pk'; im.className = 'bigc'; im.alt = ''; pk.append(im, w);

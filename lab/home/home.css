@@ -154,3 +154,31 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 @media (max-width:1100px){.sheet,#cc{display:none}}
 .sheet{font-size:13px}.sheet h4{font-size:13px}.sheet .bar li{grid-template-columns:82px 1fr}
 .sh{background:var(--bg)}
+/* ── 한눈에 보이는 구성: 확대를 풀고 촘촘하게, 주요 역량은 다섯 장이 한 줄 ── */
+.col>*{zoom:1;max-width:980px}
+.sec{padding-top:84px}
+.sh{top:52px}
+.sh h2{font-size:38px}
+.skc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.sk{display:block;padding:0 0 14px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);background:color-mix(in srgb,var(--bg) 55%,transparent);cursor:pointer;transition:transform .3s cubic-bezier(.2,.9,.3,1.2),border-color .3s,box-shadow .3s}
+.sk .tb{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--ph)}
+.sk .tb img{display:block;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.sk h3{font-size:19px;margin:12px 14px 6px;letter-spacing:-.03em}
+.sk .ln{font-size:13.5px;line-height:1.5;margin:0 14px;color:var(--t3);font-weight:500}
+.sk .pm{position:absolute;right:10px;top:10px;width:22px;height:22px;background:var(--bg)}
+.sk .pm::before,.sk .pm::after{left:5px;top:10px;width:12px}
+.sk[aria-pressed=true] .pm::after{transform:rotate(0)}
+.sk:hover{transform:translateY(-6px);border-color:var(--ga)}
+.sk:hover .tb img,.sk[aria-pressed=true] .tb img{opacity:1;transform:scale(1.05)}
+.sk[aria-pressed=true]{border-color:var(--ga);box-shadow:0 0 26px -4px var(--ga)}
+.sk[aria-pressed=true] h3,.sk.it.used .skl h3{color:color-mix(in srgb,var(--ga) 55%,#fff)}
+.sk:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.skd{margin-top:14px;border:1px solid color-mix(in srgb,var(--ga) 60%,transparent);padding:22px 24px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.skp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:start;animation:skin .45s cubic-bezier(.2,.7,.2,1)}
+.skp[hidden]{display:none}
+.skp .pts{margin:0}.skp .ev{margin:0}
+@keyframes skin{from{opacity:0;transform:translateY(10px)}}
+.th{margin-top:34px}
+.cr .ck{padding:20px 24px 20px 0}.cr .ck::after{top:24px}.cr>div{padding:16px 0 20px 28px}
+.sheet .bar li:nth-child(2) u{transition-delay:.12s}.sheet .bar li:nth-child(3) u{transition-delay:.24s}.sheet .bar li:nth-child(4) u{transition-delay:.36s}.sheet .bar li:nth-child(5) u{transition-delay:.48s}
+#cc{z-index:1}

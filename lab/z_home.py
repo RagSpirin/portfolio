@@ -5,9 +5,12 @@ _ST2 = ['능력치', '장비', '스킬', '지식']
 for _i, (_id, _nm) in enumerate(_SN):
     _a = '<section class="sec" id="%s"><h2>%s</h2>' % (_id, _nm); assert _a in _hm
     _hm = _hm.replace(_a, '<section class="sec" id="%s"><header class="sh"><h2>%s</h2><p class="pg" data-s="%d"><b>%s</b><i><u></u></i><span></span></p></header>' % (_id, _nm, _i, _ST2[_i]))
-def _skf(m):
-    return '<article class="sk"><div class="skl">%s%s</div><div class="skr">%s</div></article>' % (m.group(1), m.group(2), m.group(3))
-_hm, _n = _re.subn(r'<article class="sk">(<h3>.*?</h3>)(<p class="ln">.*?</p>)(.*?)</article>', _skf, _hm, flags=_re.S); assert _n == 5
+# 주요 역량: 공개판처럼 다섯 장이 한 줄에 한눈에 보이고, 고른 한 장의 근거가 바로 아래에 펼쳐진다
+_a = _hm.index('<article class="sk">'); _b = _hm.index('<h3 class="th"')
+_sk = _re.findall(r'<article class="sk">(<h3>.*?</h3>)(<p class="ln">.*?</p>)(.*?)</article>', _hm[_a:_b], flags=_re.S); assert len(_sk) == 5
+_cards = ''.join('<article class="sk" role="button" tabindex="0" aria-pressed="%s" data-i="%d"><span class="tb"><img src="%s" alt="" loading="lazy"></span>%s%s<i class="pm" aria-hidden="true"></i></article>' % ('true' if i == 0 else 'false', i, _re.search(r'<img src="([^"]+)"', r).group(1), h, l) for i, (h, l, r) in enumerate(_sk))
+_pans = ''.join('<div class="skp"%s>%s</div>' % ('' if i == 0 else ' hidden', r) for i, (h, l, r) in enumerate(_sk))
+_hm = _hm[:_a] + '<div class="skc">' + _cards + '</div><div class="skd">' + _pans + '</div>' + _hm[_b:]
 def _crf(m):
     ck, body = m.group(1), m.group(2); w = _re.search(r'<p class="cw">(.*?)</p>', body).group(1)
     what, when = w.rsplit(', ', 1) if ', ' in w else ('', w)
