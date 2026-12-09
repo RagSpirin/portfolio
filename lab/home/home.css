@@ -209,3 +209,10 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 .work-points{margin:8px 0 0;padding-left:16px;font-size:13.5px;line-height:1.6;color:var(--t2)}
 .work-points li{margin-bottom:4px}
 .nowrap{white-space:nowrap}
+/* ── 테마: 내 라이브러리가 떠 있는 배경, 세이브 파일 같은 시트 ── */
+#bg{filter:blur(1.6px) saturate(.9) brightness(.8)}
+.sheet .sv{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.sheet .sv div{display:flex;flex-direction:column;gap:1px}
+.sheet .sv dt{font-size:11px;font-weight:600;color:var(--t4)}
+.sheet .sv dd{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.sheet .sv dd{font-size:14px;white-space:nowrap}

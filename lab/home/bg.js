@@ -23,8 +23,17 @@ if (cv) {
     () => new T.Mesh(new T.ConeGeometry(.6, 1.2, 4), M()),
     () => { const g = new T.Group(); g.add(box(1.1, 1.5, .22), put(box(1.02, 1.42, .2), .05, 0, 0)); return g; },
   ];
+  // 떠 있는 것은 직접 플레이하고 본 것들: 게임 표지, 영화 포스터, 책 표지, 올해의 게임 장면
   const objs = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 26; i++) { const o = mk[i % mk.length](), side = i % 2 ? 1 : -1, x = side * (2.6 + rnd() * 8.5), y = (rnd() - .5) * 13, z = -2 - rnd() * 16; o.position.set(x, y, z); o.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); const s = .7 + rnd() * .9; o.scale.setScalar(s);
+  const TL = new T.TextureLoader(), pics = [...document.querySelectorAll('#play .cv img, #media .cv img, .goty img')].map(im => [im.getAttribute('src'), !!im.closest('.goty')]);
+  const edge = new T.MeshStandardMaterial({color: 0x20222c, roughness: .8});
+  pics.forEach(([src, wide], i) => { const w = wide ? 2.4 : 1.5, h = wide ? 1.35 : 2.25, tex = TL.load(src); tex.colorSpace = T.SRGBColorSpace;
+    const face = new T.MeshStandardMaterial({map: tex, roughness: .6, metalness: 0, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .32});
+    const o = new T.Mesh(new T.BoxGeometry(w, h, .06), [edge, edge, edge, edge, face, edge]);
+    const side = i % 2 ? 1 : -1, x = side * (4.4 + rnd() * 7.5), y = (rnd() - .5) * 15, z = -2.5 - rnd() * 14; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .5, (rnd() - .5) * 1.1 - side * .35, (rnd() - .5) * .35); o.scale.setScalar(.8 + rnd() * .7);
+    scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .1 + rnd() * .16, rx: 0, ry: (rnd() - .5) * .12, r0: o.rotation.y}); });
+  // 사이사이에 게임과 영화를 떠올리게 하는 작은 물체 몇 개
+  for (let i = 0; i < 7; i++) { const o = mk[[0, 1, 2, 4, 5, 3, 6][i]](), side = i % 2 ? 1 : -1, x = side * (2.8 + rnd() * 8.5), y = (rnd() - .5) * 13, z = -4 - rnd() * 14; o.position.set(x, y, z); o.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); o.scale.setScalar(.5 + rnd() * .5);
     scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .12 + rnd() * .2, rx: (rnd() - .5) * .25, ry: (rnd() - .5) * .3}); }
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
@@ -40,7 +49,7 @@ if (cv) {
     root.style.setProperty('--ga', '#' + cur[0].getHexString()); root.style.setProperty('--gb', '#' + cur[1].getHexString());
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
     const sc = scrollY / innerHeight; cam.position.set(sx * 1.4, -sy * 1 - (sc % 40) * .0, 9); cam.lookAt(sx * .4, -sy * .3, 0);
-    objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp + b.ph) * .5 + sc * (.5 + b.sp * 2); b.o.position.y = ((yy + 8) % 16 + 16) % 16 - 8; b.o.position.x = b.x + Math.cos(t * b.sp * .7 + b.ph) * .3; b.o.rotation.x += b.rx * dt; b.o.rotation.y += b.ry * dt; });
+    objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp + b.ph) * .5 + sc * (.5 + b.sp * 2); b.o.position.y = ((yy + 9) % 18 + 18) % 18 - 9; b.o.position.x = b.x + Math.cos(t * b.sp * .7 + b.ph) * .3; if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(t * b.sp + b.ph) * .35; else { b.o.rotation.x += b.rx * dt; b.o.rotation.y += b.ry * dt; } });
     pts.rotation.y = t * .012 + sx * .1; pts.position.y = (sc * .6) % 3;
     R.render(scene, cam); }
   requestAnimationFrame(loop);

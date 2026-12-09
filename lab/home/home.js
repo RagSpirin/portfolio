@@ -18,7 +18,9 @@
   const tx = q => $$(q).map(x => x.textContent.trim().split('(')[0]);
   const GR = [['skills', '능력치', 'bar', tx('#skills .sk h3')], ['career', '장비', 'slot', tx('#career .cr h3')], ['play', '스킬', 'chip', tx('#play .note .kd')], ['media', '지식', 'dot', tx('#media .note h3')]];
   const sheet = document.createElement('aside'); sheet.className = 'sheet'; sheet.setAttribute('aria-hidden', 'true');
-  sheet.innerHTML = '<p class="sn"><span>캐릭터 시트</span><b>???</b></p>' + GR.map(([id, nm, ty, ls]) => `<section data-g="${id}"><h4>${nm}<em></em></h4><ul class="${ty}">` + ls.map(l => ty === 'bar' ? `<li><span>${l}</span><i><u></u></i></li>` : ty === 'dot' ? '<li></li>' : `<li>${l}</li>`).join('') + '</ul></section>').join('');
+  const recs = $$('#play .rec li'), mrec = $$('#media .rec li'), g = (el, q) => el && el.querySelector(q) ? el.querySelector(q).textContent.trim() : '';
+  const SV = [['플레이 타임', g(recs[0], 'strong')], ['라이브러리', g(recs[0], 'span').replace('라이브러리 게임 ', '')], ['영화', g(mrec[0], 'strong')], ['시리즈', g(mrec[1], 'strong')]].filter(r => r[1]);
+  sheet.innerHTML = '<p class="sn"><span>세이브 파일</span><b>???</b></p><dl class="sv">' + SV.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') + '</dl>' + GR.map(([id, nm, ty, ls]) => `<section data-g="${id}"><h4>${nm}<em></em></h4><ul class="${ty}">` + ls.map(l => ty === 'bar' ? `<li><span>${l}</span><i><u></u></i></li>` : ty === 'dot' ? '<li></li>' : `<li>${l}</li>`).join('') + '</ul></section>').join('');
   document.body.append(sheet); const row = new Map(), sname = sheet.querySelector('.sn b');
   const SG = GR.map(([id]) => { const sec = document.getElementById(id), g = sheet.querySelector(`[data-g="${id}"]`), lis = $$('li', g), its = $$('.it', sec); return {sec, g, lis, em: g.querySelector('em'), its: () => $$('.it', sec)}; });
   const sheetUp = () => { SG.forEach(G => { const its = G.its(); let k = 0; its.forEach((el, i) => { const on = el.classList.contains('used'); if (on) k++; if (G.lis[i]) { G.lis[i].classList.toggle('on', on); row.set(el, G.lis[i]); } });
