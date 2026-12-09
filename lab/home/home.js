@@ -26,19 +26,30 @@
   // 도전 과제: 읽은 항목 하나가 과제 하나. 왼쪽 아래에 달성 알림이 뜨고, 끝까지 읽으면 달성률 100%
   const root = document.documentElement, txt = (el, q) => { const x = el.querySelector(q); return x ? x.textContent.trim() : ''; }, pic = (el, q) => { const x = el.querySelector(q); return x ? x.getAttribute('src') : ''; };
   const H2 = id => txt(document.getElementById(id), 'h2');
-  const AC = [], cc = document.getElementById('cc'), TV = (new URLSearchParams(location.search).get('t') || '').toLowerCase(); if (TV && 'abd'.includes(TV)) root.classList.add('tv', 'tv-' + TV);
+  let armed = false; setTimeout(() => armed = true, 900);
+  const AC = [], cc = document.getElementById('cc'), TV = (new URLSearchParams(location.search).get('t') || 'b').toLowerCase(); if (TV && 'abd'.includes(TV)) root.classList.add('tv', 'tv-' + TV);
   $$('#skills .sk').forEach(el => AC.push({el, n: txt(el, 'h3'), s: H2('skills'), im: pic(el, 'img')}));
   $$('#career .cr').forEach(el => AC.push({el, n: [txt(el, 'h3'), txt(el, '.cw')].filter(Boolean).join(' '), s: txt(el, '.ck b') || H2('career'), im: pic(el, '.lg')}));
   ['play', 'media'].forEach(id => $$('#' + id + ' .cv button').forEach(el => AC.push({el, n: el.getAttribute('aria-label'), s: H2(id), im: pic(el, 'img'), tall: 1})));
   const PJ = $$('#projects .ft, #projects .cd'); PJ.forEach((el, i) => { el.classList.add('mk' + i); AC.push({el, n: txt(el, 'h3'), s: H2('projects'), im: pic(el, '.shot img'), pj: 1}); });
+  // 재료 선반(왼쪽): 읽은 항목의 실제 그림이 하나씩 놓여 쌓이고, 구역이 끝나면 그 줄의 재료가 빛으로 풀려 오른쪽 대상으로 건너간다
+  const TVON = root.classList.contains('tv'), mats = document.createElement('aside'), slot = new Map(); mats.className = 'mats'; mats.setAttribute('aria-hidden', 'true');
+  const MID = ['skills', 'career', 'play', 'media'];
+  mats.innerHTML = MID.map(id => `<section data-g="${id}"><h4>${H2(id)}</h4><ul></ul></section>`).join('');
+  AC.filter(a => !a.pj).forEach(a => { const id = a.el.closest('.sec').id, li = document.createElement('li'); li.innerHTML = a.im ? `<img src="${a.im}" alt="">` : `<b>${a.n.slice(0, 3)}</b>`; mats.querySelector(`[data-g="${id}"] ul`).append(li); slot.set(a.el, li); a.li = li; a.t0 = 0; });
+  if (TVON) { document.body.append(mats); window.pfShelf = s => { const r = mats.querySelector(`[data-g="${MID[s]}"] ul`).getBoundingClientRect(); return r.width ? r : null; }; }
+  const matsUp = () => { if (!TVON) return; const now = performance.now(); AC.forEach(a => { if (!a.li) return; const u = a.el.classList.contains('used'); if (!u) a.t0 = 0; else if (!a.t0) a.t0 = armed ? now + 1050 : 1; a.li.classList.toggle('on', u && now >= a.t0); });
+    MID.forEach(id => mats.querySelector(`[data-g="${id}"]`).classList.toggle('sent', document.getElementById(id).classList.contains('gone'))); };
   const ach = document.createElement('aside'); ach.className = 'ach'; ach.setAttribute('aria-hidden', 'true'); ach.innerHTML = '<ol></ol><p class="acn"><span>도전 과제</span><b></b><i><u></u></i></p>'; document.body.append(ach);
-  const al = ach.querySelector('ol'), an = ach.querySelector('.acn b'), au = ach.querySelector('.acn u'); let armed = false, q = [], busy = 0; setTimeout(() => armed = true, 900);
+  const al = ach.querySelector('ol'), an = ach.querySelector('.acn b'), au = ach.querySelector('.acn u'); let q = [], busy = 0;
   const show = a => { const li = document.createElement('li'); if (a.tall) li.className = 'tall'; li.innerHTML = (a.im ? `<img src="${a.im}" alt="">` : '<i class="tr"></i>') + `<p><em>${a.more ? '도전 과제' : '도전 과제 달성'}</em><b></b><span></span></p>`; li.querySelector('b').textContent = a.n; li.querySelector('span').textContent = a.s; al.prepend(li);
     [...al.children].slice(3).forEach(x => x.remove()); setTimeout(() => { li.classList.add('out'); setTimeout(() => li.remove(), 500); }, 3200); };
   const pump = () => { if (busy || !q.length) return; busy = 1; show(q.shift()); setTimeout(() => { busy = 0; pump(); }, 420); };
   // 읽은 항목 자체가 먼저 빛나고, 거기서 빛이 흘러나와 캐릭터로 들어간다
   const react = a => { const el = a.el, r = el.getBoundingClientRect(); if (!r.width || r.bottom < 60 || r.top > innerHeight) return; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
-    const c = cc && cc.getBoundingClientRect(); if (!c || !c.width || !window.pfx) return; const col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#9fb6ff';
+    const col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#9fb6ff'; if (!window.pfx) return;
+    if (TVON && a.li) { const s = a.li.getBoundingClientRect(); if (s.width) window.pfx.flow({left: r.left, top: r.top, width: r.width, height: Math.min(r.height, 220)}, [s.left + s.width / 2, s.top + s.height / 2], col, 14, false, 220, .25); return; }
+    const c = cc && cc.getBoundingClientRect(); if (!c || !c.width) return;
     window.pfx.flow({left: r.left, top: r.top, width: r.width, height: Math.min(r.height, 220)}, [c.left + c.width / 2, c.top + c.height * .45], col, 16, false, 260);
     const sec = el.closest('.sec'), sid = sec ? sec.id : '', i = sec ? $$('.it', sec).indexOf(el) : -1; setTimeout(() => dispatchEvent(new CustomEvent('pf:hit', {detail: {sec: sid, i}})), 1250); };
   const got = new WeakSet(); let cnt = -1;
@@ -58,7 +69,7 @@
   if (root.classList.contains('tv')) { const em = document.querySelector('.rv em'), sp = document.querySelector('.rv span'); if (em) em.textContent = '완성'; if (sp) sp.textContent = sp.textContent.replace('아래는 이 캐릭터가 만든 것들입니다.', '아래는 그렇게 만든 것들입니다.'); }
   addEventListener('pf:evo', () => { if (!cc) return; cc.classList.remove('fl'); void cc.offsetWidth; cc.classList.add('fl'); });
   const evoUp = () => SID.forEach((id, i) => evo.children[i].classList.toggle('on', document.getElementById(id).classList.contains('gone')));
-  const sheetUp = () => { achUp(); evoUp(); };
+  const sheetUp = () => { achUp(); evoUp(); matsUp(); };
   // 가리킨 자리로 빛이 따라온다
   $$('.sk,.cr>div,.cd').forEach(el => el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) / r.width * 100 + '%'); el.style.setProperty('--my', (e.clientY - r.top) / r.height * 100 + '%'); }, {passive: true}));
   const bgc = document.getElementById('bg'); if (bgc) { const v = document.createElement('div'); v.className = 'veil'; v.setAttribute('aria-hidden', 'true'); bgc.after(v); }
@@ -74,5 +85,5 @@
   });
   let t = 0;
   addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; up(); sheetUp(); inn(); note(); }); }, {passive: true});
-  inn(); setTimeout(() => { up(); sheetUp(); }, 300); setInterval(() => { up(); sheetUp(); }, 600);
+  inn(); setTimeout(() => { up(); sheetUp(); }, 300); setInterval(() => { up(); sheetUp(); }, 600); setInterval(matsUp, 120);
 })();

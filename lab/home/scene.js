@@ -74,7 +74,7 @@ const GONE = [0, 0, 0, 0], secEl = SEC.map(i => document.getElementById(i)), CSS
 // 구역을 넘어가면 그 구역이 원 하나로 뭉쳐져 오른쪽 게임으로 들어간다. 위로 올리면 되돌아온다
 function ball(s, go) { const cc = document.getElementById('cc'); if (!cc || !window.pfx) return; const r = cc.getBoundingClientRect(), sr = secEl[s].getBoundingClientRect(), top = Math.max(70, sr.top), bot = Math.min(innerHeight * .62, sr.bottom); if (!r.width) return;
   const col = getComputedStyle(root).getPropertyValue('--ga').trim() || CSS[s];
-  window.pfx.flow({left: sr.left, top, width: sr.width, height: Math.max(60, bot - top)}, [r.left + r.width / 2, r.top + r.height * .45], col, 150, !go, 650); }
+  const sh = window.pfShelf && window.pfShelf(s); window.pfx.flow(sh || {left: sr.left, top, width: sr.width, height: Math.max(60, bot - top)}, [r.left + r.width / 2, r.top + r.height * .45], col, sh ? 130 : 150, !go, 750); }
 function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
   for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * 3.2); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
   rvS += (rv - rvS) * Math.min(1, dt * 1.6); const done = rv && PS[3] >= .999;

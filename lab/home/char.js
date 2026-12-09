@@ -1,7 +1,7 @@
 // lab/home 오른쪽: 회색 기본 캐릭터가 구역이 하나씩 들어올 때마다 진화해 "주형락"이 된다.
 // 주요 역량 = 얼굴과 머리, 개인 이력 = 옷과 장비, 플레이 스토리 = 색과 빛나는 안경, 영화와 책 = 도는 표지와 머리 위 고리. 끝나면 프로젝트를 하나씩 만들어 낸다.
 import * as T from 'three';
-const cv = document.getElementById('cc'), TV = (new URLSearchParams(location.search).get('t') || '').toLowerCase();
+const cv = document.getElementById('cc'), TV = (new URLSearchParams(location.search).get('t') || 'b').toLowerCase();
 if (cv && !(TV && 'abd'.includes(TV))) {
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x);
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));

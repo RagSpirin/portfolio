@@ -1,6 +1,6 @@
 // lab/home 비교판: 빛이 흘러가 모이는 대상 세 가지. 주소 끝 ?t=a 스킬 트리 별자리, ?t=b 게임 한 장(케이스와 디스크), ?t=d 빛의 코어
 import * as T from 'three';
-const mode = (new URLSearchParams(location.search).get('t') || '').toLowerCase(), cv = document.getElementById('cc');
+const mode = (new URLSearchParams(location.search).get('t') || 'b').toLowerCase(), cv = document.getElementById('cc');
 if (cv && 'abd'.includes(mode) && mode) {
   const RC = document.documentElement.classList, SID = ['skills', 'career', 'play', 'media'], SEC = SID.map(i => document.getElementById(i));
   const COL = ['#6f9bff', '#4fd2ff', '#34d28c', '#ff9a3d'], cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x);
@@ -9,7 +9,7 @@ if (cv && 'abd'.includes(mode) && mode) {
   const build = () => { if (IT.length) return; SEC.forEach((s, si) => [...s.querySelectorAll('.it')].forEach((el, k) => { const h = el.querySelector('h3'), im = el.querySelector('img'); IT.push({el, s: si, k, name: h ? h.textContent.trim() : el.getAttribute('aria-label') || '', src: im ? im.getAttribute('src') : '', on: 0, at: 0, v: 0}); })); };
   const G = [0, 0, 0, 0].map(() => ({on: 0, at: 0, v: 0})); let hit = 0, mk = 0, last = 0, lastLit = null, litAt = 0;
   addEventListener('pf:hit', () => { hit = 1; }); addEventListener('pf:make', () => { mk = 1; });
-  function read(now) { build(); IT.forEach(o => { const on = o.el.classList.contains('used') ? 1 : 0; if (on !== o.on) { o.on = on; o.at = on && armed ? now + 1100 : 0; } });
+  function read(now) { build(); IT.forEach(o => { const on = SEC[o.s].classList.contains('gone') ? 1 : 0; if (on !== o.on) { o.on = on; o.at = on && armed ? now + 1250 + o.k * 90 : 0; } });
     SEC.forEach((s, i) => { const on = s.classList.contains('gone') ? 1 : 0; if (on !== G[i].on) { G[i].on = on; G[i].at = on && armed ? now + 1350 : 0; if (on && armed) setTimeout(() => dispatchEvent(new Event('pf:evo')), 1350); } }); }
   function step(now, dt) { IT.forEach(o => { const tg = o.on && now >= o.at ? 1 : 0; if (tg && o.v < .02 && armed) { lastLit = o; litAt = now; } o.v += (tg - o.v) * Math.min(1, dt * 4); if (Math.abs(tg - o.v) < .004) o.v = tg; });
     G.forEach(g => { const tg = g.on && now >= g.at ? 1 : 0; g.v += (tg - g.v) * Math.min(1, dt * 1.6); if (Math.abs(tg - g.v) < .003) g.v = tg; }); hit = Math.max(0, hit - dt * 1.5); mk = Math.max(0, mk - dt * 1.2); }

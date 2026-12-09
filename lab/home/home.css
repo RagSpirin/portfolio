@@ -318,3 +318,28 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 :root.tv.end:not(.mk) #cc{right:calc(50% - 300px);width:600px;height:min(560px,60vh);top:38%}
 :root.tv-b.end:not(.mk) #cc{right:calc(50% - 200px);width:400px;height:min(600px,64vh)}
 :root.tv #cc.fl{animation:none}
+
+/* 재료 선반(왼쪽) */
+.mats{position:fixed;left:max(14px,calc(25% - 366px));top:calc(50% + 26px);transform:translateY(-50%);width:min(216px,calc(50% - 512px));z-index:1;pointer-events:none;opacity:0;transition:opacity .7s}
+:root.in .mats{opacity:1}:root.end:not(.mk) .mats{opacity:0}
+.mats section{margin:0 0 22px}
+.mats h4{margin:0 0 7px;font-size:12px;font-weight:800;color:var(--t3);transition:color .4s}
+.mats ul{list-style:none;margin:0;padding:0 0 7px;display:grid;gap:5px;align-items:end;position:relative}
+.mats ul::after{content:'';position:absolute;left:-6px;right:-6px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ink) 34%,transparent) 12%,color-mix(in srgb,var(--ink) 34%,transparent) 88%,transparent);transition:background .5s,box-shadow .5s}
+.mats [data-g="skills"] ul{grid-template-columns:repeat(5,1fr)}.mats [data-g="skills"] li{aspect-ratio:4/3}
+.mats [data-g="career"] ul{grid-template-columns:repeat(4,1fr)}.mats [data-g="career"] li{aspect-ratio:1}
+.mats [data-g="play"] ul{grid-template-columns:repeat(6,1fr)}.mats [data-g="play"] li{aspect-ratio:2/3}
+.mats [data-g="media"] ul{grid-template-columns:repeat(7,1fr)}.mats [data-g="media"] li{aspect-ratio:2/3}
+.mats li{position:relative;outline:1px dashed color-mix(in srgb,var(--ink) 20%,transparent);outline-offset:-1px}
+.mats li img,.mats li b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:translateY(-14px) scale(.5);transition:opacity .35s,transform .6s cubic-bezier(.2,1.3,.3,1),filter .6s}
+.mats [data-g="career"] li img{object-fit:contain;background:#fff;padding:5px;box-sizing:border-box}
+.mats li b{display:grid;place-items:center;font-size:11px;font-weight:800;color:#0b0c12;background:linear-gradient(135deg,var(--ga),var(--gb))}
+.mats li.on{outline-color:transparent}
+.mats li.on img,.mats li.on b{opacity:1;transform:none;box-shadow:0 0 14px color-mix(in srgb,var(--ga) 45%,transparent)}
+.mats section:has(li.on) h4{color:var(--ink)}
+.mats section:has(li.on) ul::after{background:linear-gradient(90deg,transparent,var(--ga) 12%,var(--gb) 88%,transparent);box-shadow:0 0 12px var(--ga)}
+/* 건너간 줄: 재료가 빛으로 풀려 사라지고 빈 선반만 남는다 */
+.mats section.sent li.on img,.mats section.sent li.on b{opacity:0;transform:translateX(40px) scale(.6);filter:blur(6px) brightness(2.4);box-shadow:none;transition:opacity .7s,transform .9s cubic-bezier(.5,0,.2,1),filter .7s}
+.mats section.sent li{outline-color:color-mix(in srgb,var(--ga) 30%,transparent)}
+.mats section.sent h4{color:color-mix(in srgb,var(--ga) 55%,#fff)}
+@media (max-width:1100px){.mats{display:none}}
