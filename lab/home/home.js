@@ -54,7 +54,8 @@
     window.pfx.flow({left: r.left, top: r.top, width: r.width, height: Math.min(r.height, 220)}, [c.left + c.width / 2, c.top + c.height * .45], col, 16, false, 260);
     const sec = el.closest('.sec'), sid = sec ? sec.id : '', i = sec ? $$('.it', sec).indexOf(el) : -1; setTimeout(() => dispatchEvent(new CustomEvent('pf:hit', {detail: {sec: sid, i}})), 800); };
   const got = new WeakSet(); let cnt = -1;
-  const made = el => el.getBoundingClientRect().top < innerHeight * .74;
+  // 프로젝트는 그 화면(영상, 그림)의 가운데가 화면 55% 선에 왔을 때 만든다. 상자가 펼쳐지는 순간 화면이 통째로 보이는 자리(형락 님 12/10)
+  const made = el => { const sh = el.querySelector('.shot, .ph') || el, r = sh.getBoundingClientRect(); return r.top + Math.min(r.height, innerHeight * .8) / 2 < innerHeight * .55; };
   const achUp = () => { let k = 0; const fresh = []; AC.forEach(a => { const on = a.pj ? made(a.el) : a.el.classList.contains('used'); if (a.pj && on !== !!a.md) { a.md = on; if (on && armed) { cast(a.el); setTimeout(() => { if (a.md) a.el.classList.add('made'); }, 950); } else a.el.classList.toggle('made', on); } if (on) { k++; if (!got.has(a.el)) { got.add(a.el); fresh.push(a); } } else got.delete(a.el); });
     if (armed) fresh.filter(a => !a.pj).forEach((a, i) => setTimeout(react, i * 150, a));
     if (armed && fresh.length) { if (fresh.length > 6) { fresh.slice(0, 3).forEach(a => q.push(a)); q.push({n: fresh[0].s + ' ' + (fresh.length - 3) + '개 더 달성', s: '', im: '', more: 1}); } else fresh.forEach(a => q.push(a)); pump(); }
@@ -66,9 +67,13 @@
     const im = sh.querySelector('img'), src = im ? im.getAttribute('src') : '', col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#ff9a3d';
     const s = document.createElement('i'); s.className = 'pc pj'; s.style.setProperty('--c', col); s.style.setProperty('--c2', col);
     s.innerHTML = '<span class="cb">' + ['f', 'r', 'b', 'l', 't', 'd'].map(k => `<b class="${k}">${src ? `<img src="${src}" alt="">` : ''}</b>`).join('') + '</span>'; document.body.append(s);
-    const A = [a.left + a.width / 2, a.top + a.height * .5], B = [b.left + b.width / 2, b.top + Math.min(b.height / 2, 170)], M = [(A[0] + B[0]) / 2, Math.min(A[1], B[1]) - 90];
-    const tf = (p, sc) => `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%) scale(${sc})`;
-    s.animate([{transform: tf(A, .1), opacity: 0, easing: 'cubic-bezier(.2,1.4,.4,1)'}, {transform: tf(A, .8), opacity: 1, offset: .22, easing: 'cubic-bezier(.5,0,.5,1)'}, {transform: tf(M, 1.05), opacity: 1, offset: .6, easing: 'cubic-bezier(.5,0,.9,.5)'}, {transform: tf(B, 1.25), opacity: 1, offset: .9}, {transform: tf(B, 2.6), opacity: 0}], {duration: 1050, fill: 'both'}).onfinish = () => s.remove(); };
+    const A = [a.left + a.width / 2, a.top + a.height * .5], tf = (p, sc, o) => { s.style.transform = `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%) scale(${sc})`; s.style.opacity = o; };
+    const E1 = x => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2), EI = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, L = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k], t0 = performance.now(), D = 1050;
+    const step = now => { const u = Math.min(1, (now - t0) / D), r = sh.getBoundingClientRect(), B = [r.left + r.width / 2, r.top + Math.min(r.height / 2, 170)], M = [(A[0] + B[0]) / 2, Math.min(A[1], B[1]) - 90];
+      if (u < .22) { const k = E1(u / .22); tf(A, .1 + .7 * k, Math.min(1, k)); } else if (u < .6) { const k = EI((u - .22) / .38); tf(L(A, M, k), .8 + .25 * k, 1); }
+      else if (u < .9) { const k = EI((u - .6) / .3); tf(L(M, B, k), 1.05 + .2 * k, 1); } else { const k = (u - .9) / .1; tf(B, 1.25 + 1.35 * k, 1 - k); }
+      if (u < 1) requestAnimationFrame(step); else s.remove(); };
+    requestAnimationFrame(step); };
   // 진화: 구역이 뭉쳐 들어간 순간 캐릭터가 번쩍이고, 무엇을 얻었는지 아래에 한 줄씩 남는다
   const SID = ['skills', 'career', 'play', 'media'], evo = document.createElement('ul'); evo.className = 'evo'; evo.setAttribute('aria-hidden', 'true'); evo.innerHTML = SID.map(id => `<li>${H2(id)}</li>`).join(''); document.body.append(evo);
   $$('.gate').forEach((g, i) => { const b = g.querySelector('b'); if (b && SID[i]) b.textContent = H2(SID[i]) + ' 획득'; });

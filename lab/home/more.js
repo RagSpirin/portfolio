@@ -18,8 +18,13 @@
     v.poster = im.getAttribute('src'); v.src = b.dataset.v; im.after(v); vids.push(v);
     const lb = b.querySelector(':scope > span:not(.shot)'); if (lb && lb.textContent.trim() === '영상 보기') lb.textContent = '소리 켜고 보기'; });
   if (!vids.length || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !document.querySelector('dialog.vd[open]')) v.play().catch(() => {}); else v.pause(); }), {threshold: .45});
+  // 프로젝트 영상은 캐릭터가 만든 상자가 펼쳐진 뒤(.made)부터 재생한다
+  const ok = v => { const f = v.closest('#projects .ft'); return (!f || f.classList.contains('made')) && !document.querySelector('dialog.vd[open]'); };
+  const seen = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) seen.add(v); else seen.delete(v); if (e.isIntersecting && ok(v)) v.play().catch(() => {}); else v.pause(); }), {threshold: .45});
   vids.forEach(v => io.observe(v));
+  const mo = new MutationObserver(() => vids.forEach(v => { if (seen.has(v) && ok(v)) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused && v.closest('#projects .ft:not(.made)')) v.pause(); }));
+  document.querySelectorAll('#projects .ft').forEach(f => mo.observe(f, {attributes: true, attributeFilter: ['class']}));
   document.querySelectorAll('dialog.vd').forEach(d => { d.addEventListener('close', () => vids.forEach(v => { const r = v.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) v.play().catch(() => {}); })); });
   document.addEventListener('click', e => { if (e.target.closest('[data-v]')) vids.forEach(v => v.pause()); }, true);
 })();

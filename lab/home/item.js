@@ -31,6 +31,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     const part = (meshes, from) => { const g = new T.Group(), ghost = new T.Group(); meshes.forEach(m => { g.add(m); const e = new T.LineSegments(new T.EdgesGeometry(m.geometry, 24), new T.LineBasicMaterial({color: 0x9fb6ff, transparent: true, opacity: .34})); e.position.copy(m.position); e.rotation.copy(m.rotation); e.scale.copy(m.scale); ghost.add(e); });
       G.add(ghost, g); parts.push({g, ghost, from: new T.Vector3(...from), t: 0, v: 0, snap: 0}); };
     build(part);
+    parts.forEach(p => { p.c = new T.Box3().setFromObject(p.g).getCenter(new T.Vector3()); });
     // 구역의 시작도 재료: 구역 머리가 화면 가운데에 오면 아이템 아래에 빛나는 받침대가 놓이고 설계선이 한 번 밝아진다.
     const bb = new T.Box3().setFromObject(G), bw = Math.max(bb.max.x - bb.min.x, 2.4), st = new T.Group(); st.position.y = bb.min.y - .55;
     const SR = std(0x2b2f3d, {roughness: .5}); st.add(mesh(new T.CylinderGeometry(bw * .46, bw * .5, .3, 56), SR, [0, 0, 0]));
@@ -53,7 +54,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       [...p.g.children].forEach(c => p.g.remove(c)); [...n.children].forEach(c => { c.traverse(m => { if (m.isMesh && m.material && m.material.name === 'light') m.material = LB; }); p.g.add(c); }); }));
     const els = [...sec.querySelectorAll(sel)], h2 = sec.querySelector('h2');
     const nm = el => el.getAttribute('aria-label') || ((el.querySelector('h3') || {}).textContent || '').trim();
-    items.push({sec, G, parts, stand, hd: sec.querySelector(':scope > .sh'), els, names: els.map(nm), title: h2 ? h2.textContent.trim() : '', wu, ty, fly: 0, dir: 0, ft: 0, gp: null, up: -1, sh: 0, done: 0}); G.visible = false; }
+    items.push({sec, G, parts, stand, pics: els.map(el => { const im = el.querySelector('img'); return im ? im.getAttribute('src') : ''; }), hd: sec.querySelector(':scope > .sh'), els, names: els.map(nm), title: h2 ? h2.textContent.trim() : '', wu, ty, fly: 0, dir: 0, ft: 0, gp: null, up: -1, sh: 0, done: 0}); G.visible = false; }
 
   // 주요 역량: 패드 (부품 5)
   item('skills', '.sk', 5.6, .56, part => {
@@ -100,6 +101,13 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     BH.forEach((h, i) => { const x = -1.96 + i * .56, y = -2.62 + h / 2; part([mesh(slab(.5, h, .05, 1.1, .03), std(BCc[i], {roughness: .65, clearcoat: .2}), [x, y, 0]), mesh(new T.BoxGeometry(.5, .16, .02), i === 2 || i === 5 ? DK : WH, [x, y + h * .28, .59]), mesh(new T.BoxGeometry(.3, .07, .02), i === 2 || i === 5 ? DK : WH, [x, y - h * .3, .59])], [(i - 3.5) * 2.4, -8, 4]); });
   }, 'media');
 
+  // 게임과 영화와 책(형락 님 12/10 "하나하나 무언가 부품이 되게"): 작품 하나가 부품 하나. 그 작품의 표지가 왼쪽에 떠올라 자기 부품 자리로 줄어 들어가고,
+  // 이어서 부품이 끼워진다. 아래 이름표에 "작품 → 부품"이 남는다. 다음 작품은 앞 작품이 들어가기 시작하고 0.55초 뒤.
+  const PN = {play: ['몸체', '손잡이 홈', '라벨 판', '라벨 그림', '단자', '불빛'], media: ['릴 뒤판', '릴 몸통', '릴 앞판', '릴 심', '필름 띠', '필름 칸', '책 1', '책 2', '책 3', '책 4', '책 5', '책 6', '책 7', '책 8']};
+  items.forEach(it => { const id = it.sec.id; if (PN[id]) { it.pn = PN[id]; it.cards = []; } });
+  const spawn = (it, k) => { const c = document.createElement('i'); c.className = 'ipc'; c.setAttribute('aria-hidden', 'true'); if (it.pics[k]) c.innerHTML = `<img src="${it.pics[k]}" alt="">`; else c.classList.add('nop'); document.body.append(c);
+    it.cards.push({el: c, k, t0: performance.now()}); lE.textContent = (it.names[k] || '') + ' → ' + (it.pn[k] || ''); lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); };
+  const LIFT = 620, GAP = 550;
   let w = 0, h = 0, upp = 1, last = 0, armed = false, labCur = -2; setTimeout(() => armed = true, 400);
   const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
@@ -108,13 +116,17 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   const read = () => { const RC = root.classList, vis = RC.contains('in') && !RC.contains('end'); let cur = -1;
     items.forEach((it, i) => { const gone = it.sec.classList.contains('gone'), u = it.els.filter(x => x.classList.contains('used')).length; if (!gone && cur < 0) cur = i;
       const hd = gone || !!(it.hd && it.hd.classList.contains('used')); if (hd && !it.stand.t && armed) it.stand.fl = 1; it.stand.t = hd ? 1 : 0;
-      it.parts.forEach((p, k) => { p.t = gone || (u > k && (k ? it.parts[k - 1].v > .32 : it.stand.v > .85 && it.stand.fl < .45) || !armed && u > k) ? 1 : 0; });
+      if (it.cards) { const now = performance.now();
+        it.parts.forEach((p, k) => { const ready = k ? !!it.parts[k - 1].st && now - it.parts[k - 1].st > GAP : it.stand.v > .85 && it.stand.fl < .45, want = u > k && (ready || !!p.st);
+          if (gone || !armed) { p.t = gone || u > k ? 1 : 0; if (!p.st && p.t) p.st = now - 9e3; return; }
+          if (want && !p.st) { p.st = now; spawn(it, k); } if (!(u > k)) p.st = 0; p.t = p.st && now - p.st > LIFT ? 1 : 0; }); }
+      else it.parts.forEach((p, k) => { p.t = gone || (u > k && (k ? it.parts[k - 1].v > .32 : it.stand.v > .85 && it.stand.fl < .45) || !armed && u > k) ? 1 : 0; });
       if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; } else if (gone !== it.gp) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; }
       it.u = u; it.gone = gone; });
     items.forEach((it, i) => { it.want = vis && (i === cur || it.fly) ? 1 : 0; });
     const it = items[cur]; lab.classList.toggle('on', !!(vis && it && !it.fly && (it.stand.t || it.u)));
     if (it) { if (labCur !== cur) { labCur = cur; lB.textContent = it.title; it.up = -1; lab.classList.remove('nw'); }
-      if (it.u !== it.up) { if (it.u > it.up && it.up >= 0 && armed && it.u >= 1) { lE.textContent = it.names[it.u - 1] || ''; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); } it.up = it.u; lS.textContent = it.u + ' / ' + it.els.length; lU.style.width = (it.els.length ? it.u / it.els.length * 100 : 0) + '%'; lab.classList.toggle('full', it.u >= it.els.length); } } };
+      if (it.u !== it.up) { if (it.u > it.up && it.up >= 0 && armed && it.u >= 1 && !it.cards) { lE.textContent = it.names[it.u - 1] || ''; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); } it.up = it.u; lS.textContent = it.u + ' / ' + it.els.length; lU.style.width = (it.els.length ? it.u / it.els.length * 100 : 0) + '%'; lab.classList.toggle('full', it.u >= it.els.length); } } };
   let tick = 0, gaC = new T.Color(0x4fd2ff), blank = false;
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size();
     if (!(tick++ % 1)) { read(); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga); }
@@ -139,6 +151,11 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       const B = r ? [r.left + r.width / 2, r.top + r.height * it.ty] : [w - 140, h * .5], k = ease(it.ft), px = A[0] + (B[0] - A[0]) * k, py = A[1] + (B[1] - A[1]) * k - Math.sin(k * Math.PI) * 70;
       it.G.position.copy(W2(px, py)); const base = Math.min(210, A[0] * 2 - 34) * upp / (it.wu * 1.2), sc = base * (1 - .66 * k) * (it.ft > .9 ? 1 - (it.ft - .9) / .1 : 1) * ease(cl(it.sh));
       it.G.scale.setScalar(Math.max(.0001, sc)); it.G.rotation.set(-.3 + Math.sin(t * .8) * .06 + k * .5, Math.sin(t * .55) * .42 + k * Math.PI * 2, Math.sin(t * .7) * .05); it.G.position.y += Math.sin(t * 1.3) * .12 * (1 - k); });
+    items.forEach(it => { if (!it.cards || !it.cards.length) return; const now = performance.now();
+      it.G.updateMatrixWorld(); it.cards = it.cards.filter(c => { const u = (now - c.t0) / (LIFT + 260); if (u >= 1 || !it.G.visible) { c.el.remove(); return false; }
+        const pp = it.parts[c.k], q = it.G.localToWorld(pp.c.clone()).project(cam), X = (q.x + 1) / 2 * w, Y = (1 - q.y) / 2 * h, g = it.G.position.clone().project(cam), gx = (g.x + 1) / 2 * w, gy = (1 - g.y) / 2 * h - 190;
+        let x, y, sc, o; if (u < .32) { const e = back(u / .32); x = gx; y = gy; sc = .5 + .5 * e; o = Math.min(1, u / .12); } else { const e = ease(cl((u - .32) / .6)); x = gx + (X - gx) * e; y = gy + (Y - gy) * e; sc = 1 - .85 * e; o = 1 - cl((u - .8) / .2); }
+        c.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${sc})`; c.el.style.opacity = o; return true; }); });
     if (!any) { if (!blank) { R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }
     glow.color.lerp(gaC, .1); LB.emissive.lerp(gaC, .1); const P = lead.G.position;
     glow.position.set(P.x - 3, P.y + 2, 6); glow.intensity = 30 + lead.done * 140 + (lead.sn || 0) * 160; fill.position.set(P.x + 4, P.y - 3, 8); fill.intensity = 26;
