@@ -429,3 +429,11 @@ main{z-index:2}
 :root.end:not(.mk) #me .ml{opacity:0}
 
 #me{right:max(8px,calc(25% - 400px))}
+
+/* 프로젝트는 캐릭터가 만들어 낼 때 생겨난다 */
+:root.mt #projects .ft,:root.mt #projects .cd{transition:opacity .5s,transform .7s cubic-bezier(.2,1.2,.3,1),clip-path .8s cubic-bezier(.3,0,.2,1)}
+:root.mt #projects .ft:not(.made),:root.mt #projects .cd:not(.made){opacity:0;transform:scale(.9);clip-path:inset(46% 46% 46% 46%);pointer-events:none}
+:root.mt #projects .ft.made,:root.mt #projects .cd.made{clip-path:inset(-30px)}
+:root.mt #projects>h2,:root.mt #projects .sh{transition:opacity .6s}
+:root.mt #projects:not(:has(.made))>h2,:root.mt #projects:not(:has(.made)) .sh{opacity:0}
+.pc.pj{z-index:6}.pc.pj .cb{animation-duration:1.05s}

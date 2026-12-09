@@ -14,14 +14,30 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   function part(geo, pos, col, rot, eg) { const g = new T.Group(); g.position.set(...pos); if (rot) g.rotation.set(...rot);
     const m = new T.Mesh(geo, new T.MeshStandardMaterial({color: GREY.clone(), roughness: .7}));
     const e = new T.LineSegments(new T.EdgesGeometry(eg || geo, 1), new T.LineBasicMaterial({color: 0xbcd2ff, transparent: true, opacity: 0}));
-    g.add(m, e); W.add(g); const p = {g, m, e, col: new T.Color(col), i: parts.length, fl: 0}; parts.push(p); return p; }
-  const cap = (r, l) => new T.CapsuleGeometry(r, l, 6, 14), capE = (r, l) => new T.CapsuleGeometry(r * 1.02, l, 2, 7), sphE = r => new T.SphereGeometry(r * 1.02, 8, 5);
+    g.add(m, e); W.add(g); const p = {g, m, e, col: new T.Color(col), i: parts.length, fl: 0, k: ''}; parts.push(p); return p; }
+  const cap = (r, l) => new T.CapsuleGeometry(r, l, 10, 24), capE = (r, l) => new T.CapsuleGeometry(r * 1.02, l, 2, 7), sphE = r => new T.SphereGeometry(r * 1.02, 8, 5);
   part(cap(.15, .62), [-.19, .52, 0], 0x2b2e3a, 0, capE(.15, .62)); part(cap(.15, .62), [.19, .52, 0], 0x2b2e3a, 0, capE(.15, .62));          // 다리
   part(cap(.33, .5), [0, 1.42, 0], 0x24262f, 0, capE(.33, .5));                                                        // 몸통
   part(cap(.11, .56), [-.5, 1.42, 0], 0x24262f, [0, 0, .16], capE(.11, .56)); part(cap(.11, .56), [.5, 1.42, 0], 0x24262f, [0, 0, -.16], capE(.11, .56)); // 팔
   part(new T.SphereGeometry(.3, 20, 14), [0, 2.22, 0], 0xe6bb9b, 0, sphE(.3));                                     // 머리
   part(new T.SphereGeometry(.32, 20, 12, 0, Math.PI * 2, 0, Math.PI * .52), [0, 2.26, -.02], 0x15151a, 0, new T.SphereGeometry(.33, 8, 3, 0, Math.PI * 2, 0, Math.PI * .52)); // 머리카락
   part(new T.TorusGeometry(.085, .016, 8, 20), [-.11, 2.24, .28], 0x15151a); part(new T.TorusGeometry(.085, .016, 8, 20), [.11, 2.24, .28], 0x15151a); // 안경
+  // 다듬기: 손, 신발, 목, 귀, 눈, 앞머리, 입, 후드, 지퍼, 소매 끝
+  const ex = (geo, pos, col, k, rot, parent) => { const p = part(geo, pos, col, rot, geo); p.k = k; p.e.visible = false; if (parent) parent.g.add(p.g); return p; };
+  const sg = (r, sx, sy, sz) => { const g = new T.SphereGeometry(r, 24, 16); g.scale(sx, sy, sz); return g; };
+  ex(sg(.125, 1, 1, 1), [0, -.44, 0], 0xe6bb9b, 'skin', 0, parts[3]); ex(sg(.125, 1, 1, 1), [0, -.44, 0], 0xe6bb9b, 'skin', 0, parts[4]);
+  ex(new T.CylinderGeometry(.125, .125, .07, 20), [0, -.33, 0], 0xf3f2ee, 'body', 0, parts[3]); ex(new T.CylinderGeometry(.125, .125, .07, 20), [0, -.33, 0], 0xf3f2ee, 'body', 0, parts[4]);
+  ex(sg(.17, 1, .62, 1.55), [-.19, .1, .09], 0xf3f2ee, 'body'); ex(sg(.17, 1, .62, 1.55), [.19, .1, .09], 0xf3f2ee, 'body');
+  ex(sg(.175, 1.02, .3, 1.6), [-.19, .03, .09], 0xff6a3d, 'body'); ex(sg(.175, 1.02, .3, 1.6), [.19, .03, .09], 0xff6a3d, 'body');
+  ex(new T.CylinderGeometry(.11, .13, .16, 20), [0, 1.93, 0], 0xe6bb9b, 'skin');
+  ex(sg(.07, .6, 1, .8), [-.3, 2.2, 0], 0xe6bb9b, 'skin'); ex(sg(.07, .6, 1, .8), [.3, 2.2, 0], 0xe6bb9b, 'skin');
+  ex(sg(.034, 1, 1.25, .6), [-.11, 2.235, .272], 0x15151a, 'face'); ex(sg(.034, 1, 1.25, .6), [.11, 2.235, .272], 0x15151a, 'face');
+  ex(sg(.2, 1.45, .5, .9), [0, 2.43, .15], 0x15151a, 'face', [.35, 0, 0]);
+  ex(new T.TorusGeometry(.06, .011, 6, 14, Math.PI), [0, 2.1, .285], 0x8a4a3a, 'face', [0, 0, Math.PI]);
+  ex(new T.BoxGeometry(.05, .014, .014), [0, 2.245, .29], 0x15151a, 'face');
+  ex(sg(.27, 1.05, .8, .8), [0, 1.9, -.17], 0x24262f, 'body');
+  ex(new T.BoxGeometry(.028, .62, .02), [0, 1.44, .33], 0xc9cedb, 'body');
+  ex(new T.TorusGeometry(.325, .035, 8, 28), [0, 1.03, 0], 0x1a1c24, 'body', [Math.PI / 2, 0, 0]);
   // 장비 넷: 가방, 허리 주머니, 어깨 보호대, 손에 든 패드
   function equip(geo, pos, col, rot) { const m = new T.Mesh(geo, new T.MeshStandardMaterial({color: GREY.clone(), roughness: .6})); m.position.set(...pos); if (rot) m.rotation.set(...rot); m.scale.setScalar(0); W.add(m); gear.push({m, col: new T.Color(col), pos: new T.Vector3(...pos), rot: rot || [0, 0, 0], t: 0, v: 0, snap: 0}); }
   equip(new T.BoxGeometry(.5, .62, .24), [0, 1.5, -.38], 0x3a55c8);
@@ -60,10 +76,10 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     const [s0, s1, s2, s3] = PS, n = parts.length, RC = document.documentElement.classList, end = RC.contains('end') && !RC.contains('mk') && s3 >= .999;
     // 진화 단계(구역이 다 들어온 정도): g1 얼굴과 머리, g2 옷, g3 장비 색과 빛나는 안경, g4 머리 위 고리와 떠오름
     const gg = x => ease(cl((x - .7) / .3)), g1 = gg(s0), g2 = gg(s1), g3 = gg(s2), g4 = gg(s3), rd = cl(s0 / .7);
-    parts.forEach(p => { const face = p.i >= 6, skin = p.i === 5, k = face ? g1 : skin ? g1 : g2;
+    parts.forEach(p => { const face = p.k ? p.k === 'face' : p.i >= 6, skin = p.k ? p.k === 'skin' : p.i === 5, k = face ? g1 : skin ? g1 : g2;
       p.m.visible = !face || g1 > 0; p.m.material.opacity = 1; p.m.material.color.copy(GREY).lerp(p.col, k); p.g.scale.setScalar((face ? g1 : 1) + p.fl * .06);
       p.e.material.opacity = Math.max(p.fl, face ? 0 : (.12 + .5 * rd) * (1 - g2 * .85)); if (p.fl > 0) p.fl = Math.max(0, p.fl - dt * 1.3); p.e.material.color.copy(LINE).lerp(HOT, p.fl);
-      if (p.i >= 7) { p.m.material.emissive.copy(pc || RIM[3]).multiplyScalar(g3 * .9); } else p.m.material.emissive.setScalar(p.fl * .45); });
+      if (!p.k && p.i >= 7) { p.m.material.emissive.copy(pc || RIM[3]).multiplyScalar(g3 * .9); } else p.m.material.emissive.setScalar(p.fl * .45); });
     halo.scale.setScalar(g4); halo.material.opacity = g4 * .9; halo.position.y = 2.78 + Math.sin(t * 2) * .03; halo.rotation.z = t * .6;
     gear.forEach((q, k) => { const pv = q.v; q.v += (q.t - q.v) * Math.min(1, dt * 3.4); if (Math.abs(q.t - q.v) < .004) q.v = q.t; if (pv < .9 && q.v >= .9 && q.t === 1) q.snap = 1; q.snap = Math.max(0, q.snap - dt * 2.2);
       const e = ease(q.v), f = 1 - e; q.m.position.set(q.pos.x - 1.5 * f, q.pos.y + .6 * f + Math.sin(f * Math.PI) * .5, q.pos.z + 1.3 * f); q.m.rotation.set(q.rot[0] + f * 4, q.rot[1] + f * 6, q.rot[2]);

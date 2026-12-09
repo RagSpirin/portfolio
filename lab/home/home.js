@@ -55,14 +55,20 @@
     const sec = el.closest('.sec'), sid = sec ? sec.id : '', i = sec ? $$('.it', sec).indexOf(el) : -1; setTimeout(() => dispatchEvent(new CustomEvent('pf:hit', {detail: {sec: sid, i}})), 1250); };
   const got = new WeakSet(); let cnt = -1;
   const made = el => el.getBoundingClientRect().top < innerHeight * .74;
-  const achUp = () => { let k = 0; const fresh = []; AC.forEach(a => { const on = a.pj ? made(a.el) : a.el.classList.contains('used'); if (a.pj && on !== a.el.classList.contains('made')) { a.el.classList.toggle('made', on); if (on && armed) cast(a.el); } if (on) { k++; if (!got.has(a.el)) { got.add(a.el); fresh.push(a); } } else got.delete(a.el); });
+  const achUp = () => { let k = 0; const fresh = []; AC.forEach(a => { const on = a.pj ? made(a.el) : a.el.classList.contains('used'); if (a.pj && on !== !!a.md) { a.md = on; if (on && armed) { cast(a.el); setTimeout(() => { if (a.md) a.el.classList.add('made'); }, 950); } else a.el.classList.toggle('made', on); } if (on) { k++; if (!got.has(a.el)) { got.add(a.el); fresh.push(a); } } else got.delete(a.el); });
     if (armed) fresh.filter(a => !a.pj).forEach((a, i) => setTimeout(react, i * 150, a));
     if (armed && fresh.length) { if (fresh.length > 6) { fresh.slice(0, 3).forEach(a => q.push(a)); q.push({n: fresh[0].s + ' ' + (fresh.length - 3) + '개 더 달성', s: '', im: '', more: 1}); } else fresh.forEach(a => q.push(a)); pump(); }
     if (k !== cnt) { cnt = k; const full = k === AC.length; an.textContent = full ? '달성률 100%' : k + ' / ' + AC.length; au.style.width = k / AC.length * 100 + '%'; ach.classList.toggle('full', full); }
     const pr = document.getElementById('projects').getBoundingClientRect().top; root.classList.toggle('mk', pr < innerHeight * .7); };
   // 프로젝트: 다 진화한 캐릭터가 하나씩 만들어 낸다. 캐릭터에서 빛이 날아가 그 프로젝트의 화면을 연다
-  const cast = el => { dispatchEvent(new CustomEvent('pf:make', {detail: {i: PJ.indexOf(el)}})); const sh = el.querySelector('.shot'); if (!cc || !sh) return; const a = cc.getBoundingClientRect(), b = sh.getBoundingClientRect(); if (!a.width) return; const s = document.createElement('i'); s.className = 'spark'; document.body.append(s);
-    const A = `translate(${a.left + a.width / 2}px,${a.top + a.height * .42}px)`, B = `translate(${b.left + b.width / 2}px,${b.top + Math.min(b.height / 2, 160)}px)`; s.animate([{transform: A + ' scale(.3)', opacity: 0}, {transform: A + ' scale(1)', opacity: 1, offset: .2}, {transform: B + ' scale(1.6)', opacity: 1, offset: .9}, {transform: B + ' scale(5)', opacity: 0}], {duration: 620, easing: 'cubic-bezier(.5,0,.2,1)'}).onfinish = () => s.remove(); };
+  // 완성된 캐릭터가 프로젝트를 만들어 낸다: 캐릭터에서 블록 하나가 나와 자리에 놓이고 그 자리에서 프로젝트가 펼쳐진다
+  const cast = el => { dispatchEvent(new CustomEvent('pf:make', {detail: {i: PJ.indexOf(el)}})); const sh = el.querySelector('.shot'); if (!cc || !sh) return; const a = cc.getBoundingClientRect(), b = sh.getBoundingClientRect(); if (!a.width) return;
+    const im = sh.querySelector('img'), src = im ? im.getAttribute('src') : '', col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#ff9a3d';
+    const s = document.createElement('i'); s.className = 'pc pj'; s.style.setProperty('--c', col); s.style.setProperty('--c2', col);
+    s.innerHTML = '<span class="cb">' + ['f', 'r', 'b', 'l', 't', 'd'].map(k => `<b class="${k}">${src ? `<img src="${src}" alt="">` : ''}</b>`).join('') + '</span>'; document.body.append(s);
+    const A = [a.left + a.width / 2, a.top + a.height * .5], B = [b.left + b.width / 2, b.top + Math.min(b.height / 2, 170)], M = [(A[0] + B[0]) / 2, Math.min(A[1], B[1]) - 90];
+    const tf = (p, sc) => `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%) scale(${sc})`;
+    s.animate([{transform: tf(A, .1), opacity: 0, easing: 'cubic-bezier(.2,1.4,.4,1)'}, {transform: tf(A, .8), opacity: 1, offset: .22, easing: 'cubic-bezier(.5,0,.5,1)'}, {transform: tf(M, 1.05), opacity: 1, offset: .6, easing: 'cubic-bezier(.5,0,.9,.5)'}, {transform: tf(B, 1.25), opacity: 1, offset: .9}, {transform: tf(B, 2.6), opacity: 0}], {duration: 1050, fill: 'both'}).onfinish = () => s.remove(); };
   // 진화: 구역이 뭉쳐 들어간 순간 캐릭터가 번쩍이고, 무엇을 얻었는지 아래에 한 줄씩 남는다
   const SID = ['skills', 'career', 'play', 'media'], evo = document.createElement('ul'); evo.className = 'evo'; evo.setAttribute('aria-hidden', 'true'); evo.innerHTML = SID.map(id => `<li>${H2(id)}</li>`).join(''); document.body.append(evo);
   $$('.gate').forEach((g, i) => { const b = g.querySelector('b'); if (b && SID[i]) b.textContent = H2(SID[i]) + ' 획득'; });
@@ -92,7 +98,7 @@
     '<ellipse cx="32" cy="32" rx="25" ry="10" class="r"/><rect x="24" y="14" width="16" height="23" rx="2"/><path d="M28 20h8M28 25h8" class="l"/>'];
   const PY = [.2, .5, .56, .08];
   // 오른쪽: 형락 님 본인. 처음엔 빈 실루엣, 블록이 닿을 때마다 사진이 드러나고 그 구역의 실제 그림이 몸에 붙는다
-  const MEON = (new URLSearchParams(location.search).get('r') || 'me') !== 'c' && !root.classList.contains('tv');
+  const MEON = (new URLSearchParams(location.search).get('r') || 'c') === 'me' && !root.classList.contains('tv');
   let meEl = null, meG = 0;
   if (MEON) { root.classList.add('me'); meEl = document.createElement('aside'); meEl.id = 'me'; meEl.setAttribute('aria-hidden', 'true'); meEl.dataset.g = '0';
     const src = g => [...mats.querySelectorAll(`[data-g="${g}"] li`)].map(li => { const im = li.querySelector('img'); return im ? `<li><img src="${im.getAttribute('src')}" alt=""></li>` : `<li><b>${li.textContent}</b></li>`; }).join('');
