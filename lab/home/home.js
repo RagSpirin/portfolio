@@ -52,7 +52,7 @@
     if (TVON && a.li) return;
     const c = cc && cc.getBoundingClientRect(); if (!c || !c.width) return;
     window.pfx.flow({left: r.left, top: r.top, width: r.width, height: Math.min(r.height, 220)}, [c.left + c.width / 2, c.top + c.height * .45], col, 16, false, 260);
-    const sec = el.closest('.sec'), sid = sec ? sec.id : '', i = sec ? $$('.it', sec).indexOf(el) : -1; setTimeout(() => dispatchEvent(new CustomEvent('pf:hit', {detail: {sec: sid, i}})), 1250); };
+    const sec = el.closest('.sec'), sid = sec ? sec.id : '', i = sec ? $$('.it', sec).indexOf(el) : -1; setTimeout(() => dispatchEvent(new CustomEvent('pf:hit', {detail: {sec: sid, i}})), 450); };
   const got = new WeakSet(); let cnt = -1;
   const made = el => el.getBoundingClientRect().top < innerHeight * .74;
   const achUp = () => { let k = 0; const fresh = []; AC.forEach(a => { const on = a.pj ? made(a.el) : a.el.classList.contains('used'); if (a.pj && on !== !!a.md) { a.md = on; if (on && armed) { cast(a.el); setTimeout(() => { if (a.md) a.el.classList.add('made'); }, 950); } else a.el.classList.toggle('made', on); } if (on) { k++; if (!got.has(a.el)) { got.add(a.el); fresh.push(a); } } else got.delete(a.el); });
@@ -108,7 +108,7 @@
     const setG = g => { meEl.dataset.g = g; lb.textContent = g ? names[g] : ''; ls.textContent = g ? g + ' / 4' : ''; };
     setInterval(() => { const g = MID.filter(id => document.getElementById(id).classList.contains('gone')).length; if (g === meG) return; const up = g > meG; meG = g; if (up && armed) setTimeout(() => { if (meG >= g) { setG(g); meEl.classList.remove('got'); void meEl.offsetWidth; meEl.classList.add('got'); } }, 2050); else setG(g); }, 120); }
   window.pfPiece = (s, go, sh, cr) => {
-    if (sh.item) { const cc0 = document.getElementById('cc'); if (go && cc0) setTimeout(() => { cc0.classList.remove('got'); void cc0.offsetWidth; cc0.classList.add('got'); }, 1700); return; }
+    if (sh.item) { const cc0 = document.getElementById('cc'); if (go && cc0) setTimeout(() => { cc0.classList.remove('got'); void cc0.offsetWidth; cc0.classList.add('got'); }, 900); return; }
     const col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#9fb6ff', col2 = getComputedStyle(root).getPropertyValue('--gb').trim() || col;
     const el = document.createElement('i'); el.className = 'pc'; el.style.setProperty('--c', col); el.style.setProperty('--c2', col2);
     const ims = [...mats.querySelectorAll(`[data-g="${MID[s]}"] li img`)].map(x => x.getAttribute('src')), fit = s === 1 ? ' class="lg"' : '';
@@ -126,10 +126,10 @@
     const kf = go ? fw : fw.slice().reverse().map(k => ({transform: k.transform, opacity: k.opacity, offset: 1 - k.offset, easing: 'cubic-bezier(.4,0,.4,1)'}));
     const an = el.animate(kf, {duration: go ? 2300 : 1500, fill: 'both'});
     const cc = document.getElementById('cc');
-    if (go && cc) setTimeout(() => { cc.classList.remove('got'); void cc.offsetWidth; cc.classList.add('got'); }, 2050);
+    if (go && cc) setTimeout(() => { cc.classList.remove('got'); void cc.offsetWidth; cc.classList.add('got'); }, 1000);
     an.onfinish = () => el.remove();
   };
   let t = 0;
   addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; up(); sheetUp(); inn(); note(); }); }, {passive: true});
-  inn(); setTimeout(() => { up(); sheetUp(); }, 300); setInterval(() => { up(); sheetUp(); }, 600); setInterval(matsUp, 120);
+  inn(); setTimeout(() => { up(); sheetUp(); }, 300); setInterval(() => { up(); sheetUp(); }, 200); setInterval(matsUp, 120);
 })();

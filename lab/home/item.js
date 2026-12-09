@@ -83,14 +83,14 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     BH.forEach((h, i) => { const x = -1.96 + i * .56, y = -2.62 + h / 2; part([mesh(slab(.5, h, .05, 1.1, .03), std(BCc[i], {roughness: .65, clearcoat: .2}), [x, y, 0]), mesh(new T.BoxGeometry(.5, .16, .02), i === 2 || i === 5 ? DK : WH, [x, y + h * .28, .59]), mesh(new T.BoxGeometry(.3, .07, .02), i === 2 || i === 5 ? DK : WH, [x, y - h * .3, .59])], [(i - 3.5) * 2.4, -8, 4]); });
   }, 'media');
 
-  let w = 0, h = 0, upp = 1, last = 0, armed = false, labCur = -2; setTimeout(() => armed = true, 900);
+  let w = 0, h = 0, upp = 1, last = 0, armed = false, labCur = -2; setTimeout(() => armed = true, 400);
   const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
   const ccr = () => { const cc = document.getElementById('cc'), r = cc && cc.getBoundingClientRect(); return r && r.width ? r : null; };
   window.pfItem = {has: s => s >= 0 && s < items.length};
   const read = () => { const RC = root.classList, vis = RC.contains('in') && !RC.contains('end'); let cur = -1;
     items.forEach((it, i) => { const gone = it.sec.classList.contains('gone'), u = it.els.filter(x => x.classList.contains('used')).length; if (!gone && cur < 0) cur = i;
-      it.parts.forEach((p, k) => { p.t = gone || (u > k && (!k || it.parts[k - 1].v > (it.parts.length > 8 ? .22 : .55) || !armed)) ? 1 : 0; });
+      it.parts.forEach((p, k) => { p.t = gone || (u > k && (!k || it.parts[k - 1].v > .15 || !armed)) ? 1 : 0; });
       if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; } else if (gone !== it.gp) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; }
       it.u = u; it.gone = gone; });
     items.forEach((it, i) => { it.want = vis && (i === cur || it.fly) ? 1 : 0; });
@@ -99,13 +99,13 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       if (it.u !== it.up) { if (it.u > it.up && it.up >= 0 && armed && it.u >= 1) { lE.textContent = it.names[it.u - 1] || ''; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); } it.up = it.u; lS.textContent = it.u + ' / ' + it.els.length; lU.style.width = (it.els.length ? it.u / it.els.length * 100 : 0) + '%'; lab.classList.toggle('full', it.u >= it.els.length); } } };
   let tick = 0, gaC = new T.Color(0x4fd2ff), blank = false;
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size();
-    if (!(tick++ % 4)) { read(); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga); }
+    if (!(tick++ % 1)) { read(); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga); }
     const r = ccr(), A = [r ? Math.max(118, w - (r.left + r.width / 2)) : 130, h * .5 + 6]; let any = false, lead = null;
     items.forEach(it => {
       it.sh += (it.want - it.sh) * Math.min(1, dt * 4);
-      if (it.fly) { it.ft += it.dir * dt / (it.dir > 0 ? 1.75 : 1.2); if (it.ft >= 1 || it.ft <= 0) { it.ft = cl(it.ft); it.fly = 0; } }
+      if (it.fly) { it.ft += it.dir * dt / (it.dir > 0 ? .9 : .6); if (it.ft >= 1 || it.ft <= 0) { it.ft = cl(it.ft); it.fly = 0; } }
       const on = it.sh > .01 && !(it.ft >= 1 && !it.fly); it.G.visible = on; if (!on) return; any = true; if (!lead || it.fly) lead = it;
-      let full = 1; it.parts.forEach(p => { const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 3.2); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
+      let full = 1; it.parts.forEach(p => { const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 7); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
         const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)); p.g.visible = p.v > .01; p.g.position.copy(p.from).multiplyScalar(f); p.g.rotation.set(f * 2.4, f * 3.2, f * 1.2); p.g.scale.setScalar(Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12));
         p.ghost.children.forEach(c => { c.material.opacity = .34 * (1 - cl(p.v * 1.6)) * (1 - it.ft); }); if (p.v < .999) full = 0; });
       it.done += (full - it.done) * Math.min(1, dt * 3); it.sn = it.parts.reduce((a, p) => a + p.snap, 0);

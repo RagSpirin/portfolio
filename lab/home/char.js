@@ -75,12 +75,12 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   const IT = document.documentElement.classList.contains('itm') || (new URLSearchParams(location.search).get('l') !== 'shelf' && innerWidth > 1100); const gAt = [0, 0, 0, 0]; let spin = 0, w = 0, h = 0, last = 0, pop = 0, popAt = 0, gonePrev = 0, tick = 0;
   const size = () => { const a = cv.clientWidth, b = cv.clientHeight; if (!a || !b) return false; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(2.5 / 2 / (tv * cam.aspect), 3.5 / 2 / tv); cam.position.set(0, 1.7, d); cam.lookAt(0, 1.42, 0); } return true; };
   function read() { let gone = 0; SEC.forEach((s, i) => { if (!s) return; const its = s.querySelectorAll('.it'); let u = 0; its.forEach(x => { if (x.classList.contains('used')) u++; }); const g = s.classList.contains('gone'); if (g) gone++; P[i] = g ? 1 : 0; });
-    if (gone > gonePrev) popAt = performance.now() + 2050; gonePrev = gone;
-    const now = performance.now(), ord = [0, 0, 0, 0]; SEC.forEach((s, i) => { const g = s && s.classList.contains('gone'); if (g && !gAt[i]) gAt[i] = now + (IT ? 1650 : 2200); if (!g) gAt[i] = 0; });
-    gear.forEach(q => { const i = q.s, k = ord[i]++; q.t = gAt[i] && now > gAt[i] + k * 300 ? 1 : 0; }); }
+    if (gone > gonePrev) popAt = performance.now() + 950; gonePrev = gone;
+    const now = performance.now(), ord = [0, 0, 0, 0]; SEC.forEach((s, i) => { const g = s && s.classList.contains('gone'); if (g && !gAt[i]) gAt[i] = now + (IT ? 850 : 1100); if (!g) gAt[i] = 0; });
+    gear.forEach(q => { const i = q.s, k = ord[i]++; q.t = gAt[i] && now > gAt[i] + k * 120 ? 1 : 0; }); }
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
-    if (!(tick++ % 6)) read(); if (popAt && ms > popAt) { pop = 1; popAt = 0; }
-    for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999 && P[i - 1] >= 1) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * (P[i] >= 1 && popAt ? 0 : P[i] >= 1 ? .85 : 2.6)); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
+    if (!(tick++ % 2)) read(); if (popAt && ms > popAt) { pop = 1; popAt = 0; }
+    for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999 && P[i - 1] >= 1) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * (P[i] >= 1 && popAt ? 0 : P[i] >= 1 ? 3.5 : 5)); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
     if (!size()) return;
     const [s0, s1, s2, s3] = PS, n = parts.length, RC = document.documentElement.classList, end = RC.contains('end') && !RC.contains('mk') && s3 >= .999;
     // 진화 단계(구역이 다 들어온 정도): g1 얼굴과 머리, g2 옷, g3 장비 색, g4 머리 위 고리와 떠오름
@@ -92,7 +92,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     halo.scale.setScalar(g4); halo.material.opacity = g4 * .9; halo.position.y = 2.78 + Math.sin(t * 2) * .03; halo.rotation.z = t * .6;
     if (figOn) { const now = performance.now(); let tg = 0; gAt.forEach(a => { if (a && now > a) tg++; });
       if (tg !== figCur) { figPrev = figCur; figCur = tg; figSw = figPrev < 0 ? 1 : 0; if (figPrev >= 0) hit = 1; }
-      figSw = Math.min(1, figSw + dt * 2.6);
+      figSw = Math.min(1, figSw + dt * 4);
       FIG.forEach((o, i) => { const old = i === figPrev && figSw < .5, now_ = i === figCur && (figSw >= .5 || figPrev < 0); o.visible = old || now_;
         if (old) o.scale.setScalar(1 - ease(figSw * 2) * .9); else if (now_) { const x = figPrev < 0 ? 1 : cl((figSw - .5) * 2); o.scale.setScalar(.1 + ease(x) * .9 + Math.sin(x * Math.PI) * .14); } }); }
     gear.forEach((q, k) => { q.m.visible = !figOn; const pv = q.v; q.v += (q.t - q.v) * Math.min(1, dt * 3.4); if (Math.abs(q.t - q.v) < .004) q.v = q.t; if (pv < .9 && q.v >= .9 && q.t === 1) q.snap = 1; q.snap = Math.max(0, q.snap - dt * 2.2);
