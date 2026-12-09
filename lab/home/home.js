@@ -91,6 +91,16 @@
     '<rect x="14" y="16" width="36" height="40" rx="9"/><path d="M22 16c0-12 20-12 20 0" class="l"/><rect x="21" y="34" width="22" height="13" rx="3" class="d"/><path d="M21 27h22" class="l"/>',
     '<ellipse cx="32" cy="32" rx="25" ry="10" class="r"/><rect x="24" y="14" width="16" height="23" rx="2"/><path d="M28 20h8M28 25h8" class="l"/>'];
   const PY = [.2, .5, .56, .08];
+  // 오른쪽: 형락 님 본인. 처음엔 빈 실루엣, 블록이 닿을 때마다 사진이 드러나고 그 구역의 실제 그림이 몸에 붙는다
+  const MEON = (new URLSearchParams(location.search).get('r') || 'me') !== 'c' && !root.classList.contains('tv');
+  let meEl = null, meG = 0;
+  if (MEON) { root.classList.add('me'); meEl = document.createElement('aside'); meEl.id = 'me'; meEl.setAttribute('aria-hidden', 'true'); meEl.dataset.g = '0';
+    const src = g => [...mats.querySelectorAll(`[data-g="${g}"] li`)].map(li => { const im = li.querySelector('img'); return im ? `<li><img src="${im.getAttribute('src')}" alt=""></li>` : `<li><b>${li.textContent}</b></li>`; }).join('');
+    meEl.innerHTML = '<ul class="st g4">' + src('media') + '</ul><div class="mf"><i></i><img src="../../assets/joo-portrait.webp" alt=""></div>' + MID.slice(0, 3).map((g, i) => `<ul class="st g${i + 1}">${src(g)}</ul>`).join('') + '<p class="ml"><b></b><span></span></p>';
+    document.body.append(meEl);
+    const names = ['', '주요 역량', '개인 이력', '플레이 스토리', '영화와 책'], lb = meEl.querySelector('.ml b'), ls = meEl.querySelector('.ml span');
+    const setG = g => { meEl.dataset.g = g; lb.textContent = g ? names[g] : ''; ls.textContent = g ? g + ' / 4' : ''; };
+    setInterval(() => { const g = MID.filter(id => document.getElementById(id).classList.contains('gone')).length; if (g === meG) return; const up = g > meG; meG = g; if (up && armed) setTimeout(() => { if (meG >= g) { setG(g); meEl.classList.remove('got'); void meEl.offsetWidth; meEl.classList.add('got'); } }, 2050); else setG(g); }, 120); }
   window.pfPiece = (s, go, sh, cr) => {
     const col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#9fb6ff', col2 = getComputedStyle(root).getPropertyValue('--gb').trim() || col;
     const el = document.createElement('i'); el.className = 'pc'; el.style.setProperty('--c', col); el.style.setProperty('--c2', col2);
