@@ -75,7 +75,7 @@ const GONE = [0, 0, 0, 0], secEl = SEC.map(i => document.getElementById(i)), CSS
 function ball(s, go) { const cc = document.getElementById('cc'); if (!cc || !window.pfx) return; const r = cc.getBoundingClientRect(), sr = secEl[s].getBoundingClientRect(), top = Math.max(70, sr.top), bot = Math.min(innerHeight * .62, sr.bottom); if (!r.width) return;
   const col = getComputedStyle(root).getPropertyValue('--ga').trim() || CSS[s];
   const sh = window.pfShelf && window.pfShelf(s); if (sh && window.pfPiece) { window.pfPiece(s, go, sh, r); return; } window.pfx.flow(sh || {left: sr.left, top, width: sr.width, height: Math.max(60, bot - top)}, [r.left + r.width / 2, r.top + r.height * .45], col, sh ? 130 : 150, !go, 750); }
-function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
+function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.min(.05, t - last); last = t; if (HT[2] && CNT[2] < TOT[2]) frame();
   for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * 3.2); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
   rvS += (rv - rvS) * Math.min(1, dt * 1.6); const done = rv && PS[3] >= .999;
   let cur = -1; PS.forEach((p, i) => { if (P[i] > 0) cur = i; }); if (done) cur = 4; hud.forEach((li, i) => { li.classList.toggle('on', i === cur); li.classList.toggle('was', i < cur); const n = i < 4 && i === cur ? CNT[i] + '/' + TOT[i] : ''; if (li.dataset.n !== n) li.dataset.n = n; });
@@ -101,8 +101,14 @@ function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.
   flag.g.position.y = 1.55 + .5 * (done ? ease(cl(rvS * 1.3)) : cl(s1));
   W.rotation.y = Math.sin(t * .25) * .22 - .25 + rvS * .25; pop = Math.max(0, pop - dt * 2); W.scale.setScalar(1 + Math.sin(pop * Math.PI) * .14);
   Rv.need[0] = 5.4; Rv.size(); Rv.R.render(Rv.scene, Rv.cam); }
-function frame() { const vh = innerHeight, ln = vh * .74, c = [0, 0, 0, 0];
-  items.forEach(it => { const r = it.el.getBoundingClientRect(), on = r.top + Math.min(r.height * .35, 110) < ln; if (on) c[it.s]++; it.el.classList.toggle('used', on); });
+// 발동 시점(형락 님 12/10): 구역 머리와 항목은 화면 가운데쯤 왔을 때. 구역 머리(구역의 시작) 자체도 재료라 왼쪽 아이템에 받침대가 놓인다.
+// 플레이 스토리는 구역에 들어서자마자 시작하고, 표지 여섯 개는 스크롤과 상관없이 차례로 들어간다.
+const HEAD = SEC.map(i => document.querySelector('#' + i + ' > .sh')), HT = [0, 0, 0, 0], NOW = () => performance.now();
+function frame() { const vh = innerHeight, ln = vh * .55, c = [0, 0, 0, 0];
+  HEAD.forEach((hd, s) => { if (!hd) return; const on = s === 2 && gates[1] ? gates[1].getBoundingClientRect().top < vh * .62 : hd.getBoundingClientRect().top < vh * .55; if (on && !HT[s]) HT[s] = NOW(); if (!on) HT[s] = 0; hd.classList.toggle('used', on); });
+  items.forEach(it => { const r = it.el.getBoundingClientRect();
+    const on = it.s === 2 ? !!HT[2] && NOW() - HT[2] > 420 + it.k * 380 : r.top < ln;
+    if (on) c[it.s]++; it.el.classList.toggle('used', on); });
   c.forEach((n, s) => { let k = 0; while (CNT[s] < n) { CNT[s]++; setTimeout(orb, 95 * k++, s); }
     while (CNT[s] > n) { CNT[s]--; for (let i = think.length - 1; i >= 0; i--) if (think[i].s === s) { head.remove(think[i].m); think.splice(i, 1); break; } } });
   gates.forEach((g, s) => { const gt = g.getBoundingClientRect().top, gone = gt < vh * .62 ? 1 : 0; g.classList.toggle('done', gt < vh * .74); if (gone !== GONE[s]) { GONE[s] = gone; secEl[s].classList.toggle('gone', !!gone); ball(s, gone); }

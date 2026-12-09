@@ -31,12 +31,18 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     const part = (meshes, from) => { const g = new T.Group(), ghost = new T.Group(); meshes.forEach(m => { g.add(m); const e = new T.LineSegments(new T.EdgesGeometry(m.geometry, 24), new T.LineBasicMaterial({color: 0x9fb6ff, transparent: true, opacity: .34})); e.position.copy(m.position); e.rotation.copy(m.rotation); e.scale.copy(m.scale); ghost.add(e); });
       G.add(ghost, g); parts.push({g, ghost, from: new T.Vector3(...from), t: 0, v: 0, snap: 0}); };
     build(part);
+    // 구역의 시작도 재료: 구역 머리가 화면 가운데에 오면 아이템 아래에 빛나는 받침대가 놓이고 설계선이 한 번 밝아진다.
+    const bb = new T.Box3().setFromObject(G), bw = Math.max(bb.max.x - bb.min.x, 2.4), st = new T.Group(); st.position.y = bb.min.y - .55;
+    const SR = std(0x2b2f3d, {roughness: .5}); st.add(mesh(new T.CylinderGeometry(bw * .46, bw * .5, .3, 56), SR, [0, 0, 0]));
+    const ringM = new T.MeshBasicMaterial({color: 0x4fd2ff, transparent: true, opacity: .9}); const ring = new T.Mesh(new T.TorusGeometry(bw * .47, .06, 8, 72), ringM); ring.rotation.x = Math.PI / 2; ring.position.y = .17; st.add(ring);
+    [0, 1, 2, 3, 4, 5].forEach(i => { const a = i / 6 * Math.PI * 2; st.add(mesh(new T.SphereGeometry(.09, 12, 8), LB, [Math.cos(a) * bw * .38, .2, Math.sin(a) * bw * .38])); });
+    G.add(st); const stand = {g: st, ring: ringM, t: 0, v: 0, fl: 0};
     // Blender로 만든 같은 부품(items/<file>.glb 의 p0, p1, ...)이 오면 메시만 바꾼다. 옅은 선(자리)은 그대로 둔다.
     if (GL && file) GL.load('items/' + file + '.glb', g => parts.forEach((p, k) => { const n = g.scene.getObjectByName('p' + k); if (!n) return;
       [...p.g.children].forEach(c => p.g.remove(c)); [...n.children].forEach(c => { c.traverse(m => { if (m.isMesh && m.material && m.material.name === 'light') m.material = LB; }); p.g.add(c); }); }));
     const els = [...sec.querySelectorAll(sel)], h2 = sec.querySelector('h2');
     const nm = el => el.getAttribute('aria-label') || ((el.querySelector('h3') || {}).textContent || '').trim();
-    items.push({sec, G, parts, els, names: els.map(nm), title: h2 ? h2.textContent.trim() : '', wu, ty, fly: 0, dir: 0, ft: 0, gp: null, up: -1, sh: 0, done: 0}); G.visible = false; }
+    items.push({sec, G, parts, stand, hd: sec.querySelector(':scope > .sh'), els, names: els.map(nm), title: h2 ? h2.textContent.trim() : '', wu, ty, fly: 0, dir: 0, ft: 0, gp: null, up: -1, sh: 0, done: 0}); G.visible = false; }
 
   // 주요 역량: 패드 (부품 5)
   item('skills', '.sk', 5.6, .56, part => {
@@ -90,11 +96,12 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   window.pfItem = {has: s => s >= 0 && s < items.length};
   const read = () => { const RC = root.classList, vis = RC.contains('in') && !RC.contains('end'); let cur = -1;
     items.forEach((it, i) => { const gone = it.sec.classList.contains('gone'), u = it.els.filter(x => x.classList.contains('used')).length; if (!gone && cur < 0) cur = i;
-      it.parts.forEach((p, k) => { p.t = gone || (u > k && (!k || it.parts[k - 1].v > .32 || !armed)) ? 1 : 0; });
+      const hd = gone || !!(it.hd && it.hd.classList.contains('used')); if (hd && !it.stand.t && armed) it.stand.fl = 1; it.stand.t = hd ? 1 : 0;
+      it.parts.forEach((p, k) => { p.t = gone || (u > k && (k ? it.parts[k - 1].v > .32 : it.stand.v > .5) || !armed && u > k) ? 1 : 0; });
       if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; } else if (gone !== it.gp) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; }
       it.u = u; it.gone = gone; });
     items.forEach((it, i) => { it.want = vis && (i === cur || it.fly) ? 1 : 0; });
-    const it = items[cur]; lab.classList.toggle('on', !!(vis && it && !it.fly));
+    const it = items[cur]; lab.classList.toggle('on', !!(vis && it && !it.fly && (it.stand.t || it.u)));
     if (it) { if (labCur !== cur) { labCur = cur; lB.textContent = it.title; it.up = -1; lab.classList.remove('nw'); }
       if (it.u !== it.up) { if (it.u > it.up && it.up >= 0 && armed && it.u >= 1) { lE.textContent = it.names[it.u - 1] || ''; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); } it.up = it.u; lS.textContent = it.u + ' / ' + it.els.length; lU.style.width = (it.els.length ? it.u / it.els.length * 100 : 0) + '%'; lab.classList.toggle('full', it.u >= it.els.length); } } };
   let tick = 0, gaC = new T.Color(0x4fd2ff), blank = false;
@@ -105,9 +112,12 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       it.sh += (it.want - it.sh) * Math.min(1, dt * 4);
       if (it.fly) { it.ft += it.dir * dt / (it.dir > 0 ? 1.3 : .9); if (it.ft >= 1 || it.ft <= 0) { it.ft = cl(it.ft); it.fly = 0; } }
       const on = it.sh > .01 && !(it.ft >= 1 && !it.fly); it.G.visible = on; if (!on) return; any = true; if (!lead || it.fly) lead = it;
+      const S = it.stand; S.v += (S.t - S.v) * Math.min(1, dt * 4.2); if (Math.abs(S.t - S.v) < .003) S.v = S.t; S.fl = Math.max(0, S.fl - dt * 1.1);
+      S.g.visible = S.v > .01; S.g.scale.setScalar(Math.max(.001, back(cl(S.v)) * (1 - cl(it.ft * 1.6)))); S.g.position.x = 0; S.g.rotation.y = (1 - ease(cl(S.v))) * 2.2; S.ring.color.copy(gaC); S.ring.opacity = .5 + S.fl * .5 + Math.sin(t * 2.4) * .12;
+      const gl = (1 + Math.sin(S.fl * Math.PI) * 2.2) * (.35 + .65 * ease(cl(S.v)));
       let full = 1; it.parts.forEach(p => { const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 4.8); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
         const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)); p.g.visible = p.v > .01; p.g.position.copy(p.from).multiplyScalar(f); p.g.rotation.set(f * 2.4, f * 3.2, f * 1.2); p.g.scale.setScalar(Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12));
-        p.ghost.children.forEach(c => { c.material.opacity = .34 * (1 - cl(p.v * 1.6)) * (1 - it.ft); }); if (p.v < .999) full = 0; });
+        p.ghost.children.forEach(c => { c.material.opacity = Math.min(1, .34 * gl) * (1 - cl(p.v * 1.6)) * (1 - it.ft); }); if (p.v < .999) full = 0; });
       it.done += (full - it.done) * Math.min(1, dt * 3); it.sn = it.parts.reduce((a, p) => a + p.snap, 0);
       // 자리: 왼쪽 여백 가운데 → (글 뒤로) → 캐릭터
       const B = r ? [r.left + r.width / 2, r.top + r.height * it.ty] : [w - 140, h * .5], k = ease(it.ft), px = A[0] + (B[0] - A[0]) * k, py = A[1] + (B[1] - A[1]) * k - Math.sin(k * Math.PI) * 70;
