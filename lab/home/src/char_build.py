@@ -99,9 +99,18 @@ for sx in ((-1, 1) if ST >= 1 else ()):  # 후드 끈
 for sx in (-1, 1):
     e = HAND[sx]; d = (Vector(e) - Vector((sx * .44, 0, 1.32))).normalized() * .1
     simple(sph(tuple(Vector(e) + d), (.105, .105, .115), 20), 'hand' + ('L' if sx < 0 else 'R'), M['skin'])
-if 1 <= ST < 4:  # 패드를 든 손
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(.5, -.47, 1.0)); o = bpy.context.object; o.scale = (.3, .07, .17); bv = o.modifiers.new('b', 'BEVEL'); bv.width = .03; bv.segments = 4; sel([o]); bpy.ops.object.modifier_apply(modifier='b'); simple(o, 'pad', M['dark'])
-    for dx, m in ((-.09, 'acc'), (.09, 'cord')): simple(sph((.5 + dx, -.51, 1.0), (.035, .02, .035), 14), 'padbtn' + m, M[m])
+if 1 <= ST < 4:  # 역량 별을 든 손(주요 역량 다섯 = 다섯 갈래 별, 형락 님 12/10 "육각형이나 별, 역량을 표현하는 오브젝트")
+    import bmesh
+    bm = bmesh.new(); C = Vector((.5, -.48, 1.12)); R1, R2, D = .2, .088, .066
+    f = bm.verts.new(C + Vector((0, -D, 0))); bk = bm.verts.new(C + Vector((0, D, 0)))
+    tips = [bm.verts.new(C + Vector((math.sin(i * 2 * math.pi / 5) * R1, 0, math.cos(i * 2 * math.pi / 5) * R1))) for i in range(5)]
+    inn = [bm.verts.new(C + Vector((math.sin((i + .5) * 2 * math.pi / 5) * R2, 0, math.cos((i + .5) * 2 * math.pi / 5) * R2))) for i in range(5)]
+    for i in range(5):
+        a, b, c = tips[i], inn[i], inn[i - 1]
+        bm.faces.new((f, c, a)); bm.faces.new((f, a, b)); bm.faces.new((bk, a, c)); bm.faces.new((bk, b, a))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new('star'); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('star', me); col.objects.link(o)
+    simple(o, 'star', mat('star', (1, .74, .28), .28, .55, 0, (1, .55, .15))); bpy.ops.object.shade_flat()
 if ST >= 2:  # 가방 끈과 가슴 배지
     for sx in (-1, 1):
         bpy.ops.mesh.primitive_torus_add(major_radius=.3, minor_radius=.035, location=(sx * .25, .0, 1.2), rotation=(0, math.pi / 2, 0)); bpy.context.object.scale = (1, 1.02, 1.05); simple(bpy.context.object, 'strap' + ('L' if sx < 0 else 'R'), M['pants'])

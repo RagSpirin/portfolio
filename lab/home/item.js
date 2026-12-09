@@ -56,16 +56,15 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     const nm = el => el.getAttribute('aria-label') || ((el.querySelector('h3') || {}).textContent || '').trim();
     items.push({sec, G, parts, stand, pics: els.map(el => { const im = el.querySelector('img'); return im ? im.getAttribute('src') : ''; }), hd: sec.querySelector(':scope > .sh'), els, names: els.map(nm), title: h2 ? h2.textContent.trim() : '', wu, ty, fly: 0, dir: 0, ft: 0, gp: null, up: -1, sh: 0, done: 0}); G.visible = false; }
 
-  // 주요 역량: 패드 (부품 5)
-  item('skills', '.sk', 5.6, .56, part => {
-    part([mesh(slab(4.2, 2.1, .9, .7, .16), SH, [0, .2, 0]), mesh(new T.CapsuleGeometry(.74, 1.5, 10, 24), SH, [-1.86, -.55, 0], [0, 0, -.28]), mesh(new T.CapsuleGeometry(.74, 1.5, 10, 24), SH, [1.86, -.55, 0], [0, 0, .28]), mesh(slab(1.5, .5, .2, .5, .08), SH2, [-1.5, 1.32, -.12]), mesh(slab(1.5, .5, .2, .5, .08), SH2, [1.5, 1.32, -.12])], [0, 0, -9]);
-    part([mesh(cyl(.62, .1, 36), SH2, [-1.6, .5, .5]), mesh(slab(.9, .3, .07, .2, .04), WH, [-1.6, .5, .62]), mesh(slab(.3, .9, .07, .2, .04), WH, [-1.6, .5, .62])], [-7, 3, 5]);
-    const BC = [0xff6a3d, 0x34d28c, 0x4fa8ff, 0xffd34f], BP = [[0, .34], [.34, 0], [0, -.34], [-.34, 0]];
-    part([mesh(cyl(.66, .1, 36), SH2, [1.6, .5, .5])].concat(BP.map((p, i) => mesh(cyl(.17, .22, 24), std(BC[i], {emissive: BC[i], emissiveIntensity: .22}), [1.6 + p[0], .5 + p[1], .6]))), [7, 4, 5]);
-    const stick = x => [mesh(new T.CylinderGeometry(.4, .46, .12, 32), SH2, [x, -.5, .5], [Math.PI / 2, 0, 0]), mesh(new T.CylinderGeometry(.14, .16, .3, 20), DK, [x, -.5, .66], [Math.PI / 2, 0, 0]), mesh(new T.SphereGeometry(.3, 28, 18), DK, [x, -.5, .86], 0, [1, 1, .5])];
-    part(stick(-.72).concat(stick(.72)), [0, -6, 6]);
-    part([mesh(slab(1.3, .2, .09, .12, .03), LB, [0, .92, .5]), mesh(new T.CapsuleGeometry(.07, .22, 6, 12), WH, [-.42, .42, .52], [0, 0, Math.PI / 2]), mesh(new T.CapsuleGeometry(.07, .22, 6, 12), WH, [.42, .42, .52], [0, 0, Math.PI / 2])], [0, 7, 4]);
-  }, 'pad');
+  // 주요 역량: 역량 별 (부품 5: 역량 하나가 갈래 하나, 형락 님 12/10 "육각형이나 별, 내 역량을 표현하는 오브젝트")
+  item('skills', '.sk', 5.4, .5, part => {
+    const R1 = 2.6, R2 = 1.12, D = .72, HUE = [0xffb347, 0xff7a59, 0x4fd2ff, 0x9a86ff, 0x4fe3a1], P = (a, r) => [Math.sin(a) * r, Math.cos(a) * r];
+    for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5, [tx, ty] = P(a, R1), [lx, ly] = P(a - Math.PI / 5, R2), [rx, ry] = P(a + Math.PI / 5, R2);
+      const v = [0, 0, D, lx, ly, 0, tx, ty, 0, 0, 0, D, tx, ty, 0, rx, ry, 0, 0, 0, -D, tx, ty, 0, lx, ly, 0, 0, 0, -D, rx, ry, 0, tx, ty, 0];
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
+      const m = std(HUE[i], {flatShading: true, metalness: .35, roughness: .28, clearcoat: 1, emissive: HUE[i], emissiveIntensity: .12});
+      part([mesh(g, m)], [Math.sin(a) * 8, Math.cos(a) * 8, 5]); }
+  });
 
   // 개인 이력: 배지 (부품 4: 리본, 금 원판, 안쪽 판, 별)
   item('career', '.cr', 4.4, .44, part => {
