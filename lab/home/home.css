@@ -1,0 +1,51 @@
+/* lab/home: 배치와 구조를 새로 짠 판. 색과 글꼴, 양옆 장면은 lab/maker와 같다 */
+:root{--bg:#e9e8e3;--ph:#d2d1cb}
+/* 구역 머리: 구역 이름과 지금 만들어지는 단계. 스크롤하는 동안 위에 붙어 있다 */
+.sec{padding-top:120px}
+.sh{position:sticky;top:40px;z-index:3;display:flex;align-items:flex-end;gap:24px;padding:14px 0 12px;margin-bottom:8px;background:var(--bg);border-bottom:2px solid var(--ink)}
+.sh h2{font-size:44px;margin:0;line-height:1}
+.pg{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--t3);white-space:nowrap}
+.pg b{font-weight:800;color:var(--or)}
+.pg i{display:block;width:150px;height:6px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.pg u{display:block;height:100%;width:0;background:var(--or);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.pg span{min-width:3.2em;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);font-weight:700}
+.makes{margin:14px 0 6px}
+/* 주요 역량: 다섯 줄, 누르면 펼쳐진다 */
+.sk{padding:0;border-top:0;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.skh{display:grid;grid-template-columns:230px minmax(0,1fr) 28px;gap:20px;align-items:center;padding:24px 0;cursor:pointer}
+.skh h3{font-size:26px}
+.skh .ln{margin:0;font-size:16px;font-weight:600;color:var(--t2)}
+.skh:hover h3,.skh[aria-expanded=true] h3{color:var(--or)}
+.skh:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.pm{position:relative;width:22px;height:22px;justify-self:end}
+.pm::before,.pm::after{content:'';position:absolute;left:0;top:10px;width:22px;height:2px;background:var(--ink);transition:transform .3s}
+.pm::after{transform:rotate(90deg)}
+.skh[aria-expanded=true] .pm::after{transform:rotate(0)}
+.skb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.skb>div{overflow:hidden;min-height:0;padding-left:250px}
+.skh[aria-expanded=true]+.skb{grid-template-rows:1fr}
+.skb .ev{margin-bottom:30px}
+.sk.it.used{box-shadow:none}
+.sk.it.used .skh h3::before{content:'';display:inline-block;width:8px;height:8px;margin-right:10px;background:var(--or);vertical-align:middle;transform:translateY(-3px)}
+.th{margin-top:44px}
+/* 개인 이력: 세로 타임라인 */
+.cr{grid-template-columns:190px minmax(0,1fr);gap:0;padding:0;border-top:0;position:relative}
+.cr .ck{position:relative;padding:30px 28px 30px 0;text-align:right;border-right:2px solid var(--ink);display:flex;flex-direction:column;gap:4px}
+.cr .ck b{font-size:15px;color:var(--or);font-weight:800}
+.cr .ck span{font-size:14px;color:var(--t3);font-variant-numeric:tabular-nums;line-height:1.45}
+.cr .ck::after{content:'';position:absolute;right:-8px;top:34px;width:10px;height:10px;border:2px solid var(--ink);background:var(--bg);border-radius:50%;transition:background .3s,border-color .3s}
+.cr.it.used{box-shadow:none}
+.cr.it.used .ck::after{background:var(--or);border-color:var(--or)}
+.cr>div{padding:26px 0 30px 32px}
+.cr .cw{margin-top:2px}
+/* 표지 구역: 표지 줄 아래에 고른 것만 크게 */
+.shelf .cv{gap:10px}
+.pk{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items:start;margin-top:26px;padding-top:26px;border-top:2px solid var(--ink)}
+.pk .bigc{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--ph)}
+.pk .note{margin:0;padding:0;border:0;max-width:none}
+/* 프로젝트: 큰 영상 하나와 목록 */
+.cds{grid-template-columns:1fr;gap:0;margin-top:48px;border-top:2px solid var(--ink)}
+.cd{display:grid;grid-template-columns:250px minmax(0,1fr);gap:4px 28px;padding:22px 0;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);align-content:center}
+.cd .shot{grid-row:1/6;margin:0}
+.cd h3{font-size:26px}
+.cd>*:not(.shot){grid-column:2}
