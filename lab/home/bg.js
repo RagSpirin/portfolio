@@ -51,15 +51,21 @@ if (cv) {
     const side = i % 2 ? 1 : -1, x = side * (4.4 + rnd() * 7.5), y = (rnd() - .5) * 15, z = -2.5 - rnd() * 14; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .5, (rnd() - .5) * 1.1 - side * .35, (rnd() - .5) * .35); o.scale.setScalar(.8 + rnd() * .7);
     scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .1 + rnd() * .16, rx: 0, ry: (rnd() - .5) * .12, r0: o.rotation.y}); });
   // 표지 사이로 게임기와 물체가 날아다닌다: 게임기 다섯 종류는 두 번씩, 나머지는 한 번씩
-  const ORD = [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
-  ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * .8); o.scale.setScalar((big ? .95 : .55) + rnd() * .5);
+  // 실제 게임기와 패드 13종(items/consoles.glb 의 c0 ~ c12, src/consoles_build.py): 번호 100 + i. 오기 전에는 같은 크기의 보이지 않는 상자.
+  const CON = [[1.2, 2, .3], [2.5, 1.2, .3], [2.4, .8, 1.9], [1.9, .82, .2], [2.2, 1, .3], [2.6, .55, 1.9], [2.1, 1.2, .4], [2.4, .62, 1.9], [1.6, 2.7, 1.6], [2.8, 1.06, .22], [1.5, 2.1, .3], [2.2, 1.3, .45], [2.2, 1.1, .4]];
+  const FLAT = new Set([102, 105, 107]), HID = new T.MeshBasicMaterial({visible: false});
+  CON.forEach(([w, h, d], i) => mk[100 + i] = () => new T.Mesh(new T.BoxGeometry(w, h, d), HID));
+  const FIG = new URLSearchParams(location.search).get('fig') !== '0';
+  const ORD = FIG ? [100, 106, 102, 4, 109, 111, 104, 8, 105, 101, 112, 5, 103, 108, 107, 110, 12, 106, 100, 109, 4, 111] : [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
+  ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 || FLAT.has(k) ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * (k >= 100 ? .5 : .8)); o.scale.setScalar(k >= 100 ? .78 + rnd() * .42 : (big ? .95 : .55) + rnd() * .5);
     scene.add(o); objs.push({o, k, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
   // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
-  if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().load(new URL('items/bgkit.glb', import.meta.url).href, g => {
+  const swap = (file, pre, off) => new GLTFLoader().load(new URL('items/' + file, import.meta.url).href, g => {
     g.scene.traverse(m => { if (m.isMesh && m.material && !m.material.__e) { const M_ = m.material; M_.__e = 1; if (M_.emissive && M_.emissive.getHex() === 0) { M_.emissive.copy(M_.color).multiplyScalar(.28); M_.emissiveIntensity = 1; } } });
     const HIDE = new T.MeshBasicMaterial({visible: false});
-    objs.forEach(b => { if (b.k === undefined) return; const n = g.scene.getObjectByName('k' + b.k); if (!n) return; const c = n.clone(); c.position.set(0, 0, 0);
+    objs.forEach(b => { if (b.k === undefined || (b.k >= 100) !== !!off) return; const n = g.scene.getObjectByName(pre + (b.k - off)); if (!n) return; const c = n.clone(); c.position.set(0, 0, 0);
       if (b.o.isMesh) b.o.material = HIDE; else [...b.o.children].forEach(x => b.o.remove(x)); b.o.add(c); }); });
+  if (FIG) { swap("bgkit.glb", "k", 0); swap("consoles.glb", "c", 100); }
   objs.forEach(b => { b.z = b.o.position.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
