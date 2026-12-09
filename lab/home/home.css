@@ -185,3 +185,27 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 .sk .pm::before,.sk .pm::after{content:"";position:absolute;height:2px;background:var(--ink);transition:transform .3s}
 .sk .pm::after{transform:rotate(90deg)}
 .sk[aria-pressed=true] .pm::after{transform:rotate(0)}
+/* ── 공개판에서 가져온 내용: 로고, 기록 수치, 프로젝트 정보 ── */
+.cr h3 .lg{width:28px;height:28px;object-fit:contain;vertical-align:-6px;margin-right:10px;background:#fff;padding:3px}
+.rec{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 26px;padding:0}
+.rec li{border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);background:color-mix(in srgb,var(--bg) 55%,transparent);padding:14px 16px 13px;display:flex;flex-direction:column;gap:3px;transition:border-color .3s,transform .3s}
+.rec li:hover{border-color:var(--ga);transform:translateY(-3px)}
+.rec b{font-size:13px;font-weight:700;color:var(--t3)}
+.rec strong{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.rec small{font-size:14px;font-weight:600;letter-spacing:0;margin-left:5px;color:var(--t2)}
+.rec span{font-size:13px;line-height:1.45;color:var(--t3)}
+.rec.r2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
+.ft dl{grid-template-columns:76px 1fr}
+.tool-groups{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.tool-groups>li{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:13.5px}
+.tool-groups b{font-weight:600;color:var(--t3)}
+.tool-list{list-style:none;display:flex;flex-wrap:wrap;gap:3px 12px;margin:0;padding:0}
+.tool-list img{width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+.ft .project-work{margin:6px 0 26px;padding-top:18px;border-top:1.5px solid var(--ink)}
+.ft .project-work h4{font-size:15px;font-weight:800;margin:0 0 12px;color:var(--t3)}
+.ft .project-work dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;border:0;padding:0;font-size:14px}
+.ft .project-work dt{color:var(--ink);font-weight:800;font-size:15px}
+.ft .project-work dd{margin:0}
+.work-points{margin:8px 0 0;padding-left:16px;font-size:13.5px;line-height:1.6;color:var(--t2)}
+.work-points li{margin-bottom:4px}
+.nowrap{white-space:nowrap}

@@ -17,6 +17,31 @@ def _crf(m):
     body = body.replace('<p class="cw">%s</p>' % w, ('<p class="cw">%s</p>' % what) if what else '')
     return '<article class="cr"><p class="ck"><b>%s</b><span>%s</span></p>%s</article>' % (ck, when, body)
 _hm, _n = _re.subn(r'<article class="cr"><p class="ck">(.*?)</p>(.*?)</article>', _crf, _hm, flags=_re.S); assert _n == 4
+# 공개판(../index.html)에 있고 이 판에 빠져 있던 내용을 글자 그대로 가져온다: 이력의 로고, 플레이 기록, 감상 기록, 커튼콜 정보 표와 담당 업무
+_pub = open(os.path.join(ROOT, '..', 'index.html'), encoding='utf-8').read()
+_fixp = lambda s: _re.sub(r'(src|href)="(?!https?:|#|\.\./)', r'\1="../../', s)
+for _src, _nm in _re.findall(r'<img class="career-icon" src="([^"]+)"[^>]*><span>([^<]+?) <small>', _pub):
+    _a = '<h3>%s</h3>' % _nm; assert _a in _hm, _nm
+    _hm = _hm.replace(_a, '<h3><img class="lg" src="../../%s" alt="">%s</h3>' % (_src, _nm))
+_st = _re.search(r'<span class="approx">약</span>([\d,]+)<small>시간</small>', _pub).group(1)
+_lib = _re.search(r'라이브러리 게임 <strong>(.*?)</strong>', _pub).group(1)
+_dev = _re.findall(r'<div class="device-summary">\s*<h3>(.*?)</h3>\s*<p class="record-total"><span data-library-count>(\d+)</span><small>(.*?)</small></p>\s*<p class="(?:record-basis|library-generations)">(.*?)</p>', _pub, flags=_re.S); assert len(_dev) == 2
+_rec = '<ul class="rec"><li><b>Steam</b><strong>약 %s<small>시간</small></strong><span>라이브러리 게임 %s</span></li>' % (_st, _lib) + ''.join('<li><b>%s</b><strong>%s<small>%s</small></strong><span>%s</span></li>' % (h, n, u, b.replace('<br>', ', ')) for h, n, u, b in _dev) + '</ul>'
+_a = _hm.index('<section class="sec" id="play">'); _b = _hm.index('<div class="shelf">', _a)
+_hm = _hm[:_b] + _rec + _hm[_b:]
+_cs = _re.findall(r'<div><dt>(영화|시리즈)</dt><dd>(\d+)<small>(.*?)</small></dd></div>', _pub); assert len(_cs) == 2
+_ct = _re.search(r'<h3 id="cinema-record-title">(.*?)</h3>', _pub).group(1)
+_rec2 = '<ul class="rec r2">' + ''.join('<li><b>%s, %s</b><strong>%s<small>%s</small></strong></li>' % (_ct, k, n, u) for k, n, u in _cs) + '</ul>'
+_a = _hm.index('<section class="sec" id="media">'); _b = _hm.index('<div class="shelf">', _a)
+_hm = _hm[:_b] + _rec2 + _hm[_b:]
+_pa = _pub.index('id="project-curtaincall"')
+_row = lambda k: _re.search(r'<div><dt>%s</dt><dd>(.*?)</dd></div>' % k, _pub[_pa:]).group(1)
+_ta = _pub.index('<ul class="tool-groups">', _pa); _tools = _fixp(_pub[_ta:_pub.index('</dd>', _ta)])
+_wa = _pub.index('<section class="project-work"', _pa); _work = _fixp(_pub[_wa:_pub.index('</section>', _wa) + 10])
+_m = _re.search(r'<dt>기간</dt><dd>[^<]*</dd>', _hm); assert _m
+_hm = _hm[:_m.end()] + '<dt>형식</dt><dd>%s</dd><dt>출시</dt><dd>%s</dd><dt>활용 도구</dt><dd>%s</dd>' % (_row('형식'), _row('출시'), _tools) + _hm[_m.end():]
+_a = '<a class="bt pri" href="../../curtaincall/index.html">자세히 보기</a>'; assert _hm.count(_a) == 1
+_hm = _hm.replace(_a, _work + _a)
 _hm = _hm.replace('<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="maker.css">', '<link rel="stylesheet" href="../maker/base.css"><link rel="stylesheet" href="../maker/maker.css"><link rel="stylesheet" href="home.css">')
 _hm = _hm.replace('<script type="module" src="maker.js"></script>', '<script type="module" src="scene.js"></script><script src="home.js" defer></script>')
 _a = '<canvas id="cl" aria-hidden="true">'; assert _a in _hm
