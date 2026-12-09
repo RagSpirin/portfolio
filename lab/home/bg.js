@@ -53,6 +53,7 @@ if (cv) {
   const ORD = [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
   ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * .8); o.scale.setScalar((big ? .95 : .55) + rnd() * .5);
     scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
+  objs.forEach(b => { b.z = b.o.position.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
   const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
@@ -67,7 +68,11 @@ if (cv) {
     root.style.setProperty('--ga', '#' + cur[0].getHexString()); root.style.setProperty('--gb', '#' + cur[1].getHexString());
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
     const sc = scrollY / innerHeight; cam.position.set(sx * 1.4, -sy * 1 - (sc % 40) * .0, 9); cam.lookAt(sx * .4, -sy * .3, 0);
-    objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp + b.ph) * .5 + (b.fly ? t * b.sp * .35 : 0) + sc * (.5 + b.sp * 2); b.o.position.y = ((yy + 9) % 18 + 18) % 18 - 9; b.o.position.x = b.x + Math.cos(t * b.sp * .7 + b.ph) * (b.fly || .3); if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(t * b.sp + b.ph) * (b.fly ? .7 : .35); else { b.o.rotation.x += b.rx * dt; b.o.rotation.y += b.ry * dt; } });
+    objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp + b.ph) * .5 + (b.fly ? t * b.sp * .35 : 0) + sc * (.5 + b.sp * 2); b.py = ((yy + 9) % 18 + 18) % 18 - 9; b.px = b.x + Math.cos(t * b.sp * .7 + b.ph) * (b.fly || .3); if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(t * b.sp + b.ph) * (b.fly ? .7 : .35); else { b.o.rotation.x += b.rx * dt; b.o.rotation.y += b.ry * dt; } });
+    // 서로 뚫고 지나가지 않게: 가까워지면 옆과 앞뒤로 밀어내 비켜 간다
+    for (let i = 0; i < objs.length; i++) { const A = objs[i]; for (let j = i + 1; j < objs.length; j++) { const B = objs[j], dx = (A.px + A.ox) - (B.px + B.ox), dy = A.py - B.py, dz = (A.z + A.oz) - (B.z + B.oz), R = A.r + B.r, d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 < R * R) { const d = Math.sqrt(d2) || .001, h = Math.hypot(dx, dz) || .001, k = (R - d) * Math.min(1, dt * 6) * .5, ux = h < .01 ? (i % 2 ? 1 : -1) : dx / h, uz = h < .01 ? 0 : dz / h; A.ox += ux * k; A.oz += uz * k; B.ox -= ux * k; B.oz -= uz * k; } } }
+    objs.forEach(b => { const f = 1 - Math.min(1, dt * .25); b.ox *= f; b.oz *= f; b.o.position.set(b.px + b.ox, b.py, b.z + b.oz); });
     pts.rotation.y = t * .012 + sx * .1; pts.position.y = (sc * .6) % 3;
     R.render(scene, cam); }
   requestAnimationFrame(loop);
