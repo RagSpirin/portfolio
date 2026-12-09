@@ -1,5 +1,6 @@
 // lab/home 배경: 3D 공간에 게임과 영화를 떠올리게 하는 물체와 파티클이 은은하게 떠 있다. 구역이 하나 완성될 때마다 빛과 파티클 색이 바뀐다.
 import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const cv = document.getElementById('bg');
 if (cv) {
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
@@ -52,7 +53,13 @@ if (cv) {
   // 표지 사이로 게임기와 물체가 날아다닌다: 게임기 다섯 종류는 두 번씩, 나머지는 한 번씩
   const ORD = [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
   ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * .8); o.scale.setScalar((big ? .95 : .55) + rnd() * .5);
-    scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
+    scene.add(o); objs.push({o, k, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
+  // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
+  if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().load('items/bgkit.glb', g => {
+    g.scene.traverse(m => { if (m.isMesh && m.material && !m.material.__e) { const M_ = m.material; M_.__e = 1; if (M_.emissive && M_.emissive.getHex() === 0) { M_.emissive.copy(M_.color).multiplyScalar(.28); M_.emissiveIntensity = 1; } } });
+    const HIDE = new T.MeshBasicMaterial({visible: false});
+    objs.forEach(b => { if (b.k === undefined) return; const n = g.scene.getObjectByName('k' + b.k); if (!n) return; const c = n.clone(); c.position.set(0, 0, 0);
+      if (b.o.isMesh) b.o.material = HIDE; else [...b.o.children].forEach(x => b.o.remove(x)); b.o.add(c); }); });
   objs.forEach(b => { b.z = b.o.position.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
