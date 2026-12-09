@@ -38,8 +38,9 @@
   mats.innerHTML = MID.map(id => `<section data-g="${id}"><h4>${H2(id)}</h4><ul></ul></section>`).join('');
   AC.filter(a => !a.pj).forEach(a => { const id = a.el.closest('.sec').id, li = document.createElement('li'); li.innerHTML = a.im ? `<img src="${a.im}" alt="">` : `<b>${a.n.slice(0, 3)}</b>`; mats.querySelector(`[data-g="${id}"] ul`).append(li); slot.set(a.el, li); a.li = li; a.t0 = 0; });
   if (TVON) { document.body.append(mats); window.pfShelf = s => { const r = mats.querySelector(`[data-g="${MID[s]}"] ul`).getBoundingClientRect(); return r.width ? r : null; }; }
-  const matsUp = () => { if (!TVON) return; const now = performance.now(); AC.forEach(a => { if (!a.li) return; const u = a.el.classList.contains('used'); if (!u) a.t0 = 0; else if (!a.t0) a.t0 = armed ? now + 1050 : 1; a.li.classList.toggle('on', u && now >= a.t0); });
-    MID.forEach(id => mats.querySelector(`[data-g="${id}"]`).classList.toggle('sent', document.getElementById(id).classList.contains('gone'))); };
+  const matsUp = () => { if (!TVON) return; const now = performance.now(); AC.forEach(a => { if (!a.li) return; const u = a.el.classList.contains('used'); if (!u) a.t0 = 0; else if (!a.t0) a.t0 = armed ? now + 260 : 1; a.li.classList.toggle('on', u && now >= a.t0); });
+    let cur = -1; MID.forEach((id, i) => { const g = document.getElementById(id).classList.contains('gone'); if (!g && cur < 0) cur = i; mats.querySelector(`[data-g="${id}"]`).classList.toggle('sent', g); });
+    MID.forEach((id, i) => mats.querySelector(`[data-g="${id}"]`).classList.toggle('cur', i === cur)); };
   const ach = document.createElement('aside'); ach.className = 'ach'; ach.setAttribute('aria-hidden', 'true'); ach.innerHTML = '<ol></ol><p class="acn"><span>도전 과제</span><b></b><i><u></u></i></p>'; document.body.append(ach);
   const al = ach.querySelector('ol'), an = ach.querySelector('.acn b'), au = ach.querySelector('.acn u'); let q = [], busy = 0;
   const show = a => { const li = document.createElement('li'); if (a.tall) li.className = 'tall'; li.innerHTML = (a.im ? `<img src="${a.im}" alt="">` : '<i class="tr"></i>') + `<p><em>${a.more ? '도전 과제' : '도전 과제 달성'}</em><b></b><span></span></p>`; li.querySelector('b').textContent = a.n; li.querySelector('span').textContent = a.s; al.prepend(li);
@@ -48,7 +49,7 @@
   // 읽은 항목 자체가 먼저 빛나고, 거기서 빛이 흘러나와 캐릭터로 들어간다
   const react = a => { const el = a.el, r = el.getBoundingClientRect(); if (!r.width || r.bottom < 60 || r.top > innerHeight) return; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
     const col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#9fb6ff'; if (!window.pfx) return;
-    if (TVON && a.li) { const s = a.li.getBoundingClientRect(); if (s.width) window.pfx.flow({left: r.left, top: r.top, width: r.width, height: Math.min(r.height, 220)}, [s.left + s.width / 2, s.top + s.height / 2], col, 14, false, 220, .25); return; }
+    if (TVON && a.li) return;
     const c = cc && cc.getBoundingClientRect(); if (!c || !c.width) return;
     window.pfx.flow({left: r.left, top: r.top, width: r.width, height: Math.min(r.height, 220)}, [c.left + c.width / 2, c.top + c.height * .45], col, 16, false, 260);
     const sec = el.closest('.sec'), sid = sec ? sec.id : '', i = sec ? $$('.it', sec).indexOf(el) : -1; setTimeout(() => dispatchEvent(new CustomEvent('pf:hit', {detail: {sec: sid, i}})), 1250); };
@@ -83,6 +84,34 @@
     const its = $$('.it', g.sec), k = its.filter(x => x.classList.contains('used')).length;
     if (k !== g.v) { g.v = k; g.u.style.width = (its.length ? k / its.length * 100 : 0) + '%'; g.n.textContent = k + ' / ' + its.length; }
   });
+  // 구역이 끝나면 선반 한 줄이 부품 하나로 뭉쳐 오른쪽 캐릭터에게 건너간다 (위로 올리면 되돌아온다)
+  const PSV = [
+    '<circle cx="32" cy="34" r="20"/><path d="M12 30a20 20 0 0 1 40 0c-8-7-32-7-40 0z" class="d"/><circle cx="24" cy="36" r="6" class="l"/><circle cx="40" cy="36" r="6" class="l"/><path d="M30 36h4" class="l"/>',
+    '<path d="M20 10l12 7 12-7 12 10-7 9v25H15V29l-7-9z"/><path d="M32 17v37" class="l"/><path d="M20 10l12 7 12-7" class="l"/>',
+    '<rect x="14" y="16" width="36" height="40" rx="9"/><path d="M22 16c0-12 20-12 20 0" class="l"/><rect x="21" y="34" width="22" height="13" rx="3" class="d"/><path d="M21 27h22" class="l"/>',
+    '<ellipse cx="32" cy="32" rx="25" ry="10" class="r"/><rect x="24" y="14" width="16" height="23" rx="2"/><path d="M28 20h8M28 25h8" class="l"/>'];
+  const PY = [.2, .5, .56, .08];
+  window.pfPiece = (s, go, sh, cr) => {
+    const col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#9fb6ff', col2 = getComputedStyle(root).getPropertyValue('--gb').trim() || col;
+    const el = document.createElement('i'); el.className = 'pc'; el.style.setProperty('--c', col); el.style.setProperty('--c2', col2);
+    const ims = [...mats.querySelectorAll(`[data-g="${MID[s]}"] li img`)].map(x => x.getAttribute('src')), fit = s === 1 ? ' class="lg"' : '';
+    el.innerHTML = '<span class="cb">' + ['f', 'r', 'b', 'l', 't', 'd'].map((k, i) => `<b class="${k}">${ims.length ? `<img${fit} src="${ims[i % ims.length]}" alt="">` : ''}</b>`).join('') + '</span>'; document.body.append(el);
+    const A = [sh.left + sh.width / 2, sh.top + sh.height / 2], B = [cr.left + cr.width / 2, cr.top + cr.height * PY[s]];
+    const tf = (p, sc) => `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%) scale(${sc})`;
+    const mid = k => [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k];
+    const fw = [
+      {transform: tf(A, .1), opacity: 0, offset: 0, easing: 'cubic-bezier(.2,1.4,.4,1)'},
+      {transform: tf(A, 1), opacity: 1, offset: .16},
+      {transform: tf(A, 1), opacity: 1, offset: .3, easing: 'cubic-bezier(.65,0,.3,1)'},
+      {transform: tf(mid(.5), 1.12), opacity: 1, offset: .62, easing: 'cubic-bezier(.3,0,.4,1)'},
+      {transform: tf(B, .8), opacity: 1, offset: .9, easing: 'cubic-bezier(.5,0,.8,.4)'},
+      {transform: tf(B, .25), opacity: 0, offset: 1}];
+    const kf = go ? fw : fw.slice().reverse().map(k => ({transform: k.transform, opacity: k.opacity, offset: 1 - k.offset, easing: 'cubic-bezier(.4,0,.4,1)'}));
+    const an = el.animate(kf, {duration: go ? 2300 : 1500, fill: 'both'});
+    const cc = document.getElementById('cc');
+    if (go && cc) setTimeout(() => { cc.classList.remove('got'); void cc.offsetWidth; cc.classList.add('got'); }, 2050);
+    an.onfinish = () => el.remove();
+  };
   let t = 0;
   addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; up(); sheetUp(); inn(); note(); }); }, {passive: true});
   inn(); setTimeout(() => { up(); sheetUp(); }, 300); setInterval(() => { up(); sheetUp(); }, 600); setInterval(matsUp, 120);

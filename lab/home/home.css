@@ -347,3 +347,42 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 /* 선반이 있는 판: 도전 과제 알림과 진화 표시는 쓰지 않는다. 캐릭터는 번쩍이지 않고 자란다 */
 :root.mt .ach,:root.mt .evo{display:none}
 :root.mt #cc.fl{animation:none}
+
+/* 선반 한 줄이 뭉친 블록 하나: 글 뒤로 건너간다 */
+main{z-index:2}
+.pc{position:fixed;left:0;top:0;width:104px;height:104px;z-index:1;pointer-events:none;will-change:transform,opacity;perspective:700px;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--c) 70%,transparent)) drop-shadow(0 16px 18px rgba(0,0,0,.55))}
+.pc .cb{position:absolute;inset:0;transform-style:preserve-3d;animation:pcspin 2.3s linear both}
+@keyframes pcspin{0%{transform:rotateX(-18deg) rotateY(-28deg)}30%{transform:rotateX(-18deg) rotateY(-28deg)}100%{transform:rotateX(-18deg) rotateY(332deg)}}
+.pc b{position:absolute;inset:0;display:grid;place-items:center;border:2px solid #0b0c12;box-sizing:border-box;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 55%,#fff),color-mix(in srgb,var(--c2) 70%,#1a1c26))}
+.pc .f{transform:translateZ(52px)}.pc .b{transform:rotateY(180deg) translateZ(52px)}.pc .l{transform:rotateY(-90deg) translateZ(52px)}.pc .r{transform:rotateY(90deg) translateZ(52px)}
+.pc .t{transform:rotateX(90deg) translateZ(52px);background:color-mix(in srgb,var(--c) 40%,#fff)}.pc .d{transform:rotateX(-90deg) translateZ(52px);background:color-mix(in srgb,var(--c2) 50%,#000)}
+.pc svg{width:70%;height:70%;display:block;fill:#f3f5fa;stroke:#0b0c12;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.pc svg .d{fill:#14161d}.pc svg .l{fill:none;stroke:#0b0c12;stroke-width:2.6}.pc svg .r{fill:none;stroke:#fff;stroke-width:5}
+.mats section.sent li.on img,.mats section.sent li.on b{transform:scale(.15);filter:brightness(1.6);transition:opacity .35s,transform .4s cubic-bezier(.5,0,.2,1),filter .35s}
+@keyframes cgot{0%{filter:brightness(1)}30%{filter:brightness(1.7) drop-shadow(0 0 22px var(--ga))}100%{filter:brightness(1)}}
+:root.mt #cc.got{animation:cgot .9s ease-out !important}
+/* 항목 -> 선반: 칸에 도장처럼 찍힘 */
+@keyframes stamp{0%{transform:scale(1.9);opacity:0}45%{transform:scale(.92);opacity:1}100%{transform:none;opacity:1}}
+@keyframes stampring{0%{box-shadow:0 0 0 0 #fff,0 0 0 0 var(--ga)}100%{box-shadow:0 0 0 2px transparent,0 0 0 14px transparent}}
+.mats section:not(.sent) li.on img,.mats section:not(.sent) li.on b{animation:stamp .42s cubic-bezier(.3,1.5,.5,1) both !important;transition:none}
+.mats section:not(.sent) li.on{animation:stampring .6s ease-out both !important}
+/* 양옆 크게: 지금 모으는 줄만 크게 펼침 */
+.mats{width:min(232px,calc(50% - 500px));left:max(10px,calc(25% - 366px))}
+.mats section{margin:0 0 14px;transition:opacity .5s}
+.mats section:not(.cur){opacity:.55}
+.mats section:not(.cur) ul{grid-template-columns:repeat(8,1fr)!important;gap:3px}
+.mats section.cur h4{font-size:15px;color:var(--ink)}
+.mats section.cur ul{gap:7px}
+.mats [data-g="skills"].cur ul{grid-template-columns:repeat(3,1fr)}
+.mats [data-g="career"].cur ul{grid-template-columns:repeat(2,1fr)}
+.mats [data-g="play"].cur ul{grid-template-columns:repeat(3,1fr)}
+.mats [data-g="media"].cur ul{grid-template-columns:repeat(5,1fr)}
+:root.mt #cc{width:min(360px,calc(50% - 380px));height:580px;right:max(-34px,calc(25% - 420px));z-index:1}
+:root.mt.end:not(.mk) #cc{right:calc(50% - 220px);width:440px;height:min(560px,62vh);top:39%}
+
+.pc b{overflow:hidden;border-color:color-mix(in srgb,var(--c) 60%,#fff)}
+.pc b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pc b img.lg{object-fit:contain;background:#fff;padding:14px;box-sizing:border-box}
+.pc .t::after,.pc .d::after{content:'';position:absolute;inset:0;background:color-mix(in srgb,var(--c) 30%,transparent)}
+.pc .d::after{background:rgba(0,0,0,.55)}
+.mats{width:min(232px,calc(50% - 510px))}

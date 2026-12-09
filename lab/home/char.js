@@ -51,8 +51,8 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   let cgAt = 0, spin = 0, w = 0, h = 0, last = 0, pop = 0, popAt = 0, gonePrev = 0, tick = 0;
   const size = () => { const a = cv.clientWidth, b = cv.clientHeight; if (!a || !b) return false; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(2.5 / 2 / (tv * cam.aspect), 3.5 / 2 / tv); cam.position.set(0, 1.7, d); cam.lookAt(0, 1.42, 0); } return true; };
   function read() { let gone = 0; SEC.forEach((s, i) => { if (!s) return; const its = s.querySelectorAll('.it'); let u = 0; its.forEach(x => { if (x.classList.contains('used')) u++; }); const g = s.classList.contains('gone'); if (g) gone++; P[i] = g ? 1 : 0; });
-    if (gone > gonePrev) popAt = performance.now() + 1350; gonePrev = gone;
-    if (SEC[1]) { const ci = SEC[1].querySelectorAll('.it'), cg = SEC[1].classList.contains('gone'); if (cg && !cgAt) cgAt = performance.now() + 1500; if (!cg) cgAt = 0; gear.forEach((q, k) => { q.t = cg && performance.now() > cgAt + k * 320 ? 1 : 0; }); } }
+    if (gone > gonePrev) popAt = performance.now() + 2050; gonePrev = gone;
+    if (SEC[1]) { const ci = SEC[1].querySelectorAll('.it'), cg = SEC[1].classList.contains('gone'); if (cg && !cgAt) cgAt = performance.now() + 2200; if (!cg) cgAt = 0; gear.forEach((q, k) => { q.t = cg && performance.now() > cgAt + k * 320 ? 1 : 0; }); } }
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
     if (!(tick++ % 6)) read(); if (popAt && ms > popAt) { pop = 1; popAt = 0; }
     for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999 && P[i - 1] >= 1) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * (P[i] >= 1 && popAt ? 0 : P[i] >= 1 ? .85 : 2.6)); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
