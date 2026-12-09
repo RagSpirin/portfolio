@@ -6,7 +6,7 @@ const root = document.documentElement; root.classList.add('ccx');
 const CH = [['lead', '담당 범위'], ['origin', '기획의 출발'], ['overview', '게임 진행 구조'], ['stage-wire', '공연에서 탈출까지'], ['case-tightrope', '외줄타기'], ['case-cannon', '인간 대포'], ['case-route', '탈출로'], ['team-log', '팀장으로서 정한 개발 순서'], ['documents', '기획서 원문']]
   .map(([id, nm]) => [document.getElementById(id), nm]).filter(c => c[0]);
 const lab = document.querySelector('.chp'), lB = lab.querySelector('b'), lS = lab.querySelector('span'), lU = lab.querySelector('u');
-let cur = -1;
+let cur = -1, hop = 0;
 // 장을 지난 만큼 배경 단계(0~4): 외줄타기, 인간 대포, 탈출로, 팀 운영
 window.pfStage = () => { const k = cur; return k < 4 ? 0 : Math.min(4, k - 3); };
 const readCh = () => { const y = innerHeight * .62; let k = -1; CH.forEach(([el], i) => { if (el.getBoundingClientRect().top < y) k = i; });
@@ -15,7 +15,6 @@ const readCh = () => { const y = innerHeight * .62; let k = -1; CH.forEach(([el]
 addEventListener('scroll', readCh, {passive: true}); readCh();
 
 const cv = document.getElementById('fg');
-let hop = 0;
 if (cv && innerWidth > 1100) {
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 100);

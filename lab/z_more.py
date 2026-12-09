@@ -141,3 +141,10 @@ for _i, _id in enumerate(_SID):
     _seg = _hm[_a:_b]; _f = _re.search(r'<figure class="ev[^"]*">.*?</figure>', _seg, flags=_re.S); assert _f, _id
     _seg = _seg[:_f.start()] + '<div class="ev pr n%d">%s</div>' % (len(_ps), _cells) + _seg[_f.end():]
     _hm = _hm[:_a] + _seg + _hm[_b:]
+
+# 10. 하위 페이지 링크를 lab 시안(lab/cc, lab/sub/*)으로. 공개판으로 나가지 않게.
+for _a, _b in [('../../curtaincall/index.html', '../cc/index.html'), ('../../pinball/index.html', '../sub/pinball/index.html'),
+               ('../../golem/index.html', '../sub/golem/index.html'), ('../../student-council/index.html', '../sub/council/index.html'),
+               ('../../qa-journal/index.html', '../sub/qa/index.html'), ('../../analysis/leviathan-axe/index.html', '../sub/axe/index.html')]:
+    assert 'href="%s' % _a in _hm, _a
+    _hm = _hm.replace('href="%s' % _a, 'href="%s' % _b)

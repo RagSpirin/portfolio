@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head><base href="../../../qa-journal/">
+  <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="주형락의 펄어비스 붉은사막 QA 근무 기록. 수첩에 적은 검수 과정과 날짜별 근무일지.">
+  <title>펄어비스 QA 근무일지, 주형락</title>
+  <link rel="stylesheet" href="../typography.css"><link rel="stylesheet" href="journal.css">
+  <script defer src="journal.js"></script>
+<link rel="stylesheet" href="../resume-navigation.css"><link rel="stylesheet" href="../claude-polish.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/sub/sub.css"></head>
+<body data-page="qa" data-top=".intro" data-pics="main img" data-wide="main"><canvas id="bg" aria-hidden="true"></canvas><canvas id="fg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>QA 근무일지</em><b></b><span></span><i><u></u></i></p>
+  <header class="resume-navigation"><div class="resume-navigation-inner"><a class="resume-back" href="../lab/home/index.html#career"><span aria-hidden="true">←</span> 이력서로 돌아가기</a></div></header>
+  <main id="main" class="wrap">
+    <header class="intro">
+      <p><img src="pearlabyss.png" alt="">펄어비스, 붉은사막 QA</p>
+      <h1>QA 근무일지</h1>
+      <p class="period"><time datetime="2025-10-28">2025.10.28</time> – <time datetime="2026-01-26">2026.01.26</time></p>
+      <p class="journal-purpose">게임을 제작하는 현장에서 배운 것을 제 것으로 만들어 게임 제작자로서 성장하고 싶었습니다. 그래서 QA 근무를 하며 챕터를 플레이하고 장면을 녹화한 일부터, 동료와 오류를 재현해 Jira에 보고한 과정까지 일지에 남겼습니다. Perforce로 게임 데이터를 살펴보고, 동료가 같은 오류를 확인할 수 있도록 재현 절차를 함께 다듬으며 개발팀이 일하는 방식을 익혔습니다.</p>
+    </header>
+    <div class="evidence">
+      <figure>
+        <figcaption class="index-heading"><h2 id="index-title">노션 근무일지</h2><span>전체 53편 중 첫 19편</span></figcaption>
+        <div class="capture">
+          <img src="notion-index-nov21.png" width="494" height="650" alt="2025년 10월 28일 근무 1일차부터 11월 21일 근무 19일차까지의 노션 근무일지 목록">
+        </div>
+      </figure>
+      <section class="lessons" aria-labelledby="lessons-title">
+        <h2 id="lessons-title">일지로 보는 업무의 변화</h2>
+        <ol>
+          <li>
+            <time datetime="2025-11-04">2025.11.04</time>
+            <h3>캐릭터가 펀치 한 번을 날리는 데 필요한 일</h3>
+            <ul>
+              <li>챕터를 플레이하고 녹화하면서, 주먹을 뻗는 동작에 모션 캡처와 물리 처리가 어떻게 쓰이는지 들었습니다.</li>
+              <li>주먹이 닿는 순간에 효과음과 상대의 피격 동작, 흙먼지가 함께 맞아야 타격이 자연스럽게 보인다는 걸 배웠습니다.</li>
+            </ul>
+          </li>
+          <li>
+            <time datetime="2025-11-14">2025.11.14</time>
+            <h3>오늘 보이지 않은 오류도 다시 확인하기</h3>
+            <ul>
+              <li>이미 보고된 오류가 제 플레이에서는 나타나지 않았습니다.</li>
+              <li>간헐적으로 발생할 수 있다는 설명을 듣고, 다음 검수 때 다시 확인할 항목으로 적어 뒀습니다.</li>
+            </ul>
+          </li>
+          <li>
+            <time datetime="2025-12-17">2025.12.17</time> – <time datetime="2025-12-18">12.18</time>
+            <h3>퀘스트 이슈를 직접 등록하고 재현 절차 줄이기</h3>
+            <ul>
+              <li>Jira에 오류를 기록하는 법을 배운 뒤, 검수 중 발견한 이슈를 직접 등록했습니다.</li>
+              <li>같은 조건에서 오류가 반복되는지 여러 차례 확인했습니다.</li>
+              <li>담당자와 함께 불필요한 조작을 하나씩 빼 보고, 같은 현상을 재현할 수 있는 짧은 절차를 Jira에 올렸습니다.</li>
+            </ul>
+          </li>
+          <li>
+            <time datetime="2025-12-22">2025.12.22</time>
+            <h3>버그를 재현하고 게임 데이터 살펴보기</h3>
+            <ul>
+              <li>플레이 중 발견한 버그를 재현하고 Jira에 보고할 내용을 정리했습니다.</li>
+              <li>Perforce에서 게임 데이터를 찾아 XML 파일의 내용을 확인하는 법을 배웠습니다.</li>
+            </ul>
+          </li>
+          <li>
+            <time datetime="2026-01-08">2026.01.08</time>, <time datetime="2026-01-15">01.15</time>
+            <h3>아이템 점검과 시퀀스 더빙 검수</h3>
+            <ul>
+              <li>별도로 요청받은 아이템 점검을 시작했습니다.</li>
+              <li>시퀀스의 더빙을 확인할 수 있도록 해당 장면을 녹화했습니다. 초반에 익힌 챕터 녹화 방식을 음성 검수에도 활용했습니다.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+    </div>
+    <section class="notebook" aria-labelledby="notebook-title">
+      <div class="notebook-intro">
+        <img class="notebook-cover" src="notes/welcome-kit.webp" alt="파란 글씨로 Into the Abyss가 적힌 펄어비스 웰컴 키트 노트 표지" width="152" height="152">
+        <div>
+          <h2 id="notebook-title">수기 근무일지</h2>
+          <p>펄어비스 웰컴 키트로 받은 노트에 일하면서 배운 용어와 새로 익힌 검수 방법을 그때그때 적었습니다. 그렇게 근무 기간 동안 손으로 채운 분량이 최소 100페이지입니다.</p>
+          <details>
+            <summary aria-labelledby="notebook-toggle" aria-describedby="notebook-privacy"><span id="notebook-toggle">노트 속 기록</span><small id="notebook-privacy">보안 서약에 따라 민감한 업무 정보는 검은색으로 가렸습니다.</small></summary>
+            <ul class="note-gallery">
+              <li><a href="notes/01.webp?v=privacy-9" aria-haspopup="dialog"><img src="notes/thumb-01.webp?v=privacy-9" width="480" height="360" alt="" loading="lazy"><span>업무 준비와 진행 오류</span></a></li>
+              <li><a href="notes/02.webp?v=privacy-7" aria-haspopup="dialog"><img src="notes/thumb-02.webp?v=privacy-7" width="480" height="360" alt="" loading="lazy"><span>퀘스트 재현과 재검증</span></a></li>
+              <li><a href="notes/03.webp?v=privacy-7" aria-haspopup="dialog"><img src="notes/thumb-03.webp?v=privacy-7" width="480" height="360" alt="" loading="lazy"><span>LOD와 인게임 표시 점검</span></a></li>
+              <li><a href="notes/04.webp?v=privacy-7" aria-haspopup="dialog"><img src="notes/thumb-04.webp?v=privacy-7" width="480" height="360" alt="" loading="lazy"><span>Jira 이슈 등록과 확인</span></a></li>
+              <li><a href="notes/05.webp?v=privacy-7" aria-haspopup="dialog"><img src="notes/thumb-05.webp?v=privacy-7" width="480" height="360" alt="" loading="lazy"><span>Perforce와 퀘스트 점검</span></a></li>
+              <li><a href="notes/06.webp?v=privacy-7" aria-haspopup="dialog"><img src="notes/thumb-06.webp?v=privacy-7" width="480" height="360" alt="" loading="lazy"><span>챕터 검수와 녹화 기록</span></a></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <dialog id="note-view" aria-labelledby="note-title" closedby="any">
+        <header class="note-toolbar">
+          <h3 id="note-title">수기 근무일지</h3>
+          <span id="note-count" class="note-count" aria-live="polite"></span>
+          <button id="note-zoom" type="button">원본 크기</button>
+          <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+        </header>
+        <div class="note-stage">
+          <div class="note-scroll" tabindex="0" role="region" aria-labelledby="note-title"><img alt=""></div>
+          <button class="note-nav note-prev" type="button" aria-label="이전 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="note-nav note-next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </dialog>
+    </section>
+  </main>
+<footer class="resume-end"><div class="resume-navigation-inner"><a class="resume-back" href="../lab/home/index.html#career"><span aria-hidden="true">←</span> 이력서로 돌아가기</a></div></footer>
+
+<script type="module" src="../lab/home/bg.js"></script><script type="module" src="../lab/sub/sub.js"></script></body>
+</html>

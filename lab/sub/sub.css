@@ -1,0 +1,5 @@
+/* lab/sub: 하위 페이지 공용 덧칠. 기본 어두운 테마는 lab/cc/cc.css. 여기는 페이지마다 다른 틀(.frame, .wrap 등)만 맞춘다. */
+/* 가운데 단: 양옆 장면 자리를 남긴다 */
+@media(min-width:1101px){main .frame,main.wrap,main>section:not(.frame),main>header:not(.frame),main>article:not(.frame){max-width:calc(100vw - 460px)!important;margin-inline:auto!important}}
+main [aria-pressed=true]:not(#_z),main [aria-pressed=true]:not(#_z) *,main [aria-selected=true]:not(#_z),main [aria-selected=true]:not(#_z) *{color:#0b0c12!important}
+@media(min-width:1101px){main .wrap,main.wrap{width:min(1040px,calc(100vw - 480px))!important;max-width:none!important;margin-inline:auto!important}}
