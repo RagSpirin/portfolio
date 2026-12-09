@@ -59,4 +59,5 @@ for _i in range(4):
     _hm = _hm.replace(_a, '<b>%s 완성</b>' % _ST2[_i])
 _hm = _hm.replace('<script src="home.js" defer></script>', '<script src="fx.js" defer></script><script type="module" src="bg.js"></script><script type="module" src="char.js"></script><script type="module" src="target.js"></script><script type="module" src="item.js"></script><script src="home.js" defer></script>')
 assert 'home.css' in _hm and 'home.js' in _hm
+_hm = _hm.replace('"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}', '"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}')
 write('home', _hm)

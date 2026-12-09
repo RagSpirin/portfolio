@@ -1,6 +1,7 @@
 // lab/home 오른쪽: 회색 기본 캐릭터가 구역이 하나씩 들어올 때마다 진화해 "주형락"이 된다.
 // 주요 역량 = 얼굴과 머리, 개인 이력 = 옷과 장비, 플레이 스토리 = 색과 게임 팩, 영화와 책 = 도는 표지와 머리 위 고리. 끝나면 프로젝트를 하나씩 만들어 낸다.
 import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const cv = document.getElementById('cc'), TV = (new URLSearchParams(location.search).get('t') || 'c').toLowerCase();
 if (cv && !(TV && 'abd'.includes(TV))) {
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x);
@@ -51,6 +52,10 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   const base = new T.Mesh(new T.CylinderGeometry(.95, 1.05, .1, 48), new T.MeshStandardMaterial({color: 0x232634, roughness: .8})); base.position.y = -.05; W.add(base);
   const ring = new T.Mesh(new T.TorusGeometry(1.02, .025, 8, 64), new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0})); ring.rotation.x = Math.PI / 2; ring.position.y = .02; W.add(ring);
   const halo = new T.Mesh(new T.TorusGeometry(.26, .022, 8, 40), new T.MeshBasicMaterial({color: 0xffd9a8, transparent: true, opacity: 0})); halo.rotation.x = Math.PI / 2; halo.position.y = 2.78; halo.scale.setScalar(0); W.add(halo);
+  // Blender로 만든 단계별 모델(char/st0~4.glb, src/char_build.py ST=0~4). 다 받으면 위의 기본 덩어리 몸 대신 쓴다. 구역 아이템이 도착할 때마다 다음 모습으로 갈아입는다.
+  const FIG = []; let figOn = 0, figCur = -1, figPrev = -1, figSw = 1;
+  if (new URLSearchParams(location.search).get('fig') !== '0') { const L = new GLTFLoader(); let n = 0;
+    for (let i = 0; i < 5; i++) L.load('char/st' + i + '.glb', g => { const o = g.scene; o.visible = false; W.add(o); FIG[i] = o; if (++n === 5) figOn = 1; }); }
   // 지식: 고른 영화와 책의 표지가 주위를 돈다
   const orb = [], TL = new T.TextureLoader();
   [0xffd9a8, 0xff9a3d, 0xb6f5d6, 0x9fb6ff].forEach((col, k) => { const m = new T.Mesh(new T.BoxGeometry(.32, .46, .03), new T.MeshStandardMaterial({color: col, roughness: .5, emissive: col, emissiveIntensity: .25})); m.scale.setScalar(0); scene.add(m); orb.push({m, k, p: 0, src: ''}); });
@@ -81,11 +86,16 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     // 진화 단계(구역이 다 들어온 정도): g1 얼굴과 머리, g2 옷, g3 장비 색, g4 머리 위 고리와 떠오름
     const gg = x => ease(cl((x - .7) / .3)), g1 = gg(s0), g2 = gg(s1), g3 = gg(s2), g4 = gg(s3), rd = cl(s0 / .7);
     parts.forEach(p => { const face = p.k ? p.k === 'face' : p.i >= 6, skin = p.k ? p.k === 'skin' : p.i === 5, k = face ? g1 : skin ? g1 : g2;
-      p.m.visible = !p.off && (!face || g1 > 0); p.m.material.opacity = 1; p.m.material.color.copy(GREY).lerp(p.col, k); p.g.scale.setScalar((face ? g1 : 1) + p.fl * .06);
+      p.g.visible = !figOn; p.m.visible = !p.off && (!face || g1 > 0); p.m.material.opacity = 1; p.m.material.color.copy(GREY).lerp(p.col, k); p.g.scale.setScalar((face ? g1 : 1) + p.fl * .06);
       p.e.material.opacity = Math.max(p.fl, face ? 0 : (.12 + .5 * rd) * (1 - g2 * .85)); if (p.fl > 0) p.fl = Math.max(0, p.fl - dt * 1.3); p.e.material.color.copy(LINE).lerp(HOT, p.fl);
       if (!p.k && p.i >= 7) { p.m.material.emissive.copy(pc || RIM[3]).multiplyScalar(g3 * .9); } else p.m.material.emissive.setScalar(p.fl * .45); });
     halo.scale.setScalar(g4); halo.material.opacity = g4 * .9; halo.position.y = 2.78 + Math.sin(t * 2) * .03; halo.rotation.z = t * .6;
-    gear.forEach((q, k) => { const pv = q.v; q.v += (q.t - q.v) * Math.min(1, dt * 3.4); if (Math.abs(q.t - q.v) < .004) q.v = q.t; if (pv < .9 && q.v >= .9 && q.t === 1) q.snap = 1; q.snap = Math.max(0, q.snap - dt * 2.2);
+    if (figOn) { const now = performance.now(); let tg = 0; gAt.forEach(a => { if (a && now > a) tg++; });
+      if (tg !== figCur) { figPrev = figCur; figCur = tg; figSw = figPrev < 0 ? 1 : 0; if (figPrev >= 0) hit = 1; }
+      figSw = Math.min(1, figSw + dt * 2.6);
+      FIG.forEach((o, i) => { const old = i === figPrev && figSw < .5, now_ = i === figCur && (figSw >= .5 || figPrev < 0); o.visible = old || now_;
+        if (old) o.scale.setScalar(1 - ease(figSw * 2) * .9); else if (now_) { const x = figPrev < 0 ? 1 : cl((figSw - .5) * 2); o.scale.setScalar(.1 + ease(x) * .9 + Math.sin(x * Math.PI) * .14); } }); }
+    gear.forEach((q, k) => { q.m.visible = !figOn; const pv = q.v; q.v += (q.t - q.v) * Math.min(1, dt * 3.4); if (Math.abs(q.t - q.v) < .004) q.v = q.t; if (pv < .9 && q.v >= .9 && q.t === 1) q.snap = 1; q.snap = Math.max(0, q.snap - dt * 2.2);
       const e = ease(q.v), f = 1 - e; q.m.position.set(q.pos.x - 1.5 * f, q.pos.y + .6 * f + Math.sin(f * Math.PI) * .5, q.pos.z + 1.3 * f); q.m.rotation.set(q.rot[0] + f * 4, q.rot[1] + f * 6, q.rot[2]);
       q.m.scale.setScalar(Math.min(1, q.v * 2.4) * (1 + Math.sin(q.snap * Math.PI) * .4)); q.m.material.color.copy(GREY).lerp(q.col, IT ? 1 : g3); q.m.material.emissive.copy(q.col).multiplyScalar(g3 * .25).addScalar(q.snap * .8); });
     const st = PS.filter(x => x >= .999).length; const tint = st === 2 && pc; rim.color.lerp(tint ? pc : RIM[st], Math.min(1, dt * 3)); rim.intensity = 14 + s3 * 60 + pop * 120 + (tint ? 40 + pcP * 110 : 0); under.color.lerp(tint ? pc : RIM[4], Math.min(1, dt * 3)); under.intensity = s3 * 16 + (tint ? 9 + pcP * 14 : 0); pcP = Math.max(0, pcP - dt * 1.4);

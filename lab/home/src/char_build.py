@@ -45,7 +45,7 @@ def fuse(objs, name, m, voxel=.022, smooth=10):
     r = o.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel; r.use_smooth_shade = True
     s = o.modifiers.new('s', 'SMOOTH'); s.factor = .8; s.iterations = smooth
     bpy.ops.object.modifier_apply(modifier='r'); bpy.ops.object.modifier_apply(modifier='s')
-    d = o.modifiers.new('d', 'DECIMATE'); d.ratio = .35; bpy.ops.object.modifier_apply(modifier='d')
+    d = o.modifiers.new('d', 'DECIMATE'); d.ratio = float(os.environ.get('DEC', .35)); bpy.ops.object.modifier_apply(modifier='d')
     bpy.ops.object.shade_smooth(); o.data.materials.clear(); o.data.materials.append(m); return o
 
 
@@ -128,6 +128,7 @@ bpy.ops.mesh.primitive_torus_add(major_radius=.95, minor_radius=.018, major_segm
 out_png = sys.argv[1] if len(sys.argv) > 1 else ''
 out_glb = sys.argv[2] if len(sys.argv) > 2 else ''
 if out_glb:
+    for nm in ('base', 'ring'): o = bpy.data.objects.get(nm); o and bpy.data.objects.remove(o, do_unlink=True)
     bpy.ops.object.select_all(action='SELECT'); bpy.ops.export_scene.gltf(filepath=out_glb, export_apply=True, export_yup=True)
 if out_png:
     w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.012, .014, .03, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 1
