@@ -16,10 +16,10 @@ _c = _re.sub(r'rgba\(21,22,26,(\.\d+)\)', lambda m: 'color-mix(in srgb,var(--ink
 os.makedirs(os.path.join(ROOT, 'craft'), exist_ok=True); open(os.path.join(ROOT, 'craft', 'base.css'), 'w', encoding='utf-8').write(_c)
 _h = _PG[:_PG.index('<main>')].replace('<link rel="stylesheet" href="build.css">', '<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="craft.css">')
 # 단계 이름, 구역 제목 아래 한 줄, 조합이 끝났을 때의 문장
-_ST = [('스케치', '이 구역의 다섯 가지가 왼쪽 칸에 모여 <b>스케치</b>의 재료가 됩니다.', '주요 역량 다섯 가지가 게임의 밑그림이 됐습니다. 다음은 개인 이력으로 메커니즘을 세웁니다.'),
-       ('메커니즘', '이 구역의 네 가지가 왼쪽 칸에 모여 <b>메커니즘</b>의 재료가 됩니다.', '개인 이력 네 가지가 움직이는 규칙이 됐습니다. 다음은 플레이 스토리로 그래픽을 입힙니다.'),
-       ('그래픽', '이 구역의 게임 여섯 편이 왼쪽 칸에 모여 <b>그래픽</b>의 재료가 됩니다.', '플레이한 게임 여섯 편이 색과 배경, 캐릭터가 됐습니다. 다음은 영화와 책으로 연출을 넣습니다.'),
-       ('연출', '이 구역의 영화 여섯 편과 책 여덟 권이 왼쪽 칸에 모여 <b>연출</b>의 재료가 됩니다.', '영화 여섯 편과 책 여덟 권이 조명과 분위기가 됐습니다. 이제 네 단계를 합칩니다.')]
+_ST = [('스케치', '하나를 읽을 때마다 양옆 화면이 한 조각씩 <b>스케치</b>로 바뀝니다.', '주요 역량 다섯 가지가 게임의 밑그림이 됐습니다. 다음은 개인 이력으로 메커니즘을 세웁니다.'),
+       ('메커니즘', '하나를 읽을 때마다 양옆 스케치가 한 조각씩 <b>메커니즘</b>으로 바뀝니다.', '개인 이력 네 가지가 움직이는 규칙이 됐습니다. 다음은 플레이 스토리로 그래픽을 입힙니다.'),
+       ('그래픽', '한 편을 지날 때마다 양옆 화면에 한 조각씩 <b>그래픽</b>이 입혀집니다.', '플레이한 게임 여섯 편이 색과 배경, 캐릭터가 됐습니다. 다음은 영화와 책으로 연출을 넣습니다.'),
+       ('연출', '한 편을 지날 때마다 양옆 화면에 한 조각씩 <b>연출</b>이 들어갑니다.', '영화 여섯 편과 책 여덟 권이 조명과 분위기가 됐습니다. 이제 네 단계를 합칩니다.')]
 def _zone(i):
     x = _sec(_SN[i][0]); a = x.index('</h2>') + 5
     return '<div class="col main">' + x[:a] + '<p class="makes">%s</p>' % _ST[i][1] + x[a:] + '</div>'
@@ -35,9 +35,9 @@ def _gate(i):
 _rest = '<section class="fin" id="fin"><div class="col main pj">' + _sec('projects') + '</div>' + _fin[_b:].replace('<div class="fw">', '<div class="fw" id="goal">', 1)
 _o = (_h
       + '<header class="top"><a class="me" href="#top">%s</a><nav class="nv">%s<a href="#goal">목표와 연락</a></nav><p class="dl">PDF <a href="../../pdf/joo-hyungrak-portfolio-landscape.pdf" download>가로</a><a href="../../pdf/joo-hyungrak-portfolio-portrait.pdf" download>세로</a></p></header>' % (e(NAME), ''.join('<a href="#%s">%s</a>' % x for x in _SN + [('projects', '프로젝트')]))
-      + '<aside class="bin" id="bin" aria-hidden="true"><p class="bh"><b></b><span></span></p><ol class="slots"></ol></aside>'
+      + '<div id="bgf" aria-hidden="true"></div><aside class="bin" id="bin" aria-hidden="true"><p class="bh"><b></b><span></span></p><ol class="slots"></ol></aside>'
       + '<aside class="lad" id="lad" aria-hidden="true"><p class="lh">만들어지는 게임</p><ol>%s</ol></aside>' % ''.join('<li><i></i><p><b>%s</b><span></span></p></li>' % n for n in ['스케치', '메커니즘', '그래픽', '연출', '완성'])
-      + '<main id="top"><section class="hero col"><p class="role">%s</p><h1>%s</h1><p class="one">%s</p><p class="how">읽은 것은 왼쪽 칸에 재료로 쌓입니다. 구역이 끝날 때마다 그 재료로 게임 하나가 한 단계씩 만들어집니다.</p></section>' % (e(ROLE), e(NAME), e(ONE))
-      + ''.join(_zone(i) + _gate(i) for i in range(4)) + _rest + '</main>' + _tail)
-assert 'craft.js' in _o and 'id="fv"' in _o and _o.count('class="gate') == 4
+      + '<main id="top"><section class="hero col"><p class="role">%s</p><h1>%s</h1><p class="one">%s</p><p class="how">항목 하나를 읽을 때마다 양옆 화면이 한 조각씩 바뀝니다. 스케치, 메커니즘, 그래픽, 연출 순서로 게임 하나가 만들어집니다.</p></section>' % (e(ROLE), e(NAME), e(ONE))
+      + ''.join(_zone(i) + (_gate(i) if i == 3 else '') for i in range(4)) + _rest + '</main>' + _tail)
+assert 'craft.js' in _o and 'id="fv"' in _o and _o.count('class="gate') == 1
 write('craft', _o)

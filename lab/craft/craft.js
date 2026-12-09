@@ -21,7 +21,7 @@
 
   // 왼쪽 재료 칸
   const bin = $('#bin'), bh = $('.bh', bin), slots = $('.slots', bin); let shown = -1;
-  function binHead() { const s = shown, n = ING[s].length; $('b', bh).textContent = ST[s].n + ' 재료'; $('span', bh).textContent = CNT[s] + ' / ' + n; bh.classList.toggle('full', CNT[s] >= n); }
+  function binHead() { const s = shown, n = ING[s].length; $('b', bh).textContent = ST[s].n; $('span', bh).textContent = CNT[s] + ' / ' + n; bh.classList.toggle('full', CNT[s] >= n); }
   const put = it => { const li = mk('li'); li.append(tile(ING[it.s][it.k], '')); slots.append(li); return li; };
   function renderBin(s) { shown = s; slots.className = 'slots s' + s; slots.textContent = ''; items.forEach(it => { if (it.s === s && it.used) put(it); }); binHead(); }
   // 오른쪽 단계 줄
@@ -30,16 +30,19 @@
     li.classList.toggle('ok', ok); li.classList.toggle('cur', on); li.classList.toggle('yet', !ok && !on); ic.style.backgroundImage = ok ? `url(${ST[i].img})` : ''; ic.textContent = on ? CNT[i] + ' / ' + ING[i].length : '';
     $('span', li).textContent = ok ? '완성' : on ? '재료 모으는 중' : ''; }); }
   function use(it) { if (it.used) return; it.used = true; CNT[it.s]++; it.el.classList.add('used');
-    if (shown === it.s) { const li = put(it); li.classList.add('now'); setTimeout(() => li.classList.remove('now'), 900);   // 방금 읽은 것이 칸 맨 위에 쌓인다
-      li.animate([{maxHeight: '0px', opacity: 0}, {maxHeight: '260px', opacity: 1}], {duration: 480, easing: 'cubic-bezier(.2,.7,.2,1)'}); binHead(); } ladder(); }
+    PC[it.s][it.k].classList.add('in');   // 읽는 순간 양옆 화면의 한 조각이 바로 다음 단계 그림으로 바뀐다
+    let c = 0; while (c < 3 && CNT[c] >= ING[c].length) c++; cur = c; shown = c; binHead(); }
+  // 양옆 여백 전체에 깔린 게임 화면. 단계마다 항목 수만큼 조각으로 나뉜다
+  const bgf = $('#bgf'), PC = ING.map((a, s) => { const n = a.length, nl = Math.ceil(n / 2), nr = n - nl; return a.map((_, k) => { const b = mk('b'), L = k % 2 === 0, m = L ? nl : nr, r = Math.floor(k / 2);
+    b.style.cssText = `${L ? 'left:0;right:calc(50% + 420px)' : 'right:0;left:calc(50% + 420px)'};top:${r * 100 / m}%;height:calc(${100 / m}% + .6px);background-image:url(${ST[s].img})`; bgf.append(b); return b; }); });
   const queue = []; setInterval(() => { const it = queue.shift(); if (it) use(it); }, 120);
 
   // 조합 화면
   const OFF = [.55, .1, .85, .3, 1, 0, .7, .4];
   const slice = (b, k, n, img) => { b.style.cssText = `left:${k * 100 / n}%;width:calc(${100 / n}% + .6px);background-image:url(${img});background-size:${n * 100}% 100%;background-position:${n > 1 ? k / (n - 1) * 100 : 0}% 0`; };
-  const gates = $$('.gate').map((el, s) => { const n = ING[s].length, last = s === 3, g = {el, s, n, last, bands: $$('.bands i', el), strips: [], edges: [], gc: $('.gc', el), h3: $('h3', el), gs: $('.sy', el), cap: $('.cap', el)};
-    g.S1 = last ? 130 : 110; g.S2 = last ? 120 : 0; el.style.setProperty('--S', g.S1 + g.S2 + 'vh'); g.say = g.gs.textContent;
-    if (s) { const o = $('.old', el); o.src = ST[s - 1].img; o.hidden = false; $('.none', el).hidden = true; }
+  const gates = $$('.gate').map(el => { const s = +el.dataset.s, n = ING[s].length, last = s === 3, g = {el, s, n, last, bands: $$('.bands i', el), strips: [], edges: [], gc: $('.gc', el), h3: $('h3', el), gs: $('.sy', el), cap: $('.cap', el)};
+    g.S1 = last ? 1 : 110; g.S2 = last ? 120 : 0; el.style.setProperty('--S', g.S1 + g.S2 + 'vh'); g.say = g.gs.textContent;
+    if (s) { const o = $('.old', el); o.src = ST[last ? s : s - 1].img; o.hidden = false; $('.none', el).hidden = true; }
     const sw = $('.strips', el); for (let k = 0; k < n; k++) { const b = mk('b'), u = mk('u'); slice(b, k, n, ST[s].img); u.style.cssText = `left:${k * 100 / n}%;width:${100 / n}%`; sw.append(b, u); g.strips.push(b); g.edges.push(u); }
     const ing = $('.ing', el); ing.style.gridTemplateColumns = `repeat(${n},1fr)`; if (n > 8) ing.classList.add('n14');
     g.cells = ING[s].map(x => { const li = mk('li'); li.append(tile(x, 'im')); if (x.img && n <= 8) { const sp = mk('span'); sp.textContent = x.t; li.append(sp); } ing.append(li); return li; });
@@ -66,14 +69,13 @@
         g.fs.forEach((b, k) => { const qa = cl((p2 - .04 - k * .07) / .13), qb = cl((p2 - .48 - k * .07) / .2); b.style.clipPath = `inset(0 0 ${Math.max(1 - qa, qb) * 100}% 0)`;
           g.fl[k].style.opacity = qa >= 1 && qb < .04 ? 1 : 0; g.fc[k].classList.toggle('on', qb > 0 && qb < 1); g.fc[k].classList.toggle('used', qb >= 1); if (qb >= 1) m++; });
         el.classList.toggle('mix', mix); el.classList.toggle('fin2', fin2); el.classList.toggle('ph2', p2 > 0);
-        if (p2 > 0) { title = fin2 ? '커튼콜' : '완성'; count = fin2 ? '' : m + ' / 4'; } if (fin2) { say = '네 단계가 합쳐졌습니다. 지금 보이는 화면은 실제 플레이 영상입니다.'; DONE[4] = true; }
+        title = fin2 ? '커튼콜' : '완성'; count = fin2 ? '' : m + ' / 4'; if (fin2) { say = '네 단계가 합쳐졌습니다. 지금 보이는 화면은 실제 플레이 영상입니다.'; DONE[4] = true; }
         set(g.cap, 'textContent', fin2 ? '실제 플레이 영상' : ST[3].cap);
         if (mix && r.bottom > vh * .4) g.v.play().catch(() => {}); else g.v.pause(); }
       set(g.h3, 'textContent', title); set(g.gc, 'textContent', count); set(g.gs, 'textContent', say); });
-    if (t !== curT) { curT = t; root.dataset.t = t; cur = Math.min(3, t); root.classList.toggle('end', t >= 4); renderBin(cur); }
-    ladder();
+    if (t !== curT) { curT = t; root.dataset.t = t; cur = Math.min(3, t); root.classList.toggle('end', t >= 4); }
     const ln = vh * .6; items.forEach(it => { if (it.used || it.q) return; const r = it.el.getBoundingClientRect(); if (r.top + Math.min(r.height * .5, 170) < ln) { it.q = true; queue.push(it); } });
     let a = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < vh * .5) a = i; }); nav.forEach((x, i) => x.classList.toggle('on', i === a)); }
   let tick = false; addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; frame(); }); } }, {passive: true});
-  addEventListener('resize', frame); frame();
+  addEventListener('resize', frame); shown = 0; binHead(); frame();
 })();

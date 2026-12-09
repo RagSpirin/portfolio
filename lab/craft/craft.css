@@ -102,3 +102,12 @@ main{position:relative;z-index:1;overflow-x:clip}
 .pj{padding-top:0;padding-bottom:40px}.pj .sec{padding-top:120px}
 .fin .fw{padding:40px var(--L) 96px}
 @media (max-width:1100px){.top .nv{display:none}.sec{padding-top:96px}.sec h2{font-size:42px}.hero .one{font-size:17px}:root{--L:20px}.gh h3{font-size:44px}.gate{--W:calc(100vw - 32px)}.gs{font-size:14px}}
+
+/* 읽는 즉시 반영: 양옆 여백 전체가 게임 화면 한 장이고, 항목을 읽을 때마다 한 조각씩 다음 단계 그림으로 바뀐다 */
+#bgf{position:fixed;inset:52px 0 0 0;z-index:0;pointer-events:none}
+#bgf b{position:absolute;background-size:cover;background-position:center;background-attachment:fixed;clip-path:inset(100% 0 0 0);transition:clip-path .7s cubic-bezier(.2,.7,.2,1)}
+#bgf b.in{clip-path:inset(0 0 0 0)}
+.lad,.slots{display:none}
+.bin{top:auto;right:auto;left:20px;bottom:20px;width:auto;padding:0;transform:none!important;z-index:2}
+.bh{margin:0;gap:14px;background:var(--bg);padding:8px 14px}
+.gate.last .ing:not(.fz){display:none}.gate.last .ing.fz{display:grid}
