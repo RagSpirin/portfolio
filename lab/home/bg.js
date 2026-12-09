@@ -43,7 +43,7 @@ if (cv) {
   ];
   // 떠 있는 것은 직접 플레이하고 본 것들: 게임 표지, 영화 포스터, 책 표지, 올해의 게임 장면
   const objs = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const TL = new T.TextureLoader(), pics = [...document.querySelectorAll('#play .cv img, #media .cv img, .goty img')].map(im => [im.getAttribute('src'), !!im.closest('.goty')]);
+  const TL = new T.TextureLoader(), pics = [...document.querySelectorAll(document.body.dataset.pics || '#play .cv img, #media .cv img, .goty img')].slice(0, document.body.dataset.pics ? 16 : 99).map(im => [im.getAttribute('src') || im.getAttribute('poster'), !!im.closest('.goty, .sequence, .reel-grid, .doc-thumb')]);
   const edge = new T.MeshStandardMaterial({color: 0x20222c, roughness: .8});
   pics.forEach(([src, wide], i) => { const w = wide ? 2.4 : 1.5, h = wide ? 1.35 : 2.25, tex = TL.load(src); tex.colorSpace = T.SRGBColorSpace;
     const face = new T.MeshStandardMaterial({map: tex, roughness: .6, metalness: 0, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .32});
@@ -55,7 +55,7 @@ if (cv) {
   ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * .8); o.scale.setScalar((big ? .95 : .55) + rnd() * .5);
     scene.add(o); objs.push({o, k, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
   // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
-  if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().load('items/bgkit.glb', g => {
+  if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().load(new URL('items/bgkit.glb', import.meta.url).href, g => {
     g.scene.traverse(m => { if (m.isMesh && m.material && !m.material.__e) { const M_ = m.material; M_.__e = 1; if (M_.emissive && M_.emissive.getHex() === 0) { M_.emissive.copy(M_.color).multiplyScalar(.28); M_.emissiveIntensity = 1; } } });
     const HIDE = new T.MeshBasicMaterial({visible: false});
     objs.forEach(b => { if (b.k === undefined) return; const n = g.scene.getObjectByName('k' + b.k); if (!n) return; const c = n.clone(); c.position.set(0, 0, 0);
@@ -68,7 +68,7 @@ if (cv) {
   const cur = PAL[0].map(c => c.clone()); let last = 0, st = 0, kick = 0, pst = 0;
   const root = document.documentElement;
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
-    st = Math.min(4, document.querySelectorAll('.main .sec.gone').length); if (st !== pst) { kick = 1; pst = st; root.dataset.st = st; }
+    st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length); if (st !== pst) { kick = 1; pst = st; root.dataset.st = st; }
     kick = Math.max(0, kick - dt * .9);
     cur.forEach((c, i) => c.lerp(PAL[st][i], Math.min(1, dt * 1.4))); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(cur[2]);
     la.intensity = 260 + kick * 500; lb.intensity = 220 + kick * 400; pm.size = .07 + kick * .08;
