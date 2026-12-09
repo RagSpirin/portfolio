@@ -10,23 +10,15 @@
 .pg u{display:block;height:100%;width:0;background:var(--or);transition:width .45s cubic-bezier(.2,.7,.2,1)}
 .pg span{min-width:3.2em;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);font-weight:700}
 .makes{margin:14px 0 6px}
-/* 주요 역량: 다섯 줄, 누르면 펼쳐진다 */
-.sk{padding:0;border-top:0;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent)}
-.skh{display:grid;grid-template-columns:230px minmax(0,1fr) 28px;gap:20px;align-items:center;padding:24px 0;cursor:pointer}
-.skh h3{font-size:26px}
-.skh .ln{margin:0;font-size:16px;font-weight:600;color:var(--t2)}
-.skh:hover h3,.skh[aria-expanded=true] h3{color:var(--or)}
-.skh:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.pm{position:relative;width:22px;height:22px;justify-self:end}
-.pm::before,.pm::after{content:'';position:absolute;left:0;top:10px;width:22px;height:2px;background:var(--ink);transition:transform .3s}
-.pm::after{transform:rotate(90deg)}
-.skh[aria-expanded=true] .pm::after{transform:rotate(0)}
-.skb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
-.skb>div{overflow:hidden;min-height:0;padding-left:250px}
-.skh[aria-expanded=true]+.skb{grid-template-rows:1fr}
-.skb .ev{margin-bottom:30px}
+/* 주요 역량: 다 펼친 2단. 왼쪽에 이름, 오른쪽에 근거 */
+.sk{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 28px;padding:34px 0 38px;border-top:0;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);align-items:start}
+.skl{position:sticky;top:132px}
+.skl h3{font-size:28px;transition:color .3s}
+.skl .ln{margin:10px 0 0;font-size:15px;line-height:1.55;font-weight:600;color:var(--t2)}
+.skr>*:first-child{margin-top:0}
+.skr .ev{margin-bottom:0}
 .sk.it.used{box-shadow:none}
-.sk.it.used .skh h3::before{content:'';display:inline-block;width:8px;height:8px;margin-right:10px;background:var(--or);vertical-align:middle;transform:translateY(-3px)}
+.sk.it.used .skl h3{color:var(--or)}
 .th{margin-top:44px}
 /* 개인 이력: 세로 타임라인 */
 .cr{grid-template-columns:190px minmax(0,1fr);gap:0;padding:0;border-top:0;position:relative}
@@ -49,3 +41,18 @@
 .cd .shot{grid-row:1/6;margin:0}
 .cd h3{font-size:26px}
 .cd>*:not(.shot){grid-column:2}
+/* 진행 표시는 구역 머리 막대 하나만 */
+.top .hud{display:none}
+.top .dl{margin-left:auto}
+/* 완성 마디: 한 줄로 얇게. 구역이 사라져도 빈 화면이 남지 않게 */
+.gate{padding:64px var(--L) 26px;background:none;gap:0}
+.gate::before{top:34px}
+.gate b{font-size:26px}
+.gate span,.gate em{display:none}
+.main .sec{padding-bottom:20px}
+/* 양옆 장면: 잘림 없이, 읽는 항목과 선으로 이어진다 */
+#cl,#cr,:root.end #cr{width:min(250px,calc(50% - 496px));height:300px}
+#cl{left:max(0px,calc(25% - 372px))}
+#cr{right:max(0px,calc(25% - 372px))}
+.wire{position:fixed;left:0;top:0;height:2px;background:var(--or);transform-origin:0 50%;z-index:5;pointer-events:none}
+.wire::after{content:'';position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--or)}
