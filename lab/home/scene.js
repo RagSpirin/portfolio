@@ -72,7 +72,7 @@ function drawScreen(t) { const x = scrX, w = 320, h = 180, s0 = PS[0], s1 = PS[1
 let last = 0, rv = 0, rvS = 0, tHero = 0, flash = 0; const queue = []; let qT = 0;
 const GONE = [0, 0, 0, 0], secEl = SEC.map(i => document.getElementById(i)), CSS = ['#4fd2ff', '#a9b0c4', '#34d28c', '#ff9a3d']; let pop = 0;
 // 구역을 넘어가면 그 구역이 원 하나로 뭉쳐져 오른쪽 게임으로 들어간다. 위로 올리면 되돌아온다
-function ball(s, go) { const r = Rv.cv.getBoundingClientRect(), gr = gates[s].getBoundingClientRect(), a = [innerWidth / 2, Math.max(90, gr.top + 40)], b = [r.left + r.width / 2, r.top + r.height / 2], el = document.createElement('i'); el.className = 'ball'; el.style.setProperty('--c', CSS[s]); document.body.append(el);
+function ball(s, go) { const r = (document.getElementById('cc') || Rv.cv).getBoundingClientRect(), gr = gates[s].getBoundingClientRect(), a = [innerWidth / 2, Math.max(90, gr.top + 40)], b = [r.left + r.width / 2, r.top + r.height / 2], el = document.createElement('i'); el.className = 'ball'; el.style.setProperty('--c', CSS[s]); document.body.append(el);
   const A = `translate(${a[0]}px,${a[1]}px) scale(1)`, B = `translate(${b[0]}px,${b[1]}px) scale(.25)`;
   el.animate(go ? [{transform: A + ' scale(0)', opacity: 0}, {transform: A, opacity: 1, offset: .35}, {transform: B, opacity: 1}] : [{transform: B, opacity: 1}, {transform: A, opacity: 1, offset: .65}, {transform: A + ' scale(0)', opacity: 0}], {duration: 900, easing: 'cubic-bezier(.4,0,.3,1)'}).onfinish = () => { el.remove(); if (go) pop = 1; }; }
 function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.min(.05, t - last); last = t;

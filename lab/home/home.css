@@ -119,3 +119,38 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 .gate b{visibility:hidden}
 .dn{position:fixed;left:0;right:0;top:0;z-index:4;text-align:center;pointer-events:none;font-size:64px;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--ink);text-shadow:0 0 50px var(--ga);opacity:0;transform:translateY(-50%) scale(.92);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .dn.on{opacity:1;transform:translateY(-50%) scale(1)}
+/* ── 캐릭터 시트: 왼쪽에는 시트, 오른쪽에는 완성되어 가는 캐릭터 ── */
+#cl{display:none!important}
+#cr{opacity:0!important}
+.makes{display:none}
+#cc{position:fixed;right:max(0px,calc(25% - 372px));top:calc(50% + 26px);transform:translateY(-50%);width:min(250px,calc(50% - 496px));height:420px;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s}
+.sheet{position:fixed;left:max(12px,calc(25% - 362px));top:calc(50% + 26px);transform:translateY(-50%);width:min(212px,calc(50% - 512px));z-index:1;pointer-events:none;opacity:0;transition:opacity .7s;font-size:12px;line-height:1.3;color:var(--t3);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:14px 14px 6px}
+:root.in #cc,:root.in .sheet{opacity:1}
+.sheet .sn{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.sheet .sn span{font-size:11px;font-weight:700}
+.sheet .sn b{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--t4);transition:color .6s,text-shadow .6s}
+.sheet.end .sn b{color:var(--ink);text-shadow:0 0 18px var(--ga)}
+.sheet section{margin-bottom:12px;opacity:.42;transition:opacity .4s}
+.sheet section.cur,.sheet section.done{opacity:1}
+.sheet h4{display:flex;justify-content:space-between;margin:0 0 6px;font-size:12px;font-weight:800;color:var(--ink)}
+.sheet h4 em{font-style:normal;font-weight:700;color:var(--t3);font-variant-numeric:tabular-nums}
+.sheet section.done h4 em{color:color-mix(in srgb,var(--ga) 55%,#fff)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet .bar li{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;margin-bottom:5px}
+.sheet .bar i{display:block;height:5px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.sheet .bar u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ga),var(--gb));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.sheet .bar li.on u{width:100%}
+.sheet li{transition:color .3s}
+.sheet li.on{color:var(--ink)}
+.sheet .slot{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.sheet .slot li{border:1px dashed color-mix(in srgb,var(--ink) 30%,transparent);padding:6px 6px;min-height:30px;display:flex;align-items:center;transition:border-color .3s,background .3s,color .3s}
+.sheet .slot li.on{border:1px solid var(--ga);background:color-mix(in srgb,var(--ga) 18%,transparent)}
+.sheet .chip{display:flex;flex-wrap:wrap;gap:4px}
+.sheet .chip li{border:1px solid color-mix(in srgb,var(--ink) 26%,transparent);padding:2px 6px;transition:border-color .3s,background .3s,color .3s}
+.sheet .chip li.on{border-color:var(--ga);background:color-mix(in srgb,var(--ga) 18%,transparent)}
+.sheet .dot{display:flex;flex-wrap:wrap;gap:5px}
+.sheet .dot li{width:10px;height:10px;border:1px solid color-mix(in srgb,var(--ink) 34%,transparent);transition:background .3s,border-color .3s,box-shadow .3s}
+.sheet .dot li.on{background:var(--ga);border-color:var(--ga);box-shadow:0 0 8px var(--ga)}
+@media (max-width:1100px){.sheet,#cc{display:none}}
+.sheet{font-size:13px}.sheet h4{font-size:13px}.sheet .bar li{grid-template-columns:82px 1fr}
+.sh{background:var(--bg)}

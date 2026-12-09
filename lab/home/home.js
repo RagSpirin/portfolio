@@ -10,13 +10,23 @@
     bs.forEach(b => b.addEventListener('click', () => setTimeout(set)));
     set();
   });
+  // 캐릭터 시트: 읽은 항목이 능력치, 장비, 스킬, 지식으로 쌓인다
+  const tx = q => $$(q).map(x => x.textContent.trim().split('(')[0]);
+  const GR = [['skills', '능력치', 'bar', tx('#skills .sk h3')], ['career', '장비', 'slot', tx('#career .cr h3')], ['play', '스킬', 'chip', tx('#play .note .kd')], ['media', '지식', 'dot', tx('#media .note h3')]];
+  const sheet = document.createElement('aside'); sheet.className = 'sheet'; sheet.setAttribute('aria-hidden', 'true');
+  sheet.innerHTML = '<p class="sn"><span>캐릭터 시트</span><b>???</b></p>' + GR.map(([id, nm, ty, ls]) => `<section data-g="${id}"><h4>${nm}<em></em></h4><ul class="${ty}">` + ls.map(l => ty === 'bar' ? `<li><span>${l}</span><i><u></u></i></li>` : ty === 'dot' ? '<li></li>' : `<li>${l}</li>`).join('') + '</ul></section>').join('');
+  document.body.append(sheet); const row = new Map(), sname = sheet.querySelector('.sn b');
+  const SG = GR.map(([id]) => { const sec = document.getElementById(id), g = sheet.querySelector(`[data-g="${id}"]`), lis = $$('li', g), its = $$('.it', sec); return {sec, g, lis, em: g.querySelector('em'), its: () => $$('.it', sec)}; });
+  const sheetUp = () => { SG.forEach(G => { const its = G.its(); let k = 0; its.forEach((el, i) => { const on = el.classList.contains('used'); if (on) k++; if (G.lis[i]) { G.lis[i].classList.toggle('on', on); row.set(el, G.lis[i]); } });
+      const gone = G.sec.classList.contains('gone'); G.g.classList.toggle('done', gone); G.g.classList.toggle('cur', !gone && k > 0); G.em.textContent = gone ? '완성' : k + ' / ' + its.length; });
+    const end = !!document.querySelector('.fin.done'); if (sheet.classList.contains('end') !== end) { sheet.classList.toggle('end', end); sname.textContent = end ? document.querySelector('.hero h1').textContent : '???'; } };
   // 읽는 선을 지난 항목에서 양옆 장면으로 선이 한 번 뻗는다
-  const cl = document.getElementById('cl'), cr = document.getElementById('cr'); let armed = false; setTimeout(() => armed = true, 900);
+  const cr = document.getElementById('cc'); let armed = false; setTimeout(() => armed = true, 900);
   const wire = (ax, ay, el) => { const r = el.getBoundingClientRect(); if (!r.width) return; const bx = r.left + r.width / 2, by = r.top + r.height * .45, d = Math.hypot(bx - ax, by - ay), w = document.createElement('i');
     w.className = 'wire'; w.style.width = d + 'px'; const tf = `translate(${ax}px,${ay}px) rotate(${Math.atan2(by - ay, bx - ax)}rad)`; document.body.append(w);
     w.animate([{transform: tf + ' scaleX(0)', opacity: 1}, {transform: tf + ' scaleX(1)', opacity: 1, offset: .45}, {transform: tf + ' scaleX(1)', opacity: 0}], {duration: 850, easing: 'cubic-bezier(.3,.7,.2,1)'}).onfinish = () => w.remove(); };
   const seen = new WeakSet();
-  const wires = () => $$('.it').forEach(el => { const on = el.classList.contains('used'); if (on && !seen.has(el)) { seen.add(el); if (armed) { const r = el.getBoundingClientRect(), y = Math.min(innerHeight * .6, Math.max(80, r.top + 26)); wire(r.left - 6, y, cl); wire(r.right + 6, y, cr); } } else if (!on) seen.delete(el); });
+  const wires = () => $$('.it').forEach(el => { const on = el.classList.contains('used'); if (on && !seen.has(el)) { seen.add(el); if (armed) { const r = el.getBoundingClientRect(), y = Math.min(innerHeight * .6, Math.max(80, r.top + 26)); wire(r.left - 6, y, row.get(el) || sheet); wire(r.right + 6, y, cr); } } else if (!on) seen.delete(el); });
   // 가리킨 자리로 빛이 따라온다
   $$('.sk,.cr>div,.cd').forEach(el => el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) / r.width * 100 + '%'); el.style.setProperty('--my', (e.clientY - r.top) / r.height * 100 + '%'); }, {passive: true}));
   const inn = () => document.documentElement.classList.toggle('in', scrollY > innerHeight * .4);
@@ -30,6 +40,6 @@
     if (k !== g.v) { g.v = k; g.u.style.width = (its.length ? k / its.length * 100 : 0) + '%'; g.n.textContent = k + ' / ' + its.length; }
   });
   let t = 0;
-  addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; up(); wires(); inn(); note(); }); }, {passive: true});
-  inn(); setTimeout(() => { up(); wires(); }, 300); setInterval(up, 600);
+  addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; up(); sheetUp(); wires(); inn(); note(); }); }, {passive: true});
+  inn(); setTimeout(() => { up(); wires(); }, 300); setInterval(() => { up(); sheetUp(); }, 600);
 })();
