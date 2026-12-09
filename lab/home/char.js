@@ -43,7 +43,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   equip(new T.BoxGeometry(.5, .62, .24), [0, 1.5, -.38], 0x3a55c8);
   equip(new T.BoxGeometry(.72, .12, .7), [0, 1.08, 0], 0x8a5a2b);
   equip(new T.SphereGeometry(.2, 16, 10, 0, Math.PI * 2, 0, Math.PI * .5), [-.5, 1.72, 0], 0xff6a3d);
-  equip(new T.BoxGeometry(.36, .2, .1), [.56, 1.02, .16], 0xf3f2ee, [0, 0, -.2]);
+  equip(new T.CapsuleGeometry(.11, .3, 8, 16), [.5, 1.0, .2], 0x2b2f3d, [0, 0, Math.PI / 2 - .2]);
   // 받침과 빛 고리
   const base = new T.Mesh(new T.CylinderGeometry(.95, 1.05, .1, 48), new T.MeshStandardMaterial({color: 0x232634, roughness: .8})); base.position.y = -.05; W.add(base);
   const ring = new T.Mesh(new T.TorusGeometry(1.02, .025, 8, 64), new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0})); ring.rotation.x = Math.PI / 2; ring.position.y = .02; W.add(ring);
@@ -64,11 +64,12 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   const LINE = new T.Color(0xbcd2ff), HOT = new T.Color(0xffffff);
   const SEC = ['skills', 'career', 'play', 'media'].map(i => document.getElementById(i)), P = [0, 0, 0, 0], PS = [0, 0, 0, 0];
   const RIM = [0x3d6bff, 0x4fd2ff, 0xa9b0c4, 0x34d28c, 0xff9a3d].map(c => new T.Color(c));
-  let cgAt = 0, spin = 0, w = 0, h = 0, last = 0, pop = 0, popAt = 0, gonePrev = 0, tick = 0;
+  const IT = document.documentElement.classList.contains('itm') || (new URLSearchParams(location.search).get('l') !== 'shelf' && innerWidth > 1100); let sgAt = 0, cgAt = 0, spin = 0, w = 0, h = 0, last = 0, pop = 0, popAt = 0, gonePrev = 0, tick = 0;
   const size = () => { const a = cv.clientWidth, b = cv.clientHeight; if (!a || !b) return false; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(2.5 / 2 / (tv * cam.aspect), 3.5 / 2 / tv); cam.position.set(0, 1.7, d); cam.lookAt(0, 1.42, 0); } return true; };
   function read() { let gone = 0; SEC.forEach((s, i) => { if (!s) return; const its = s.querySelectorAll('.it'); let u = 0; its.forEach(x => { if (x.classList.contains('used')) u++; }); const g = s.classList.contains('gone'); if (g) gone++; P[i] = g ? 1 : 0; });
     if (gone > gonePrev) popAt = performance.now() + 2050; gonePrev = gone;
-    if (SEC[1]) { const ci = SEC[1].querySelectorAll('.it'), cg = SEC[1].classList.contains('gone'); if (cg && !cgAt) cgAt = performance.now() + 2200; if (!cg) cgAt = 0; gear.forEach((q, k) => { q.t = cg && performance.now() > cgAt + k * 320 ? 1 : 0; }); } }
+    if (SEC[1]) { const ci = SEC[1].querySelectorAll('.it'), cg = SEC[1].classList.contains('gone'); if (cg && !cgAt) cgAt = performance.now() + 2200; if (!cg) cgAt = 0; gear.forEach((q, k) => { q.t = cg && performance.now() > cgAt + k * 320 ? 1 : 0; }); }
+    if (IT && SEC[0]) { const sg = SEC[0].classList.contains('gone'); if (sg && !sgAt) sgAt = performance.now() + 1650; if (!sg) sgAt = 0; gear[3].t = sg && performance.now() > sgAt ? 1 : 0; } }
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
     if (!(tick++ % 6)) read(); if (popAt && ms > popAt) { pop = 1; popAt = 0; }
     for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999 && P[i - 1] >= 1) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * (P[i] >= 1 && popAt ? 0 : P[i] >= 1 ? .85 : 2.6)); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
@@ -83,7 +84,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     halo.scale.setScalar(g4); halo.material.opacity = g4 * .9; halo.position.y = 2.78 + Math.sin(t * 2) * .03; halo.rotation.z = t * .6;
     gear.forEach((q, k) => { const pv = q.v; q.v += (q.t - q.v) * Math.min(1, dt * 3.4); if (Math.abs(q.t - q.v) < .004) q.v = q.t; if (pv < .9 && q.v >= .9 && q.t === 1) q.snap = 1; q.snap = Math.max(0, q.snap - dt * 2.2);
       const e = ease(q.v), f = 1 - e; q.m.position.set(q.pos.x - 1.5 * f, q.pos.y + .6 * f + Math.sin(f * Math.PI) * .5, q.pos.z + 1.3 * f); q.m.rotation.set(q.rot[0] + f * 4, q.rot[1] + f * 6, q.rot[2]);
-      q.m.scale.setScalar(Math.min(1, q.v * 2.4) * (1 + Math.sin(q.snap * Math.PI) * .4)); q.m.material.color.copy(GREY).lerp(q.col, g3); q.m.material.emissive.copy(q.col).multiplyScalar(g3 * .25).addScalar(q.snap * .8); });
+      q.m.scale.setScalar(Math.min(1, q.v * 2.4) * (1 + Math.sin(q.snap * Math.PI) * .4)); q.m.material.color.copy(GREY).lerp(q.col, IT && k === 3 ? 1 : g3); q.m.material.emissive.copy(q.col).multiplyScalar(g3 * .25).addScalar(q.snap * .8); });
     const st = PS.filter(x => x >= .999).length; const tint = st === 2 && pc; rim.color.lerp(tint ? pc : RIM[st], Math.min(1, dt * 3)); rim.intensity = 14 + s3 * 60 + pop * 120 + (tint ? 40 + pcP * 110 : 0); under.color.lerp(tint ? pc : RIM[4], Math.min(1, dt * 3)); under.intensity = s3 * 16 + (tint ? 9 + pcP * 14 : 0); pcP = Math.max(0, pcP - dt * 1.4);
     ring.material.opacity = .15 + s3 * .7 + (tint ? .5 : 0); ring.material.color.copy(rim.color); ring.scale.setScalar(1 + Math.sin(pop * Math.PI) * .25);
     orb.forEach(o => { const a = ease(cl(s3 * 5 - o.k)); o.m.scale.setScalar(a * (1 + Math.sin(o.p * Math.PI) * .45)); o.p = Math.max(0, o.p - dt * 1.6); const ang = t * .7 + o.k * Math.PI / 2; o.m.position.set(Math.cos(ang) * 1.25, 1.5 + Math.sin(t * 1.2 + o.k) * .25 + (o.k - 1.5) * .28, Math.sin(ang) * 1.25); o.m.rotation.set(0, Math.sin(t * .7 + o.k) * .55, Math.sin(t * .9 + o.k * 2) * .08); });

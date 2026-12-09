@@ -37,10 +37,10 @@
   const MID = ['skills', 'career', 'play', 'media'];
   mats.innerHTML = MID.map(id => `<section data-g="${id}"><h4>${H2(id)}</h4><ul></ul></section>`).join('');
   AC.filter(a => !a.pj).forEach(a => { const id = a.el.closest('.sec').id, li = document.createElement('li'); li.innerHTML = a.im ? `<img src="${a.im}" alt="">` : `<b>${a.n.slice(0, 3)}</b>`; mats.querySelector(`[data-g="${id}"] ul`).append(li); slot.set(a.el, li); a.li = li; a.t0 = 0; });
-  if (TVON) { document.body.append(mats); window.pfShelf = s => { const r = mats.querySelector(`[data-g="${MID[s]}"] ul`).getBoundingClientRect(); return r.width ? r : null; }; }
+  if (TVON) { document.body.append(mats); window.pfShelf = s => { if (window.pfItem && window.pfItem.has(s)) return {left: 0, top: 0, width: 1, height: 1, item: 1}; const r = mats.querySelector(`[data-g="${MID[s]}"] ul`).getBoundingClientRect(); return r.width ? r : null; }; }
   const matsUp = () => { if (!TVON) return; const now = performance.now(); AC.forEach(a => { if (!a.li) return; const u = a.el.classList.contains('used'); if (!u) a.t0 = 0; else if (!a.t0) a.t0 = armed ? now + 260 : 1; a.li.classList.toggle('on', u && now >= a.t0); });
     let cur = -1; MID.forEach((id, i) => { const g = document.getElementById(id).classList.contains('gone'); if (!g && cur < 0) cur = i; mats.querySelector(`[data-g="${id}"]`).classList.toggle('sent', g); });
-    MID.forEach((id, i) => mats.querySelector(`[data-g="${id}"]`).classList.toggle('cur', i === cur)); };
+    MID.forEach((id, i) => mats.querySelector(`[data-g="${id}"]`).classList.toggle('cur', i === cur)); root.classList.toggle('it-on', !!(window.pfItem && cur >= 0 && window.pfItem.has(cur))); };
   const ach = document.createElement('aside'); ach.className = 'ach'; ach.setAttribute('aria-hidden', 'true'); ach.innerHTML = '<ol></ol><p class="acn"><span>도전 과제</span><b></b><i><u></u></i></p>'; document.body.append(ach);
   const al = ach.querySelector('ol'), an = ach.querySelector('.acn b'), au = ach.querySelector('.acn u'); let q = [], busy = 0;
   const show = a => { const li = document.createElement('li'); if (a.tall) li.className = 'tall'; li.innerHTML = (a.im ? `<img src="${a.im}" alt="">` : '<i class="tr"></i>') + `<p><em>${a.more ? '도전 과제' : '도전 과제 달성'}</em><b></b><span></span></p>`; li.querySelector('b').textContent = a.n; li.querySelector('span').textContent = a.s; al.prepend(li);
@@ -108,6 +108,7 @@
     const setG = g => { meEl.dataset.g = g; lb.textContent = g ? names[g] : ''; ls.textContent = g ? g + ' / 4' : ''; };
     setInterval(() => { const g = MID.filter(id => document.getElementById(id).classList.contains('gone')).length; if (g === meG) return; const up = g > meG; meG = g; if (up && armed) setTimeout(() => { if (meG >= g) { setG(g); meEl.classList.remove('got'); void meEl.offsetWidth; meEl.classList.add('got'); } }, 2050); else setG(g); }, 120); }
   window.pfPiece = (s, go, sh, cr) => {
+    if (sh.item) { const cc0 = document.getElementById('cc'); if (go && cc0) setTimeout(() => { cc0.classList.remove('got'); void cc0.offsetWidth; cc0.classList.add('got'); }, 1700); return; }
     const col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#9fb6ff', col2 = getComputedStyle(root).getPropertyValue('--gb').trim() || col;
     const el = document.createElement('i'); el.className = 'pc'; el.style.setProperty('--c', col); el.style.setProperty('--c2', col2);
     const ims = [...mats.querySelectorAll(`[data-g="${MID[s]}"] li img`)].map(x => x.getAttribute('src')), fit = s === 1 ? ' class="lg"' : '';

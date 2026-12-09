@@ -53,10 +53,10 @@ _hm = _hm.replace(_a, '<em>완성</em><b>%s</b>' % e(NAME))
 _a = '읽은 것들이 머릿속에 들어가 게임 한 판이 됐습니다. 아래는 실제로 만든 게임의 플레이 영상입니다.'; assert _a in _hm
 _hm = _hm.replace(_a, '역량과 이력, 플레이한 게임, 본 영화와 읽은 책이 모여 지금의 %s이 됐습니다. 아래는 그렇게 만든 것들입니다.' % e(NAME))
 _a = '왼쪽에서 제가 작업하고 있습니다. 읽는 항목은 그 순간 제 머릿속으로 들어가고, 오른쪽에서 게임 한 판으로 만들어집니다.'; assert _a in _hm
-_hm = _hm.replace(_a, '읽는 항목은 왼쪽 선반에 재료로 쌓이고, 구역을 넘길 때마다 오른쪽으로 건너가 주형락을 완성합니다.')
+_hm = _hm.replace(_a, '구역을 읽는 동안 왼쪽에서 아이템이 완성되고, 구역이 끝나면 오른쪽 캐릭터가 받아 성장합니다.')
 for _i in range(4):
     _a = '<b>%s 완성</b>' % _ST[_i][0]; assert _a in _hm
     _hm = _hm.replace(_a, '<b>%s 완성</b>' % _ST2[_i])
-_hm = _hm.replace('<script src="home.js" defer></script>', '<script src="fx.js" defer></script><script type="module" src="bg.js"></script><script type="module" src="char.js"></script><script type="module" src="target.js"></script><script src="home.js" defer></script>')
+_hm = _hm.replace('<script src="home.js" defer></script>', '<script src="fx.js" defer></script><script type="module" src="bg.js"></script><script type="module" src="char.js"></script><script type="module" src="target.js"></script><script type="module" src="item.js"></script><script src="home.js" defer></script>')
 assert 'home.css' in _hm and 'home.js' in _hm
 write('home', _hm)
