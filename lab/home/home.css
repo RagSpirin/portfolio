@@ -454,3 +454,8 @@ main{z-index:2}
 .itl.full b{color:color-mix(in srgb,var(--ga) 50%,#fff);text-shadow:0 0 18px var(--ga)}
 
 :root.itm .mats{display:none}
+
+/* 사진: 흰 셔츠까지 뚫리던 SVG 마스크 대신 배경만 지운 그림(joo-cut.webp), 아래는 부드럽게 사라짐 */
+.hero .pt img,#me .mf img{-webkit-mask:linear-gradient(#000 82%,transparent 100%);mask:linear-gradient(#000 82%,transparent 100%)}
+.hero .pt i,#me .mf i{display:none}
+.hero .pt::after{opacity:.28}

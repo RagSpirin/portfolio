@@ -102,7 +102,7 @@
   let meEl = null, meG = 0;
   if (MEON) { root.classList.add('me'); meEl = document.createElement('aside'); meEl.id = 'me'; meEl.setAttribute('aria-hidden', 'true'); meEl.dataset.g = '0';
     const src = g => [...mats.querySelectorAll(`[data-g="${g}"] li`)].map(li => { const im = li.querySelector('img'); return im ? `<li><img src="${im.getAttribute('src')}" alt=""></li>` : `<li><b>${li.textContent}</b></li>`; }).join('');
-    meEl.innerHTML = '<ul class="st g4">' + src('media') + '</ul><div class="mf"><i></i><img src="../../assets/joo-portrait.webp" alt=""></div>' + MID.slice(0, 3).map((g, i) => `<ul class="st g${i + 1}">${src(g)}</ul>`).join('') + '<p class="ml"><b></b><span></span></p>';
+    meEl.innerHTML = '<ul class="st g4">' + src('media') + '</ul><div class="mf"><i></i><img src="joo-cut.webp" alt=""></div>' + MID.slice(0, 3).map((g, i) => `<ul class="st g${i + 1}">${src(g)}</ul>`).join('') + '<p class="ml"><b></b><span></span></p>';
     document.body.append(meEl);
     const names = ['', '주요 역량', '개인 이력', '플레이 스토리', '영화와 책'], lb = meEl.querySelector('.ml b'), ls = meEl.querySelector('.ml span');
     const setG = g => { meEl.dataset.g = g; lb.textContent = g ? names[g] : ''; ls.textContent = g ? g + ' / 4' : ''; };

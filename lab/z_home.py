@@ -47,7 +47,7 @@ _hm = _hm.replace('<script type="module" src="maker.js"></script>', '<script typ
 _a = '<canvas id="cl" aria-hidden="true">'; assert _a in _hm
 _hm = _hm.replace(_a, '<canvas id="bg" aria-hidden="true"></canvas><canvas id="cc" aria-hidden="true"></canvas>' + _a)
 _a = '<section class="hero col">'; assert _a in _hm
-_hm = _hm.replace(_a, _a + '<div class="pt"><img src="../../assets/joo-portrait.webp" alt="주형락"><i></i></div>')
+_hm = _hm.replace(_a, _a + '<div class="pt"><img src="joo-cut.webp" alt="주형락"></div>')
 _a = '<b>한 판 완성</b>'; assert _a in _hm
 _hm = _hm.replace(_a, '<em>완성</em><b>%s</b>' % e(NAME))
 _a = '읽은 것들이 머릿속에 들어가 게임 한 판이 됐습니다. 아래는 실제로 만든 게임의 플레이 영상입니다.'; assert _a in _hm
