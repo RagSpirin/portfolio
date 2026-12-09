@@ -8,9 +8,10 @@ if (cv) {
   // 단계별 색: [빛 하나, 빛 둘, 파티클]
   const PAL = [[0x3d6bff, 0x8a5bff, 0x9fb6ff], [0x4fd2ff, 0x3d6bff, 0xbfe9ff], [0xa9b0c4, 0x6674ff, 0xd9dcea], [0x34d28c, 0x2aa7ff, 0xb6f5d6], [0xff9a3d, 0xff3d6a, 0xffd9a8]].map(p => p.map(c => new T.Color(c)));
   const amb = new T.AmbientLight(0xffffff, .22), la = new T.PointLight(0xffffff, 260, 60), lb = new T.PointLight(0xffffff, 220, 60); la.position.set(-9, 5, 2); lb.position.set(9, -4, 0); scene.add(amb, la, lb);
-  const M = () => new T.MeshStandardMaterial({color: 0xd9dbe6, roughness: .55, metalness: .15});
+  const M = () => new T.MeshStandardMaterial({color: 0xe8eaf2, roughness: .5, metalness: .1, emissive: 0x8a93c0, emissiveIntensity: .38});
   const box = (w, h, d) => new T.Mesh(new T.BoxGeometry(w, h, d), M()), cyl = (r, h, s = 28) => new T.Mesh(new T.CylinderGeometry(r, r, h, s), M());
   const put = (o, x, y, z) => { o.position.set(x, y, z); return o; };
+  const lit = (o, c, e = 0, k = 0) => { o.material = new T.MeshStandardMaterial({color: c, roughness: .45, emissive: e, emissiveIntensity: k}); return o; };
   // 물체: 십자 단추, 패드, 조이스틱, 주사위, 영화 릴, 슬레이트, 고리, 뿔, 책
   const mk = [
     () => { const g = new T.Group(); g.add(box(1.5, .5, .32), box(.5, 1.5, .32)); return g; },
@@ -22,6 +23,22 @@ if (cv) {
     () => new T.Mesh(new T.TorusGeometry(.7, .2, 16, 40), M()),
     () => new T.Mesh(new T.ConeGeometry(.6, 1.2, 4), M()),
     () => { const g = new T.Group(); g.add(box(1.1, 1.5, .22), put(box(1.02, 1.42, .2), .05, 0, 0)); return g; },
+    // 휴대용 게임기: 가운데 화면, 양옆 손잡이에 십자 단추와 단추 넷
+    () => { const g = new T.Group(); g.add(box(1.5, 1, .14), put(lit(box(1.36, .86, .02), 0x2a3350, 0x3d6bff, .5), 0, 0, .075));
+      [-1, 1].forEach(sd => { const h = new T.Mesh(new T.CapsuleGeometry(.5, .0, 6, 16), M()); h.scale.set(.9, 1, .16); const side = put(box(.55, 1, .14), sd * 1.02, 0, 0); g.add(side, put(h, sd * 1.3, 0, 0)); });
+      g.add(put(lit(box(.3, .09, .06), 0x15161c), -1.12, .1, .09), put(lit(box(.09, .3, .06), 0x15161c), -1.12, .1, .09), put(cyl(.1, .08, 16), -1.1, -.28, .08));
+      [[0, .13, 0xff5b5b], [.13, 0, 0x4fd2ff], [0, -.13, 0xffd24a], [-.13, 0, 0x34d28c]].forEach(([x, y, c]) => { const b = lit(cyl(.055, .06, 14), c, c, .7); b.rotation.x = Math.PI / 2; g.add(put(b, 1.12 + x, .12 + y, .09)); });
+      g.children[6].rotation.x = Math.PI / 2; return g; },
+    // 거치형 게임기와 패드
+    () => { const g = new T.Group(); g.add(box(1.9, .34, 1.4), put(lit(box(1.9, .03, 1.4), 0x15161c), 0, 0, 0), put(lit(box(.9, .03, .02), 0x9fb6ff, 0x9fb6ff, 1.2), -.3, .06, .71), put(lit(cyl(.05, .02, 12), 0x34d28c, 0x34d28c, 1.5), .7, .06, .71));
+      g.children[3].rotation.x = Math.PI / 2; return g; },
+    // 카트리지
+    () => { const g = new T.Group(); g.add(box(1.1, 1.25, .2), put(box(.8, .16, .2), 0, -.7, 0), put(lit(box(.84, .7, .02), 0xff9a3d, 0xff9a3d, .35), 0, .12, .11), put(lit(box(.84, .1, .02), 0x15161c), 0, -.36, .11)); return g; },
+    // 디스크
+    () => { const g = new T.Group(), d = new T.Mesh(new T.RingGeometry(.2, .9, 48), new T.MeshStandardMaterial({color: 0xcfd6ff, roughness: .18, metalness: .9, side: T.DoubleSide})), c = new T.Mesh(new T.RingGeometry(.09, .2, 32), new T.MeshStandardMaterial({color: 0x30344a, side: T.DoubleSide})); g.add(d, c); return g; },
+    // 손에 드는 옛 게임기: 세로 몸체, 화면, 십자 단추, 단추 둘
+    () => { const g = new T.Group(); g.add(box(1.05, 1.7, .22), put(lit(box(.8, .66, .02), 0x1d2a22, 0x34d28c, .45), 0, .38, .12), put(lit(box(.3, .09, .05), 0x15161c), -.24, -.3, .12), put(lit(box(.09, .3, .05), 0x15161c), -.24, -.3, .12));
+      [[.2, -.36], [.38, -.24]].forEach(([x, y]) => { const b = lit(cyl(.075, .06, 14), 0xff5b8a, 0xff5b8a, .5); b.rotation.x = Math.PI / 2; g.add(put(b, x, y, .12)); }); return g; },
   ];
   // 떠 있는 것은 직접 플레이하고 본 것들: 게임 표지, 영화 포스터, 책 표지, 올해의 게임 장면
   const objs = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -32,9 +49,10 @@ if (cv) {
     const o = new T.Mesh(new T.BoxGeometry(w, h, .06), [edge, edge, edge, edge, face, edge]);
     const side = i % 2 ? 1 : -1, x = side * (4.4 + rnd() * 7.5), y = (rnd() - .5) * 15, z = -2.5 - rnd() * 14; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .5, (rnd() - .5) * 1.1 - side * .35, (rnd() - .5) * .35); o.scale.setScalar(.8 + rnd() * .7);
     scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .1 + rnd() * .16, rx: 0, ry: (rnd() - .5) * .12, r0: o.rotation.y}); });
-  // 사이사이에 게임과 영화를 떠올리게 하는 작은 물체 몇 개
-  for (let i = 0; i < 7; i++) { const o = mk[[0, 1, 2, 4, 5, 3, 6][i]](), side = i % 2 ? 1 : -1, x = side * (2.8 + rnd() * 8.5), y = (rnd() - .5) * 13, z = -4 - rnd() * 14; o.position.set(x, y, z); o.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); o.scale.setScalar(.5 + rnd() * .5);
-    scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .12 + rnd() * .2, rx: (rnd() - .5) * .25, ry: (rnd() - .5) * .3}); }
+  // 표지 사이로 게임기와 물체가 날아다닌다: 게임기 다섯 종류는 두 번씩, 나머지는 한 번씩
+  const ORD = [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
+  ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * .8); o.scale.setScalar((big ? .95 : .55) + rnd() * .5);
+    scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
   const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
@@ -49,7 +67,7 @@ if (cv) {
     root.style.setProperty('--ga', '#' + cur[0].getHexString()); root.style.setProperty('--gb', '#' + cur[1].getHexString());
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
     const sc = scrollY / innerHeight; cam.position.set(sx * 1.4, -sy * 1 - (sc % 40) * .0, 9); cam.lookAt(sx * .4, -sy * .3, 0);
-    objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp + b.ph) * .5 + sc * (.5 + b.sp * 2); b.o.position.y = ((yy + 9) % 18 + 18) % 18 - 9; b.o.position.x = b.x + Math.cos(t * b.sp * .7 + b.ph) * .3; if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(t * b.sp + b.ph) * .35; else { b.o.rotation.x += b.rx * dt; b.o.rotation.y += b.ry * dt; } });
+    objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp + b.ph) * .5 + (b.fly ? t * b.sp * .35 : 0) + sc * (.5 + b.sp * 2); b.o.position.y = ((yy + 9) % 18 + 18) % 18 - 9; b.o.position.x = b.x + Math.cos(t * b.sp * .7 + b.ph) * (b.fly || .3); if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(t * b.sp + b.ph) * (b.fly ? .7 : .35); else { b.o.rotation.x += b.rx * dt; b.o.rotation.y += b.ry * dt; } });
     pts.rotation.y = t * .012 + sx * .1; pts.position.y = (sc * .6) % 3;
     R.render(scene, cam); }
   requestAnimationFrame(loop);
