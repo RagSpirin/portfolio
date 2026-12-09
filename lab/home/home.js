@@ -4,7 +4,7 @@
   // 주요 역량: 카드를 고르면 그 근거가 아래에 펼쳐진다
   const sks = $$('.skc .sk'), sps = $$('.skd .skp');
   // 고른 것을 양옆 장면에 알린다(시트의 그 줄, 캐릭터의 그 부분만 반응한다)
-  const PK = window.__pk = {}, emit = d => { PK[d.sec] = d; dispatchEvent(new CustomEvent('pf:pick', {detail: d})); if (d.user) flash(d); };
+  const PK = window.__pk = {}, emit = d => { PK[d.sec] = d; dispatchEvent(new CustomEvent('pf:pick', {detail: d})); };
   const tone = im => { try { const c = document.createElement('canvas'); c.width = c.height = 12; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 12, 12); const d = x.getImageData(0, 0, 12, 12).data; let r = 0, g = 0, b = 0, w = 0;
       for (let i = 0; i < d.length; i += 4) { const s = (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2])) / 255 + .05; r += d[i] * s; g += d[i + 1] * s; b += d[i + 2] * s; w += s; }
       const k = 235 / (Math.max(r, g, b) / w || 1); return `rgb(${r / w * k | 0},${g / w * k | 0},${b / w * k | 0})`; } catch (e) { return ''; } };
@@ -23,27 +23,36 @@
     bs.forEach(b => b.addEventListener('click', () => setTimeout(() => set(true))));
     set(false);
   });
-  // 캐릭터 시트: 읽은 항목이 능력치, 장비, 스킬, 지식으로 쌓인다
-  const tx = q => $$(q).map(x => x.textContent.trim().split('(')[0]);
-  const GR = [['skills', '능력치', 'bar', tx('#skills .sk h3')], ['career', '장비', 'slot', tx('#career .cr h3')], ['play', '스킬', 'chip', tx('#play .note .kd')], ['media', '지식', 'dot', tx('#media .note h3')]];
-  const sheet = document.createElement('aside'); sheet.className = 'sheet'; sheet.setAttribute('aria-hidden', 'true');
-  const recs = $$('#play .rec li'), mrec = $$('#media .rec li'), g = (el, q) => el && el.querySelector(q) ? el.querySelector(q).textContent.trim() : '';
-  const SV = [['플레이 타임', g(recs[0], 'strong')], ['라이브러리', g(recs[0], 'span').replace('라이브러리 게임 ', '')], ['영화', g(mrec[0], 'strong')], ['시리즈', g(mrec[1], 'strong')]].filter(r => r[1]);
-  sheet.innerHTML = '<p class="sn"><span>세이브 파일</span><b>???</b></p><dl class="sv">' + SV.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') + '</dl>' + GR.map(([id, nm, ty, ls]) => `<section data-g="${id}"><h4>${nm}<em></em></h4><ul class="${ty}">` + ls.map(l => ty === 'bar' ? `<li><span>${l}</span><i><u></u></i></li>` : ty === 'dot' ? '<li></li>' : `<li>${l}</li>`).join('') + '</ul></section>').join('');
-  document.body.append(sheet); const row = new Map(), sname = sheet.querySelector('.sn b');
-  const SG = GR.map(([id]) => { const sec = document.getElementById(id), g = sheet.querySelector(`[data-g="${id}"]`), lis = $$('li', g), its = $$('.it', sec); return {sec, g, lis, em: g.querySelector('em'), its: () => $$('.it', sec)}; });
-  const on0 = el => !!el && el.classList.contains('used');
-  const sheetUp = () => { SG.forEach(G => { const its = G.its(); let k = 0; its.forEach((el, i) => { const on = el.classList.contains('used'); if (on) k++; if (G.lis[i]) { G.lis[i].classList.toggle('on', on); row.set(el, G.lis[i]); } });
-      const gone = G.sec.classList.contains('gone'), id = G.sec.id, cur = PK[id] ? PK[id].i : -1;
-      G.lis.forEach((li, i) => { li.classList.toggle('full', id === 'skills' && on0(its[i]) && (gone || picked.has(i))); li.classList.toggle('sel', id !== 'skills' && id !== 'career' && i === cur && on0(its[i])); }); G.g.classList.toggle('done', gone); G.g.classList.toggle('cur', !gone && k > 0); G.em.textContent = gone ? '완성' : k + ' / ' + its.length; });
-    const end = !!document.querySelector('.fin.done'); if (sheet.classList.contains('end') !== end) { sheet.classList.toggle('end', end); sname.textContent = end ? document.querySelector('.hero h1').textContent : '???'; } };
-  // 읽는 선을 지난 항목에서 양옆 장면으로 선이 한 번 뻗는다
-  let armed = false; setTimeout(() => armed = true, 900);
-  const wire = (ax, ay, el) => { const r = el.getBoundingClientRect(); if (!r.width) return; const bx = r.left + r.width / 2, by = r.top + r.height * .45, d = Math.hypot(bx - ax, by - ay), w = document.createElement('i');
-    w.className = 'wire'; w.style.width = d + 'px'; const tf = `translate(${ax}px,${ay}px) rotate(${Math.atan2(by - ay, bx - ax)}rad)`; document.body.append(w);
-    w.animate([{transform: tf + ' scaleX(0)', opacity: 1}, {transform: tf + ' scaleX(1)', opacity: 1, offset: .45}, {transform: tf + ' scaleX(1)', opacity: 0}], {duration: 850, easing: 'cubic-bezier(.3,.7,.2,1)'}).onfinish = () => w.remove(); };
-  const flash = d => { if (!armed || !d.el) return; const li = row.get(d.el); if (!li || !document.documentElement.classList.contains('in')) return; const r = d.el.getBoundingClientRect(); wire(r.left + 4, r.top + r.height / 2, li);
-    li.animate([{filter: 'brightness(2.2)'}, {filter: 'brightness(1)'}], {duration: 700}); };
+  // 도전 과제: 읽은 항목 하나가 과제 하나. 왼쪽 아래에 달성 알림이 뜨고, 끝까지 읽으면 달성률 100%
+  const root = document.documentElement, txt = (el, q) => { const x = el.querySelector(q); return x ? x.textContent.trim() : ''; }, pic = (el, q) => { const x = el.querySelector(q); return x ? x.getAttribute('src') : ''; };
+  const H2 = id => txt(document.getElementById(id), 'h2');
+  const AC = [];
+  $$('#skills .sk').forEach(el => AC.push({el, n: txt(el, 'h3'), s: H2('skills'), im: pic(el, 'img')}));
+  $$('#career .cr').forEach(el => AC.push({el, n: [txt(el, 'h3'), txt(el, '.cw')].filter(Boolean).join(' '), s: txt(el, '.ck b') || H2('career'), im: pic(el, '.lg')}));
+  ['play', 'media'].forEach(id => $$('#' + id + ' .cv button').forEach(el => AC.push({el, n: el.getAttribute('aria-label'), s: H2(id), im: pic(el, 'img'), tall: 1})));
+  const PJ = $$('#projects .ft, #projects .cd'); PJ.forEach((el, i) => { el.classList.add('mk' + i); AC.push({el, n: txt(el, 'h3'), s: H2('projects'), im: pic(el, '.shot img'), pj: 1}); });
+  const ach = document.createElement('aside'); ach.className = 'ach'; ach.setAttribute('aria-hidden', 'true'); ach.innerHTML = '<ol></ol><p class="acn"><span>도전 과제</span><b></b><i><u></u></i></p>'; document.body.append(ach);
+  const al = ach.querySelector('ol'), an = ach.querySelector('.acn b'), au = ach.querySelector('.acn u'); let armed = false, q = [], busy = 0; setTimeout(() => armed = true, 900);
+  const show = a => { const li = document.createElement('li'); if (a.tall) li.className = 'tall'; li.innerHTML = (a.im ? `<img src="${a.im}" alt="">` : '<i class="tr"></i>') + `<p><em>${a.more ? '도전 과제' : '도전 과제 달성'}</em><b></b><span></span></p>`; li.querySelector('b').textContent = a.n; li.querySelector('span').textContent = a.s; al.prepend(li);
+    [...al.children].slice(3).forEach(x => x.remove()); setTimeout(() => { li.classList.add('out'); setTimeout(() => li.remove(), 500); }, 3200); };
+  const pump = () => { if (busy || !q.length) return; busy = 1; show(q.shift()); setTimeout(() => { busy = 0; pump(); }, 420); };
+  const got = new WeakSet(); let cnt = -1;
+  const made = el => el.getBoundingClientRect().top < innerHeight * .74;
+  const achUp = () => { let k = 0; const fresh = []; AC.forEach(a => { const on = a.pj ? made(a.el) : a.el.classList.contains('used'); if (a.pj && on !== a.el.classList.contains('made')) { a.el.classList.toggle('made', on); if (on && armed) cast(a.el); } if (on) { k++; if (!got.has(a.el)) { got.add(a.el); fresh.push(a); } } else got.delete(a.el); });
+    if (armed && fresh.length) { if (fresh.length > 6) { fresh.slice(0, 3).forEach(a => q.push(a)); q.push({n: fresh[0].s + ' ' + (fresh.length - 3) + '개 더 달성', s: '', im: '', more: 1}); } else fresh.forEach(a => q.push(a)); pump(); }
+    if (k !== cnt) { cnt = k; const full = k === AC.length; an.textContent = full ? '달성률 100%' : k + ' / ' + AC.length; au.style.width = k / AC.length * 100 + '%'; ach.classList.toggle('full', full); }
+    const pr = document.getElementById('projects').getBoundingClientRect().top; root.classList.toggle('mk', pr < innerHeight * .7); };
+  // 프로젝트: 다 진화한 캐릭터가 하나씩 만들어 낸다. 캐릭터에서 빛이 날아가 그 프로젝트의 화면을 연다
+  const cc = document.getElementById('cc');
+  const cast = el => { dispatchEvent(new CustomEvent('pf:make', {detail: {i: PJ.indexOf(el)}})); const sh = el.querySelector('.shot'); if (!cc || !sh) return; const a = cc.getBoundingClientRect(), b = sh.getBoundingClientRect(); if (!a.width) return; const s = document.createElement('i'); s.className = 'spark'; document.body.append(s);
+    const A = `translate(${a.left + a.width / 2}px,${a.top + a.height * .42}px)`, B = `translate(${b.left + b.width / 2}px,${b.top + Math.min(b.height / 2, 160)}px)`; s.animate([{transform: A + ' scale(.3)', opacity: 0}, {transform: A + ' scale(1)', opacity: 1, offset: .2}, {transform: B + ' scale(1.6)', opacity: 1, offset: .9}, {transform: B + ' scale(5)', opacity: 0}], {duration: 620, easing: 'cubic-bezier(.5,0,.2,1)'}).onfinish = () => s.remove(); };
+  // 진화: 구역이 뭉쳐 들어간 순간 캐릭터가 번쩍이고, 무엇을 얻었는지 아래에 한 줄씩 남는다
+  const SID = ['skills', 'career', 'play', 'media'], evo = document.createElement('ul'); evo.className = 'evo'; evo.setAttribute('aria-hidden', 'true'); evo.innerHTML = SID.map(id => `<li>${H2(id)}</li>`).join(''); document.body.append(evo);
+  $$('.gate').forEach((g, i) => { const b = g.querySelector('b'); if (b && SID[i]) b.textContent = H2(SID[i]) + ' 획득'; });
+  $$('.pg b').forEach(b => b.textContent = '도전 과제');
+  addEventListener('pf:evo', () => { if (!cc) return; cc.classList.remove('fl'); void cc.offsetWidth; cc.classList.add('fl'); });
+  const evoUp = () => SID.forEach((id, i) => evo.children[i].classList.toggle('on', document.getElementById(id).classList.contains('gone')));
+  const sheetUp = () => { achUp(); evoUp(); };
   // 가리킨 자리로 빛이 따라온다
   $$('.sk,.cr>div,.cd').forEach(el => el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) / r.width * 100 + '%'); el.style.setProperty('--my', (e.clientY - r.top) / r.height * 100 + '%'); }, {passive: true}));
   const inn = () => document.documentElement.classList.toggle('in', scrollY > innerHeight * .4);

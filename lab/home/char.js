@@ -1,5 +1,5 @@
-// lab/home 오른쪽: 빈 실루엣에서 시작해 구역이 하나씩 들어올 때마다 완성되어 가는 캐릭터 "주형락".
-// 능력치(주요 역량)는 선으로 된 몸, 장비(개인 이력)는 회색 몸과 장비, 스킬(플레이 스토리)은 색, 지식(영화와 책)은 빛과 주위를 도는 물건.
+// lab/home 오른쪽: 회색 기본 캐릭터가 구역이 하나씩 들어올 때마다 진화해 "주형락"이 된다.
+// 주요 역량 = 얼굴과 머리, 개인 이력 = 옷과 장비, 플레이 스토리 = 색과 빛나는 안경, 영화와 책 = 도는 표지와 머리 위 고리. 끝나면 프로젝트를 하나씩 만들어 낸다.
 import * as T from 'three';
 const cv = document.getElementById('cc');
 if (cv) {
@@ -12,7 +12,7 @@ if (cv) {
   const GREY = new T.Color(0x9a9eab), parts = [], gear = [];
   // 몸의 한 덩어리: 선(스케치) → 회색 덩어리 → 색
   function part(geo, pos, col, rot, eg) { const g = new T.Group(); g.position.set(...pos); if (rot) g.rotation.set(...rot);
-    const m = new T.Mesh(geo, new T.MeshStandardMaterial({color: GREY.clone(), roughness: .7, transparent: true, opacity: 0}));
+    const m = new T.Mesh(geo, new T.MeshStandardMaterial({color: GREY.clone(), roughness: .7}));
     const e = new T.LineSegments(new T.EdgesGeometry(eg || geo, 1), new T.LineBasicMaterial({color: 0xbcd2ff, transparent: true, opacity: 0}));
     g.add(m, e); W.add(g); const p = {g, m, e, col: new T.Color(col), i: parts.length, fl: 0}; parts.push(p); return p; }
   const cap = (r, l) => new T.CapsuleGeometry(r, l, 6, 14), capE = (r, l) => new T.CapsuleGeometry(r * 1.02, l, 2, 7), sphE = r => new T.SphereGeometry(r * 1.02, 8, 5);
@@ -31,6 +31,7 @@ if (cv) {
   // 받침과 빛 고리
   const base = new T.Mesh(new T.CylinderGeometry(.95, 1.05, .1, 48), new T.MeshStandardMaterial({color: 0x232634, roughness: .8})); base.position.y = -.05; W.add(base);
   const ring = new T.Mesh(new T.TorusGeometry(1.02, .025, 8, 64), new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0})); ring.rotation.x = Math.PI / 2; ring.position.y = .02; W.add(ring);
+  const halo = new T.Mesh(new T.TorusGeometry(.26, .022, 8, 40), new T.MeshBasicMaterial({color: 0xffd9a8, transparent: true, opacity: 0})); halo.rotation.x = Math.PI / 2; halo.position.y = 2.78; halo.scale.setScalar(0); W.add(halo);
   // 지식: 고른 영화와 책의 표지가 주위를 돈다
   const orb = [], TL = new T.TextureLoader();
   [0xffd9a8, 0xff9a3d, 0xb6f5d6, 0x9fb6ff].forEach((col, k) => { const m = new T.Mesh(new T.BoxGeometry(.32, .46, .03), new T.MeshStandardMaterial({color: col, roughness: .5, emissive: col, emissiveIntensity: .25})); m.scale.setScalar(0); scene.add(m); orb.push({m, k, p: 0, src: ''}); });
@@ -40,29 +41,40 @@ if (cv) {
   // 고른 것마다 다른 반응: 역량은 몸의 그 부분, 게임은 주위 빛의 색, 영화와 책은 도는 표지
   const FL = [[0, 1], [5, 7, 8], [2], [3, 4], [6]]; let pc = null, pcP = 0;
   const onPick = d => { if (!d) return; if (d.sec === 'skills') (FL[d.i] || []).forEach(j => { if (parts[j]) parts[j].fl = 1; }); else if (d.sec === 'play' && d.color) { pc = new T.Color(d.color); pcP = 1; } else if (d.sec === 'media') film(d); };
-  addEventListener('pf:pick', e => onPick(e.detail)); if (window.__pk) ['play', 'media'].forEach(k => onPick(window.__pk[k]));
+  let mk = 0; addEventListener('pf:make', () => { mk = 1; });
+  addEventListener('pf:pick', e => onPick(e.detail)); [...document.querySelectorAll('#media .cv img')].slice(0, 4).forEach(im => film({src: im.getAttribute('src')})); orb.forEach(o => o.p = 0);
+  if (window.__pk) ['play', 'media'].forEach(k => onPick(window.__pk[k]));
   const LINE = new T.Color(0xbcd2ff), HOT = new T.Color(0xffffff);
   const SEC = ['skills', 'career', 'play', 'media'].map(i => document.getElementById(i)), P = [0, 0, 0, 0], PS = [0, 0, 0, 0];
   const RIM = [0x3d6bff, 0x4fd2ff, 0xa9b0c4, 0x34d28c, 0xff9a3d].map(c => new T.Color(c));
-  let w = 0, h = 0, last = 0, pop = 0, popAt = 0, gonePrev = 0, tick = 0;
-  const size = () => { const a = cv.clientWidth, b = cv.clientHeight; if (!a || !b) return false; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(2.2 / 2 / (tv * cam.aspect), 3.1 / 2 / tv); cam.position.set(0, 1.55, d); cam.lookAt(0, 1.25, 0); } return true; };
+  let spin = 0, w = 0, h = 0, last = 0, pop = 0, popAt = 0, gonePrev = 0, tick = 0;
+  const size = () => { const a = cv.clientWidth, b = cv.clientHeight; if (!a || !b) return false; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(2.5 / 2 / (tv * cam.aspect), 3.5 / 2 / tv); cam.position.set(0, 1.7, d); cam.lookAt(0, 1.42, 0); } return true; };
   function read() { let gone = 0; SEC.forEach((s, i) => { if (!s) return; const its = s.querySelectorAll('.it'); let u = 0; its.forEach(x => { if (x.classList.contains('used')) u++; }); const g = s.classList.contains('gone'); if (g) gone++; P[i] = g ? 1 : (its.length ? u / its.length * .7 : 0); });
     if (gone > gonePrev) popAt = performance.now() + 850; gonePrev = gone;
     if (SEC[1]) { const ci = SEC[1].querySelectorAll('.it'), cg = SEC[1].classList.contains('gone'); gear.forEach((q, k) => { q.t = cg || (ci[k] && ci[k].classList.contains('used')) ? 1 : 0; }); } }
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
-    if (!(tick++ % 6)) read(); if (popAt && ms > popAt) { pop = 1; popAt = 0; }
+    if (!(tick++ % 6)) read(); if (popAt && ms > popAt) { pop = 1; popAt = 0; dispatchEvent(new Event('pf:evo')); }
     for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999 && P[i - 1] >= 1) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * 3); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
     if (!size()) return;
-    const [s0, s1, s2, s3] = PS, n = parts.length, end = document.documentElement.classList.contains('end') && s3 >= .999;
-    parts.forEach(p => { const a = cl(.12 + s0 * (n + .6) - p.i), b = cl(s1 * n - p.i), c = cl(s2 * n - p.i); p.e.material.opacity = (.18 + .82 * ease(a)) * (1 - c * .9); p.m.material.opacity = ease(b); p.m.visible = b > 0; p.m.material.color.copy(GREY).lerp(p.col, ease(c)); p.g.scale.setScalar(.92 + .08 * ease(a) + p.fl * .06); if (p.fl > 0) { p.e.material.opacity = Math.max(p.e.material.opacity, p.fl); p.fl = Math.max(0, p.fl - dt * 1.3); } p.e.material.color.copy(LINE).lerp(HOT, p.fl); p.m.material.emissive.setScalar(p.fl * .45); });
+    const [s0, s1, s2, s3] = PS, n = parts.length, RC = document.documentElement.classList, end = RC.contains('end') && !RC.contains('mk') && s3 >= .999;
+    // 진화 단계(구역이 다 들어온 정도): g1 얼굴과 머리, g2 옷, g3 장비 색과 빛나는 안경, g4 머리 위 고리와 떠오름
+    const gg = x => ease(cl((x - .7) / .3)), g1 = gg(s0), g2 = gg(s1), g3 = gg(s2), g4 = gg(s3), rd = cl(s0 / .7);
+    parts.forEach(p => { const face = p.i >= 6, skin = p.i === 5, k = face ? g1 : skin ? g1 : g2;
+      p.m.visible = !face || g1 > 0; p.m.material.opacity = 1; p.m.material.color.copy(GREY).lerp(p.col, k); p.g.scale.setScalar((face ? g1 : 1) + p.fl * .06);
+      p.e.material.opacity = Math.max(p.fl, face ? 0 : (.12 + .5 * rd) * (1 - g2 * .85)); if (p.fl > 0) p.fl = Math.max(0, p.fl - dt * 1.3); p.e.material.color.copy(LINE).lerp(HOT, p.fl);
+      if (p.i >= 7) { p.m.material.emissive.copy(pc || RIM[3]).multiplyScalar(g3 * .9); } else p.m.material.emissive.setScalar(p.fl * .45); });
+    halo.scale.setScalar(g4); halo.material.opacity = g4 * .9; halo.position.y = 2.78 + Math.sin(t * 2) * .03; halo.rotation.z = t * .6;
     gear.forEach((q, k) => { const pv = q.v; q.v += (q.t - q.v) * Math.min(1, dt * 3.4); if (Math.abs(q.t - q.v) < .004) q.v = q.t; if (pv < .9 && q.v >= .9 && q.t === 1) q.snap = 1; q.snap = Math.max(0, q.snap - dt * 2.2);
       const e = ease(q.v), f = 1 - e; q.m.position.set(q.pos.x - 1.5 * f, q.pos.y + .6 * f + Math.sin(f * Math.PI) * .5, q.pos.z + 1.3 * f); q.m.rotation.set(q.rot[0] + f * 4, q.rot[1] + f * 6, q.rot[2]);
-      q.m.scale.setScalar(Math.min(1, q.v * 2.4) * (1 + Math.sin(q.snap * Math.PI) * .4)); q.m.material.color.copy(GREY).lerp(q.col, ease(cl(s2 * 5 - k))); q.m.material.emissive.setScalar(q.snap * .8); });
+      q.m.scale.setScalar(Math.min(1, q.v * 2.4) * (1 + Math.sin(q.snap * Math.PI) * .4)); q.m.material.color.copy(GREY).lerp(q.col, g3); q.m.material.emissive.copy(q.col).multiplyScalar(g3 * .25).addScalar(q.snap * .8); });
     const st = PS.filter(x => x >= .999).length; const tint = st === 2 && pc; rim.color.lerp(tint ? pc : RIM[st], Math.min(1, dt * 3)); rim.intensity = 14 + s3 * 60 + pop * 120 + (tint ? 40 + pcP * 110 : 0); under.color.lerp(tint ? pc : RIM[4], Math.min(1, dt * 3)); under.intensity = s3 * 16 + (tint ? 9 + pcP * 14 : 0); pcP = Math.max(0, pcP - dt * 1.4);
     ring.material.opacity = .15 + s3 * .7 + (tint ? .5 : 0); ring.material.color.copy(rim.color); ring.scale.setScalar(1 + Math.sin(pop * Math.PI) * .25);
     orb.forEach(o => { const a = ease(cl(s3 * 5 - o.k)); o.m.scale.setScalar(a * (1 + Math.sin(o.p * Math.PI) * .45)); o.p = Math.max(0, o.p - dt * 1.6); const ang = t * .7 + o.k * Math.PI / 2; o.m.position.set(Math.cos(ang) * 1.25, 1.5 + Math.sin(t * 1.2 + o.k) * .25 + (o.k - 1.5) * .28, Math.sin(ang) * 1.25); o.m.rotation.set(0, Math.sin(t * .7 + o.k) * .55, Math.sin(t * .9 + o.k * 2) * .08); });
     pop = Math.max(0, pop - dt * 1.8);
-    W.rotation.y = Math.sin(t * .45) * .55 + (end ? t * .6 : 0); W.position.y = Math.sin(t * 1.3) * .025; W.scale.setScalar(1 + Math.sin(pop * Math.PI) * .1);
+    spin += ((end ? 1 : 0) - spin) * Math.min(1, dt * 2); mk = Math.max(0, mk - dt * 1.5); const up = Math.sin(mk * Math.PI);
+    parts[3].g.rotation.z = .16 - up * 2.5; parts[4].g.rotation.z = -.16 + up * 2.5; parts[3].g.position.y = parts[4].g.position.y = 1.42 + up * .42;
+    W.rotation.y = Math.sin(t * .45) * .55 * (1 - up) + spin * Math.sin(t * .5) * .5 - (RC.contains('mk') ? .45 : 0); W.position.y = Math.sin(t * 1.3) * .025 + g4 * .1 + up * .22;
+    W.scale.setScalar((.8 + .06 * (g1 + g2) + .04 * (g3 + g4)) * (1 + Math.sin(pop * Math.PI) * .14)); rim.intensity += up * 160;
     R.render(scene, cam); }
   requestAnimationFrame(loop);
 }
