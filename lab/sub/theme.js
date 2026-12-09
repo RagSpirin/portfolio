@@ -64,6 +64,11 @@ if (cvR && innerWidth > 1100) {
   const base = new T.Mesh(new T.CylinderGeometry(.95, 1.05, .1, 48), new T.MeshStandardMaterial({color: 0x232634, roughness: .8})); base.position.y = -.05; W.add(base);
   const ring = new T.Mesh(new T.TorusGeometry(1.02, .025, 8, 64), new T.MeshBasicMaterial({color: 0xff9a3d, transparent: true, opacity: .8})); ring.rotation.x = Math.PI / 2; ring.position.y = .02; W.add(ring);
   GL.load(new URL('../home/char/st4.glb', import.meta.url).href, g => W.add(g.scene));
+  // 페이지마다 캐릭터가 걸치는 것 하나(배경 물체에서): 커튼콜 실크해트, 핀볼 단추 배지, G'olem 머리 옆 말풍선, 학생회장 명찰, QA 왼손 돋보기, 분석서 왼손 둥근 방패
+  const ACC = {cc: ['b3', [0, 2.55, -.04], .82, 'bot'], pinball: ['b1', [.22, 1.34, .37], .22], golem: ['b7', [-.8, 2.5, .05], .5], council: ['b4', [.23, 1.31, .36], .3], qa: ['b0', [-.7, 1.0, .24], .52], axe: ['b4', [-.76, .98, .22], .58]}[KIT];
+  const acc = new T.Group(); W.add(acc);
+  if (ACC) onKit(s => { const n = s.getObjectByName(ACC[0]); if (!n) return; const c = n.clone(true); c.position.set(0, 0, 0); const bb = new T.Box3().setFromObject(c), sz = bb.getSize(new T.Vector3()), ct = bb.getCenter(new T.Vector3()), k = ACC[2] / Math.max(sz.x, sz.y, sz.z);
+    c.scale.setScalar(k); c.position.set(-ct.x * k, ACC[3] === 'bot' ? -bb.min.y * k : -ct.y * k, -ct.z * k); acc.add(c); acc.position.set(...ACC[1]); acc.userData.y = ACC[1][1]; });
   // 받은 아이템: 캐릭터 오른쪽 위에서 천천히 돈다
   const H = new T.Group(); H.position.set(.78, 2.05, .25); H.visible = false; W.add(H); let hv = 0, ht = 0;
   onKit(s => { const c = new T.Group(); s.children.filter(n => /^p\d+$/.test(n.name)).forEach(n => c.add(n.clone(true))); const bb = new T.Box3().setFromObject(c), sz = bb.getSize(new T.Vector3()), ctr = bb.getCenter(new T.Vector3());
@@ -75,6 +80,7 @@ if (cvR && innerWidth > 1100) {
     rim.color.copy(gaC); ring.material.color.lerp(gaC, .05);
     hop = Math.max(0, hop - dt * 1.4); const up = Math.sin(hop * Math.PI);
     W.position.y = Math.sin(t * 1.3) * .03 + up * .35; W.rotation.y = Math.sin(t * .45) * .5 + hop * Math.PI * 2 * (1 - hop) * .5 - .25;
+    if (KIT === 'golem' && acc.userData.y) acc.position.y = acc.userData.y + Math.sin(t * 1.8) * .05;
     hv += (ht - hv) * Math.min(1, dt * 3.2); H.visible = hv > .01; H.scale.setScalar(Math.max(.001, back(cl(hv)))); H.rotation.y = t * .7; H.position.y = 2.05 + Math.sin(t * 1.6) * .06;
     gift.color.copy(gaC); gift.position.set(.78, 2.3, 1); gift.intensity = hv * 14;
     rim.intensity = 30 + up * 160 + hv * 40; R.render(scene, cam); }
