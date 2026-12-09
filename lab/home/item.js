@@ -36,7 +36,18 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     const SR = std(0x2b2f3d, {roughness: .5}); st.add(mesh(new T.CylinderGeometry(bw * .46, bw * .5, .3, 56), SR, [0, 0, 0]));
     const ringM = new T.MeshBasicMaterial({color: 0x4fd2ff, transparent: true, opacity: .9}); const ring = new T.Mesh(new T.TorusGeometry(bw * .47, .06, 8, 72), ringM); ring.rotation.x = Math.PI / 2; ring.position.y = .17; st.add(ring);
     [0, 1, 2, 3, 4, 5].forEach(i => { const a = i / 6 * Math.PI * 2; st.add(mesh(new T.SphereGeometry(.09, 12, 8), LB, [Math.cos(a) * bw * .38, .2, Math.sin(a) * bw * .38])); });
-    G.add(st); const stand = {g: st, ring: ringM, t: 0, v: 0, fl: 0};
+    // 준비 장면: 아이템 뒤에 설계판(격자)이 위아래로 펼쳐지고, 네 모서리 틀이 바깥에서 모여들고, 빛줄 하나가 위에서 아래로 훑는다
+    const bh = Math.max(bb.max.y - bb.min.y, 2.4), pw = bw * 1.1 + .5, ph = bh * 1.1 + 1.1, pz = bb.min.z - .6, cy = (bb.max.y + bb.min.y) / 2 - .25, bp = new T.Group(); bp.position.set(0, cy, pz);
+    const gridM = new T.LineBasicMaterial({color: 0x4fd2ff, transparent: true, opacity: 0}), gv = [];
+    for (let x = -pw / 2; x <= pw / 2 + 1e-6; x += pw / 10) gv.push(x, -ph / 2, 0, x, ph / 2, 0);
+    for (let y = -ph / 2; y <= ph / 2 + 1e-6; y += ph / 10) gv.push(-pw / 2, y, 0, pw / 2, y, 0);
+    const gg = new T.BufferGeometry(); gg.setAttribute('position', new T.Float32BufferAttribute(gv, 3)); const grid = new T.LineSegments(gg, gridM);
+    const panM = new T.MeshBasicMaterial({color: 0x4fd2ff, transparent: true, opacity: 0, depthWrite: false}), pan = new T.Mesh(new T.PlaneGeometry(pw, ph), panM); pan.position.z = -.02;
+    const scanM = new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0, depthWrite: false}), scan = new T.Mesh(new T.PlaneGeometry(pw * 1.04, .09), scanM); scan.position.z = .03;
+    bp.add(pan, grid, scan);
+    const brM = new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0}), brs = [];
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => { const c = new T.Group(); c.add(mesh(new T.BoxGeometry(.9, .09, .09), brM, [-sx * .45, 0, 0]), mesh(new T.BoxGeometry(.09, .9, .09), brM, [0, -sy * .45, 0])); c.userData.p = [sx * (pw / 2 + .15), sy * (ph / 2 + .15)]; bp.add(c); brs.push(c); });
+    G.add(bp, st); const stand = {g: st, ring: ringM, t: 0, v: 0, fl: 0, bp, grid: gridM, pan: panM, scan, scanM, brM, brs, ph};
     // Blender로 만든 같은 부품(items/<file>.glb 의 p0, p1, ...)이 오면 메시만 바꾼다. 옅은 선(자리)은 그대로 둔다.
     if (GL && file) GL.load('items/' + file + '.glb', g => parts.forEach((p, k) => { const n = g.scene.getObjectByName('p' + k); if (!n) return;
       [...p.g.children].forEach(c => p.g.remove(c)); [...n.children].forEach(c => { c.traverse(m => { if (m.isMesh && m.material && m.material.name === 'light') m.material = LB; }); p.g.add(c); }); }));
@@ -97,7 +108,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   const read = () => { const RC = root.classList, vis = RC.contains('in') && !RC.contains('end'); let cur = -1;
     items.forEach((it, i) => { const gone = it.sec.classList.contains('gone'), u = it.els.filter(x => x.classList.contains('used')).length; if (!gone && cur < 0) cur = i;
       const hd = gone || !!(it.hd && it.hd.classList.contains('used')); if (hd && !it.stand.t && armed) it.stand.fl = 1; it.stand.t = hd ? 1 : 0;
-      it.parts.forEach((p, k) => { p.t = gone || (u > k && (k ? it.parts[k - 1].v > .32 : it.stand.v > .5) || !armed && u > k) ? 1 : 0; });
+      it.parts.forEach((p, k) => { p.t = gone || (u > k && (k ? it.parts[k - 1].v > .32 : it.stand.v > .85 && it.stand.fl < .45) || !armed && u > k) ? 1 : 0; });
       if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; } else if (gone !== it.gp) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; }
       it.u = u; it.gone = gone; });
     items.forEach((it, i) => { it.want = vis && (i === cur || it.fly) ? 1 : 0; });
@@ -112,8 +123,13 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       it.sh += (it.want - it.sh) * Math.min(1, dt * 4);
       if (it.fly) { it.ft += it.dir * dt / (it.dir > 0 ? 1.3 : .9); if (it.ft >= 1 || it.ft <= 0) { it.ft = cl(it.ft); it.fly = 0; } }
       const on = it.sh > .01 && !(it.ft >= 1 && !it.fly); it.G.visible = on; if (!on) return; any = true; if (!lead || it.fly) lead = it;
-      const S = it.stand; S.v += (S.t - S.v) * Math.min(1, dt * 4.2); if (Math.abs(S.t - S.v) < .003) S.v = S.t; S.fl = Math.max(0, S.fl - dt * 1.1);
+      const S = it.stand; S.v += (S.t - S.v) * Math.min(1, dt * 4.2); if (Math.abs(S.t - S.v) < .003) S.v = S.t; S.fl = Math.max(0, S.fl - dt * .8);
       S.g.visible = S.v > .01; S.g.scale.setScalar(Math.max(.001, back(cl(S.v)) * (1 - cl(it.ft * 1.6)))); S.g.position.x = 0; S.g.rotation.y = (1 - ease(cl(S.v))) * 2.2; S.ring.color.copy(gaC); S.ring.opacity = .5 + S.fl * .5 + Math.sin(t * 2.4) * .12;
+      const sv = ease(cl(S.v)), fo = 1 - cl(it.ft * 2);
+      S.bp.visible = S.v > .01; S.bp.scale.set(1, Math.max(.001, ease(cl(S.v * 1.25))), 1); S.grid.color.copy(gaC); S.pan.color.copy(gaC);
+      S.grid.opacity = (.16 + S.fl * .45) * sv * fo * (1 - it.done * .55); S.pan.opacity = (.05 + S.fl * .12) * sv * fo * (1 - it.done * .6);
+      S.scan.visible = S.fl > .02; S.scan.position.y = S.ph / 2 - (1 - S.fl) * S.ph; S.scanM.opacity = Math.sin(S.fl * Math.PI) * .9 * fo;
+      S.brM.opacity = sv * fo * (.55 + S.fl * .45); S.brs.forEach(c => { const k = 1 + (1 - sv) * 1.4; c.position.set(c.userData.p[0] * k, c.userData.p[1] * k, .05); });
       const gl = (1 + Math.sin(S.fl * Math.PI) * 2.2) * (.35 + .65 * ease(cl(S.v)));
       let full = 1; it.parts.forEach(p => { const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 4.8); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
         const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)); p.g.visible = p.v > .01; p.g.position.copy(p.from).multiplyScalar(f); p.g.rotation.set(f * 2.4, f * 3.2, f * 1.2); p.g.scale.setScalar(Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12));
@@ -121,7 +137,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       it.done += (full - it.done) * Math.min(1, dt * 3); it.sn = it.parts.reduce((a, p) => a + p.snap, 0);
       // 자리: 왼쪽 여백 가운데 → (글 뒤로) → 캐릭터
       const B = r ? [r.left + r.width / 2, r.top + r.height * it.ty] : [w - 140, h * .5], k = ease(it.ft), px = A[0] + (B[0] - A[0]) * k, py = A[1] + (B[1] - A[1]) * k - Math.sin(k * Math.PI) * 70;
-      it.G.position.copy(W2(px, py)); const base = Math.min(210, A[0] * 2 - 34) * upp / it.wu, sc = base * (1 - .66 * k) * (it.ft > .9 ? 1 - (it.ft - .9) / .1 : 1) * ease(cl(it.sh));
+      it.G.position.copy(W2(px, py)); const base = Math.min(210, A[0] * 2 - 34) * upp / (it.wu * 1.2), sc = base * (1 - .66 * k) * (it.ft > .9 ? 1 - (it.ft - .9) / .1 : 1) * ease(cl(it.sh));
       it.G.scale.setScalar(Math.max(.0001, sc)); it.G.rotation.set(-.3 + Math.sin(t * .8) * .06 + k * .5, Math.sin(t * .55) * .42 + k * Math.PI * 2, Math.sin(t * .7) * .05); it.G.position.y += Math.sin(t * 1.3) * .12 * (1 - k); });
     if (!any) { if (!blank) { R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }
     glow.color.lerp(gaC, .1); LB.emissive.lerp(gaC, .1); const P = lead.G.position;

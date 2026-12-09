@@ -9,3 +9,17 @@
     const s = e.target.closest('.skp .ev .shot img'); if (s) open(s.getAttribute('src'), (s.closest('figure').querySelector('figcaption') || {}).textContent);
   });
 })();
+// 영상(형락 님 12/10 "영상 진입하면 자동 재생"): 영상이 걸린 그림은 화면에 들어오면 소리 없이 제자리에서 재생하고, 벗어나면 멈춘다.
+// 브라우저는 소리 있는 자동 재생을 막으므로 소리는 끈 채로 재생하고, 누르면 지금처럼 큰 창에서 소리와 함께 본다.
+(() => {
+  const vids = [];
+  document.querySelectorAll('[data-v]').forEach(b => { const sh = b.matches('.shot') ? b : b.querySelector('.shot'), im = sh && sh.querySelector('img'); if (!im) return;
+    const v = document.createElement('video'); v.className = 'av'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('aria-hidden', 'true');
+    v.poster = im.getAttribute('src'); v.src = b.dataset.v; im.after(v); vids.push(v);
+    const lb = b.querySelector(':scope > span:not(.shot)'); if (lb && lb.textContent.trim() === '영상 보기') lb.textContent = '소리 켜고 보기'; });
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !document.querySelector('dialog.vd[open]')) v.play().catch(() => {}); else v.pause(); }), {threshold: .45});
+  vids.forEach(v => io.observe(v));
+  document.querySelectorAll('dialog.vd').forEach(d => { d.addEventListener('close', () => vids.forEach(v => { const r = v.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) v.play().catch(() => {}); })); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-v]')) vids.forEach(v => v.pause()); }, true);
+})();

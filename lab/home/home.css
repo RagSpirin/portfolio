@@ -459,3 +459,11 @@ main{z-index:2}
 .hero .pt img,#me .mf img{-webkit-mask:linear-gradient(#000 82%,transparent 100%);mask:linear-gradient(#000 82%,transparent 100%)}
 .hero .pt i,#me .mf i{display:none}
 .hero .pt::after{opacity:.28}
+/* 끝 장면(형락 님 12/10): 캐릭터는 화면 정중앙, "완성 주형락"은 그 아래. 끝 장면이 한 화면 남짓 머문 뒤에야 프로젝트가 들어온다 */
+.fin .reveal{height:140vh!important;align-items:flex-start!important;padding:0!important;position:relative}
+.fin .rv{position:sticky;top:73vh;padding-top:0}
+:root.end:not(.mk) #cc,:root.mt.end:not(.mk) #cc{top:42.5%}
+:root.end:not(.mk) #me{top:42.5%}
+/* 영상: 화면에 들어오면 소리 없이 자동 재생, 벗어나면 멈춤. 누르면 소리 켜고 크게 */
+.shot .av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;background:#000}
+.shot:has(.av){position:relative;overflow:hidden}
