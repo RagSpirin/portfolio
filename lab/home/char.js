@@ -1,7 +1,7 @@
 // lab/home 오른쪽: 회색 기본 캐릭터가 구역이 하나씩 들어올 때마다 진화해 "주형락"이 된다.
 // 주요 역량 = 얼굴과 머리, 개인 이력 = 옷과 장비, 플레이 스토리 = 색과 빛나는 안경, 영화와 책 = 도는 표지와 머리 위 고리. 끝나면 프로젝트를 하나씩 만들어 낸다.
 import * as T from 'three';
-const cv = document.getElementById('cc'), TV = (new URLSearchParams(location.search).get('t') || 'b').toLowerCase();
+const cv = document.getElementById('cc'), TV = (new URLSearchParams(location.search).get('t') || 'c').toLowerCase();
 if (cv && !(TV && 'abd'.includes(TV))) {
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x);
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -48,14 +48,14 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   const LINE = new T.Color(0xbcd2ff), HOT = new T.Color(0xffffff);
   const SEC = ['skills', 'career', 'play', 'media'].map(i => document.getElementById(i)), P = [0, 0, 0, 0], PS = [0, 0, 0, 0];
   const RIM = [0x3d6bff, 0x4fd2ff, 0xa9b0c4, 0x34d28c, 0xff9a3d].map(c => new T.Color(c));
-  let spin = 0, w = 0, h = 0, last = 0, pop = 0, popAt = 0, gonePrev = 0, tick = 0;
+  let cgAt = 0, spin = 0, w = 0, h = 0, last = 0, pop = 0, popAt = 0, gonePrev = 0, tick = 0;
   const size = () => { const a = cv.clientWidth, b = cv.clientHeight; if (!a || !b) return false; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(2.5 / 2 / (tv * cam.aspect), 3.5 / 2 / tv); cam.position.set(0, 1.7, d); cam.lookAt(0, 1.42, 0); } return true; };
-  function read() { let gone = 0; SEC.forEach((s, i) => { if (!s) return; const its = s.querySelectorAll('.it'); let u = 0; its.forEach(x => { if (x.classList.contains('used')) u++; }); const g = s.classList.contains('gone'); if (g) gone++; P[i] = g ? 1 : (its.length ? u / its.length * .7 : 0); });
+  function read() { let gone = 0; SEC.forEach((s, i) => { if (!s) return; const its = s.querySelectorAll('.it'); let u = 0; its.forEach(x => { if (x.classList.contains('used')) u++; }); const g = s.classList.contains('gone'); if (g) gone++; P[i] = g ? 1 : 0; });
     if (gone > gonePrev) popAt = performance.now() + 1350; gonePrev = gone;
-    if (SEC[1]) { const ci = SEC[1].querySelectorAll('.it'), cg = SEC[1].classList.contains('gone'); gear.forEach((q, k) => { q.t = cg || (ci[k] && ci[k].classList.contains('used')) ? 1 : 0; }); } }
+    if (SEC[1]) { const ci = SEC[1].querySelectorAll('.it'), cg = SEC[1].classList.contains('gone'); if (cg && !cgAt) cgAt = performance.now() + 1500; if (!cg) cgAt = 0; gear.forEach((q, k) => { q.t = cg && performance.now() > cgAt + k * 320 ? 1 : 0; }); } }
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
-    if (!(tick++ % 6)) read(); if (popAt && ms > popAt) { pop = 1; popAt = 0; dispatchEvent(new Event('pf:evo')); }
-    for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999 && P[i - 1] >= 1) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * (P[i] >= 1 && popAt ? 0 : 2.2)); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
+    if (!(tick++ % 6)) read(); if (popAt && ms > popAt) { pop = 1; popAt = 0; }
+    for (let i = 0; i < 4; i++) { if (i && PS[i - 1] < .999 && P[i - 1] >= 1) break; PS[i] += (P[i] - PS[i]) * Math.min(1, dt * (P[i] >= 1 && popAt ? 0 : P[i] >= 1 ? .85 : 2.6)); if (Math.abs(P[i] - PS[i]) < .003) PS[i] = P[i]; }
     if (!size()) return;
     const [s0, s1, s2, s3] = PS, n = parts.length, RC = document.documentElement.classList, end = RC.contains('end') && !RC.contains('mk') && s3 >= .999;
     // 진화 단계(구역이 다 들어온 정도): g1 얼굴과 머리, g2 옷, g3 장비 색과 빛나는 안경, g4 머리 위 고리와 떠오름
@@ -75,7 +75,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     spin += ((end ? 1 : 0) - spin) * Math.min(1, dt * 2); mk = Math.max(0, mk - dt * 1.5); const up = Math.sin(mk * Math.PI);
     parts[3].g.rotation.z = .16 - up * 2.5; parts[4].g.rotation.z = -.16 + up * 2.5; parts[3].g.position.y = parts[4].g.position.y = 1.42 + up * .42;
     W.rotation.y = Math.sin(t * .45) * .55 * (1 - up) + spin * Math.sin(t * .5) * .5 - (RC.contains('mk') ? .45 : 0); W.position.y = Math.sin(t * 1.3) * .025 + g4 * .1 + up * .22;
-    W.scale.setScalar((.8 + .06 * (g1 + g2) + .04 * (g3 + g4)) * (1 + Math.sin(pop * Math.PI) * .14)); rim.intensity += up * 160 + hit * 70; hit = Math.max(0, hit - dt * 1.6);
+    W.scale.setScalar((.6 + .1 * (ease(s0) + ease(s1) + ease(s2) + ease(s3))) * (1 + Math.sin(pop * Math.PI) * .05)); rim.intensity += up * 160 + hit * 70; hit = Math.max(0, hit - dt * 1.6);
     R.render(scene, cam); }
   requestAnimationFrame(loop);
 }

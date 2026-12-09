@@ -1,6 +1,6 @@
 // lab/home 비교판: 빛이 흘러가 모이는 대상 세 가지. 주소 끝 ?t=a 스킬 트리 별자리, ?t=b 게임 한 장(케이스와 디스크), ?t=d 빛의 코어
 import * as T from 'three';
-const mode = (new URLSearchParams(location.search).get('t') || 'b').toLowerCase(), cv = document.getElementById('cc');
+const mode = (new URLSearchParams(location.search).get('t') || '').toLowerCase(), cv = document.getElementById('cc');
 if (cv && 'abd'.includes(mode) && mode) {
   const RC = document.documentElement.classList, SID = ['skills', 'career', 'play', 'media'], SEC = SID.map(i => document.getElementById(i));
   const COL = ['#6f9bff', '#4fd2ff', '#34d28c', '#ff9a3d'], cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x);

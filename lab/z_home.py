@@ -49,11 +49,11 @@ _hm = _hm.replace(_a, '<canvas id="bg" aria-hidden="true"></canvas><canvas id="c
 _a = '<section class="hero col">'; assert _a in _hm
 _hm = _hm.replace(_a, _a + '<div class="pt"><img src="../../assets/joo-portrait.webp" alt="주형락"><i></i></div>')
 _a = '<b>한 판 완성</b>'; assert _a in _hm
-_hm = _hm.replace(_a, '<em>진화 완료</em><b>%s</b>' % e(NAME))
+_hm = _hm.replace(_a, '<em>성장 완료</em><b>%s</b>' % e(NAME))
 _a = '읽은 것들이 머릿속에 들어가 게임 한 판이 됐습니다. 아래는 실제로 만든 게임의 플레이 영상입니다.'; assert _a in _hm
 _hm = _hm.replace(_a, '역량과 이력, 플레이한 게임, 본 영화와 읽은 책이 모여 지금의 %s이 됐습니다. 아래는 이 캐릭터가 만든 것들입니다.' % e(NAME))
 _a = '왼쪽에서 제가 작업하고 있습니다. 읽는 항목은 그 순간 제 머릿속으로 들어가고, 오른쪽에서 게임 한 판으로 만들어집니다.'; assert _a in _hm
-_hm = _hm.replace(_a, '읽는 항목은 왼쪽 선반에 재료로 쌓이고, 구역을 넘길 때마다 오른쪽으로 건너가 게임 한 장을 채웁니다.')
+_hm = _hm.replace(_a, '읽는 항목은 왼쪽 선반에 재료로 쌓이고, 구역을 넘길 때마다 오른쪽으로 건너가 캐릭터를 키웁니다.')
 for _i in range(4):
     _a = '<b>%s 완성</b>' % _ST[_i][0]; assert _a in _hm
     _hm = _hm.replace(_a, '<b>%s 완성</b>' % _ST2[_i])

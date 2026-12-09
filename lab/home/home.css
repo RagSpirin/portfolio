@@ -343,3 +343,7 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 .mats section.sent li{outline-color:color-mix(in srgb,var(--ga) 30%,transparent)}
 .mats section.sent h4{color:color-mix(in srgb,var(--ga) 55%,#fff)}
 @media (max-width:1100px){.mats{display:none}}
+
+/* 선반이 있는 판: 도전 과제 알림과 진화 표시는 쓰지 않는다. 캐릭터는 번쩍이지 않고 자란다 */
+:root.mt .ach,:root.mt .evo{display:none}
+:root.mt #cc.fl{animation:none}
