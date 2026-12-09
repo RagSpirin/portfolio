@@ -182,3 +182,6 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 .cr .ck{padding:20px 24px 20px 0}.cr .ck::after{top:24px}.cr>div{padding:16px 0 20px 28px}
 .sheet .bar li:nth-child(2) u{transition-delay:.12s}.sheet .bar li:nth-child(3) u{transition-delay:.24s}.sheet .bar li:nth-child(4) u{transition-delay:.36s}.sheet .bar li:nth-child(5) u{transition-delay:.48s}
 #cc{z-index:1}
+.sk .pm::before,.sk .pm::after{content:"";position:absolute;height:2px;background:var(--ink);transition:transform .3s}
+.sk .pm::after{transform:rotate(90deg)}
+.sk[aria-pressed=true] .pm::after{transform:rotate(0)}
