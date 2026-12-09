@@ -2,6 +2,7 @@
 // 구역이 끝나면 완성된 아이템이 가운데 글 뒤로 건너가 오른쪽 캐릭터가 받는다.
 // 주요 역량 = 패드, 개인 이력 = 배지, 플레이 스토리 = 게임 팩, 영화와 책 = 필름과 책
 import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const root = document.documentElement, q = new URLSearchParams(location.search);
 if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 1100) {
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
@@ -25,10 +26,15 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
 
   const items = [];
   // 아이템 하나: sec = 구역, sel = 그 구역의 항목, wu = 폭(단위), ty = 캐릭터에게 닿는 높이
-  function item(id, sel, wu, ty, build) { const sec = document.getElementById(id); if (!sec) return; const G = new T.Group(), parts = []; scene.add(G);
+  const GL = q.get('fig') !== '0' ? new GLTFLoader() : null;
+  function item(id, sel, wu, ty, build, file) { const sec = document.getElementById(id); if (!sec) return; const G = new T.Group(), parts = []; scene.add(G);
     const part = (meshes, from) => { const g = new T.Group(), ghost = new T.Group(); meshes.forEach(m => { g.add(m); const e = new T.LineSegments(new T.EdgesGeometry(m.geometry, 24), new T.LineBasicMaterial({color: 0x9fb6ff, transparent: true, opacity: .34})); e.position.copy(m.position); e.rotation.copy(m.rotation); e.scale.copy(m.scale); ghost.add(e); });
       G.add(ghost, g); parts.push({g, ghost, from: new T.Vector3(...from), t: 0, v: 0, snap: 0}); };
-    build(part); const els = [...sec.querySelectorAll(sel)], h2 = sec.querySelector('h2');
+    build(part);
+    // Blender로 만든 같은 부품(items/<file>.glb 의 p0, p1, ...)이 오면 메시만 바꾼다. 옅은 선(자리)은 그대로 둔다.
+    if (GL && file) GL.load('items/' + file + '.glb', g => parts.forEach((p, k) => { const n = g.scene.getObjectByName('p' + k); if (!n) return;
+      [...p.g.children].forEach(c => p.g.remove(c)); [...n.children].forEach(c => { c.traverse(m => { if (m.isMesh && m.material && m.material.name === 'light') m.material = LB; }); p.g.add(c); }); }));
+    const els = [...sec.querySelectorAll(sel)], h2 = sec.querySelector('h2');
     const nm = el => el.getAttribute('aria-label') || ((el.querySelector('h3') || {}).textContent || '').trim();
     items.push({sec, G, parts, els, names: els.map(nm), title: h2 ? h2.textContent.trim() : '', wu, ty, fly: 0, dir: 0, ft: 0, gp: null, up: -1, sh: 0, done: 0}); G.visible = false; }
 
@@ -41,7 +47,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     const stick = x => [mesh(new T.CylinderGeometry(.4, .46, .12, 32), SH2, [x, -.5, .5], [Math.PI / 2, 0, 0]), mesh(new T.CylinderGeometry(.14, .16, .3, 20), DK, [x, -.5, .66], [Math.PI / 2, 0, 0]), mesh(new T.SphereGeometry(.3, 28, 18), DK, [x, -.5, .86], 0, [1, 1, .5])];
     part(stick(-.72).concat(stick(.72)), [0, -6, 6]);
     part([mesh(slab(1.3, .2, .09, .12, .03), LB, [0, .92, .5]), mesh(new T.CapsuleGeometry(.07, .22, 6, 12), WH, [-.42, .42, .52], [0, 0, Math.PI / 2]), mesh(new T.CapsuleGeometry(.07, .22, 6, 12), WH, [.42, .42, .52], [0, 0, Math.PI / 2])], [0, 7, 4]);
-  });
+  }, 'pad');
 
   // 개인 이력: 배지 (부품 4: 리본, 금 원판, 안쪽 판, 별)
   item('career', '.cr', 4.4, .44, part => {
@@ -51,7 +57,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     part([mesh(cyl(1.55, .32, 56), GOLD, [0, -.5, 0]), mesh(new T.TorusGeometry(1.55, .13, 12, 56), GOLD, [0, -.5, .12])], [-8, -2, 4]);
     part([mesh(cyl(1.2, .12, 48), std(0x1f2a4a), [0, -.5, .2]), mesh(new T.TorusGeometry(1.2, .05, 8, 48), WH, [0, -.5, .27])], [8, 0, 5]);
     part([mesh(ext(star, .16, .05), std(0xffffff, {emissive: 0xffd9a0, emissiveIntensity: .5}), [0, -.52, .38])], [0, -7, 7]);
-  });
+  }, 'badge');
 
   // 플레이 스토리: 게임 팩 (부품 6: 몸체, 손잡이 홈, 라벨 판, 라벨 그림, 단자, 빛)
   item('play', '.cv button', 4.6, .56, part => {
@@ -61,7 +67,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     part([mesh(slab(2.6, 1.0, .08, .06, .02), std(0xff7a3d, {emissive: 0xff7a3d, emissiveIntensity: .18}), [0, .4, .44]), mesh(cyl(.36, .08, 32), std(0x34d28c), [-.82, -.68, .44]), mesh(slab(1.4, .16, .06, .06, .01), std(0x3a55c8), [.45, -.52, .44]), mesh(slab(1.0, .16, .06, .06, .01), std(0x3a55c8), [.25, -.84, .44])], [8, 2, 6]);
     part([mesh(slab(2.3, .34, .03, .16, .01), std(0x1f6b4a), [0, -2.34, 0])].concat([0, 1, 2, 3, 4, 5].map(i => mesh(new T.BoxGeometry(.2, .3, .2), GOLD, [-.9 + i * .36, -2.34, 0]))), [0, -8, 3]);
     part([mesh(new T.CapsuleGeometry(.08, .5, 6, 12), LB, [1.1, 1.72, .38], [0, 0, Math.PI / 2]), mesh(cyl(.12, .1, 20), DK, [-1.35, 1.6, .36])], [6, 7, 5]);
-  });
+  }, 'pack');
 
   // 영화와 책: 필름과 책 (부품 14: 필름 릴 6 + 책 8)
   item('media', '.cv button', 6.2, .2, part => {
@@ -75,7 +81,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     part([0, 1, 2, 3].map(k => mesh(slab(.42, .34, .04, .04, .01), std(0xffe9c4, {emissive: 0xffd9a0, emissiveIntensity: .45}), [cx + ca * (k - 1.5) * .58, cy + sa * (k - 1.5) * .58, .05], [0, 0, a])), [9, -3, 6]);
     const BH = [2.1, 2.5, 1.9, 2.4, 2.2, 2.6, 2.0, 2.3], BCc = [0x3a55c8, 0xff6a3d, 0xf1f1ee, 0x34d28c, 0x7c4dff, 0xffd34f, 0xe2506a, 0x2b9fd8];
     BH.forEach((h, i) => { const x = -1.96 + i * .56, y = -2.62 + h / 2; part([mesh(slab(.5, h, .05, 1.1, .03), std(BCc[i], {roughness: .65, clearcoat: .2}), [x, y, 0]), mesh(new T.BoxGeometry(.5, .16, .02), i === 2 || i === 5 ? DK : WH, [x, y + h * .28, .59]), mesh(new T.BoxGeometry(.3, .07, .02), i === 2 || i === 5 ? DK : WH, [x, y - h * .3, .59])], [(i - 3.5) * 2.4, -8, 4]); });
-  });
+  }, 'media');
 
   let w = 0, h = 0, upp = 1, last = 0, armed = false, labCur = -2; setTimeout(() => armed = true, 900);
   const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
