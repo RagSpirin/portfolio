@@ -55,6 +55,8 @@ def simple(o, name, m):
 
 ST = int(os.environ.get('ST', 4))  # 성장 단계 0~4: 0 흰 티, 1 후드와 패드, 2 가방과 배지, 3 헤드폰, 4 완성(손 들기, 고리 빛)
 HZ = 2.02  # 머리 가운데 높이. 얼굴은 -Y 를 본다
+POSE = os.environ.get('POSE', '')  # '' 서기, type 작업대 앞에 앉아 타자(윗몸을 DZ 만큼 내리고 의자), walk 다리를 따로(걷기용, 엉덩이에서 돌림)
+DZ = .25 if POSE == 'type' else 0
 # 피부: 머리, 볼, 귀, 코, 목, 손
 skin = [sph((0, 0, HZ), (.5, .47, .5)), sph((0, -.02, HZ - .16), (.47, .44, .36)), sph((-.5, .02, HZ - .04), (.06, .09, .11)), sph((.5, .02, HZ - .04), (.06, .09, .11)),
         sph((0, -.47, HZ - .1), (.055, .06, .05)), sph((0, .02, 1.52), (.15, .15, .18)), ]
@@ -84,7 +86,9 @@ cu.bevel_depth = .013; cu.bevel_resolution = 4; cu.use_fill_caps = True; mo = bp
 hood = [sph((0, 0, 1.2), (.41, .31, .4)), sph((0, -.01, .98), (.4, .3, .3)), sph((-.36, 0, 1.36), (.17, .17, .16)), sph((.36, 0, 1.36), (.17, .17, .16))]
 HAND = {}
 for sx in (-1, 1):
-    e = (sx * .78, -.1, 1.72) if (ST >= 4 and sx > 0) else ((sx * .5, -.3, 1.02) if (ST >= 1 and ST < 4 and sx > 0) else (sx * .6, -.07, .9)); HAND[sx] = e
+    e = (sx * .78, -.1, 1.72) if (ST >= 4 and sx > 0) else ((sx * .5, -.3, 1.02) if (ST >= 1 and ST < 4 and sx > 0) else (sx * .6, -.07, .9))
+    if POSE == 'type': e = (sx * .26, -.64, 1.07)
+    HAND[sx] = e
     hood += chain((sx * .44, 0, 1.32), e, .135, .115, 9)
 if ST >= 1:
     bpy.ops.mesh.primitive_torus_add(major_radius=.27, minor_radius=.1, location=(0, .07, 1.5), rotation=(.3, 0, 0)); hood.append(bpy.context.object)
@@ -99,7 +103,7 @@ for sx in ((-1, 1) if ST >= 1 else ()):  # 후드 끈
 for sx in (-1, 1):
     e = HAND[sx]; d = (Vector(e) - Vector((sx * .44, 0, 1.32))).normalized() * .1
     simple(sph(tuple(Vector(e) + d), (.105, .105, .115), 20), 'hand' + ('L' if sx < 0 else 'R'), M['skin'])
-if 1 <= ST < 4:  # 게임패드를 든 손(주요 역량 = 기획자의 작업대, 그 위 게이머의 시선 패드를 집어 든다. 형락 님 12/10 "별은 좀 그래", 카드 선택 "기획자의 작업대")
+if 1 <= ST < 4 and POSE != 'type':  # 게임패드를 든 손(주요 역량 = 기획자의 작업대, 그 위 게이머의 시선 패드를 집어 든다. 형락 님 12/10 "별은 좀 그래", 카드 선택 "기획자의 작업대")
     C = Vector((.46, -.47, 1.08)); pb = []
     bpy.ops.mesh.primitive_cube_add(size=1, location=C); o = bpy.context.object; o.scale = (.3, .085, .12); pb.append(o)
     for sx in (-1, 1): pb.append(sph(tuple(C + Vector((sx * .135, .005, -.055))), (.075, .06, .085)))
@@ -120,12 +124,32 @@ if ST >= 3:  # 헤드폰
         bpy.ops.mesh.primitive_torus_add(major_radius=.1, minor_radius=.015, location=(sx * .615, .04, HZ - .04), rotation=(0, math.pi / 2, 0)); simple(bpy.context.object, 'cupr' + ('L' if sx < 0 else 'R'), M['acc'])
 
 # 바지와 신발
-legs = [sph((0, 0, .8), (.37, .27, .2))]
-for sx in (-1, 1): legs += chain((sx * .19, 0, .76), (sx * .2, 0, .22), .17, .135, 10)
-fuse(legs, 'pants', M['pants'], .02, 8)
-for sx in (-1, 1):
-    fuse([sph((sx * .2, -.08, .12), (.16, .25, .12)), sph((sx * .2, -.2, .1), (.15, .15, .1))], 'shoe' + ('L' if sx < 0 else 'R'), M['shoe'], .015, 6)
-    so = sph((sx * .2, -.1, .035), (.165, .275, .045), 24); simple(so, 'sole' + ('L' if sx < 0 else 'R'), M['sole'])
+if POSE == 'type':  # 의자에 앉음: 허벅지는 앞으로, 정강이는 아래로, 둥근 의자
+    legs = [sph((0, 0, .55), (.37, .27, .2))]
+    for sx in (-1, 1): legs += chain((sx * .19, 0, .52), (sx * .2, -.42, .5), .17, .15, 8) + chain((sx * .2, -.44, .48), (sx * .2, -.46, .17), .145, .135, 7)
+    fuse(legs, 'pants', M['pants'], .02, 8)
+    for sx in (-1, 1):
+        fuse([sph((sx * .2, -.54, .12), (.16, .25, .12)), sph((sx * .2, -.66, .1), (.15, .15, .1))], 'shoe' + ('L' if sx < 0 else 'R'), M['shoe'], .015, 6)
+        so = sph((sx * .2, -.56, .035), (.165, .275, .045), 24); simple(so, 'sole' + ('L' if sx < 0 else 'R'), M['sole'])
+    bpy.ops.mesh.primitive_cylinder_add(radius=.34, depth=.08, vertices=40, location=(0, .04, .36)); simple(bpy.context.object, 'stoolS', M['acc'])
+    bpy.ops.mesh.primitive_cylinder_add(radius=.05, depth=.32, vertices=16, location=(0, .04, .18)); simple(bpy.context.object, 'stoolP', M['dark'])
+    bpy.ops.mesh.primitive_cylinder_add(radius=.26, depth=.04, vertices=32, location=(0, .04, .02)); simple(bpy.context.object, 'stoolB', M['dark'])
+elif POSE == 'walk':  # 걷기: 엉덩이 덩어리와 다리 둘을 따로(웹에서 엉덩이 높이를 축으로 흔든다)
+    fuse([sph((0, 0, .8), (.37, .27, .2))], 'pants', M['pants'], .02, 8)
+    for sx in (-1, 1): fuse(chain((sx * .19, 0, .76), (sx * .2, 0, .22), .17, .135, 10), 'leg' + ('L' if sx < 0 else 'R'), M['pants'], .02, 8)
+    for sx in (-1, 1):
+        fuse([sph((sx * .2, -.08, .12), (.16, .25, .12)), sph((sx * .2, -.2, .1), (.15, .15, .1))], 'shoe' + ('L' if sx < 0 else 'R'), M['shoe'], .015, 6)
+        so = sph((sx * .2, -.1, .035), (.165, .275, .045), 24); simple(so, 'sole' + ('L' if sx < 0 else 'R'), M['sole'])
+else:
+    legs = [sph((0, 0, .8), (.37, .27, .2))]
+    for sx in (-1, 1): legs += chain((sx * .19, 0, .76), (sx * .2, 0, .22), .17, .135, 10)
+    fuse(legs, 'pants', M['pants'], .02, 8)
+    for sx in (-1, 1):
+        fuse([sph((sx * .2, -.08, .12), (.16, .25, .12)), sph((sx * .2, -.2, .1), (.15, .15, .1))], 'shoe' + ('L' if sx < 0 else 'R'), M['shoe'], .015, 6)
+        so = sph((sx * .2, -.1, .035), (.165, .275, .045), 24); simple(so, 'sole' + ('L' if sx < 0 else 'R'), M['sole'])
+if DZ:  # 앉은 자세: 다리, 의자, 받침 말고 윗몸 전체를 내린다
+    for o in list(bpy.data.objects):
+        if o.type == 'MESH' and not o.name.startswith(('pants', 'leg', 'shoe', 'sole', 'stool', 'base', 'ring')): o.location.z -= DZ
 
 # 받침
 bpy.ops.mesh.primitive_cylinder_add(radius=.95, depth=.08, vertices=64, location=(0, 0, -.045)); simple(bpy.context.object, 'base', M['base'])

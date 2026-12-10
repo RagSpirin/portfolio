@@ -261,7 +261,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   let gaC = new T.Color(0x4fd2ff), blank = false, ikL = '';
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size();
     read(); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga);
-    const r = ccr(), colL = (mainCol && mainCol.getBoundingClientRect().left) || 230, A = [Math.max(100, colL / 2), h * .5 + 6], BS = Math.min(400, colL * .95); lab.style.top = (A[1] + BS * .6) + 'px'; let any = false, lead = null;
+    const r = ccr(), colL = (mainCol && mainCol.getBoundingClientRect().left) || 230, A = [Math.max(100, colL / 2), h * .5 + 6], BS = Math.min(340, colL * .82); lab.style.top = (A[1] + BS * .6) + 'px'; let any = false, lead = null;
     // 오른쪽 캐릭터가 왼쪽 아이템과 같은 높이, 같은 크기에 서도록 자리와 크기를 CSS 로 넘긴다(home.css :root.mt #cc)
     const ik = Math.round(A[0]) + ',' + Math.round(A[1]) + ',' + Math.round(BS); if (ik !== ikL) { ikL = ik; root.style.setProperty('--ix', Math.round(A[0]) + 'px'); root.style.setProperty('--iy', Math.round(A[1]) + 'px'); root.style.setProperty('--is', Math.round(BS) + 'px'); }
     items.forEach(it => {
