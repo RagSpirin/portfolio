@@ -130,14 +130,38 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   }, null, .27); Object.assign(items[items.length - 1], {sw: .45, tx: .3});
 
   // ───── 개인 이력: 배지. 줄 하나가 덩어리 하나(실무 경력 → 리본, 교육 → 금 원판, 학력 → 안쪽 판, 병역 → 별)
-  item('career', 4.4, .44, ['실무 경력', '교육', '학력', '병역'].map((n, i) => ({f: s => [Q(s, 'article.cr', i)], n, pn: ['리본', '금 원판', '안쪽 판', '별'][i]})), part => {
-    const star = new T.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .36 : .82; star[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } star.closePath();
-    const tail = (x, rot, c) => { const s = new T.Shape(); s.moveTo(-.5, 1.1); s.lineTo(.5, 1.1); s.lineTo(.5, -1.1); s.lineTo(0, -.7); s.lineTo(-.5, -1.1); s.closePath(); return mesh(ext(s, .12, .03), std(c, {roughness: .7, clearcoat: .1}), [x, 1.55, -.22], [0, 0, rot]); };
-    part([tail(-.62, .32, 0xff6a3d), tail(.62, -.32, 0x3a55c8), mesh(slab(1.9, .5, .12, .3, .06), GOLD, [0, 2.45, -.1])], [0, 8, -4], {s: 0, gn: 'p0'});
-    part([mesh(cyl(1.55, .32, 56), GOLD, [0, -.5, 0]), mesh(new T.TorusGeometry(1.55, .13, 12, 56), GOLD, [0, -.5, .12])], [-8, -2, 4], {s: 1, gn: 'p1'});
-    part([mesh(cyl(1.2, .12, 48), std(0x1f2a4a), [0, -.5, .2]), mesh(new T.TorusGeometry(1.2, .05, 8, 48), WH, [0, -.5, .27])], [8, 0, 5], {s: 2, gn: 'p2'});
-    part([mesh(ext(star, .16, .05), std(0xffffff, {emissive: 0xffd9a0, emissiveIntensity: .5}), [0, -.52, .38])], [0, -7, 7], {s: 3, gn: 'p3'});
-  }, 'badge');
+  // ───── 개인 이력: 모험가의 배낭(형락 님 12/10 23:41 "개인 이력도 오브젝트 바꿔줘"). 이력 줄 하나 = 카드 한 장(기관 이름 → 물건)이 배낭의 자기 자리로 들어간다.
+  // 실무 경력 → 배낭 몸체와 옆주머니의 돋보기(QA), 교육 → 덮개 위 기획 두루마리, 학력 → 맨 위 학사모, 병역 → 앞 끈에 걸린 군번줄. 완성되면 캐릭터가 메는 가방으로 이어진다
+  item('career', 4.6, .44, ['실무 경력', '교육', '학력', '병역'].map((n, i) => ({f: s => [Q(s, 'article.cr', i)], n, pn: ['배낭', '두루마리', '학사모', '군번줄'][i]})), (part, cvs) => {
+    cvs[8] = [...document.querySelectorAll('#career article.cr')].map(a => { const h = a.querySelector('h3'); return {src: '', nm: h ? h.textContent.trim() : ''}; });
+    const vcyl = (r, h, n = 32, r2) => new T.CylinderGeometry(r, r2 ?? r, h, n);
+    const flat = (g, p, r) => { if (p) g.position.set(...p); if (r) g.rotation.set(...r); g.updateMatrix(); const out = [...g.children]; out.forEach(c => { c.applyMatrix4(g.matrix); g.remove(c); }); return out; };
+    const CAN = std(0xc8763c, {roughness: .82, clearcoat: .05}), CAN2 = std(0x9a5427, {roughness: .8, clearcoat: .05}), STRAP = std(0x3a2c24, {roughness: .7, clearcoat: .1}), NAVY = std(0x1d2435, {roughness: .6});
+    // 배낭: 본체, 윗덮개, 앞 덮개, 앞주머니, 옆주머니, 앞 끈 둘과 고리, 손잡이
+    part([mesh(slab(2.4, 2.9, .5, 1.2, .1), CAN, [0, -.25, 0]), mesh(slab(2.5, .7, .3, 1.32, .08), CAN2, [0, 1.2, 0]), mesh(slab(2.0, .9, .35, .2, .05), CAN2, [0, .82, .72]),
+      mesh(slab(1.7, 1.05, .32, .36, .06), CAN2, [0, -.95, .85]), mesh(slab(.42, 1.1, .16, .8, .05), CAN2, [1.42, -.75, 0]),
+      mesh(slab(.18, 1.25, .05, .06, .02), STRAP, [-.55, .55, .9]), mesh(slab(.18, 1.25, .05, .06, .02), STRAP, [.55, .55, .9]),
+      mesh(slab(.3, .22, .05, .08, .02), STEEL, [-.55, .02, .95]), mesh(slab(.3, .22, .05, .08, .02), STEEL, [.55, .02, .95]),
+      mesh(new T.TorusGeometry(.3, .06, 8, 24, Math.PI), STRAP, [0, 1.6, 0])], [0, -8, 2], {s: 0});
+    // 실무 경력(QA): 옆주머니에 꽂힌 돋보기
+    const glass = std(0xcfe8ff, {transparent: true, opacity: .5, roughness: .05, clearcoat: 1, emissive: 0x9fd0ff, emissiveIntensity: .3});
+    const mg = new T.Group(); mg.add(mesh(new T.TorusGeometry(.36, .07, 12, 40), GOLD, [0, 0, 0]), mesh(cyl(.33, .04), glass, [0, 0, 0]), mesh(vcyl(.1, .16), GOLD, [0, -.44, 0]), mesh(vcyl(.075, .9), STRAP, [0, -.95, 0]));
+    part(flat(mg, [1.6, .5, .2], [0, -.35, -.28]), [0, 1.3, .9], {s: 0, card: 0, cv: 8, ip: 1, nm: '돋보기', fx: (v, t) => { glass.emissiveIntensity = (.3 + Math.max(0, Math.sin(t * 1.7)) * .5) * v; }});
+    // 교육: 윗덮개에 묶인 기획 두루마리(종이 말이, 양끝 손잡이, 붉은 끈)
+    const sc = new T.Group(), roll = mesh(vcyl(.24, 2.5, 28), std(0xf3ead2, {roughness: .7, clearcoat: .1}), [0, 0, 0]); roll.rotation.z = Math.PI / 2; sc.add(roll);
+    const WD = std(0x5a3b22, {roughness: .5}); [-1, 1].forEach(sx => { const k = mesh(vcyl(.1, .24, 16), WD, [sx * 1.36, 0, 0]); k.rotation.z = Math.PI / 2; sc.add(k, mesh(new T.SphereGeometry(.13, 16, 12), WD, [sx * 1.52, 0, 0])); });
+    const tie = mesh(new T.TorusGeometry(.26, .045, 8, 28), std(0xc0392b, {roughness: .5}), [.35, 0, 0]); tie.rotation.y = Math.PI / 2; sc.add(tie, mesh(slab(.5, .36, .05, .015, .005), std(0xf3ead2, {roughness: .7}), [-.4, -.33, .2], [-.3, 0, .05]));
+    part(flat(sc, [0, 1.88, .12]), [0, 1.3, .9], {s: 1, card: 1, cv: 8, ip: 1, nm: '두루마리'});
+    // 학력: 맨 위에 비스듬히 얹은 학사모와 금색 술
+    const cap = new T.Group(); cap.add(mesh(vcyl(.42, .32, 28, .46), NAVY, [0, 0, 0]), mesh(new T.BoxGeometry(1.25, .07, 1.25), NAVY, [0, .19, 0]), mesh(new T.SphereGeometry(.06, 12, 8), GOLD, [0, .25, 0]));
+    const cord = mesh(new T.BoxGeometry(.03, .03, .78), GOLD, [.28, .245, .28]); cord.rotation.y = Math.PI / 4; cap.add(cord, mesh(vcyl(.02, .42, 8), GOLD, [.56, .03, .56]), mesh(vcyl(.03, .26, 10, .08), GOLD, [.56, -.28, .56]));
+    part(flat(cap, [-.45, 2.32, .05], [.42, .55, .16]), [0, 1.3, .9], {s: 2, card: 2, cv: 8, ip: 1, nm: '학사모'});
+    // 병역: 왼쪽 끈 고리에 걸린 군번줄(구슬 줄 + 인식표 둘)
+    const MT = std(0xd5dae3, {metalness: .8, roughness: .25}), dt = [];
+    for (let i = 0; i < 12; i++) { const u = i / 11, x = -.55 - .38 * u, y = -.06 - .5 * u + Math.sin(u * Math.PI) * .06; dt.push(mesh(new T.SphereGeometry(.035, 8, 6), MT, [x, y, .99 + .04 * u])); }
+    dt.push(mesh(slab(.44, .68, .13, .05, .012), MT, [-.95, -.86, 1.06], [0, 0, .12]), mesh(slab(.44, .68, .13, .05, .012), MT, [-1.1, -.93, 1.01], [0, 0, -.12]));
+    part(dt, [0, 1.1, .9], {s: 3, card: 3, cv: 8, ip: 1, nm: '군번줄'});
+  }, null, -.35); Object.assign(items[items.length - 1], {sw: .8, tx: .12});
 
   // ───── 플레이 스토리: 게임 팩. 첫 문단 → 몸체, 플레이 캡처 → 라벨(캡처가 라벨 그림), 플레이 기록 → 단자, 인생 게임 여섯 → 라벨의 표지 칸 여섯, 고른 게임 이야기 → 전원 불빛
   item('play', 4.6, .56, [
@@ -198,12 +222,12 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   const say = s => { lE.textContent = s; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); };
   // 역량 카드(형락 님 12/10 22:22 "카드 하나랑 요소 하나가 저기로 들어가게"): 카드 한 장(그림 + 이름)이 작업대 위에 떠서 잠깐 머물고,
   // 글 단의 그 카드도 같이 반짝인 뒤, 자기 물건 자리로 줄어 들어가면 그 자리에서 물건이 생긴다. 다음 카드는 앞 물건이 놓인 뒤
-  const spawn = (it, p) => { const c = (it.cvs[p.cv] || [])[p.card] || {}, el = document.createElement('i'), big = p.cv === 9; el.className = 'ipc' + (big ? ' ipk' : ''); el.setAttribute('aria-hidden', 'true');
-    if (big) { el.innerHTML = (c.src ? `<img src="${c.src}" alt="">` : '') + `<b></b><small></small>`; el.querySelector('b').textContent = c.nm || ''; el.querySelector('small').textContent = '→ ' + p.nm;
-      const src = document.querySelectorAll('#skills .skc .sk')[p.card]; if (src) { src.classList.remove('hit'); void src.offsetWidth; src.classList.add('hit'); setTimeout(() => src.classList.remove('hit'), 1300); } }
+  const spawn = (it, p) => { const c = (it.cvs[p.cv] || [])[p.card] || {}, el = document.createElement('i'), big = p.cv >= 8; el.className = 'ipc' + (big ? ' ipk' : ''); el.setAttribute('aria-hidden', 'true');
+    if (big) { el.innerHTML = (c.src ? `<img src="${c.src}" alt="">` : '') + `<b></b><small></small>`; if (!c.src) el.classList.add('nim'); el.querySelector('b').textContent = c.nm || ''; el.querySelector('small').textContent = '→ ' + p.nm;
+      const src = document.querySelectorAll(p.cv === 9 ? '#skills .skc .sk' : '#career article.cr')[p.card]; if (src) { src.classList.remove('hit'); void src.offsetWidth; src.classList.add('hit'); setTimeout(() => src.classList.remove('hit'), 1300); } }
     else if (c.src) el.innerHTML = `<img src="${c.src}" alt="">`; else el.classList.add('nop'); document.body.append(el);
     (it.cards = it.cards || []).push({el, p, t0: performance.now(), big, T: big ? LIFTK + 450 : LIFT + 260}); say((c.nm || '') + ' → ' + p.nm); };
-  const LIFT = 520, GAP = 380, LIFTK = 1100, GAPK = 1500, lift = p => p.cv === 9 ? LIFTK : LIFT;
+  const LIFT = 520, GAP = 380, LIFTK = 1100, GAPK = 1500, lift = p => p.cv >= 8 ? LIFTK : LIFT;
   let w = 0, h = 0, upp = 1, last = 0, armed = false, labCur = -2; setTimeout(() => armed = true, 400);
   const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
@@ -213,18 +237,22 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   const blockOn = els => { let t = 1e9, b = -1e9; els.forEach(e => { const r = e.getBoundingClientRect(); if (r.height > 0) { t = Math.min(t, r.top); b = Math.max(b, r.bottom); } }); if (b <= t) return 0; return t + Math.min(b - t, innerHeight * .8) / 2 < innerHeight * .5 ? 1 : 0; };
   window.pfItem = {has: s => s >= 0 && s < items.length, dbg: () => items};
   const read = () => { const RC = root.classList, vis = RC.contains('in') && !RC.contains('end'), now = performance.now(); let cur = -1;
-    items.forEach((it, i) => { const gone = it.sec.classList.contains('gone'); if (!it.B || (it.Bn = (it.Bn || 0) + 1) < 90) it.B = it.ST.map(s => s.f(it.sec).filter(Boolean)); if (!gone && cur < 0) cur = i;
+    items.forEach((it, i) => { const gone = it.sec.classList.contains('gone'); if (!it.B || (it.Bn = (it.Bn || 0) + 1) < 90) it.B = it.ST.map(s => s.f(it.sec).filter(Boolean)); if ((!gone || it.hold) && cur < 0) cur = i;
+      // 구역이 끝날 때 마지막 한두 부품이 아직이면 바로 건너가지 않고, 그 카드와 물건이 들어가는 것을 보여 준 뒤 캐릭터에게(hold). 캐릭터 변신도 그만큼 기다린다(data-ih)
+      if (!gone) { it.hold = 0; if (it.sec.dataset.ih) delete it.sec.dataset.ih; } else if (armed && it.gp === false && !it.hold && !it.held) { const pend = it.parts.filter(p => !p.at || p.v < .95 || (p.card != null && now - p.at < lift(p) + 250)).length; if (pend && pend <= 2) { it.hold = 1; it.sec.dataset.ih = '1'; } else it.held = 1; }
+      if (!gone) it.held = 0;
       let pv = 0; it.SU = it.B.map(els => pv = gone ? 1 : els.length ? blockOn(els) : pv); const u = it.SU.reduce((a, x) => a + x, 0);
       if (it.sec.dataset.bu !== String(u)) { it.sec.dataset.bu = u; it.sec.dataset.bn = it.B.length; }
       const hd = gone || !!(it.hd && it.hd.classList.contains('used')); if (hd && !it.stand.t && armed) it.stand.fl = 1; it.stand.t = hd ? 1 : 0;
       // 부품은 덩어리 순서대로 하나씩 이어 붙는다. 앞 부품이 자리 잡기 시작해야 다음 부품(표지면 앞 표지가 들어가고 0.38초 뒤)
       it.parts.forEach((p, k) => { const su = !!it.SU[p.s];
-        if (gone || !armed) { p.t = su ? 1 : 0; if (p.t && !p.at) p.at = now - 9e3; if (!p.t) p.at = 0; return; }
+        if ((gone && !it.hold) || !armed) { p.t = su ? 1 : 0; if (p.t && !p.at) p.at = now - 9e3; if (!p.t) p.at = 0; return; }
         if (!su) { p.at = 0; p.t = 0; return; }
-        if (!p.at) { const pq = it.parts[k - 1], ready = !k ? it.stand.v > .85 && it.stand.fl < .45 : pq.card != null ? !!pq.at && now - pq.at > (pq.cv === 9 ? GAPK : GAP) : !!pq.at && pq.v > .32;
+        if (!p.at) { const pq = it.parts[k - 1], ready = !k ? it.stand.v > .85 && it.stand.fl < .45 : pq.card != null ? !!pq.at && now - pq.at > (pq.cv >= 8 ? GAPK : GAP) : !!pq.at && pq.v > .32;
           if (ready) { p.at = now; if (p.card != null) spawn(it, p); else if (p.first) say(it.ST[p.s].n + ' → ' + it.ST[p.s].pn); } }
         p.t = p.at && (p.card == null || now - p.at > lift(p)) ? 1 : 0; });
-      if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; } else if (gone !== it.gp) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; }
+      if (it.hold && it.parts.every(p => p.at && p.v > .95 && (p.card == null || now - p.at > lift(p) + 250))) { it.hold = 0; it.held = 1; delete it.sec.dataset.ih; }
+      if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; } else if (gone !== it.gp && !it.hold) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; }
       it.u = u; it.gone = gone; });
     items.forEach((it, i) => { it.want = vis && (i === cur || it.fly) ? 1 : 0; });
     const it = items[cur]; lab.classList.toggle('on', !!(vis && it && !it.fly && (it.stand.t || it.u)));

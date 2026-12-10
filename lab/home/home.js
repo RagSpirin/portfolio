@@ -131,7 +131,7 @@
     const setG = g => { meEl.dataset.g = g; lb.textContent = g ? names[g] : ''; ls.textContent = g ? g + ' / 4' : ''; };
     setInterval(() => { const g = MID.filter(id => document.getElementById(id).classList.contains('gone')).length; if (g === meG) return; const up = g > meG; meG = g; if (up && armed) setTimeout(() => { if (meG >= g) { setG(g); meEl.classList.remove('got'); void meEl.offsetWidth; meEl.classList.add('got'); } }, 2050); else setG(g); }, 120); }
   window.pfPiece = (s, go, sh, cr) => {
-    if (sh.item) { const cc0 = document.getElementById('cc'); if (go && cc0) setTimeout(() => { cc0.classList.remove('got'); void cc0.offsetWidth; cc0.classList.add('got'); }, 1300); return; }
+    if (sh.item) { const cc0 = document.getElementById('cc'); const pulse = () => { cc0.classList.remove('got'); void cc0.offsetWidth; cc0.classList.add('got'); }, wait = () => document.querySelector('.sec[data-ih]') ? setTimeout(wait, 120) : setTimeout(pulse, 1300); if (go && cc0) setTimeout(wait, 60); return; }
     const col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#9fb6ff', col2 = getComputedStyle(root).getPropertyValue('--gb').trim() || col;
     const el = document.createElement('i'); el.className = 'pc'; el.style.setProperty('--c', col); el.style.setProperty('--c2', col2);
     const ims = [...mats.querySelectorAll(`[data-g="${MID[s]}"] li img`)].map(x => x.getAttribute('src')), fit = s === 1 ? ' class="lg"' : '';

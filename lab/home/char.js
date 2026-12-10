@@ -74,9 +74,9 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   const RIM = [0x3d6bff, 0x4fd2ff, 0xa9b0c4, 0x34d28c, 0xff9a3d].map(c => new T.Color(c));
   const IT = document.documentElement.classList.contains('itm') || (new URLSearchParams(location.search).get('l') !== 'shelf' && innerWidth > 1100); const gAt = [0, 0, 0, 0]; let spin = 0, w = 0, h = 0, last = 0, pop = 0, popAt = 0, gonePrev = 0, tick = 0;
   const size = () => { const a = cv.clientWidth, b = cv.clientHeight; if (!a || !b) return false; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(2.5 / 2 / (tv * cam.aspect), 3.5 / 2 / tv); cam.position.set(0, 1.7, d); cam.lookAt(0, 1.42, 0); } return true; };
-  function read() { let gone = 0; SEC.forEach((s, i) => { if (!s) return; const its = s.querySelectorAll('.it'); let u = 0; its.forEach(x => { if (x.classList.contains('used')) u++; }); const g = s.classList.contains('gone'); if (g) gone++; P[i] = g ? 1 : 0; });
+  function read() { let gone = 0; SEC.forEach((s, i) => { if (!s) return; const its = s.querySelectorAll('.it'); let u = 0; its.forEach(x => { if (x.classList.contains('used')) u++; }); const g = s.classList.contains('gone') && !s.dataset.ih; if (g) gone++; P[i] = g ? 1 : 0; });
     if (gone > gonePrev) popAt = performance.now() + 1450; gonePrev = gone;
-    const now = performance.now(), ord = [0, 0, 0, 0]; SEC.forEach((s, i) => { const g = s && s.classList.contains('gone'); if (g && !gAt[i]) gAt[i] = now + (IT ? 1250 : 1600); if (!g) gAt[i] = 0; });
+    const now = performance.now(), ord = [0, 0, 0, 0]; SEC.forEach((s, i) => { const g = s && s.classList.contains('gone') && !s.dataset.ih; if (g && !gAt[i]) gAt[i] = now + (IT ? 1250 : 1600); if (!g) gAt[i] = 0; });
     gear.forEach(q => { const i = q.s, k = ord[i]++; q.t = gAt[i] && now > gAt[i] + k * 200 ? 1 : 0; }); }
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
     if (!(tick++ % 2)) read(); if (popAt && ms > popAt) { pop = 1; popAt = 0; }
