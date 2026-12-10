@@ -141,7 +141,7 @@ if (cfg && innerWidth > 1100) {
   let colL = 1e9; const meas = () => { let L = 1e9; document.querySelectorAll('main :is(h1,h2,h3,p,li,img,video,figure,table,dl)').forEach(e => { const r = e.getBoundingClientRect(); if (r.width > 40 && r.height > 0 && r.left > 60) L = Math.min(L, r.left); }); colL = L; };
   setTimeout(meas, 300); setTimeout(meas, 2500); addEventListener('load', meas); addEventListener('resize', () => setTimeout(meas, 200));
   const margin = () => Math.min((w - Math.min(1040, w - 460)) / 2, colL);
-  const place = () => { const m = margin(), px = Math.min(340, m * .9), ax = Math.max(m / 2, px / 2 + 8), ay = h * .4;
+  const place = () => { const m = margin(), px = Math.min(250, m * .68), ax = Math.max(m / 2, px / 2 + 8), ay = h * .4;
     lab.style.left = Math.max(16, ax - 88) + 'px'; lab.style.top = (ay + px * .72 + 10) + 'px';
     // 오른쪽 캐릭터를 왼쪽 아이템과 같은 높이, 같은 크기로(cc.css #fg 가 이 값을 쓴다)
     const ik = [ax, ay, px].map(Math.round).join(','); if (ik !== place.k) { place.k = ik; const RS = document.documentElement.style; RS.setProperty('--ix', Math.round(ax) + 'px'); RS.setProperty('--iy', Math.round(ay) + 'px'); RS.setProperty('--is', Math.round(px) + 'px'); }

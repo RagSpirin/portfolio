@@ -9,7 +9,7 @@
 /* 가운데 글 단: 배경 물체가 지나가도 읽히게 흰 판에 가깝게 */
 :root.lt .main .sec{background:color-mix(in srgb,#fbfcfd 84%,transparent)}
 :root.lt .main,:root.lt .hero{text-shadow:none}
-:root.lt .top{background:color-mix(in srgb,#fbfcfd 88%,transparent)}
+:root.lt .top{background:#fbfcfd;-webkit-backdrop-filter:none;backdrop-filter:none}
 :root.lt .sh{background:linear-gradient(90deg,transparent,#fbfcfd 70px,#fbfcfd calc(100% - 70px),transparent)!important}
 /* 끝 장면 아래(프로젝트, 목표, 연락)는 원래 어두운 판 글자색(#f4f2ed)이 박혀 있었다 */
 :root.lt .fin{color:var(--ink)}
@@ -29,3 +29,6 @@
 /* 고르지 않은 표지를 반투명(.55)으로 두면 뒤 색이 비쳐 탁해 보였다 → 불투명하게 두고 채도만 낮춤 */
 :root.lt .shelf button{opacity:1;filter:saturate(.3) brightness(1.03);transition:filter .2s,transform .15s}
 :root.lt .shelf button:hover,:root.lt .shelf button[aria-pressed=true]{filter:none}
+
+/* 내용 자리는 첫 화면부터 완전히 불투명(형락 님 12/11 "내 포폴 내용 있는 곳은 반투명 말고 뒤 배경 안 보이게"). 3D 배경은 양옆 여백에만 */
+:root.lt .veil{opacity:1;transition:none}

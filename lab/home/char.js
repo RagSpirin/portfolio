@@ -163,7 +163,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     spin += ((end ? 1 : 0) - spin) * Math.min(1, dt * 2); mk = Math.max(0, mk - dt * 1.5); const up = Math.sin(mk * Math.PI);
     parts[3].g.rotation.z = .16 - up * 2.5; parts[4].g.rotation.z = -.16 + up * 2.5; parts[3].g.position.y = parts[4].g.position.y = 1.42 + up * .42;
     const sway = Math.sin(t * .45) * .55 * (1 - up) + spin * Math.sin(t * .5) * .5 - (RC.contains('mk') ? .45 : 0);
-    W.rotation.y = sway * (1 - SV.fw) + (FACE + Math.sin(t * .4) * .05) * SV.fw + (SV.sp < 1 ? ease(SV.sp) * Math.PI * 2 : 0); W.position.x = .32 * ease(SV.dk) - .3 * ease(SV.bk) * (1 - spin);
+    W.rotation.y = sway * (1 - SV.fw) + (FACE + Math.sin(t * .4) * .05) * SV.fw + (SV.sp < 1 ? ease(SV.sp) * Math.PI * 2 : 0); W.position.x = .12 * ease(SV.dk) - .3 * ease(SV.bk) * (1 - spin);
     { const bk = ease(SV.bk), op = ease(cl(SV.bk * 1.6 - .5)); BKG.visible = SV.bk > .01; BKG.scale.setScalar(Math.max(.001, bk)); BKG.position.y = 2.5 - .3 * spin - (1 - bk) * .5 + Math.sin(t * 1.6) * .03; BOOK.rotation.x = .3;
       HALF.forEach(({h, sx}) => { h.rotation.y = -sx * ((Math.PI / 2) * (1 - op) + .22 * op); });
       spS.forEach((q, k) => { const y = (t * q.v + q.o) % 1; spP[k * 3] = q.x * (1 + y); spP[k * 3 + 1] = .02 + y * .75; spP[k * 3 + 2] = q.z + .1; }); SPK.attributes.position.needsUpdate = true;
