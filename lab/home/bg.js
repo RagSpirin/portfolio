@@ -1,6 +1,8 @@
-// lab/home 배경: 3D 공간에 게임과 영화를 떠올리게 하는 물체와 파티클이 은은하게 떠 있다. 구역이 하나 완성될 때마다 빛과 파티클 색이 바뀐다.
+// lab/home 배경: 게임과 영화를 떠올리게 하는 물체가 위에서 떨어져 화면 바닥에 쌓인다(물리, 형락 님 12/11 "떠다니는 걸 물리 적용해서 쌓이게").
+// 구역이 하나 완성될 때마다 한 무더기씩 더 떨어지고 빛과 파티클 색이 바뀐다. 쌓인 뒤에는 잠들어 가만히 있다(글 뒤에서 움직이지 않게).
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as C from 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/+esm';
 const cv = document.getElementById('bg');
 if (cv) {
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
@@ -55,12 +57,12 @@ if (cv) {
   ];
   // 떠 있는 것은 직접 플레이하고 본 것들: 게임 표지, 영화 포스터, 책 표지, 올해의 게임 장면
   const objs = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const TL = new T.TextureLoader(), pics = [...document.querySelectorAll(document.body.dataset.pics || '#play .cv img, #media .cv img, .goty img')].slice(0, document.body.dataset.pics ? 16 : 99).map(im => [im.getAttribute('src') || im.getAttribute('poster'), !!im.closest('.goty, .sequence, .reel-grid, .doc-thumb' + (document.body.dataset.wide ? ', ' + document.body.dataset.wide : ''))]);
+  const TL = new T.TextureLoader(), pics = [...document.querySelectorAll(document.body.dataset.pics || '#play .cv img, #media .cv img, .goty img')].slice(0, document.body.dataset.pics ? 10 : 14).map(im => [im.getAttribute('src') || im.getAttribute('poster'), !!im.closest('.goty, .sequence, .reel-grid, .doc-thumb' + (document.body.dataset.wide ? ', ' + document.body.dataset.wide : ''))]);
   const edge = new T.MeshStandardMaterial({color: 0x20222c, roughness: .8});
   pics.forEach(([src, wide], i) => { const w = wide ? 2.4 : 1.5, h = wide ? 1.35 : 2.25, tex = TL.load(src); tex.colorSpace = T.SRGBColorSpace;
     const face = new T.MeshStandardMaterial({map: tex, roughness: .6, metalness: 0, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .32});
     const o = new T.Mesh(new T.BoxGeometry(w, h, .06), [edge, edge, edge, edge, face, edge]);
-    const side = i % 2 ? 1 : -1, x = side * (4.4 + rnd() * 7.5), y = (rnd() - .5) * 15, z = -2.5 - rnd() * 14; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .5, (rnd() - .5) * 1.1 - side * .35, (rnd() - .5) * .35); o.scale.setScalar(.8 + rnd() * .7);
+    const side = i % 2 ? 1 : -1, x = side * (4.4 + rnd() * 7.5), y = (rnd() - .5) * 15, z = -2.5 - rnd() * 14; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .5, (rnd() - .5) * 1.1 - side * .35, (rnd() - .5) * .35); o.scale.setScalar(.62 + rnd() * .28);
     scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .1 + rnd() * .16, rx: 0, ry: (rnd() - .5) * .12, r0: o.rotation.y}); });
   // 표지 사이로 게임기와 물체가 날아다닌다: 게임기 다섯 종류는 두 번씩, 나머지는 한 번씩
   // 실제 게임기와 패드 13종(items/consoles.glb 의 c0 ~ c12, src/consoles_build.py): 번호 100 + i. 오기 전에는 같은 크기의 보이지 않는 상자.
@@ -71,7 +73,7 @@ if (cv) {
   // 하위 페이지: 그 페이지 주제의 물체 열둘(lab/sub/kits/<페이지>.glb 의 b0 ~ b11, 번호 200 + i)을 두 바퀴
   if (KIT) for (let i = 0; i < 12; i++) mk[200 + i] = () => new T.Mesh(new T.BoxGeometry(1.3, 1.3, 1.3), HID);
   const ORD = KIT ? [200, 205, 201, 206, 202, 207, 203, 208, 204, 209, 210, 211, 205, 200, 207, 202, 209, 204, 211, 201, 203, 206] : FIG ? [100, 106, 102, 4, 109, 111, 104, 8, 105, 101, 112, 5, 103, 108, 107, 110, 12, 106, 100, 109, 4, 111] : [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
-  ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 || FLAT.has(k) ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * (k >= 100 ? .5 : .8)); o.scale.setScalar(k >= 100 ? .78 + rnd() * .42 : (big ? .95 : .55) + rnd() * .5);
+  ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 || FLAT.has(k) ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * (k >= 100 ? .5 : .8)); o.scale.setScalar(k >= 100 ? .6 + rnd() * .3 : (big ? .72 : .45) + rnd() * .35);
     scene.add(o); objs.push({o, k, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
   // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
   const swap = (url, pre, off) => new GLTFLoader().load(url, g => {
@@ -81,12 +83,35 @@ if (cv) {
       if (b.o.isMesh) b.o.material = HIDE; else [...b.o.children].forEach(x => b.o.remove(x)); b.o.add(c); }); });
   if (KIT) swap(new URL('../sub/kits/' + KIT + '.glb', import.meta.url).href, 'b', 200);
   else if (FIG) { swap(new URL('items/bgkit.glb', import.meta.url).href, 'k', 0); swap(new URL('items/consoles.glb', import.meta.url).href, 'c', 100); }
-  objs.forEach(b => { b.z = b.o.position.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
+  // 물리 세계: 바닥(화면 아래 끝), 양옆 벽(화면 가장자리), 앞뒤 벽 사이의 얕은 상자에 쌓인다
+  const PW = new C.World({gravity: new C.Vec3(0, -16, 0), allowSleep: true}); PW.broadphase = new C.SAPBroadphase(PW); PW.solver.iterations = 12;
+  PW.defaultContactMaterial.friction = .5; PW.defaultContactMaterial.restitution = .12; PW.defaultContactMaterial.contactEquationStiffness = 5e6;
+  const Z0 = -1.4, Z1 = -4.6, WL = [[0, 1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].map(n => { const b = new C.Body({mass: 0, shape: new C.Plane()}); b.quaternion.setFromVectors(new C.Vec3(0, 0, 1), new C.Vec3(...n)); PW.addBody(b); return b; });
+  // 가운데 낮은 등성이(마찰 거의 없음): 가운데 떨어진 것은 양옆으로 미끄러져 쌓여 글 단 뒤가 덜 붐빈다
+  const OM = new C.Material('o'), RM = new C.Material('r'); PW.addContactMaterial(new C.ContactMaterial(RM, OM, {friction: .03, restitution: .08}));
+  const RG = [-1, 1].map(() => { const b = new C.Body({mass: 0, material: RM}); b.addShape(new C.Box(new C.Vec3(1, .12, (Z0 - Z1) / 2 + .2))); PW.addBody(b); return b; });
+  let FY = -4, HW = 7, TOP = 4; const walls = () => { const tv = Math.tan(cam.fov * Math.PI / 360), D = 9 - Z0; FY = -D * tv * 1.02; HW = D * tv * cam.aspect * .98; TOP = D * tv;
+    WL[0].position.set(0, FY, 0); WL[1].position.set(-HW, 0, 0); WL[2].position.set(HW, 0, 0); WL[3].position.set(0, 0, Z1); WL[4].position.set(0, 0, Z0);
+    const a = Math.min(HW * .5, 5), h = Math.min(1.1, a * .26), L = Math.hypot(a, h), th = Math.atan2(h, a);
+    RG.forEach((b, i) => { const sd = i ? 1 : -1; b.shapes[0].halfExtents.set(L / 2, .12, (Z0 - Z1) / 2 + .2); b.shapes[0].updateConvexPolyhedronRepresentation(); b.shapes[0].updateBoundingSphereRadius(); b.updateBoundingRadius(); b.updateAABB && b.updateAABB();
+      b.position.set(sd * a / 2, FY + h / 2 - .12 / Math.cos(th), (Z0 + Z1) / 2); b.quaternion.setFromEuler(0, 0, -sd * th); }); };
+  // 물체마다 겉 상자 하나(돌림 없이 잰 크기와 가운데)
+  objs.forEach(b => { const r0 = b.o.rotation.clone(); b.o.rotation.set(0, 0, 0); b.o.updateMatrixWorld(true); const bx = new T.Box3().setFromObject(b.o), sz = bx.getSize(new T.Vector3()), c = bx.getCenter(new T.Vector3()).sub(b.o.position); b.o.rotation.copy(r0);
+    const he = new C.Vec3(Math.max(.07, sz.x / 2), Math.max(.07, sz.y / 2), Math.max(.07, sz.z / 2)), body = new C.Body({mass: .6 + he.x * he.y * he.z * 2.5, linearDamping: .08, angularDamping: .25, sleepSpeedLimit: .3, sleepTimeLimit: .7, material: OM});
+    body.addShape(new C.Box(he), new C.Vec3(c.x, c.y, c.z)); b.body = body; b.in = 0; b.o.visible = false; });
+  // 떨어지는 순서: 표지와 물체를 섞어서. 처음 한 무더기, 구역이 완성될 때마다 한 무더기씩
+  const SEQ = []; { const P = objs.filter(b => b.k === undefined), O = objs.filter(b => b.k !== undefined); while (P.length || O.length) { if (O.length) SEQ.push(O.shift()); if (P.length) SEQ.push(P.shift()); if (O.length) SEQ.push(O.shift()); } }
+  const B0 = Math.ceil(SEQ.length * .3), BN = Math.ceil((SEQ.length - B0) / 4); let shown = 0;
+  const drop = n => { let k = 0; while (shown < Math.min(n, SEQ.length)) { const b = SEQ[shown++], bd = b.body; bd.position.set((rnd() * 2 - 1) * (HW - 1.3), TOP + 1.2 + k * 1.1, Z1 + .7 + rnd() * (Z0 - Z1 - 1.4));
+      bd.quaternion.setFromEuler(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3); bd.velocity.set(0, -3, 0); bd.angularVelocity.set((rnd() - .5) * 4, (rnd() - .5) * 4, (rnd() - .5) * 4); PW.addBody(bd); b.in = 1; b.o.visible = true; k++; } };
+  // 마우스: 여백(글 단 밖)에서 움직이면 보이지 않는 공이 쌓인 물체를 밀어낸다
+  const hand = new C.Body({mass: 0, type: C.Body.KINEMATIC, shape: new C.Sphere(.8)}); hand.position.set(0, 40, -3.4); PW.addBody(hand); let hx = 0, hy = 40, hOn = 0;
+  addEventListener('pointermove', e => { const m = Math.abs(e.clientX - innerWidth / 2) > 540; hOn = m ? 1 : 0; if (!m) return; const v = new T.Vector3(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1, .5).unproject(cam).sub(cam.position).normalize(), d = (-3.4 - cam.position.z) / v.z; hx = cam.position.x + v.x * d; hy = cam.position.y + v.y * d; }, {passive: true});
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: LT ? .5 : .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
-  const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
+  const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); walls(); }; addEventListener('resize', size); size();
   let mx = 0, my = 0, sx = 0, sy = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
-  const cur = PAL[0].map(c => c.clone()); let last = 0, st = 0, kick = 0, pst = 0;
+  const cur = PAL[0].map(c => c.clone()); let last = 0, st = 0, kick = 0, pst = 0, dst = -1;
   const root = document.documentElement;
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
     st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length); if (st !== pst) { kick = 1; pst = st; root.dataset.st = st; }
@@ -95,12 +120,12 @@ if (cv) {
     la.intensity = (LT ? 150 : 260) + kick * 500; lb.intensity = (LT ? 130 : 220) + kick * 400; pm.size = .07 + kick * .08;
     root.style.setProperty('--ga', '#' + cur[0].getHexString()); root.style.setProperty('--gb', '#' + cur[1].getHexString());
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
-    const sc = scrollY / innerHeight; cam.position.set(sx * 1.4, -sy * 1 - (sc % 40) * .0, 9); cam.lookAt(sx * .4, -sy * .3, 0);
-    objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp + b.ph) * .5 + (b.fly ? t * b.sp * .35 : 0) + sc * (.5 + b.sp * 2); b.py = ((yy + 9) % 18 + 18) % 18 - 9; b.px = b.x + Math.cos(t * b.sp * .7 + b.ph) * (b.fly || .3); if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(t * b.sp + b.ph) * (b.fly ? .7 : .35); else { b.o.rotation.x += b.rx * dt; b.o.rotation.y += b.ry * dt; } });
-    // 서로 뚫고 지나가지 않게: 가까워지면 옆과 앞뒤로 밀어내 비켜 간다
-    for (let i = 0; i < objs.length; i++) { const A = objs[i]; for (let j = i + 1; j < objs.length; j++) { const B = objs[j], dx = (A.px + A.ox) - (B.px + B.ox), dy = A.py - B.py, dz = (A.z + A.oz) - (B.z + B.oz), R = A.r + B.r, d2 = dx * dx + dy * dy + dz * dz;
-        if (d2 < R * R) { const d = Math.sqrt(d2) || .001, h = Math.hypot(dx, dz) || .001, k = (R - d) * Math.min(1, dt * 6) * .5, ux = h < .01 ? (i % 2 ? 1 : -1) : dx / h, uz = h < .01 ? 0 : dz / h; A.ox += ux * k; A.oz += uz * k; B.ox -= ux * k; B.oz -= uz * k; } } }
-    objs.forEach(b => { const f = 1 - Math.min(1, dt * .25); b.ox *= f; b.oz *= f; b.o.position.set(b.px + b.ox, b.py, b.z + b.oz); });
+    const sc = scrollY / innerHeight; cam.position.set(sx * .5, -sy * .3, 9); cam.lookAt(sx * .15, -sy * .1, 0);
+    // 물리: 고정 걸음으로 돌리고 메시를 몸에 맞춘다. 구역이 완성되면 한 무더기 더 떨어지고 쌓인 것이 살짝 튀어 오른다
+    if (st !== dst) { if (st > dst && dst >= 0) PW.bodies.forEach(bd => { if (bd.type === C.Body.DYNAMIC) { bd.wakeUp(); bd.applyImpulse(new C.Vec3((rnd() - .5) * 1.5, (2 + rnd() * 2.5) * bd.mass, (rnd() - .5) * 1.5)); } }); dst = Math.max(dst, st); drop(B0 + dst * BN); }
+    const tx = hOn ? hx : hand.position.x, ty = hOn ? hy : 40; hand.velocity.set(Math.max(-30, Math.min(30, (tx - hand.position.x) * 14)), Math.max(-30, Math.min(30, (ty - hand.position.y) * 14)), 0); if (Math.abs(ty - hand.position.y) > 8) { hand.position.set(tx, ty, -3.4); hand.velocity.set(0, 0, 0); }
+    PW.step(1 / 60, dt, 4);
+    objs.forEach(b => { if (!b.in) return; const p = b.body.position; if (p.y < FY - 3 || Math.abs(p.x) > HW + 3) { p.set((rnd() * 2 - 1) * (HW - 1.3), TOP + 2, (Z0 + Z1) / 2); b.body.velocity.set(0, 0, 0); } b.o.position.copy(p); b.o.quaternion.copy(b.body.quaternion); });
     pts.rotation.y = t * .012 + sx * .1; pts.position.y = (sc * .6) % 3;
     R.render(scene, cam); }
   requestAnimationFrame(loop);

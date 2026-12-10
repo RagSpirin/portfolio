@@ -4,12 +4,12 @@
 :root.lt,:root.lt.dk{--bg:#eceef2;--ink:#14161c;--t2:#24272e;--t3:#474c57;--t4:#5f6470;--ph:#dde1e8;--or:#b93c0c;--lift:#0e1016;color-scheme:light}
 :root.lt body{background:var(--bg)}
 /* 3D 공간은 밝은 작업실처럼: 흐림은 조금 줄이고, 양옆 앰비언트 색 덩어리는 옅게 */
-:root.lt #bg{filter:blur(2px) saturate(1.05)}
+:root.lt #bg{filter:blur(.8px) saturate(1.05)}
 :root.lt body::after{background:radial-gradient(40% 46% at 10% 28%,color-mix(in srgb,var(--ga) 20%,transparent),transparent 70%),radial-gradient(44% 50% at 92% 74%,color-mix(in srgb,var(--gb) 16%,transparent),transparent 70%)}
 /* 가운데 글 단: 배경 물체가 지나가도 읽히게 흰 판에 가깝게 */
 :root.lt .main .sec{background:color-mix(in srgb,#fbfcfd 84%,transparent)}
 :root.lt .main,:root.lt .hero{text-shadow:none}
-:root.lt .top{background:#fbfcfd;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root.lt .top{background:color-mix(in srgb,#fbfcfd 88%,transparent)}
 :root.lt .sh{background:linear-gradient(90deg,transparent,#fbfcfd 70px,#fbfcfd calc(100% - 70px),transparent)!important}
 /* 끝 장면 아래(프로젝트, 목표, 연락)는 원래 어두운 판 글자색(#f4f2ed)이 박혀 있었다 */
 :root.lt .fin{color:var(--ink)}
@@ -24,11 +24,11 @@
 /* 글 읽힘(형락 님 12/10 22:22 "왜 이렇게 글이 잘 안 읽히지"). 잰 원인: 글자 색 대비는 충분(본문 약 11:1)했지만
    글 단 뒤가 비어 있지 않았다. 74% 막 너머로 흐린 3D 물체가 비쳐 글자 뒤 밝기가 190~238로 출렁였고, 흐린 덩어리 가장자리가 글줄 사이를 지나갔다.
    → 글 단 뒤는 종이 한 장처럼 고르게(물체와 빛 알갱이는 양옆 여백에서만), 가장자리만 부드럽게 풀린다 */
-:root.lt .veil{background:linear-gradient(90deg,transparent calc(50% - 610px),#f7f8fa calc(50% - 530px),#f7f8fa calc(50% + 530px),transparent calc(50% + 610px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:root.lt .veil{background:linear-gradient(90deg,transparent calc(50% - 610px),#f7f8fad1 calc(50% - 530px),#f7f8fad1 calc(50% + 530px),transparent calc(50% + 610px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 610px),#000 calc(50% - 530px),#000 calc(50% + 530px),transparent calc(50% + 610px));mask-image:linear-gradient(90deg,transparent calc(50% - 610px),#000 calc(50% - 530px),#000 calc(50% + 530px),transparent calc(50% + 610px));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 :root.lt .sh{background:linear-gradient(90deg,transparent,#f7f8fa 70px,#f7f8fa calc(100% - 70px),transparent)!important}
 /* 고르지 않은 표지를 반투명(.55)으로 두면 뒤 색이 비쳐 탁해 보였다 → 불투명하게 두고 채도만 낮춤 */
 :root.lt .shelf button{opacity:1;filter:saturate(.3) brightness(1.03);transition:filter .2s,transform .15s}
 :root.lt .shelf button:hover,:root.lt .shelf button[aria-pressed=true]{filter:none}
 
-/* 내용 자리는 첫 화면부터 완전히 불투명(형락 님 12/11 "내 포폴 내용 있는 곳은 반투명 말고 뒤 배경 안 보이게"). 3D 배경은 양옆 여백에만 */
+/* 글 단 반투명 판은 첫 화면부터(형락 님 12/11 "다시 배경 반투명으로", 뒤 물체는 바닥에 쌓여 가만히 있음) */
 :root.lt .veil{opacity:1;transition:none}

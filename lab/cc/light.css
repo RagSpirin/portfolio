@@ -2,10 +2,10 @@
    바탕은 홈과 같은 차가운 밝은 회색, 가운데 단은 흰 판에 가깝게, 글자는 먹색. 강조색은 페이지 주제 색을 밝은 바탕에서 읽히게 진하게. 어두운 판은 ?theme=dark */
 :root.lt,:root.lt body,:root.lt body *{--paper:#eceef2!important;--ink:#14161c!important;--muted:#5a5f6b!important;--line:#d4d8e0!important;--soft:#e6e9ee!important;--band:#e9ecf0!important;--sub:#2f323a!important}
 :root.lt{--mp-paper:#eceef2;--mp-ink:#14161c;--mp-soft:#4b4f59;--mp-line:#d4d8e0;--mp-mark:#e3e7ee;--mp-band-soft:#e9ecf0;color-scheme:light;background:#eceef2!important}
-:root.lt #bg{opacity:.8;filter:blur(2.5px)}
-:root.lt main::before{background:linear-gradient(90deg,transparent calc(50% - 640px),#fbfcfd calc(50% - 560px),#fbfcfd calc(50% + 560px),transparent calc(50% + 640px))} /* 내용 단은 완전히 불투명(형락 님 12/11 "내 내용 있는 곳은 뒤 배경 안 보이게") */
+:root.lt #bg{opacity:.92;filter:blur(.8px)}
+:root.lt main::before{background:linear-gradient(90deg,transparent calc(50% - 640px),#fbfcfdd6 calc(50% - 540px),#fbfcfde0 50%,#fbfcfdd6 calc(50% + 540px),transparent calc(50% + 640px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 640px),#000 calc(50% - 540px),#000 calc(50% + 540px),transparent calc(50% + 640px));mask-image:linear-gradient(90deg,transparent calc(50% - 640px),#000 calc(50% - 540px),#000 calc(50% + 540px),transparent calc(50% + 640px));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 :root.lt body::after{background:radial-gradient(40% 35% at 12% 30%,color-mix(in srgb,var(--ga) 14%,transparent),transparent 70%),radial-gradient(38% 34% at 90% 75%,color-mix(in srgb,var(--gb) 12%,transparent),transparent 70%)}
-:root.lt .resume-navigation{background:#fbfcfd!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root.lt .resume-navigation{background:#fbfcfde0!important}
 :root.lt body::after{z-index:-2}
 /* 판과 표 */
 :root.lt :is(.route-gallery,.empty-shot,.case-media,.deck-viewer,.origin-steps-wrap,details,.design-notes li,.intent>div,.profile dl>div){background:#ffffffc7!important}
@@ -13,7 +13,7 @@
 :root.lt :is(.shot img,.doc-thumb img){background:#e3e6ec!important}
 :root.lt [style*="background:#fff"],:root.lt [style*="background: #fff"],:root.lt [style*="background:white"]{background:#fff!important}
 :root.lt main :is(.docs-card,.docs-panel,.docs-list>*){background:#ffffffc7!important}
-:root.lt .resume-back{background:#fff!important}
+:root.lt .resume-back{background:#ffffffc7!important}
 :root.lt .chp i{background:#14161c1a}
 :root.lt dialog{background:#fbfcfd!important}:root.lt dialog button{background:#eceef2!important}
 /* 단추: 바탕 강조색에 흰 글자, 눌린 단추는 먹색 바탕에 흰 글자 */
