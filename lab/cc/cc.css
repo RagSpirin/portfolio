@@ -93,3 +93,5 @@ body[data-kit=axe],body[data-kit=axe] *{--accent:#86d6ff!important;--acc:#86d6ff
 .chp.full u{box-shadow:0 0 12px var(--accent)}
 /* 눌린 단추는 어떤 묶음이든 밝은 바탕에 어두운 글자(글자만 어두워져 안 보이던 것) */
 main button[aria-pressed=true]:not(:has(img,picture,video)):not(#_z),main [role=tab][aria-selected=true]:not(#_z){background:var(--ink)!important;border-color:var(--ink)!important}
+/* 위 머리줄(이력서로 돌아가기)이 가운데 단 뒤의 어두운 막에 덮여 반쯤 흐려 보이던 것: 머리줄을 그 막보다 위로 */
+.resume-navigation{z-index:6!important}

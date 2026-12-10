@@ -74,7 +74,7 @@ for _li in _re.findall(r'<li class="pick[^"]*"[^>]*>.*?</li>', _P, flags=_re.S):
     _hm = _hm.replace(_ha, _h3 + _add, 1)
     if _to:
         _a = _hm.index(_h3); _b = _hm.index('</p>', _hm.index('<p class="nt">', _a)) + 4
-        _blk = '<div class="to"><p><span>%s</span><b><img src="../../%s" alt="">%s</b></p>%s%s</div>' % (_to.group(1), _to.group(2), _to.group(3), ('<p class="cs">%s</p>' % _case.group(1)) if _case else '', _zm(_shot.group(1), _shot.group(2), 'sh') if _shot else '')
+        _blk = '<div class="to"><p><span>%s</span><b><img src="../../%s" alt="">%s</b></p>%s%s</div>' % (_to.group(1), _to.group(2), _to.group(3), ('<p class="cs">%s</p>' % _case.group(1)) if _case else '', _zm(_shot.group(1), _shot.group(2), 'tsh') if _shot else '')
         _hm = _hm[:_b] + _blk + _hm[_b:]
 
 # 6. 프로젝트: 커튼콜 최종 플레이테스트 영상 셋, 핀볼과 G'olem과 분석서는 공개판의 상세 그대로

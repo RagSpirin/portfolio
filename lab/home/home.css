@@ -481,3 +481,17 @@ main{z-index:2}
 .pin-sp{display:block;pointer-events:none}
 /* 영상 단추 글씨: 어두운 테마에서 --ink 가 밝아져 흰 바탕에 안 보이던 것 */
 .ft .shot span{color:#111}.ft .shot:hover span{color:#fff}
+
+/* 12/10 점검 고침 */
+/* 목차: 지금 구역을 밝힌다 */
+.top .nv a{transition:color .3s,border-color .3s}
+.top .nv a.on{color:var(--ink);border-color:var(--ga)}
+#goal{scroll-margin-top:110px}
+/* 구역 머리줄: 뒤로 지나가는 글이 비치지 않게 불투명하게. 진행 막대는 왼쪽 아이템 이름표와 겹쳐 뺀다 */
+.sh{background:linear-gradient(90deg,transparent,var(--bg) 70px,var(--bg) calc(100% - 70px),transparent)!important}
+.sh .pg{display:none}
+/* 프로젝트부터는 캐릭터를 오른쪽 여백 안으로 줄여 프로젝트 글과 그림을 가리지 않게 */
+:root.mt.mk #cc{--cw:clamp(180px,calc(50vw - 500px),330px);width:var(--cw);height:min(500px,64vh);right:max(0px,calc((50vw - 490px - var(--cw)) / 2));top:56%}
+/* 끝 장면 글("완성 주형락")은 첫 프로젝트가 만들어지는 순간 걷힌다(캐릭터 없이 글만 남던 것, 너무 일찍 걷으면 빈 화면) */
+.fin .rv{transition:opacity .6s,transform .6s}
+:root:has(#projects .made) .fin .rv{opacity:0;transform:translateY(-28px)}

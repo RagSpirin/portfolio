@@ -42,8 +42,8 @@
 .to>p b{display:inline-flex;align-items:center;gap:6px;font-size:15px}
 .to>p b img{width:16px;height:16px;filter:invert(1)}
 .to .cs{grid-column:1;font-size:14px;color:var(--t2)}
-.to .zm.sh{grid-column:2;grid-row:1/3;display:block;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}
-.to .zm.sh img{display:block;width:100%;height:auto}
+.to .zm.tsh{grid-column:2;grid-row:1/3;display:block;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}
+.to .zm.tsh img{display:block;width:100%;height:auto}
 .clips{margin:0 0 22px}
 .clips>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .clip{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px}
