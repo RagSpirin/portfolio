@@ -142,7 +142,10 @@ if (cfg && innerWidth > 1100) {
   setTimeout(meas, 300); setTimeout(meas, 2500); addEventListener('load', meas); addEventListener('resize', () => setTimeout(meas, 200));
   const margin = () => Math.min((w - Math.min(1040, w - 460)) / 2, colL);
   const place = () => { const m = margin(), px = Math.min(400, m * 1.05), ax = Math.max(m / 2, px / 2 + 8), ay = h * .4;
-    lab.style.left = Math.max(16, ax - 88) + 'px'; lab.style.top = (ay + px * .72 + 10) + 'px'; return [ax, ay, px]; };
+    lab.style.left = Math.max(16, ax - 88) + 'px'; lab.style.top = (ay + px * .72 + 10) + 'px';
+    // 오른쪽 캐릭터를 왼쪽 아이템과 같은 높이, 같은 크기로(cc.css #fg 가 이 값을 쓴다)
+    const ik = [ax, ay, px].map(Math.round).join(','); if (ik !== place.k) { place.k = ik; const RS = document.documentElement.style; RS.setProperty('--ix', Math.round(ax) + 'px'); RS.setProperty('--iy', Math.round(ay) + 'px'); RS.setProperty('--is', Math.round(px) + 'px'); }
+    return [ax, ay, px]; };
   addEventListener('resize', () => { w = 0; });
   function step(now) { const vis = root.classList.contains('in');
     // 끝: 완성품이 캐릭터에게 건너간다(되돌리면 돌아온다)

@@ -1,7 +1,7 @@
 /* lab/home 밝은 테마(형락 님 12/10 "어두워서 잘 안 읽힌다, 전체적으로 밝은 테마로, 방향성은 좋다").
    구성, 3D 연출, 아이템과 캐릭터는 그대로 두고 색만 바꾼다. 바탕은 차가운 밝은 회색(크림 아님), 글자는 먹색, 강조색은 구역마다 바뀌는 색을 어둡게 눌러 글자로 쓴다.
    어두운 판은 주소 끝 ?theme=dark */
-:root.lt,:root.lt.dk{--bg:#eceef2;--ink:#14161c;--t2:#30333b;--t3:#535865;--t4:#6b707c;--ph:#dde1e8;--or:#b93c0c;--lift:#0e1016;color-scheme:light}
+:root.lt,:root.lt.dk{--bg:#eceef2;--ink:#14161c;--t2:#24272e;--t3:#474c57;--t4:#5f6470;--ph:#dde1e8;--or:#b93c0c;--lift:#0e1016;color-scheme:light}
 :root.lt body{background:var(--bg)}
 /* 3D 공간은 밝은 작업실처럼: 흐림은 조금 줄이고, 양옆 앰비언트 색 덩어리는 옅게 */
 :root.lt #bg{filter:blur(2px) saturate(1.05)}
@@ -20,3 +20,12 @@
 /* 끝 장면 이름: 빛 번짐 대신 먹색 */
 :root.lt .rv b{color:var(--ink);text-shadow:0 0 40px color-mix(in srgb,var(--ga) 45%,transparent)}
 :root.lt .rv span{color:var(--t2)}
+
+/* 글 읽힘(형락 님 12/10 22:22 "왜 이렇게 글이 잘 안 읽히지"). 잰 원인: 글자 색 대비는 충분(본문 약 11:1)했지만
+   글 단 뒤가 비어 있지 않았다. 74% 막 너머로 흐린 3D 물체가 비쳐 글자 뒤 밝기가 190~238로 출렁였고, 흐린 덩어리 가장자리가 글줄 사이를 지나갔다.
+   → 글 단 뒤는 종이 한 장처럼 고르게(물체와 빛 알갱이는 양옆 여백에서만), 가장자리만 부드럽게 풀린다 */
+:root.lt .veil{background:linear-gradient(90deg,transparent calc(50% - 610px),#f7f8fa calc(50% - 530px),#f7f8fa calc(50% + 530px),transparent calc(50% + 610px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:root.lt .sh{background:linear-gradient(90deg,transparent,#f7f8fa 70px,#f7f8fa calc(100% - 70px),transparent)!important}
+/* 고르지 않은 표지를 반투명(.55)으로 두면 뒤 색이 비쳐 탁해 보였다 → 불투명하게 두고 채도만 낮춤 */
+:root.lt .shelf button{opacity:1;filter:saturate(.3) brightness(1.03);transition:filter .2s,transform .15s}
+:root.lt .shelf button:hover,:root.lt .shelf button[aria-pressed=true]{filter:none}

@@ -83,30 +83,30 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     const glassM = std(0xffd27a, {emissive: 0xffa53d, emissiveIntensity: 1.3, roughness: .15, clearcoat: 1, transparent: true, opacity: .92});
     const lan = new T.Group(); lan.add(mesh(vcyl(.34, .1), LEG, [0, .05, 0]), mesh(vcyl(.24, .56, 24), glassM, [0, .4, 0]), mesh(vcyl(.1, .26, 6, .36), LEG, [0, .82, 0]), mesh(new T.TorusGeometry(.15, .035, 8, 24), GOLD, [0, 1.04, 0]));
     [0, 1, 2, 3].forEach(i => { const a = i * Math.PI / 2 + Math.PI / 4; lan.add(mesh(vcyl(.03, .58, 8), GOLD, [Math.cos(a) * .27, .4, Math.sin(a) * .27])); });
-    part(flat(lan, [-2.2, TOP, -.6]), [-9, 4, 4], {s: 0, card: 0, cv: 9, nm: '등불', fx: (v, t) => { glassM.emissiveIntensity = (1.1 + Math.sin(t * 2.2) * .25) * v; }});
+    part(flat(lan, [-2.2, TOP, -.6]), [0, 1.3, .9], {s: 0, card: 0, cv: 9, ip: 1, nm: '등불', fx: (v, t) => { glassM.emissiveIntensity = (1.1 + Math.sin(t * 2.2) * .25) * v; }});
     // 게임패드: 몸통과 손잡이, 십자 단추, 색 단추 넷. 책상 앞쪽에 비스듬히 세워 둔다
     const pad = new T.Group(), PB = std(0x2c3140, {roughness: .4}), cap = new T.Mesh(new T.CapsuleGeometry(.3, .62, 8, 20), PB); cap.rotation.z = Math.PI / 2; pad.add(cap);
     [-1, 1].forEach(sx => pad.add(mesh(new T.SphereGeometry(.3, 20, 14), PB, [sx * .5, -.2, 0], 0, [1, 1.15, .9])));
     pad.add(mesh(new T.BoxGeometry(.3, .09, .06), DK, [-.4, .03, .29]), mesh(new T.BoxGeometry(.09, .3, .06), DK, [-.4, .03, .29]));
     [[0, .12, 0xff5b5b], [.12, 0, 0x4fd2ff], [0, -.12, 0xffd24a], [-.12, 0, 0x34d28c]].forEach(([x, y, c]) => pad.add(mesh(new T.SphereGeometry(.055, 12, 8), std(c, {emissive: c, emissiveIntensity: .35}), [.4 + x, .04 + y, .27])));
-    part(flat(pad, [-1.4, TOP + .38, .72], [-.55, .25, .08]), [-8, -4, 6], {s: 0, card: 1, cv: 9, nm: '게임패드'});
+    part(flat(pad, [-1.4, TOP + .38, .72], [-.55, .25, .08]), [0, 1.3, .9], {s: 0, card: 1, cv: 9, ip: 1, nm: '게임패드'});
     // 말풍선: 책상 위에 떠 있고 점 셋이 차례로 튄다
     const bub = new T.Group(), tail = new T.Shape(); tail.moveTo(-.18, 0); tail.lineTo(.12, 0); tail.lineTo(-.28, -.42); tail.closePath();
     const dots = [0, 1, 2].map(i => mesh(new T.SphereGeometry(.09, 14, 10), DK, [-.3 + i * .3, 0, .14]));
     bub.add(mesh(slab(1.45, .92, .38, .22, .04), WH, [0, 0, 0]), mesh(ext(tail, .18, .03), WH, [-.2, -.4, 0]), ...dots);
     const bubM = flat(bub, [.35, 1.95, -.3], [0, -.1, 0]), bubY = bubM.map(m => m.position.y);
-    part(bubM, [6, 9, 4], {s: 0, card: 2, cv: 9, nm: '말풍선', fx: (v, t) => { bubM.forEach((m, i) => { m.position.y = bubY[i] + Math.sin(t * 1.5) * .07 * v; }); dots.forEach((d, i) => { d.position.y = bubY[2 + i] + Math.sin(t * 1.5) * .07 * v + Math.max(0, Math.sin(t * 5 - i * .9)) * .08 * v; }); }});
+    part(bubM, [0, 1.1, .9], {s: 0, card: 2, cv: 9, ip: 1, nm: '말풍선', fx: (v, t) => { bubM.forEach((m, i) => { m.position.y = bubY[i] + Math.sin(t * 1.5) * .07 * v; }); dots.forEach((d, i) => { d.position.y = bubY[2 + i] + Math.sin(t * 1.5) * .07 * v + Math.max(0, Math.sin(t * 5 - i * .9)) * .08 * v; }); }});
     // 깃발: 받침, 깃대, 물결치는 천
     const clothG = new T.PlaneGeometry(1.1, .72, 16, 4); clothG.translate(-.55, 0, 0); const cp = clothG.attributes.position, cx0 = Float32Array.from(cp.array);
     const cloth = mesh(clothG, std(0xe5502a, {side: T.DoubleSide, roughness: .6, clearcoat: .2}), [2.3, TOP + 2.95, -.7]);
-    part([mesh(vcyl(.24, .1), LEG, [2.3, TOP + .05, -.7]), mesh(vcyl(.035, 3.35, 10), STEEL, [2.3, TOP + 1.72, -.7]), mesh(new T.SphereGeometry(.08, 12, 8), GOLD, [2.3, TOP + 3.42, -.7]), cloth], [9, 6, -3],
-      {s: 0, card: 3, cv: 9, nm: '깃발', fx: (v, t) => { for (let i = 0; i < cp.count; i++) { const x = cx0[i * 3]; cp.array[i * 3 + 2] = Math.sin(-x * 4.2 - t * 4) * .1 * (-x / 1.1) * v; } cp.needsUpdate = true; clothG.computeVertexNormals(); }});
+    part([mesh(vcyl(.24, .1), LEG, [2.3, TOP + .05, -.7]), mesh(vcyl(.035, 3.35, 10), STEEL, [2.3, TOP + 1.72, -.7]), mesh(new T.SphereGeometry(.08, 12, 8), GOLD, [2.3, TOP + 3.42, -.7]), cloth], [0, 1.1, .9],
+      {s: 0, card: 3, cv: 9, ip: 1, nm: '깃발', fx: (v, t) => { for (let i = 0; i < cp.count; i++) { const x = cx0[i * 3]; cp.array[i * 3 + 2] = Math.sin(-x * 4.2 - t * 4) * .1 * (-x / 1.1) * v; } cp.needsUpdate = true; clothG.computeVertexNormals(); }});
     // 프리즘: 흰 빛줄이 들어가 여러 색으로 갈라져 나온다
     const PZ = [1.55, TOP + .25, .55], rays = [];
     const prz = [mesh(vcyl(.5, .7, 3), std(0xd8f0ff, {transparent: true, opacity: .7, roughness: .04, clearcoat: 1, emissive: 0x7fc4ff, emissiveIntensity: .28, flatShading: true}), PZ, [-Math.PI / 2, 0, 0]),
       mesh(new T.BoxGeometry(.85, .035, .035), new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: .9}), [PZ[0] - .7, PZ[1] + .05, PZ[2]])];
     [0xff4d4d, 0xffa53d, 0xffe14d, 0x4fd27a, 0x4f9dff, 0x9a6bff].forEach((c, i) => { const a = .2 - i * .085, L = .95, m = mesh(new T.BoxGeometry(L, .03, .03), new T.MeshBasicMaterial({color: c, transparent: true, opacity: .9}), [PZ[0] + .22 + Math.cos(a) * L / 2, PZ[1] + .05 + Math.sin(a) * L / 2, PZ[2]], [0, 0, a]); rays.push(m); prz.push(m); });
-    part(prz, [8, -5, 6], {s: 0, card: 4, cv: 9, nm: '프리즘', fx: (v, t) => rays.forEach((m, i) => { m.material.opacity = (.55 + .4 * Math.sin(t * 3 + i)) * v; })});
+    part(prz, [0, 1.3, .9], {s: 0, card: 4, cv: 9, ip: 1, nm: '프리즘', fx: (v, t) => rays.forEach((m, i) => { m.material.opacity = (.55 + .4 * Math.sin(t * 3 + i)) * v; })});
     // 근거: 모니터 화면에 실제 근거 그림(탈출 구간 시선 유도 화면). 켜지면 등불과 단추가 함께 밝아진다
     const proofs = [...document.querySelectorAll('#skills .skd .prf img, #skills .skd .svp img')].map(i => i.getAttribute('src')).filter(Boolean).slice(0, 10), mon = new T.Group(); let scr = null;
     mon.add(mesh(slab(.9, .08, .03, .55, .02), LEG, [0, TOP + .04, 0]), mesh(slab(.14, .9, .04, .1, .02), LEG, [0, TOP + .5, -.02]), mesh(slab(2.6, 1.6, .1, .12, .03), DK, [0, .55, .04]));
@@ -196,9 +196,14 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
 
   // 표지가 자기 부품이 되는 연출: 표지가 아이템 위로 떠올라 자기 칸으로 줄어 들어가고 그 뒤 부품이 끼워진다. 아래 이름표에 "작품 → 부품"
   const say = s => { lE.textContent = s; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); };
-  const spawn = (it, p) => { const c = (it.cvs[p.cv] || [])[p.card] || {}, el = document.createElement('i'); el.className = 'ipc'; el.setAttribute('aria-hidden', 'true'); if (c.src) el.innerHTML = `<img src="${c.src}" alt="">`; else el.classList.add('nop'); document.body.append(el);
-    (it.cards = it.cards || []).push({el, p, t0: performance.now()}); say((c.nm || '') + ' → ' + p.nm); };
-  const LIFT = 520, GAP = 380;
+  // 역량 카드(형락 님 12/10 22:22 "카드 하나랑 요소 하나가 저기로 들어가게"): 카드 한 장(그림 + 이름)이 작업대 위에 떠서 잠깐 머물고,
+  // 글 단의 그 카드도 같이 반짝인 뒤, 자기 물건 자리로 줄어 들어가면 그 자리에서 물건이 생긴다. 다음 카드는 앞 물건이 놓인 뒤
+  const spawn = (it, p) => { const c = (it.cvs[p.cv] || [])[p.card] || {}, el = document.createElement('i'), big = p.cv === 9; el.className = 'ipc' + (big ? ' ipk' : ''); el.setAttribute('aria-hidden', 'true');
+    if (big) { el.innerHTML = (c.src ? `<img src="${c.src}" alt="">` : '') + `<b></b><small></small>`; el.querySelector('b').textContent = c.nm || ''; el.querySelector('small').textContent = '→ ' + p.nm;
+      const src = document.querySelectorAll('#skills .skc .sk')[p.card]; if (src) { src.classList.remove('hit'); void src.offsetWidth; src.classList.add('hit'); setTimeout(() => src.classList.remove('hit'), 1300); } }
+    else if (c.src) el.innerHTML = `<img src="${c.src}" alt="">`; else el.classList.add('nop'); document.body.append(el);
+    (it.cards = it.cards || []).push({el, p, t0: performance.now(), big, T: big ? LIFTK + 450 : LIFT + 260}); say((c.nm || '') + ' → ' + p.nm); };
+  const LIFT = 520, GAP = 380, LIFTK = 1100, GAPK = 1500, lift = p => p.cv === 9 ? LIFTK : LIFT;
   let w = 0, h = 0, upp = 1, last = 0, armed = false, labCur = -2; setTimeout(() => armed = true, 400);
   const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
@@ -216,19 +221,21 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       it.parts.forEach((p, k) => { const su = !!it.SU[p.s];
         if (gone || !armed) { p.t = su ? 1 : 0; if (p.t && !p.at) p.at = now - 9e3; if (!p.t) p.at = 0; return; }
         if (!su) { p.at = 0; p.t = 0; return; }
-        if (!p.at) { const pq = it.parts[k - 1], ready = !k ? it.stand.v > .85 && it.stand.fl < .45 : pq.card != null ? !!pq.at && now - pq.at > GAP : !!pq.at && pq.v > .32;
+        if (!p.at) { const pq = it.parts[k - 1], ready = !k ? it.stand.v > .85 && it.stand.fl < .45 : pq.card != null ? !!pq.at && now - pq.at > (pq.cv === 9 ? GAPK : GAP) : !!pq.at && pq.v > .32;
           if (ready) { p.at = now; if (p.card != null) spawn(it, p); else if (p.first) say(it.ST[p.s].n + ' → ' + it.ST[p.s].pn); } }
-        p.t = p.at && (p.card == null || now - p.at > LIFT) ? 1 : 0; });
+        p.t = p.at && (p.card == null || now - p.at > lift(p)) ? 1 : 0; });
       if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; } else if (gone !== it.gp) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; }
       it.u = u; it.gone = gone; });
     items.forEach((it, i) => { it.want = vis && (i === cur || it.fly) ? 1 : 0; });
     const it = items[cur]; lab.classList.toggle('on', !!(vis && it && !it.fly && (it.stand.t || it.u)));
     if (it) { if (labCur !== cur) { labCur = cur; lB.textContent = it.title; it.up = -1; lab.classList.remove('nw'); }
       if (it.u !== it.up) { it.up = it.u; lS.textContent = it.u + ' / ' + it.B.length; lU.style.width = (it.B.length ? it.u / it.B.length * 100 : 0) + '%'; lab.classList.toggle('full', it.u >= it.B.length); } } };
-  let gaC = new T.Color(0x4fd2ff), blank = false;
+  let gaC = new T.Color(0x4fd2ff), blank = false, ikL = '';
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size();
     read(); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga);
     const r = ccr(), colL = (mainCol && mainCol.getBoundingClientRect().left) || 230, A = [Math.max(100, colL / 2), h * .5 + 6], BS = Math.min(400, colL * .95); lab.style.top = (A[1] + BS * .6) + 'px'; let any = false, lead = null;
+    // 오른쪽 캐릭터가 왼쪽 아이템과 같은 높이, 같은 크기에 서도록 자리와 크기를 CSS 로 넘긴다(home.css :root.mt #cc)
+    const ik = Math.round(A[0]) + ',' + Math.round(A[1]) + ',' + Math.round(BS); if (ik !== ikL) { ikL = ik; root.style.setProperty('--ix', Math.round(A[0]) + 'px'); root.style.setProperty('--iy', Math.round(A[1]) + 'px'); root.style.setProperty('--is', Math.round(BS) + 'px'); }
     items.forEach(it => {
       it.sh += (it.want - it.sh) * Math.min(1, dt * 4);
       if (it.fly) { it.ft += it.dir * dt / (it.dir > 0 ? 1.3 : .9); if (it.ft >= 1 || it.ft <= 0) { it.ft = cl(it.ft); it.fly = 0; } }
@@ -242,7 +249,10 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       S.brM.opacity = sv * fo * (.55 + S.fl * .45); S.brs.forEach(c => { const k = 1 + (1 - sv) * 1.4; c.position.set(c.userData.p[0] * k, c.userData.p[1] * k, .05); });
       const gl = (1 + Math.sin(S.fl * Math.PI) * 2.2) * (.35 + .65 * ease(cl(S.v)));
       let full = 1; it.parts.forEach(p => { const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 4.8); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
-        const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)); p.g.visible = p.v > .01; p.g.position.copy(p.from).multiplyScalar(f); p.g.rotation.set(f * 2.4, f * 3.2, f * 1.2); p.g.scale.setScalar(Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12));
+        const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)), sc = Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12); p.g.visible = p.v > .01;
+        // ip: 카드가 줄어든 그 자리에서 커진다(자기 가운데 기준으로 키우고 돌리지 않음)
+        if (p.ip) { p.g.rotation.set(0, 0, 0); p.g.scale.setScalar(sc); p.g.position.copy(p.c).multiplyScalar(1 - sc).addScaledVector(p.from, f); }
+        else { p.g.position.copy(p.from).multiplyScalar(f); p.g.rotation.set(f * 2.4, f * 3.2, f * 1.2); p.g.scale.setScalar(sc); }
         if (p.fx) p.fx(cl(p.v), t);
         p.ghost.children.forEach(c => { c.material.opacity = Math.min(1, .34 * gl) * (1 - cl(p.v * 1.6)) * (1 - it.ft); }); if (p.v < .999) full = 0; });
       it.done += (full - it.done) * Math.min(1, dt * 3); it.sn = it.parts.reduce((a, p) => a + p.snap, 0);
@@ -251,9 +261,11 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       it.G.position.copy(W2(px, py)); const base = BS * upp / (it.wu * 1.2), sc = base * (1 - .66 * k) * (it.ft > .9 ? 1 - (it.ft - .9) / .1 : 1) * ease(cl(it.sh));
       it.G.scale.setScalar(Math.max(.0001, sc)); it.G.rotation.set((it.tx ?? -.3) + Math.sin(t * .8) * .06 + k * .5, Math.sin(t * .55) * .42 * (it.sw ?? 1) + k * Math.PI * 2, Math.sin(t * .7) * .05); it.G.position.y += Math.sin(t * 1.3) * .12 * (1 - k); });
     items.forEach(it => { if (!it.cards || !it.cards.length) return; const now = performance.now();
-      it.G.updateMatrixWorld(true); it.cards = it.cards.filter(c => { const u = (now - c.t0) / (LIFT + 260); if (u >= 1 || !it.G.visible) { c.el.remove(); return false; }
-        const q2 = it.IN.localToWorld(c.p.c.clone()).project(cam), X = (q2.x + 1) / 2 * w, Y = (1 - q2.y) / 2 * h, g = it.G.position.clone().project(cam), gx = (g.x + 1) / 2 * w, gy = (1 - g.y) / 2 * h - 190;
-        let x, y, sc, o; if (u < .32) { const e = back(u / .32); x = gx; y = gy; sc = .5 + .5 * e; o = Math.min(1, u / .12); } else { const e = ease(cl((u - .32) / .6)); x = gx + (X - gx) * e; y = gy + (Y - gy) * e; sc = 1 - .85 * e; o = 1 - cl((u - .8) / .2); }
+      it.G.updateMatrixWorld(true); it.cards = it.cards.filter(c => { const u = (now - c.t0) / c.T; if (u >= 1 || !it.G.visible) { c.el.remove(); return false; }
+        const q2 = it.IN.localToWorld(c.p.c.clone()).project(cam), X = (q2.x + 1) / 2 * w, Y = (1 - q2.y) / 2 * h, g = it.G.position.clone().project(cam), gx = (g.x + 1) / 2 * w, gy = (1 - g.y) / 2 * h - (c.big ? BS * .5 + 78 : 190);
+        // 큰 카드: 떠오름 0~.2, 머묾 ~.55, 자리로 줄어 들어감 .55~.97 / 표지: 떠오름과 머묾 ~.32, 들어감 .32~.92
+        const pa = c.big ? .2 : .32, mv = c.big ? .55 : .32, me = c.big ? .97 : .92, fs = c.big ? .86 : .8;
+        let x, y, sc, o; if (u < mv) { const e = back(cl(u / pa)); x = gx; y = gy; sc = .5 + .5 * e; o = Math.min(1, u / .12); } else { const e = ease(cl((u - mv) / (me - mv))); x = gx + (X - gx) * e; y = gy + (Y - gy) * e; sc = 1 - (c.big ? .9 : .85) * e; o = 1 - cl((u - fs) / (1 - fs)); }
         c.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${sc})`; c.el.style.opacity = o; return true; }); });
     if (!any) { if (!blank) { R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }
     glow.color.lerp(gaC, .1); LB.emissive.lerp(gaC, .1); const P = lead.G.position;

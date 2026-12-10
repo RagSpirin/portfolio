@@ -96,4 +96,6 @@ main button[aria-pressed=true]:not(:has(img,picture,video)):not(#_z),main [role=
 /* 위 머리줄(이력서로 돌아가기)이 가운데 단 뒤의 어두운 막에 덮여 반쯤 흐려 보이던 것: 머리줄을 그 막보다 위로 */
 .resume-navigation{z-index:6!important}
 /* 양옆 키우기(형락 님 12/10): 오른쪽 캐릭터를 오른쪽 여백 가운데에 크게 */
-#fg{--fw:clamp(240px,calc((50vw - 490px) * 1.7),500px);width:var(--fw);height:calc(var(--fw) * 1.3);right:calc(25vw - 245px - var(--fw) / 2);bottom:6vh}
+/* 캐릭터는 왼쪽 아이템과 거울처럼: 같은 높이(--iy), 같은 크기(--is), 오른쪽 여백 가운데(--ix). 값은 theme.js 가 넣는다.
+   캔버스 비율 1:1.3 에서 (발판 포함) 캐릭터 키는 캔버스 높이의 약 .83, 캐릭터 가운데는 캔버스 위에서 .53 (캡처로 잰 값) */
+#fg{--fh:calc(var(--is,220px) * 1.45);--fw:calc(var(--fh) / 1.3);width:var(--fw);height:var(--fh);right:calc(var(--ix,115px) - var(--fw) / 2);top:calc(var(--iy,40vh) - var(--fh) * .53 + 18px);bottom:auto}
