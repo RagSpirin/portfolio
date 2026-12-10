@@ -1,0 +1,35 @@
+/* lab 하위 페이지 밝은 테마(형락 님 12/10 "어두워서 잘 안 읽힌다, 전체적으로 밝은 테마로"). cc.css(어두운 판) 뒤에 읽고 :root.lt 일 때만 덮는다.
+   바탕은 홈과 같은 차가운 밝은 회색, 가운데 단은 흰 판에 가깝게, 글자는 먹색. 강조색은 페이지 주제 색을 밝은 바탕에서 읽히게 진하게. 어두운 판은 ?theme=dark */
+:root.lt,:root.lt body,:root.lt body *{--paper:#eceef2!important;--ink:#14161c!important;--muted:#5a5f6b!important;--line:#d4d8e0!important;--soft:#e6e9ee!important;--band:#e9ecf0!important;--sub:#2f323a!important}
+:root.lt{--mp-paper:#eceef2;--mp-ink:#14161c;--mp-soft:#4b4f59;--mp-line:#d4d8e0;--mp-mark:#e3e7ee;--mp-band-soft:#e9ecf0;color-scheme:light;background:#eceef2!important}
+:root.lt #bg{opacity:.8;filter:blur(2.5px)}
+:root.lt main::before{background:linear-gradient(90deg,transparent calc(50% - 640px),#fbfcfdeb calc(50% - 540px),#fbfcfdf5 50%,#fbfcfdeb calc(50% + 540px),transparent calc(50% + 640px))}
+:root.lt body::after{background:radial-gradient(40% 35% at 12% 30%,color-mix(in srgb,var(--ga) 14%,transparent),transparent 70%),radial-gradient(38% 34% at 90% 75%,color-mix(in srgb,var(--gb) 12%,transparent),transparent 70%)}
+:root.lt .resume-navigation{background:#fbfcfde0!important}
+/* 판과 표 */
+:root.lt :is(.route-gallery,.empty-shot,.case-media,.deck-viewer,.origin-steps-wrap,details,.design-notes li,.intent>div,.profile dl>div){background:#ffffffc7!important}
+:root.lt thead th{background:#14161c0a!important}
+:root.lt :is(.shot img,.doc-thumb img){background:#e3e6ec!important}
+:root.lt [style*="background:#fff"],:root.lt [style*="background: #fff"],:root.lt [style*="background:white"]{background:#fff!important}
+:root.lt main :is(.docs-card,.docs-panel,.docs-list>*){background:#ffffffc7!important}
+:root.lt .resume-back{background:#ffffffc7!important}
+:root.lt .chp i{background:#14161c1a}
+:root.lt dialog{background:#fbfcfd!important}:root.lt dialog button{background:#eceef2!important}
+/* 단추: 바탕 강조색에 흰 글자, 눌린 단추는 먹색 바탕에 흰 글자 */
+:root.lt :is(.primary,.docs-jump){color:#fff!important}
+:root.lt main :is(.primary,.primary *){color:#fff!important}
+:root.lt .primary:hover{background:var(--ink)!important}
+:root.lt :is(.region-buttons button,.compare-buttons button,.mile-picks button,.deck-tabs button,[role=tab]){background:#ffffffc7!important}
+:root.lt main [aria-pressed=true]:not(#_z),:root.lt main [aria-pressed=true]:not(#_z) *,:root.lt main [aria-selected=true]:not(#_z),:root.lt main [aria-selected=true]:not(#_z) *,
+:root.lt :is(.region-buttons,.compare-buttons,.mile-picks) [aria-pressed=true],:root.lt [role=tab][aria-selected=true]{color:#fff!important}
+/* 페이지 주제 색: 밝은 바탕에서 읽히게 진하게 */
+:root.lt body[data-kit=cc],:root.lt body[data-kit=cc] *{--accent:#c42a3a!important;--acc:#c42a3a!important}
+:root.lt body[data-kit=pinball],:root.lt body[data-kit=pinball] *{--accent:#c0337a!important;--acc:#c0337a!important}
+:root.lt body[data-kit=golem],:root.lt body[data-kit=golem] *{--accent:#12855a!important;--acc:#12855a!important}
+:root.lt body[data-kit=council],:root.lt body[data-kit=council] *{--accent:#b06400!important;--acc:#b06400!important}
+:root.lt body[data-kit=qa],:root.lt body[data-kit=qa] *{--accent:#3c8419!important;--acc:#3c8419!important}
+:root.lt body[data-kit=axe],:root.lt body[data-kit=axe] *{--accent:#1b6fae!important;--acc:#1b6fae!important}
+/* 원본이 어둡게 칠한 판 안의 글자는 밝게(theme.js 가 .ondk 를 붙임) */
+:root.lt main .ondk:not(#_z),:root.lt main .ondk:not(#_z) :is(p,li,dd,td,figcaption,span,div,small,label,cite,em,time,a,h1,h2,h3,h4,h5,b,strong,th,dt,summary){color:#f1f0ec!important}
+:root.lt main .ondk:not(#_z) :is(small,.fine,figcaption span,.serif,h1 span,dt){color:#c9c7c1!important}
+:root.lt main .ondk:not(#_z) .kicker{color:color-mix(in srgb,var(--accent) 45%,#fff)!important}

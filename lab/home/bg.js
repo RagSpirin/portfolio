@@ -5,7 +5,9 @@ const cv = document.getElementById('bg');
 if (cv) {
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(46, 1, .1, 80); cam.position.set(0, 0, 9);
-  scene.fog = new T.Fog(0x0b0c12, 9, 30);
+  // 밝은 테마(:root.lt): 안개는 바탕색으로, 빛은 고르게, 파티클은 진한 색으로(옅은 색은 밝은 바탕에 묻힌다)
+  const LT = document.documentElement.classList.contains('lt');
+  scene.fog = new T.Fog(LT ? 0xeceef2 : 0x0b0c12, LT ? 11 : 9, 30);
   // 단계별 색: [빛 하나, 빛 둘, 파티클]
   // 하위 페이지(body data-kit)는 페이지 주제의 색으로: 커튼콜 붉은 막과 금빛, 핀볼 청록과 분홍, G'olem 초록 돌, 학생회장 호박색과 파랑, QA 연두와 빨강, 분석서 얼음 파랑
   const KIT = document.body.dataset.kit || '';
@@ -18,7 +20,7 @@ if (cv) {
     axe: [[0x6fb6ff, 0x9fe8ff, 0xdff6ff], [0x9fe8ff, 0x3d6bff, 0xe8faff], [0xd8f4ff, 0x6fb6ff, 0xffffff], [0x6fb6ff, 0xff6a3d, 0xdff6ff], [0x9fe8ff, 0xff6a3d, 0xffffff]],
   };
   const PAL = (KPAL[KIT] || [[0x3d6bff, 0x8a5bff, 0x9fb6ff], [0x4fd2ff, 0x3d6bff, 0xbfe9ff], [0xa9b0c4, 0x6674ff, 0xd9dcea], [0x34d28c, 0x2aa7ff, 0xb6f5d6], [0xff9a3d, 0xff3d6a, 0xffd9a8]]).map(p => p.map(c => new T.Color(c)));
-  const amb = new T.AmbientLight(0xffffff, .22), la = new T.PointLight(0xffffff, 260, 60), lb = new T.PointLight(0xffffff, 220, 60); la.position.set(-9, 5, 2); lb.position.set(9, -4, 0); scene.add(amb, la, lb);
+  const amb = new T.AmbientLight(0xffffff, LT ? 1.05 : .22), la = new T.PointLight(0xffffff, 260, 60), lb = new T.PointLight(0xffffff, 220, 60); la.position.set(-9, 5, 2); lb.position.set(9, -4, 0); scene.add(amb, la, lb);
   const M = () => new T.MeshStandardMaterial({color: 0xe8eaf2, roughness: .5, metalness: .1, emissive: 0x8a93c0, emissiveIntensity: .38});
   const box = (w, h, d) => new T.Mesh(new T.BoxGeometry(w, h, d), M()), cyl = (r, h, s = 28) => new T.Mesh(new T.CylinderGeometry(r, r, h, s), M());
   const put = (o, x, y, z) => { o.position.set(x, y, z); return o; };
@@ -81,7 +83,7 @@ if (cv) {
   else if (FIG) { swap(new URL('items/bgkit.glb', import.meta.url).href, 'k', 0); swap(new URL('items/consoles.glb', import.meta.url).href, 'c', 100); }
   objs.forEach(b => { b.z = b.o.position.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
-  const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
+  const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: LT ? .5 : .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
   const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
   let mx = 0, my = 0, sx = 0, sy = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
   const cur = PAL[0].map(c => c.clone()); let last = 0, st = 0, kick = 0, pst = 0;
@@ -89,8 +91,8 @@ if (cv) {
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
     st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length); if (st !== pst) { kick = 1; pst = st; root.dataset.st = st; }
     kick = Math.max(0, kick - dt * .9);
-    cur.forEach((c, i) => c.lerp(PAL[st][i], Math.min(1, dt * 1.4))); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(cur[2]);
-    la.intensity = 260 + kick * 500; lb.intensity = 220 + kick * 400; pm.size = .07 + kick * .08;
+    cur.forEach((c, i) => c.lerp(PAL[st][i], Math.min(1, dt * 1.4))); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(LT ? cur[0] : cur[2]);
+    la.intensity = (LT ? 150 : 260) + kick * 500; lb.intensity = (LT ? 130 : 220) + kick * 400; pm.size = .07 + kick * .08;
     root.style.setProperty('--ga', '#' + cur[0].getHexString()); root.style.setProperty('--gb', '#' + cur[1].getHexString());
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
     const sc = scrollY / innerHeight; cam.position.set(sx * 1.4, -sy * 1 - (sc % 40) * .0, 9); cam.lookAt(sx * .4, -sy * .3, 0);

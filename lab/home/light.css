@@ -1,0 +1,22 @@
+/* lab/home 밝은 테마(형락 님 12/10 "어두워서 잘 안 읽힌다, 전체적으로 밝은 테마로, 방향성은 좋다").
+   구성, 3D 연출, 아이템과 캐릭터는 그대로 두고 색만 바꾼다. 바탕은 차가운 밝은 회색(크림 아님), 글자는 먹색, 강조색은 구역마다 바뀌는 색을 어둡게 눌러 글자로 쓴다.
+   어두운 판은 주소 끝 ?theme=dark */
+:root.lt,:root.lt.dk{--bg:#eceef2;--ink:#14161c;--t2:#30333b;--t3:#535865;--t4:#6b707c;--ph:#dde1e8;--or:#b93c0c;--lift:#0e1016;color-scheme:light}
+:root.lt body{background:var(--bg)}
+/* 3D 공간은 밝은 작업실처럼: 흐림은 조금 줄이고, 양옆 앰비언트 색 덩어리는 옅게 */
+:root.lt #bg{filter:blur(2px) saturate(1.05)}
+:root.lt body::after{background:radial-gradient(40% 46% at 10% 28%,color-mix(in srgb,var(--ga) 20%,transparent),transparent 70%),radial-gradient(44% 50% at 92% 74%,color-mix(in srgb,var(--gb) 16%,transparent),transparent 70%)}
+/* 가운데 글 단: 배경 물체가 지나가도 읽히게 흰 판에 가깝게 */
+:root.lt .main .sec{background:color-mix(in srgb,#fbfcfd 84%,transparent)}
+:root.lt .main,:root.lt .hero{text-shadow:none}
+:root.lt .top{background:color-mix(in srgb,#fbfcfd 88%,transparent)}
+:root.lt .sh{background:linear-gradient(90deg,transparent,#fbfcfd 70px,#fbfcfd calc(100% - 70px),transparent)!important}
+/* 끝 장면 아래(프로젝트, 목표, 연락)는 원래 어두운 판 글자색(#f4f2ed)이 박혀 있었다 */
+:root.lt .fin{color:var(--ink)}
+:root.lt .bt.inv{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+:root.lt .gl{color:var(--t3)}
+/* 구역 색을 그대로 글자로 쓰던 곳은 진하게 */
+:root.lt :is(.pf,.bdg li svg){color:color-mix(in srgb,var(--ga) 55%,var(--lift))}
+/* 끝 장면 이름: 빛 번짐 대신 먹색 */
+:root.lt .rv b{color:var(--ink);text-shadow:0 0 40px color-mix(in srgb,var(--ga) 45%,transparent)}
+:root.lt .rv span{color:var(--t2)}

@@ -39,8 +39,13 @@ const readCh = () => { let k = -1, u = 0; CH.forEach(([el], i) => { if (chOn(el)
   if (k !== cur) { const was = cur; cur = k; if (k >= 0) { lB.textContent = CH[k][1]; lS.textContent = (k + 1) + ' / ' + CH.length; lU.style.width = ((k + 1) / CH.length * 100) + '%'; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); if (was >= -1) hop = 1; } } };
 // 원본 CSS 가 밝은 바탕을 직접 칠한 판(정리 글 상자 등)은 어둡게 덮는다. 그림과 영상은 그대로.
 const lum = c => { const m = c.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) return 0; return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; };
-document.querySelectorAll('main *:not(img):not(video):not(canvas):not(svg *)').forEach(e => { if (e.closest('button, [role=tab], .primary, .docs-jump')) return; const cs = getComputedStyle(e);
+// 밝은 테마(:root.lt)에서는 덮지 않는다(밝은 판이 그대로 어울림)
+if (!root.classList.contains('lt')) document.querySelectorAll('main *:not(img):not(video):not(canvas):not(svg *)').forEach(e => { if (e.closest('button, [role=tab], .primary, .docs-jump')) return; const cs = getComputedStyle(e);
   if (lum(cs.backgroundColor) > .72 || /gradient\(/.test(cs.backgroundImage) && !/url\(/.test(cs.backgroundImage) && e.closest('.reflection')) e.style.setProperty('background', '#ffffff0a', 'important'); });
+// 밝은 테마: 원본이 어둡게 칠한 판(핀볼, G'olem, 분석서 첫 화면, 발표 자료 틀)은 그 안의 글자만 밝게(.ondk, cc/light.css)
+if (root.classList.contains('lt')) document.querySelectorAll('main *:not(img):not(video):not(canvas):not(svg *)').forEach(e => { if (e.closest('figure, .shot, button')) return; const cs = getComputedStyle(e);
+  let c = cs.backgroundColor.match(/[\d.]+/g); const g = /gradient\(/.test(cs.backgroundImage) && cs.backgroundImage.match(/rgba?\(([^)]*)\)/); if (g) c = g[1].match(/[\d.]+/g);
+  if (c && (c[3] === undefined || +c[3] > .5) && (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255 < .35) e.classList.add('ondk'); });
 addEventListener('scroll', readCh, {passive: true}); readCh();
 
 const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
@@ -61,7 +66,7 @@ if (cvR && innerWidth > 1100) {
   const hemi = new T.HemisphereLight(0xffffff, 0x30344a, 1.0), key = new T.DirectionalLight(0xffffff, 1.6); key.position.set(3, 6, 5);
   const rim = new T.PointLight(0x4fd2ff, 40, 30); rim.position.set(-2.5, 3, -3); const gift = new T.PointLight(0xffffff, 0, 8); scene.add(hemi, key, rim, gift);
   const W = new T.Group(); scene.add(W);
-  const base = new T.Mesh(new T.CylinderGeometry(.95, 1.05, .1, 48), new T.MeshStandardMaterial({color: 0x232634, roughness: .8})); base.position.y = -.05; W.add(base);
+  const base = new T.Mesh(new T.CylinderGeometry(.95, 1.05, .1, 48), new T.MeshStandardMaterial(root.classList.contains('lt') ? {color: 0xe3e7ee, roughness: .8, emissive: 0xc9d0dc, emissiveIntensity: .4} : {color: 0x232634, roughness: .8})); base.position.y = -.05; W.add(base);
   const ring = new T.Mesh(new T.TorusGeometry(1.02, .025, 8, 64), new T.MeshBasicMaterial({color: 0xff9a3d, transparent: true, opacity: .8})); ring.rotation.x = Math.PI / 2; ring.position.y = .02; W.add(ring);
   GL.load(new URL('../home/char/st4.glb', import.meta.url).href, g => W.add(g.scene));
   // 페이지마다 캐릭터가 걸치는 것 하나(배경 물체에서): 커튼콜 실크해트, 핀볼 단추 배지, G'olem 머리 옆 말풍선, 학생회장 명찰, QA 왼손 돋보기, 분석서 왼손 둥근 방패
@@ -98,7 +103,7 @@ if (cfg && innerWidth > 1100) {
   const std = (c, o = {}) => new T.MeshPhysicalMaterial(Object.assign({color: c, roughness: .42, metalness: .08, clearcoat: .6, clearcoatRoughness: .35}, o));
   const mesh = (geo, mat, p) => { const m = new T.Mesh(geo, mat); if (p) m.position.set(...p); return m; };
   const LB = std(0xffffff, {emissive: 0x4fd2ff, emissiveIntensity: 1.6, roughness: .3});
-  const parts = [], edgeM = new T.LineBasicMaterial({color: 0x9fb6ff, transparent: true, opacity: .34}), holoM = new T.MeshBasicMaterial({color: 0x9fb6ff, transparent: true, opacity: .05, depthWrite: false});
+  const parts = [], edgeM = new T.LineBasicMaterial({color: root.classList.contains('lt') ? 0x4a5d92 : 0x9fb6ff, transparent: true, opacity: .34}), holoM = new T.MeshBasicMaterial({color: 0x9fb6ff, transparent: true, opacity: .05, depthWrite: false});
   let stand = null, ready = false, SZ = 4;
   onKit(s => { prepMats(s);
     const nodes = s.children.filter(n => /^p\d+$/.test(n.name)).sort((a, b) => +a.name.slice(1) - +b.name.slice(1));
@@ -112,18 +117,18 @@ if (cfg && innerWidth > 1100) {
       parts.push({g, gh, c, p0: g.position.clone(), from: new T.Vector3(Math.cos(a) * 7 + c.x * .5, 6 + rnd() * 4, 5 + rnd() * 3), t: 0, v: 0, at: 0, snap: 0, ch: pOf[i] ?? -1, nm: cfg[1][i] || ''}); });
     // 받침대와 준비 장면(홈과 같은 결): 받침대가 놓이고 뒤에 격자 설계판이 펼쳐지며 빛줄이 위에서 아래로 훑는다
     const bw = 4 * Math.max(.75, sz.x / Math.max(sz.x, sz.y)), ih = 4 * sz.y / Math.max(sz.x, sz.y), st = new T.Group(); st.position.y = -ih / 2 - .45;
-    const SR = std(0x2b2f3d, {roughness: .5}); st.add(mesh(new T.CylinderGeometry(bw * .42, bw * .46, .28, 56), SR, [0, 0, 0]));
+    const SR = root.classList.contains('lt') ? std(0xe6e9ef, {roughness: .8, clearcoat: 0, emissive: 0xc9d0dc, emissiveIntensity: .45}) : std(0x2b2f3d, {roughness: .5}); st.add(mesh(new T.CylinderGeometry(bw * .42, bw * .46, .28, 56), SR, [0, 0, 0]));
     const ringM = new T.MeshBasicMaterial({color: 0x4fd2ff, transparent: true, opacity: .9}), ring = new T.Mesh(new T.TorusGeometry(bw * .43, .05, 8, 72), ringM); ring.rotation.x = Math.PI / 2; ring.position.y = .16; st.add(ring);
     for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; st.add(mesh(new T.SphereGeometry(.08, 12, 8), LB, [Math.cos(a) * bw * .35, .19, Math.sin(a) * bw * .35])); }
     const pw = bw * 1.1 + .5, ph = ih * 1.1 + 1.1, bp = new T.Group(); bp.position.set(0, -.2, -2.2);
-    const gridM = new T.LineBasicMaterial({color: 0x4fd2ff, transparent: true, opacity: 0}), gv = [];
+    const gridM = new T.LineBasicMaterial({color: root.classList.contains('lt') ? 0x2a7fb8 : 0x4fd2ff, transparent: true, opacity: 0}), gv = [];
     for (let x = -pw / 2; x <= pw / 2 + 1e-6; x += pw / 10) gv.push(x, -ph / 2, 0, x, ph / 2, 0);
     for (let y = -ph / 2; y <= ph / 2 + 1e-6; y += ph / 10) gv.push(-pw / 2, y, 0, pw / 2, y, 0);
     const gg = new T.BufferGeometry(); gg.setAttribute('position', new T.Float32BufferAttribute(gv, 3)); const grid = new T.LineSegments(gg, gridM);
     const panM = new T.MeshBasicMaterial({color: 0x4fd2ff, transparent: true, opacity: 0, depthWrite: false}), pan = new T.Mesh(new T.PlaneGeometry(pw, ph), panM); pan.position.z = -.02;
-    const scanM = new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0, depthWrite: false}), scan = new T.Mesh(new T.PlaneGeometry(pw * 1.04, .08), scanM); scan.position.z = .03;
+    const scanM = new T.MeshBasicMaterial({color: root.classList.contains('lt') ? 0x3d6bff : 0xffffff, transparent: true, opacity: 0, depthWrite: false}), scan = new T.Mesh(new T.PlaneGeometry(pw * 1.04, .08), scanM); scan.position.z = .03;
     bp.add(pan, grid, scan);
-    const brM = new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0}), brs = [];
+    const brM = new T.MeshBasicMaterial({color: root.classList.contains('lt') ? 0x33415f : 0xffffff, transparent: true, opacity: 0}), brs = [];
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => { const c = new T.Group(); c.add(mesh(new T.BoxGeometry(.8, .08, .08), brM, [-sx * .4, 0, 0]), mesh(new T.BoxGeometry(.08, .8, .08), brM, [0, -sy * .4, 0])); c.userData.p = [sx * (pw / 2 + .15), sy * (ph / 2 + .15)]; bp.add(c); brs.push(c); });
     G.add(bp, st); stand = {g: st, ring: ringM, t: 0, v: 0, fl: 0, bp, grid: gridM, pan: panM, scan, scanM, brM, brs, ph}; ready = true; });
 
@@ -136,7 +141,7 @@ if (cfg && innerWidth > 1100) {
   let colL = 1e9; const meas = () => { let L = 1e9; document.querySelectorAll('main :is(h1,h2,h3,p,li,img,video,figure,table,dl)').forEach(e => { const r = e.getBoundingClientRect(); if (r.width > 40 && r.height > 0 && r.left > 60) L = Math.min(L, r.left); }); colL = L; };
   setTimeout(meas, 300); setTimeout(meas, 2500); addEventListener('load', meas); addEventListener('resize', () => setTimeout(meas, 200));
   const margin = () => Math.min((w - Math.min(1040, w - 460)) / 2, colL);
-  const place = () => { const m = margin(), px = Math.min(230, (m - 36) * .8), ax = Math.max(m / 2, px / 2 + 14), ay = h * .4;
+  const place = () => { const m = margin(), px = Math.min(400, m * 1.05), ax = Math.max(m / 2, px / 2 + 8), ay = h * .4;
     lab.style.left = Math.max(16, ax - 88) + 'px'; lab.style.top = (ay + px * .72 + 10) + 'px'; return [ax, ay, px]; };
   addEventListener('resize', () => { w = 0; });
   function step(now) { const vis = root.classList.contains('in');

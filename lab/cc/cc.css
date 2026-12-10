@@ -95,3 +95,5 @@ body[data-kit=axe],body[data-kit=axe] *{--accent:#86d6ff!important;--acc:#86d6ff
 main button[aria-pressed=true]:not(:has(img,picture,video)):not(#_z),main [role=tab][aria-selected=true]:not(#_z){background:var(--ink)!important;border-color:var(--ink)!important}
 /* 위 머리줄(이력서로 돌아가기)이 가운데 단 뒤의 어두운 막에 덮여 반쯤 흐려 보이던 것: 머리줄을 그 막보다 위로 */
 .resume-navigation{z-index:6!important}
+/* 양옆 키우기(형락 님 12/10): 오른쪽 캐릭터를 오른쪽 여백 가운데에 크게 */
+#fg{--fw:clamp(240px,calc((50vw - 490px) * 1.7),500px);width:var(--fw);height:calc(var(--fw) * 1.3);right:calc(25vw - 245px - var(--fw) / 2);bottom:6vh}

@@ -31,7 +31,7 @@ for key, sd, name, top, pics, wide, back in PAGES:
     # 밝은 바탕용 보정 스크립트는 뺀다(글자 색을 인라인으로 바꾸고 body 에 zoom 을 건다)
     s = re.sub(r'<script[^>]*claude-polish\.js[^>]*></script>', '', s)
     s = re.sub(r'<script[^>]*text-contrast\.js[^>]*></script>', '', s)
-    s = s.replace('</head>', IMAP + '<link rel="stylesheet" href="%scc/cc.css"><link rel="stylesheet" href="%ssub/sub.css"></head>' % (lab, lab), 1)
+    s = s.replace('</head>', IMAP + "<script>(function(){var q=new URLSearchParams(location.search).get('theme'),k='pfTheme';try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(q!=='dark')document.documentElement.classList.add('lt')})()</script>" + '<link rel="stylesheet" href="%scc/cc.css"><link rel="stylesheet" href="%ssub/sub.css"><link rel="stylesheet" href="%scc/light.css"></head>' % (lab, lab, lab), 1)
     s = re.sub(r'<body([^>]*)>', lambda m: '<body%s data-page="%s" data-kit="%s" data-top="%s" data-pics="%s" data-wide="%s">'
                '<canvas id="bg" aria-hidden="true"></canvas><canvas id="fg" aria-hidden="true"></canvas>'
                '<p class="chp" aria-hidden="true"><em>%s</em><b></b><span></span><i><u></u></i></p>'

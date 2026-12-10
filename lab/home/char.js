@@ -49,7 +49,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   { const bg = new T.CylinderGeometry(.085, .085, .035, 24); bg.rotateX(Math.PI / 2); equip(bg, [-.15, 1.62, .315], 0xe0aa3e); gear[4].s = 1;
     equip(new T.BoxGeometry(.2, .24, .06), [-.56, 1.0, .16], 0x8d93a6, [0, 0, .2]); gear[5].s = 2; }
   // 받침과 빛 고리
-  const base = new T.Mesh(new T.CylinderGeometry(.95, 1.05, .1, 48), new T.MeshStandardMaterial({color: 0x232634, roughness: .8})); base.position.y = -.05; W.add(base);
+  const base = new T.Mesh(new T.CylinderGeometry(.95, 1.05, .1, 48), new T.MeshStandardMaterial(document.documentElement.classList.contains('lt') ? {color: 0xe3e7ee, roughness: .8, emissive: 0xc9d0dc, emissiveIntensity: .4} : {color: 0x232634, roughness: .8})); base.position.y = -.05; W.add(base);
   const ring = new T.Mesh(new T.TorusGeometry(1.02, .025, 8, 64), new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0})); ring.rotation.x = Math.PI / 2; ring.position.y = .02; W.add(ring);
   const halo = new T.Mesh(new T.TorusGeometry(.26, .022, 8, 40), new T.MeshBasicMaterial({color: 0xffd9a8, transparent: true, opacity: 0})); halo.rotation.x = Math.PI / 2; halo.position.y = 2.78; halo.scale.setScalar(0); W.add(halo);
   // Blender로 만든 단계별 모델(char/st0~4.glb, src/char_build.py ST=0~4). 다 받으면 위의 기본 덩어리 몸 대신 쓴다. 구역 아이템이 도착할 때마다 다음 모습으로 갈아입는다.
