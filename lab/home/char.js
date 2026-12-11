@@ -113,8 +113,8 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     {k: 'flag', sec: 'skills', st: 1, card: 3, sz: 1.75, c: 0xe5502a}, {k: 'prism', sec: 'skills', st: 1, card: 4, sz: .95, c: 0x9fd8ff},
     // 개인 이력(형락 님 12/11 14:09 왼쪽 항목이 그 물건으로): 펄어비스 = 배낭(등, BPK), 디벨로켓 = 두루마리(배낭 위), 한양대 = 학사모(머리), 해병대 = 군번줄(가슴)
     {k: 'scroll', sec: 'career', st: 2, card: 1, sz: .7, c: 0xf3ead2}, {k: 'cap', sec: 'career', st: 2, card: 2, sz: 1.1, c: 0x8fa0ff}, {k: 'tags', sec: 'career', st: 2, card: 3, sz: .34, c: 0xd5dae3},
-    {k: 'glider', sec: 'play', st: 3, card: 0, sz: 1.3, c: 0xffd27a, glb: 1}, {k: 'soul', sec: 'play', st: 3, card: 1, sz: .26, c: 0xff3a52, glb: 1}, {k: 'axe', sec: 'play', st: 3, card: 2, sz: 1.55, c: 0x8fdcff, glb: 1},
-    {k: 'd20', sec: 'play', st: 3, card: 3, sz: .27, c: 0xe0b04a, glb: 1}, {k: 'gun', sec: 'play', st: 3, card: 4, sz: .64, c: 0xffb21f, glb: 1}, {k: 'planet', sec: 'play', st: 3, card: 5, sz: .34, c: 0x7fe07a, glb: 1},
+    {k: 'tri', sec: 'play', st: 3, card: 0, sz: 1.3, c: 0xffd27a, glb: 1}, {k: 'soul', sec: 'play', st: 3, card: 1, sz: .26, c: 0xff3a52, glb: 1}, {k: 'axe', sec: 'play', st: 3, card: 2, sz: 1.55, c: 0x8fdcff, glb: 1},
+    {k: 'd20', sec: 'play', st: 3, card: 3, sz: .27, c: 0xe0b04a, glb: 1}, {k: 'bot', sec: 'play', st: 3, card: 4, sz: .64, c: 0xffb21f, glb: 1}, {k: 'star', sec: 'play', st: 3, card: 5, sz: .34, c: 0x7fe07a, glb: 1},
     {k: 'pickaxe', st: 3, d: .5, sz: .95, c: 0x5fe3dc, glb: 1}, {k: 'potion', st: 3, d: 1.15, sz: .3, c: 0xff2f5a, glb: 1}, {k: 'mushroom', st: 3, d: 1.8, sz: .4, c: 0xe8322f, eat: 1, glb: 1}];
   // 버섯을 먹으면 깜빡이며 커졌다가 조금 큰 채로 남는다(PU.f 를 몸 크기에 곱함), 물약이 붙으면 초록 회복 빛 알갱이가 몸을 감아 오른다
   const PU = {t0: 0, f: 1}, HEAL = {t: 0}, HG = new T.BufferGeometry(), HN = 30, hP = new Float32Array(HN * 3), hS = [];
@@ -132,7 +132,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   // 몸의 자리(캐릭터 기준 좌표, 앞이 +z). 손은 지금 모습 모델의 손 위치를 그대로 읽는다
   const hand = (nm, out) => { const o = FIG[figCur]; if (!o || !o.visible) return null; const h = o.userData[nm] || (o.userData[nm] = o.getObjectByName(nm)); if (!h) return null; new T.Box3().setFromObject(h).getCenter(out); return W.worldToLocal(out); };
   const SLOT = {
-    glider: t => { gv.set(0, 2.56, -.3); ge.set(.55, -W.rotation.y, 0, 'YXZ'); }, // 늘 화면 쪽을 보며 머리 뒤 위에 펼쳐 둔다
+    tri: t => { gv.set(0, 2.56, -.3); ge.set(.55, -W.rotation.y, 0, 'YXZ'); }, // 늘 화면 쪽을 보며 머리 뒤 위에 펼쳐 둔다
     soul: t => { gv.set(0, 1.36, .5 + Math.sin(t * 2) * .015); ge.set(0, -W.rotation.y + Math.sin(t * 1.3) * .25, 0, 'YXZ'); },
     d20: t => { const a = t * 1.05; gv.set(Math.cos(a) * .86, 1.02 + Math.sin(t * 2.2) * .06, Math.sin(a) * .86); ge.set(t * 1.4, t * .9, 0, 'XYZ'); },
     axe: t => { gv.set(.36, 1.42, -.58); ge.set(0, .45, -.45, 'ZXY'); }, // 날이 오른쪽 어깨 위, 머리 옆으로 나와 옆에서도 앞에서도 보이게
@@ -143,11 +143,11 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     bubble: t => { gv.set(-.64, 2.28 + Math.sin(t * 1.5) * .05, .42); ge.set(0, -W.rotation.y, 0, 'YXZ'); },
     flag: t => { gv.set(.12, 1.86, -.76); ge.set(0, Math.PI - W.rotation.y, Math.sin(t * 1.2) * .05, 'YXZ'); },
     prism: t => { gv.set(-.68, 1.48 + Math.sin(t * 1.7) * .05, .4); ge.set(.2, t * .6, 0, 'XYZ'); },
-    gun: t => { const r = RIG[figCur], a = r && r[1] && figCur < 4 ? r[1].rotation.x : 0; gv.set(.26, -.26, .08).applyAxisAngle(XA, a).add(gv2.set(.19, .76, 0)); ge.set(a, Math.PI / 4, -Math.PI / 2 + .35, 'XYZ'); }, // 총구는 아래, 옆면이 비스듬히 앞을 보게
+    bot: t => { const r = RIG[figCur], a = r && r[1] && figCur < 4 ? r[1].rotation.x : 0; gv.set(.26, -.26, .08).applyAxisAngle(XA, a).add(gv2.set(.19, .76, 0)); ge.set(a, Math.PI / 4, -Math.PI / 2 + .35, 'XYZ'); }, // 총구는 아래, 옆면이 비스듬히 앞을 보게
     pickaxe: t => { gv.set(.38, 1.3, -.6); ge.set(0, .785, -.75, 'ZXY'); }, // 등 오른쪽에서 비스듬히(45도) 나와 옆모습에서는 도끼와 엇갈리고 앞모습에서는 팔 아래로 보이게
     potion: t => { gv.set(-.3, .96, .32); ge.set(0, .4, Math.sin(t * 3.1) * .12 * (SV.wk + .3), 'XYZ'); }, // 허리 앞 왼쪽(오른 허리는 등불)
     mushroom: t => { gv.set(0, 2.05, .35); ge.set(0, t * 3, 0, 'XYZ'); },
-    planet: t => { const a = -t * .55; gv.set(Math.cos(a) * .74, 3.05 + Math.sin(t * 1.4) * .05, Math.sin(a) * .74); ge.set(.25, t * .9, 0, 'XYZ'); }, // 학사모 위를 돈다
+    star: t => { const a = -t * .55; gv.set(Math.cos(a) * .74, 3.05 + Math.sin(t * 1.4) * .05, Math.sin(a) * .74); ge.set(.25, t * .9, 0, 'XYZ'); }, // 학사모 위를 돈다
     scroll: t => { gv.set(0, 1.66, -.44); ge.set(0, 0, 0, 'XYZ'); }, // 배낭 윗덮개 위에 가로로
     cap: t => { gv.set(0, (figCur === 1 ? 2.38 : 2.63) + .1, -.04); ge.set(-.1, .35, 0, 'XYZ'); }, // 머리 위(앉아 타자 칠 때는 머리가 .25 내려감)
     tags: t => { gv.set(-.22, 1.36, .45); ge.set(.08, -W.rotation.y * .3, Math.sin(t * 1.7) * .06, 'YXZ'); }}; // 가슴 앞, 하트 영혼 왼쪽
@@ -184,7 +184,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   // ───── 영화: 고른 영화가 들어올 때마다 캐릭터 뒤 배경이 그 영화의 장면으로 바뀌고(둥근 필름 띠가 돌아 그 칸이 뒤로 온다) 영화 물건이 놓인다.
   // 스타워즈 = 우주와 빛 검, 브레이킹 배드 = 사막과 낡은 캠핑카, 존 윅 = 네온 밤거리와 금화, 브루탈리스트 = 콘크리트 홀과 기둥, 왕좌의 게임 = 얼음 성벽, 오디세이 = 노을 바다와 돛단배.
   // 여섯이 다 오면(영화와 책 구역 끝) 필름 띠 전체가 캐릭터 뒤를 천천히 도는 파노라마가 된다
-  const FOBJ = ['saber', 'rv', 'coin', 'pillar', 'icewall', 'ship'], FS = [1.0, 1.0, .46, 1.45, .7, 1.0], FY = [1.45, .36, 1.75, .95, .62, .42], FA = [.44, -.44, .42, -.46, .46, -.44];
+  const FOBJ = ['saber', 'rv', 'coin', 'liberty', 'throne', 'horse'], FS = [1.0, 1.0, .46, 1.45, .7, 1.0], FY = [1.45, .36, 1.75, .95, .62, .42], FA = [.44, -.44, .42, -.46, .46, -.44];
   const PANO = new T.Group(), PR = 1.8, PH = 2.75, SEG = []; PANO.visible = false; scene.add(PANO);
   const paint = k => { const c = document.createElement('canvas'), W_ = 512, H_ = 640, x = c.getContext('2d'), T0 = 44, B0 = H_ - 44, rnd = (a => () => (a = (a * 9301 + 49297) % 233280) / 233280)(k * 7 + 3); c.width = W_; c.height = H_;
     const lg = (y0, y1, st) => { const g = x.createLinearGradient(0, y0, 0, y1); st.forEach(([o, col]) => g.addColorStop(o, col)); return g; }, rect = (col, a, b, w, h) => { x.fillStyle = col; x.fillRect(a, b, w, h); };

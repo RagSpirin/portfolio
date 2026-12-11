@@ -92,11 +92,12 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     const lan = new T.Group(); lan.add(mesh(vcyl(.34, .1), LEG, [0, .05, 0]), mesh(vcyl(.24, .56, 24), glassM, [0, .4, 0]), mesh(vcyl(.1, .26, 6, .36), LEG, [0, .82, 0]), mesh(new T.TorusGeometry(.15, .035, 8, 24), GOLD, [0, 1.04, 0]));
     [0, 1, 2, 3].forEach(i => { const a = i * Math.PI / 2 + Math.PI / 4; lan.add(mesh(vcyl(.03, .58, 8), GOLD, [Math.cos(a) * .27, .4, Math.sin(a) * .27])); });
     part(flat(lan, [-2.2, TOP, -.6]), [0, 1.3, .9], {s: 0, card: 0, cv: 9, ip: 1, nm: '등불', gk: 'lantern', gself: 1, so: 1, fx: (v, t) => { glassM.emissiveIntensity = (1.1 + Math.sin(t * 2.2) * .25) * v; }});
-    // 게임패드: 몸통과 손잡이, 십자 단추, 색 단추 넷. 책상 앞쪽에 비스듬히 세워 둔다
-    const pad = new T.Group(), PB = std(0x2c3140, {roughness: .4}), cap = new T.Mesh(new T.CapsuleGeometry(.3, .62, 8, 20), PB); cap.rotation.z = Math.PI / 2; pad.add(cap);
+    // 게임패드: 몸통과 손잡이, 십자 단추, 색 단추 넷, 엄지 막대 둘. 어두운 바탕에서도 보이게 흰 몸통(형락 님 12/11 "패드 쥐는 게 이상"). 책상 앞쪽에 비스듬히 세워 둔다
+    const pad = new T.Group(), PB = std(0xe9ecf2, {roughness: .45}), cap = new T.Mesh(new T.CapsuleGeometry(.3, .62, 8, 20), PB); cap.rotation.z = Math.PI / 2; pad.add(cap);
     [-1, 1].forEach(sx => pad.add(mesh(new T.SphereGeometry(.3, 20, 14), PB, [sx * .5, -.2, 0], 0, [1, 1.15, .9])));
     pad.add(mesh(new T.BoxGeometry(.3, .09, .06), DK, [-.4, .03, .29]), mesh(new T.BoxGeometry(.09, .3, .06), DK, [-.4, .03, .29]));
     [[0, .12, 0xff5b5b], [.12, 0, 0x4fd2ff], [0, -.12, 0xffd24a], [-.12, 0, 0x34d28c]].forEach(([x, y, c]) => pad.add(mesh(new T.SphereGeometry(.055, 12, 8), std(c, {emissive: c, emissiveIntensity: .35}), [.4 + x, .04 + y, .27])));
+    [-1, 1].forEach(sx => { pad.add(mesh(cyl(.085, .1, 18), DK, [sx * .16, -.13, .28]), mesh(cyl(.11, .03, 18), SH2, [sx * .16, -.13, .25])); });
     part(flat(pad, [-1.4, TOP + .38, .72], [-.55, .25, .08]), [0, 1.3, .9], {s: 0, card: 1, cv: 9, ip: 1, nm: '게임패드', gk: 'pad', gself: 1, so: 1});
     // 말풍선: 책상 위에 떠 있고 점 셋이 차례로 튄다
     const bub = new T.Group(), tail = new T.Shape(); tail.moveTo(-.18, 0); tail.lineTo(.12, 0); tail.lineTo(-.28, -.42); tail.closePath();
@@ -185,8 +186,9 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     if (capIm) { const b = pic(capIm.getAttribute('src'), 2.6, .98, .3); b.position.set(0, .5, .47); tiles.push(b); part([b], [8, 4, 6], {s: 1, hid: 1, nm: '라벨 그림'}); }
     part([mesh(slab(2.3, .34, .03, .16, .01), std(0x1f6b4a), [0, -2.34, 0])].concat([0, 1, 2, 3, 4, 5].map(i => mesh(new T.BoxGeometry(.2, .3, .2), GOLD, [-.9 + i * .36, -2.34, 0]))), [0, -8, 3], {s: 2, hid: 1, gn: 'p4'});
     // 게임은 게임 아이템으로(형락 님 12/11 "게임은 게임대로"): 표지가 자기 칸에 들어가면 그 게임의 아이템이 칸에서 튀어나와 캐릭터에게 날아가 장착된다(gx: 표지 칸은 그대로 남음)
-    // 젤다 야숨 = 패러세일, 언더테일 = 빨간 하트 영혼, 갓 오브 워 라그나로크 = 서리 도끼, 발더스 게이트 3 = 스무 면 주사위, 보더랜드 2 = 만화풍 총, 슈퍼 마리오 갤럭시 = 작은 행성(모양은 공식 디자인을 베끼지 않음, items/gear.glb)
-    const GI = [['glider', '패러세일'], ['soul', '빨간 하트 영혼', .55], ['axe', '서리 도끼'], ['d20', '스무 면 주사위', .6], ['gun', '만화풍 총'], ['planet', '작은 행성', .65]];
+    // 젤다 야숨 = 트라이포스, 언더테일 = 빨간 하트 영혼, 갓 오브 워 라그나로크 = 서리 도끼, 발더스 게이트 3 = 스무 면 주사위, 보더랜드 2 = 외바퀴 노란 로봇, 슈퍼 마리오 갤럭시 = 파워 스타
+    // (형락 님 12/11 21:40 "진짜 그 게임의 대표 상징으로", 21:48 "젤다는 트라이포스로". 공식 디자인을 베끼지 않고 알아볼 특징만, items/gear.glb)
+    const GI = [['tri', '트라이포스', .66], ['soul', '빨간 하트 영혼', .55], ['axe', '서리 도끼'], ['d20', '스무 면 주사위', .6], ['bot', '외바퀴 노란 로봇', .72], ['star', '파워 스타', .62]];
     (cvs[0] || []).forEach((c, i) => { const m = pic(c.src, .4, .6, .3), x = -1.1 + i * .44; m.position.set(x, -.62, .47); tiles.push(m); const gi = GI[i] || [];
       part([m], [(i - 2.5) * 3, -7, 6], {s: 3, card: i, cv: 0, nm: gi[1] || '표지 칸 ' + (i + 1), gk: gi[0], so: 1, ss: gi[2] || .8}); });
     part([mesh(new T.CapsuleGeometry(.08, .5, 6, 12), LB, [1.1, 1.72, .38], [0, 0, Math.PI / 2]), mesh(cyl(.12, .1, 20), DK, [-1.35, 1.6, .36])], [6, 7, 5],
@@ -209,7 +211,8 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     part([mesh(ext(fl, .08, .02), STEEL, [0, ry, .24])], [8, 5, 5], {s: 1, hid: 1, gn: 'p2'});
     part([mesh(cyl(.3, .66, 28), std(0xff9a3d, {emissive: 0xff9a3d, emissiveIntensity: .3}), [0, ry, 0]), mesh(new T.SphereGeometry(.2, 20, 12), WH, [0, ry, .36], 0, [1, 1, .4])], [0, 9, 6], {s: 1, hid: 1, gn: 'p3'});
     // 영화는 영화 물건으로(형락 님 12/11 "영화는 영화대로"): 포스터 카드가 그 영화의 물건이 되어 캐릭터에게 가고, 캐릭터 뒤 배경이 그 영화의 장면으로 바뀐다(char.js PANO, items/film.glb)
-    const FO = [['saber', '빛 검', 1, .7], ['rv', '낡은 캠핑카'], ['coin', '금화', .6], ['pillar', '콘크리트 기둥', .8], ['icewall', '얼음 성벽'], ['ship', '돛단배']];
+    // 스타워즈 = 빛 검, 브레이킹 배드 = 낡은 캠핑카, 존 윅 = 금화, 브루탈리스트 = 거꾸로 선 자유의 여신상, 왕좌의 게임 = 철 왕좌, 오디세이 = 트로이 목마
+    const FO = [['saber', '빛 검', 1, .7], ['rv', '낡은 캠핑카'], ['coin', '금화', .6], ['liberty', '거꾸로 선 자유의 여신상', .82], ['throne', '철 왕좌', .8], ['horse', '트로이 목마', .8]];
     const a = -.62, cx = 2.0, cy = .95, ca = Math.cos(a), sa = Math.sin(a), frames = [];
     part([mesh(slab(2.5, .56, .04, .06, .01), DK, [cx, cy, 0], [0, 0, a])], [9, 0, 2], {s: 2, hid: 1, gn: 'p4'});
     (cvs[0] || []).forEach((c, k) => { const m = pic(c.src, .3, .45, .3); m.position.set(cx + ca * (k - 2.5) * .41, cy + sa * (k - 2.5) * .41, .07); m.rotation.z = a; frames.push(m); const fo = FO[k] || []; part([m], [9, -3 + k, 6], {s: 2, card: k, cv: 0, nm: fo[1] || '필름 칸 ' + (k + 1), gk: fo[0], gf: 'film', so: 1, ss: fo[2] || .8, sr: fo[3] || 0, to: '배경'}); });
@@ -249,8 +252,9 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       else if (id === 'career') { host = Q(it.sec, 'article.cr', p.card); if (host) host.append(ob = ob0()); }
       else { const c = cvs[p.cv]; host = c && c.children[p.card]; ob = rows[p.cv] && rows[p.cv].children[p.card]; if (ob && host) ob.addEventListener('click', () => host.click()); }
       if (!host || !ob) return; host.classList.add('hob'); Object.assign(p, {host, ob, it, a0: 0, hv: 0, ht: 0, k0: 0, f0: 0, fq: 0});
-      const go = () => { p.k0 = now0(); }; host.addEventListener('click', go); host.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(); });
-      [host, ob].forEach(el => { el.addEventListener('pointerenter', () => { p.ht = 1; }); el.addEventListener('pointerleave', () => { p.ht = 0; }); });
+      // 누르면 동작. 한 번이라도 누르면 줄마다 첫 물건의 누르기 표시(home.css .ob::after)가 모두 사라진다(root.obk)
+      const go = () => { p.k0 = now0(); root.classList.add('obk'); ob.classList.add('tried'); }; host.addEventListener('click', go); host.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(); });
+      [host, ob].forEach(el => { el.addEventListener('pointerenter', () => { p.ht = 1; ob.classList.add('hv'); }); el.addEventListener('pointerleave', () => { p.ht = 0; ob.classList.remove('hv'); }); });
       SO.push(p); }); });
   // 보이는 물건: 장착용 묶음(gm)을 복제해 크기 1로 맞춘다(gm 은 glb 가 늦게 오면 그때 생김)
   const mkD = p => { const c = p.gm.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.setScalar(1); c.traverse(o => { o.visible = true; }); c.updateMatrixWorld(true);
@@ -268,18 +272,18 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     scroll: e => ({ry: O3(e) * PI * 2, rx: .4 * Wb(e, 2), y: .22 * J(e)}),
     cap: e => ({y: 1.25 * J(e), ry: O3(e) * PI * 4, rx: O3(e) * PI * 2}),
     tags: e => ({rz: .55 * Wb(e, 3.5), y: .06 * J(e)}),
-    glider: e => ({y: .55 * J(e), x: .3 * Math.sin(e * PI * 2) * (1 - e * .5), rz: .25 * Wb(e, 1.5)}),
+    tri: e => ({y: .4 * J(e), ry: O3(e) * PI * 2, s: 1 + .1 * J(e), fl: 2.2 * (1 - e)}),
     soul: e => ({s: 1 + .32 * Math.max(0, Math.sin(e * PI * 4)) * (1 - e), fl: 1.1 * (1 - e)}),
     axe: e => ({x: 1.5 * J(e), y: .25 * J(e), rz: -O3(e) * PI * 4}),
     d20: e => ({y: .55 * J(e), rx: O3(e) * PI * 5, ry: O3(e) * PI * 3}),
-    gun: e => { const k = e < .12 ? e / .12 : 1 - (e - .12) / .88; return {x: -.28 * k, rz: .45 * k, fl: e < .1 ? 2.2 : 0}; },
-    planet: e => ({ry: O3(e) * PI * 6, s: 1 + .12 * J(e)}),
+    bot: e => ({y: .32 * Math.abs(Math.sin(e * PI * 3)) * (1 - e), rz: .3 * Wb(e, 2.5), x: .12 * Wb(e, 1)}),
+    star: e => ({ry: O3(e) * PI * 4, y: .3 * J(e), s: 1 + .2 * J(e), fl: 1.8 * (1 - e)}),
     saber: e => ({ry: O3(e) * PI * 4, y: .2 * J(e), fl: 1.5 * (1 - e)}),
     rv: e => ({x: .35 * Wb(e, 1.2), y: .05 * Math.abs(Math.sin(e * PI * 10)) * (1 - e)}),
     coin: e => ({y: .75 * J(e), rx: O3(e) * PI * 6, fl: .8 * (1 - e)}),
-    pillar: e => ({y: .35 * J(e), s: 1 - .12 * Math.max(0, Wb(e - .5, 2))}),
-    icewall: e => ({x: .06 * Wb(e, 8), fl: 1.1 * (1 - e)}),
-    ship: e => ({rz: .32 * Wb(e, 1.5), y: .1 * Wb(e, 2)}),
+    liberty: e => ({rz: PI * J(e), y: .12 * J(e)}),
+    throne: e => ({y: .16 * J(e), x: .04 * Wb(e, 7), s: 1 + .06 * J(e), fl: 1.3 * (1 - e)}),
+    horse: e => ({x: .32 * Wb(e, 1.2), y: .05 * Math.abs(Math.sin(e * PI * 10)) * (1 - e), rz: .08 * Wb(e, 3)}),
     book: e => ({ry: O3(e) * PI * 2, y: .3 * J(e)})};
   const pop = new T.PointLight(0xffe2a8, 0, 8); scene.add(pop);
   // 날아가는 물건 뒤 빛 꼬리(형락 님 12/11 21:40 "연출 강화"): 구역 색 점이 0.55초 동안 옅어짐
@@ -313,7 +317,9 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
         p.lag = gone || on && r.bottom < 56; });
       const pend = ps.some(p => p.fq || p.f0 || p.rd && !p.eq); if (pend && !it.sec.dataset.ih) it.sec.dataset.ih = '1'; else if (!pend && it.sec.dataset.ih) delete it.sec.dataset.ih;
       // 자리가 화면 아래 90% 선을 넘으면 그 줄의 물건이 앞에서부터 하나씩 튀어나온다
-      ps.forEach(p => { if (p.a0 || gone) return; const r = p.ob.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) p.a0 = now + (armed ? p.card * 110 : 0); }); }); };
+      ps.forEach(p => { if (p.a0 || gone) return; const r = p.ob.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) p.a0 = now + (armed ? p.card * 110 : 0); });
+      // 자리 표시: up = 물건이 떠 있음(누를 수 있음), eqd = 캐릭터에게 감(빈 자리 점선과 화살)
+      ps.forEach(p => { const c = p.eq || p.f0 ? 'eqd' : p.a0 && now >= p.a0 ? 'up' : ''; if (p.cs !== c) { p.cs = c; p.ob.classList.toggle('eqd', c === 'eqd'); p.ob.classList.toggle('up', c === 'up'); } }); }); };
   // 보내기: 이미 화면 위로 지나간 줄이나 지나간 구역의 밀린 물건은 0.12초 간격으로 빨리(p.qk, 캐릭터는 받기 연출 없이 바로 자리로),
   // 지금 읽는 줄의 물건은 캐릭터가 앞 연출을 거의 끝냈을 때(pfChar.idle) 하나씩 제 연출로
   const send = now => { let k = 0; SO.forEach(p => { if (p.rd && p.lag && !p.eq && !p.fq && !p.f0) { p.fq = now + k++ * 120; p.qk = 1; p.fd = 560; } });

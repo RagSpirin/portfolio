@@ -6,7 +6,9 @@
     .map(([n, s, k]) => [n, document.querySelector(s), k]).filter(x => x[1]);
   if (!ST.length) return;
   const root = document.documentElement, nav = document.createElement('nav'); nav.className = 'toc'; nav.setAttribute('aria-label', '목차');
-  nav.innerHTML = '<p class="tt">목차</p><ol></ol><p class="sum"><span>받은 물건</span><b>0 / 0</b><i aria-hidden="true"><u></u></i></p>';
+  // 다루는 법(형락 님 12/11 21:40 "오브젝트랑 어떻게 상호작용하는지"): 게임 화면 구석의 조작 안내처럼 아이콘과 짧은 말 셋
+  const HOW = '<div class="how" aria-label="물건 다루는 법"><p><i class="h-tap" aria-hidden="true"></i>물건을 누르면 움직여요</p><p><i class="h-go" aria-hidden="true"></i>읽고 지나가면 캐릭터가 받아요</p><p><i class="h-cell" aria-hidden="true"></i>장비 칸을 누르면 다시 봐요</p></div>';
+  nav.innerHTML = '<p class="tt">목차</p><ol></ol><p class="sum"><span>받은 물건</span><b>0 / 0</b><i aria-hidden="true"><u></u></i></p>' + HOW;
   const ol = nav.querySelector('ol'), sumB = nav.querySelector('.sum b'), bar = nav.querySelector('.sum u'), mk = document.createElement('b'); mk.className = 'mk'; mk.setAttribute('aria-hidden', 'true');
   const LI = ST.map(([n, el], i) => {
     const li = document.createElement('li'), a = document.createElement('a');

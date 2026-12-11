@@ -1,4 +1,4 @@
-# 캐릭터가 장착할 게임 아이템과 영화 물건을 Blender(bpy)로 만든다. 공식 디자인을 베끼지 않고 한눈에 알아볼 특징만 살린 모양, 로고 없음.
+# 캐릭터가 장착할 게임 아이템과 영화 물건을 Blender(bpy)로 만든다(형락 님 12/11 21:40 "진짜 그 게임, 그 영화의 대표 상징으로"). 공식 디자인을 베끼지 않고 한눈에 알아볼 특징만 살린 모양, 로고 없음.
 # 물건마다 이름 붙인 빈 객체(glider, soul, ...) 아래에 메시를 둔다. 각 물건은 원점 가운데, 높이 약 2.
 # 쓰는 법: python3 gear_build.py 출력폴더 [미리보기폴더] [gear|film]
 import sys, math, os
@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, bmesh
 import bkit
 from bkit import *
-from mathutils import Vector, Quaternion
+from mathutils import Vector, Quaternion, Matrix
 bkit.setout(sys.argv[1] if len(sys.argv) > 1 else '../items', sys.argv[2] if len(sys.argv) > 2 else '')
 ONLY = sys.argv[3] if len(sys.argv) > 3 else ''
 G = []
@@ -130,26 +130,14 @@ def sheet(name, cols=4, gap=3.6):
 if ONLY in ('', 'gear'):
     reset(); PARTS.clear(); G.clear()
 
-    # 1 학습 설계 → 패러세일(젤다 야숨): 활처럼 휜 천 날개, 나무 손잡이와 줄
-    F1, F2, WD, RP = mat('fab1', 0xe8dcc2, .8), mat('fab2', 0xb4553c, .8), mat('wood', 0x7a5232, .7), mat('rope', 0x3b2a1e, .9)
-    N, R, CY, SPAN, HY = 7, 3.0, -1.55, math.radians(68), -.95
-    o = []
-    for i in range(N):
-        th = -SPAN / 2 + SPAN * (i + .5) / N
-        x, y = R * math.sin(th), CY + R * math.cos(th)
-        o.append(slab(R * SPAN / N * .985, .07, .03, 1.3, .02, (x, y, 0), F2 if i % 2 else F1, -th))
-    # 앞뒤 가장자리 나무 살
-    for zz in (.66, -.66):
-        pts = [(R * math.sin(-SPAN / 2 + SPAN * j / 8), CY + R * math.cos(-SPAN / 2 + SPAN * j / 8) - .06, zz) for j in range(9)]
-        for a, b in zip(pts, pts[1:]): o.append(rod(a, b, .05, WD))
-    # 손잡이와 두 나무 버팀대, 끝 줄
-    o.append(cylx(.08, 1.3, (0, HY, 0), WD, .03, 16))
-    for s_ in (-1, 1):
-        th = s_ * SPAN * .27; x, y = R * math.sin(th), CY + R * math.cos(th) - .08
-        o.append(rod((s_ * .6, HY, 0), (x, y, 0), .055, WD))
-        th = s_ * SPAN / 2; x, y = R * math.sin(th), CY + R * math.cos(th)
-        o.append(rod((x, y - .04, .5), (s_ * .65, HY, 0), .014, RP, 6)); o.append(rod((x, y - .04, -.5), (s_ * .65, HY, 0), .014, RP, 6))
-    grp('glider', o)
+    # 젤다 야숨 → 트라이포스(형락 님 12/11 21:48 "젤다는 트라이포스로", 예전 패러세일): 금빛 삼각형 셋, 가운데는 빈 삼각형
+    TG = mat('trigold', 0xf6c445, .2, .95, .45)
+    s_, o = 1.16, []
+    h_ = s_ * math.sqrt(3) / 2
+    for t in ([(-s_ / 2, 0), (s_ / 2, 0), (0, h_)], [(-s_, -h_), (0, -h_), (-s_ / 2, 0)], [(0, -h_), (s_, -h_), (s_ / 2, 0)]):
+        cx, cy = sum(q[0] for q in t) / 3, sum(q[1] for q in t) / 3
+        o.append(prism([(cx + (x - cx) * .92, cy + (y - cy) * .92) for x, y in t], .22, (0, -h_ * .0, 0), TG, 0, .035))
+    grp('tri', o)
 
     # 2 게이머의 시선 → 빨간 하트 영혼(언더테일): 통통한 빛나는 하트
     HR = mat('heart', 0xff1f3a, .35, 0, 2.2)
@@ -209,19 +197,29 @@ if ONLY in ('', 'gear'):
         bpy.ops.object.select_all(action='DESELECT'); t.select_set(True); bpy.context.view_layer.objects.active = t; bpy.ops.object.transform_apply(scale=True)
         grp(nm, [t])
 
-    # 플레이 스토리 → 만화풍 외곽선 총(보더랜드 2): 뭉툭한 권총, 겨자색 몸통, 검은 외곽선
-    MU, GR, DK, OR2 = mat('mustard', 0xd9a520, .6), mat('gunmetal', 0x4b5058, .55, .3), mat('gdark', 0x26282c, .6), mat('gorange', 0xff6a2a, .5)
-    o = [slab(1.5, .42, .08, .38, .03, (.05, .32, 0), MU), cylx(.15, .9, (1.15, .4, 0), GR, .03), cylx(.2, .14, (1.6, .4, 0), DK, .03),
-         prism([(-.55, .14), (-.05, .14), (-.15, -.75), (-.6, -.8)], .32, (0, 0, 0), DK, 0, .05),
-         box(.3, .5, .3, (.35, -.25, 0), GR, .05), slab(.5, .14, .05, .26, .02, (-.15, .62, 0), OR2), box(.2, .22, .2, (-.75, .36, 0), MU, .05)]
-    o.append(torus_z(.16, .035, (.15, -.05, 0), DK))
-    grp('gun', outline(o))
+    # 보더랜드 2 → 외바퀴 노란 로봇(예전 만화풍 총): 노란 상자 몸, 큰 외눈, 외바퀴, 가는 팔, 만화풍 검은 외곽선. 특정 캐릭터 그림을 베끼지 않고 특징만
+    YB, DG, BKr, CY, WHr = mat('bot', 0xf3c22c, .55), mat('botdk', 0x3d4046, .5, .3), mat('bottire', 0x1d1e21, .85), mat('boteye', 0x3fd6ff, .15, 0, 2.2), mat('botwh', 0xf4f4f0, .4)
+    body = prism2([(-.56, -.35), (.56, -.35), (.66, .78), (-.66, .78)], .78, (0, .15, 0), YB, .05)
+    base, tire = box(.22, .3, .22, (0, -.36, 0), DG, .04), cylx(.4, .24, (0, -.78, 0), BKr, .06, 32)
+    outline([body, base, tire], .03)
+    o = [body, base, tire, cylx(.18, .27, (0, -.78, 0), DG, .03, 24),
+         cylz(.34, .12, (0, .58, .4), DG, .03), cylz(.26, .06, (0, .58, .47), CY, .02), sph(.075, (.08, .67, .5), WHr, (1, 1, .4))]
+    for y in (.06, -.05, -.16): o.append(box(.46, .05, .05, (0, y, .4), DG, .015))
+    for sx in (-1, 1):
+        o += [rod((sx * .62, .45, 0), (sx * .98, .12, .18), .05, DG, 10), sph(.09, (sx * 1.0, .1, .19), DG),
+              rod((sx * 1.0, .1, .19), (sx * 1.09, -.07, .26), .03, DG, 8), rod((sx * 1.0, .1, .19), (sx * .95, -.09, .3), .03, DG, 8)]
+    o += [rod((.28, .93, -.1), (.36, 1.22, -.1), .025, DG, 8), sph(.055, (.36, 1.25, -.1), CY)]
+    grp('bot', o)
 
-    # 플레이 스토리 → 어깨 위 작은 행성(마리오 갤럭시): 풀 덮인 둥근 별, 나무 한 그루, 도는 별 조각
-    GS, DT, TR, LF, YS = mat('grass', 0x5cc24a, .7), mat('dirt', 0x9a6a3c, .8), mat('trunk', 0x7a5230, .8), mat('leaf', 0x3fa04a, .7), mat('ystar', 0xffd23a, .35, 0, 1.2)
-    o = [sph(.85, (0, 0, 0), DT), sph(.87, (0, .12, 0), GS, (1, .9, 1)), cyly(.06, .4, (.25, .98, 0), TR, .02), sph(.26, (.28, 1.28, 0), LF), sph(.18, (.12, 1.2, .1), LF)]
-    o.append(prism(star_pts(.3, .13), .12, (-.95, .75, .2), YS, .3, .04))
-    grp('planet', o)
+    # 슈퍼 마리오 갤럭시 → 파워 스타(예전 작은 행성): 통통한 노란 오각 별, 앞에 세로로 긴 검은 눈 둘
+    YS, EYE = mat('pstar', 0xffd02e, .3, .05, .55), mat('peye', 0x14110d, .25)
+    st = fuse([prism(star_pts(1.0, .5), .6, (0, 0, 0), YS, 0, 0)], YS, .03, 8)
+    o = [st]
+    for sx in (-1, 1):
+        h = st.ray_cast(Vector(B(sx * .16, .1, 5)), Vector((0, 1, 0)))
+        fz = -h[1].y if h[0] else .26
+        o.append(sph(.085, (sx * .16, .1, fz - .01), EYE, (1, 2.1, .55)))
+    grp('star', o)
 
     # 모두 아는 대표 아이템(형락 님 12/11 "A + B"): 블록 곡괭이, 파워업 버섯, 회복 물약. 특정 게임 그림을 베끼지 않은 일반 모양
     HW, HW2, HD, HD2 = mat('pwood', 0x9a6a36, .8), mat('pwood2', 0x6e4824, .8), mat('pgem', 0x5fe3dc, .35, .1), mat('pgem2', 0x2aa9a6, .4, .1)
@@ -274,30 +272,67 @@ if ONLY in ('', 'film'):
     o.append(prism(star_pts(.42, .2, 6), .04, (0, 0, -.09), AU, 0, .01))
     grp('coin', o)
 
-    # 브루탈리스트 → 노출 콘크리트 기둥(거푸집 결)
-    CN, CN2 = mat('conc', 0xa7a39b, .95), mat('conc2', 0x8f8b84, .95)
-    o = [box(.9, 3.2, .9, (0, 0, 0), CN, .01), box(1.3, .35, 1.3, (0, 1.75, 0), CN, .01), box(1.2, .2, 1.2, (0, -1.7, 0), CN2, .01)]
-    for j in range(8): o.append(box(.92, .02, .92, (0, -1.4 + j * .38, 0), CN2, .002))
-    grp('pillar', o)
+    # 브루탈리스트 → 거꾸로 선 자유의 여신상(영화 첫 장면과 포스터, 예전 콘크리트 기둥): 청동 녹색, 횃불만 금빛. 바로 세워 만든 뒤 앞뒤 축으로 반 바퀴
+    # 한눈에 알아보게: 앞에서 보이는 부챗살 왕관(뾰족한 일곱 살), 높이 든 횃불, 옆구리에 낀 판, 주름진 긴 옷
+    GN, GN2, FLm, FL2 = mat('lib', 0x4fa88c, .55, .25), mat('lib2', 0x377a64, .6, .2), mat('libfl', 0xffc23f, .2, 0, 3.2), mat('libfl2', 0xff7a1f, .2, 0, 2.4)
+    def spike(a, b, r):
+        A, Bb = Vector(B(*a)), Vector(B(*b)); d = Bb - A
+        bpy.ops.mesh.primitive_cone_add(radius1=r, radius2=.004, depth=d.length, vertices=10, location=(A + Bb) / 2)
+        q = bpy.context.object; q.rotation_mode = 'QUATERNION'; q.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d); return fin(q, GN)
+    bpy.ops.mesh.primitive_cone_add(radius1=.42, radius2=.27, depth=1.45, vertices=32, location=B(0, -.47, 0)); o = [fin(bpy.context.object, GN, .03, 3)]
+    for k in range(11):
+        a = k / 11 * 2 * math.pi + .2; o.append(rod((math.cos(a) * .41, -1.17, math.sin(a) * .41), (math.cos(a) * .26, .22, math.sin(a) * .26), .03, GN2, 6))
+    o.append(rod((-.3, .2, .2), (.28, -.55, .3), .05, GN2, 8))
+    o += [box(.98, .2, .98, (0, -1.32, 0), GN2, .03), box(.84, .1, .84, (0, -1.19, 0), GN, .02)]  # 받침(뒤집히면 위로)
+    o += [sph(.27, (0, .4, 0), GN, (1.2, .9, .9)), cyly(.085, .16, (0, .64, 0), GN, .03, 16), sph(.17, (0, .82, .01), GN, (.95, 1.08, .95))]
+    bpy.ops.mesh.primitive_torus_add(major_radius=.17, minor_radius=.04, major_segments=32, minor_segments=8, location=B(0, .9, .01)); o.append(fin(bpy.context.object, GN2))
+    for k in range(7):
+        b_ = math.radians(-72 + k * 24)
+        o.append(spike((math.sin(b_) * .15, .93 + math.cos(b_) * .05, -.02), (math.sin(b_) * .5, .93 + math.cos(b_) * .4, -.05), .05))
+    o += [rod((.24, .52, 0), (.34, 1.35, -.02), .075, GN, 10), sph(.1, (.25, .55, 0), GN), cyly(.055, .24, (.345, 1.47, -.02), GN2, .02, 12)]
+    bpy.ops.mesh.primitive_cone_add(radius1=.07, radius2=.15, depth=.15, vertices=16, location=B(.345, 1.65, -.02)); o.append(fin(bpy.context.object, GN2))
+    o += [sph(.13, (.345, 1.84, -.02), FL2, (1, 1.5, 1)), sph(.09, (.345, 1.9, -.01), FLm, (1, 1.7, 1))]
+    o += [rod((-.24, .45, 0), (-.36, .18, .13), .07, GN, 10), box(.22, .38, .07, (-.39, .17, .2), GN2, .02)]
+    Mf = Matrix.Rotation(math.pi, 4, 'Y')
+    for ob in o: ob.matrix_world = Mf @ ob.matrix_world
+    grp('liberty', o)
 
-    # 왕좌의 게임 → 얼음 성벽 조각(쌓인 얼음 덩이, 성가퀴)
-    IC, IC2 = mat('ice1', 0xcfeaf6, .12, 0, .25), mat('ice2', 0x9fd0ea, .15, 0, .35)
-    o = []
-    for r in range(4):
-        for c in range(4 - (r % 2)):
-            x = -1.05 + c * .7 + (.35 if r % 2 else 0)
-            o.append(box(.66, .46, .6, (x, -1.0 + r * .5, 0), IC if (r + c) % 2 else IC2, .04))
-    for c in range(3): o.append(box(.42, .42, .6, (-.7 + c * .7, .95, 0), IC2, .04))
-    grp('icewall', o)
+    # 왕좌의 게임 → 철 왕좌(예전 얼음 성벽): 칼을 녹여 붙인 의자, 등받이는 칼날이 부채처럼 솟고 팔걸이에도 칼
+    IR, IR2, BLm = mat('iron', 0x4c5058, .4, .85), mat('iron2', 0x2e3137, .5, .8), mat('blade', 0xa9b2bc, .22, .95)
+    def sword(L, ang, base, tilt=0.0):
+        ps = [prism2([(-.045, 0), (.045, 0), (.045, L - .14), (0, L), (-.045, L - .14)], .025, (0, 0, 0), BLm, .006),
+              box(.26, .045, .06, (0, -.02, 0), IR2, .01), cyly(.028, .2, (0, -.14, 0), IR2, .008, 8), sph(.04, (0, -.26, 0), IR2)]
+        bpy.ops.object.select_all(action='DESELECT')
+        for q in ps: q.select_set(True)
+        bpy.context.view_layer.objects.active = ps[0]; bpy.ops.object.join(); sw = bpy.context.object
+        sw.rotation_euler = (tilt, -ang, 0); sw.location = B(*base); bpy.ops.object.transform_apply(location=False, rotation=True, scale=True); return sw
+    o = [box(1.5, .22, 1.3, (0, -1.05, .1), IR2, .03), box(1.3, .2, 1.15, (0, -.84, .08), IR, .03), box(1.05, .55, .95, (0, -.48, .05), IR, .04), box(1.05, .16, .95, (0, -.14, .07), IR2, .03)]
+    for k in range(13):
+        a = math.radians(-52 + k * 104 / 12); L = 2.45 - abs(k - 6) * .13 + (.12 if k % 2 else 0)
+        o.append(sword(L, a, (math.sin(a) * .1, -.15, -.42), -.14))
+    for k in range(10):
+        a = math.radians(-44 + k * 88 / 9); L = 1.55 - abs(k - 4.5) * .07
+        o.append(sword(L, a, (math.sin(a) * .1, -.1, -.3), -.05))
+    for sx in (-1, 1):
+        o.append(box(.16, .1, .9, (sx * .56, .06, .05), IR, .02))
+        for dz in (-.07, .07): o.append(sword(1.0, 0, (sx * (.56 + dz * .4), .14, -.42), math.pi / 2))
+    grp('throne', o)
 
-    # 오디세이 → 옛 돛단배(휜 선체, 네모 돛, 뱃머리 눈, 노)
-    HL, HL2, SL, SR, EY = mat('hull', 0x3b2b20, .7), mat('hull2', 0xa3402e, .7), mat('sail', 0xeadfc6, .85), mat('stripe', 0xb04a32, .8), mat('eye', 0xf2f2ee, .5)
-    hull = [(-1.5, .25), (-1.25, -.2), (-.6, -.45), (.6, -.45), (1.3, -.15), (1.75, .55), (1.55, .3), (1.2, .15), (-1.2, .15)]
-    o = [prism(hull, .6, (0, 0, 0), HL, 0, .05), slab(2.4, .08, .02, .62, .01, (0, .12, 0), HL2), cyly(.05, 2.1, (0, 1.1, 0), HL, .01), box(1.7, .05, .05, (0, 1.95, 0), HL, .01),
-         slab(1.6, 1.25, .03, .03, .01, (0, 1.32, .08), SL)]
-    for x in (-.5, 0, .5): o.append(slab(.12, 1.25, .01, .02, .005, (x, 1.32, .1), SR))
-    o.append(sph(.07, (1.3, .02, .31), EY)); o.append(sph(.07, (1.3, .02, -.31), EY))
-    for x in (-.9, -.45, 0, .45, .9): o.append(rod((x, -.05, .32), (x - .25, -.62, .75), .025, HL, 8))
-    grp('ship', o)
+    # 오디세이 → 트로이 목마(예전 돛단배): 판자로 짠 나무 말, 바퀴 달린 받침. 머리는 +x 쪽
+    WDm, WD2m, WKm, EYm = mat('hwood', 0xb98250, .75), mat('hwood2', 0x82552f, .8), mat('hwheel', 0x5b3b22, .8), mat('heye', 0x1b1410, .4)
+    o = [box(2.3, .14, 1.0, (0, -1.08, 0), WD2m, .02)]
+    for x in (-.85, .85):
+        for z in (-.53, .53): o += [cylz(.24, .1, (x, -1.18, z), WKm, .03, 24), cylz(.07, .12, (x, -1.18, z), WD2m, .02, 12)]
+    for x in (-.6, .56):
+        for z in (-.2, .2): o.append(box(.17, .95, .17, (x, -.55, z), WDm, .02))
+    o.append(box(1.55, .62, .62, (0, .2, 0), WDm, .04))
+    for y in (-.02, .2, .42): o.append(box(1.57, .025, .64, (0, y, 0), WD2m, .004))
+    o.append(rod((.56, .34, 0), (.92, 1.1, 0), .19, WDm, 8))
+    o.append(prism2([(.8, 1.0), (.96, 1.3), (1.12, 1.36), (1.48, 1.1), (1.44, .98), (1.04, .96)], .3, (0, 0, 0), WDm, .03))
+    for z in (-.08, .08): o.append(prism2([(.96, 1.28), (1.0, 1.5), (1.08, 1.3)], .05, (0, 0, z), WD2m, .005))
+    for z in (-.156, .156): o.append(sph(.035, (1.2, 1.2, z), EYm))
+    for k in range(5): o.append(box(.08, .16, .1, (.62 + k * .075, .55 + k * .14, 0), WD2m, .01))
+    o.append(rod((-.78, .32, 0), (-1.02, -.16, 0), .06, WD2m, 8))
+    grp('horse', o)
 
     save('film'); sheet('film', 3)
