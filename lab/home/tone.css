@@ -23,3 +23,16 @@
 :root.lt[data-tone=desk] body::after{background:radial-gradient(60% 70% at 50% 35%,#d4d9e2,transparent 75%),radial-gradient(30% 45% at 6% 32%,color-mix(in srgb,var(--ga) 22%,transparent),transparent 72%),radial-gradient(30% 45% at 95% 70%,color-mix(in srgb,var(--gb) 20%,transparent),transparent 72%)}
 :root.lt[data-tone=desk] .veil{background:linear-gradient(90deg,transparent calc(50% - 574px),#1c26380f calc(50% - 552px),#2a344824 calc(50% - 541px),#fbfbfc calc(50% - 540px),#fbfbfc calc(50% + 540px),#2a344824 calc(50% + 541px),#1c26380f calc(50% + 552px),transparent calc(50% + 574px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 :root.lt[data-tone=desk] .main .sec{background:transparent}
+
+/* D. 어두운 보라 바깥(형락 님 12/11 14:46 "내용 쪽 흰 배경은 놔두고 뒤에 배경을 어두운 색, 은은한 보라색"): 글 단은 흰 종이 그대로(글 대비 그대로),
+   그 바깥만 짙은 보랏빛 먹색. 양옆에 보라 조명이 은은하게 번지고 구역 색은 살짝만 섞는다. 바깥에 놓인 글자(머리줄, 왼쪽 이름표)는 밝게 */
+:root.lt[data-tone=plum]{--pl:#17131f}
+:root.lt[data-tone=plum] body{background:var(--grain),linear-gradient(180deg,#1b1625,#141019 60%,#100d15)}
+:root.lt[data-tone=plum] body::before{background:none}
+:root.lt[data-tone=plum] body::after{background:radial-gradient(34% 50% at 3% 30%,color-mix(in srgb,color-mix(in srgb,#7a55d6 78%,var(--ga)) 46%,transparent),transparent 72%),radial-gradient(36% 54% at 98% 68%,color-mix(in srgb,color-mix(in srgb,#a24fc0 78%,var(--gb)) 38%,transparent),transparent 72%),radial-gradient(60% 28% at 50% 108%,#5a3d9a55,transparent 76%);animation:tnBr 12s ease-in-out infinite alternate}
+:root.lt[data-tone=plum] .veil{background:linear-gradient(90deg,transparent calc(50% - 560px),#05020c33 calc(50% - 516px),#05020c66 calc(50% - 501px),#f7f7f9 calc(50% - 500px),#f7f7f9 calc(50% + 500px),#05020c66 calc(50% + 501px),#05020c33 calc(50% + 516px),transparent calc(50% + 560px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root.lt[data-tone=plum] #bg{filter:blur(.8px) saturate(1.1) brightness(1.08)}
+:root.lt[data-tone=plum] .top{--ink:#f2eff8;--t3:#b4adc6;color:var(--ink);background:color-mix(in srgb,#17131f 84%,transparent);border-bottom-color:#ffffff14}
+:root.lt[data-tone=plum] .itl{--ink:#f2eff8;--t3:#b4adc6;--lift:#fff}
+:root.lt[data-tone=plum] .isp{display:none}
+:root.lt[data-tone=plum] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:#f7f7f9!important}

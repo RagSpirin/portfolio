@@ -11,9 +11,9 @@ if (cv) {
   // 밝은 테마(:root.lt): 안개는 바탕색으로, 빛은 고르게, 파티클은 진한 색으로(옅은 색은 밝은 바탕에 묻힌다)
   const LT = document.documentElement.classList.contains('lt');
   // 색감 시안(tone.css, 주소 ?tone=): 안개를 바탕색에 맞춘다. dusk 는 스크롤에 따라 하늘색이 바뀌므로 매 프레임 그 자리의 색으로
-  const TONE = LT ? document.documentElement.dataset.tone || '' : '', FOGT = {amb: 0xe1e4eb, desk: 0xc3c9d4};
+  const TONE = LT ? document.documentElement.dataset.tone || '' : '', FOGT = {amb: 0xe1e4eb, desk: 0xc3c9d4, plum: 0x17131f}, DKO = TONE === 'plum'; // plum: 바깥이 어두워 안개는 어둡게, 빛 알갱이는 밝은 색으로
   const DUSK = [[0, 0xd3dfee], [.16, 0xe6edf5], [.36, 0xf1eee8], [.56, 0xf1e0d0], [.72, 0xe3c3bd], [.86, 0x9a8fae], [.95, 0x3d4366], [1, 0x262a44]].map(([k, c]) => [k, new T.Color(c)]);
-  scene.fog = new T.Fog(FOGT[TONE] ?? (LT ? 0xeceef2 : 0x0b0c12), LT ? 11 : 9, 30);
+  scene.fog = new T.Fog(FOGT[TONE] ?? (LT ? 0xeceef2 : 0x0b0c12), LT && !DKO ? 11 : 9, 30);
   // 단계별 색: [빛 하나, 빛 둘, 파티클]
   // 하위 페이지(body data-kit)는 페이지 주제의 색으로: 커튼콜 붉은 막과 금빛, 핀볼 청록과 분홍, G'olem 초록 돌, 학생회장 호박색과 파랑, QA 연두와 빨강, 분석서 얼음 파랑
   const KIT = document.body.dataset.kit || '';
@@ -144,7 +144,7 @@ if (cv) {
     };
   })();
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
-  const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: LT ? .5 : .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
+  const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: LT && !DKO ? .5 : .75, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
   const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (PH) PH.walls(); }; addEventListener('resize', size); size();
   let mx = 0, my = 0, sx = 0, sy = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
   const cur = PAL[0].map(c => c.clone()); let last = 0, st = 0, kick = 0, pst = 0, dst = -1;
@@ -152,8 +152,8 @@ if (cv) {
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
     st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length); if (st !== pst) { kick = 1; pst = st; root.dataset.st = st; }
     kick = Math.max(0, kick - dt * .9);
-    cur.forEach((c, i) => c.lerp(PAL[st][i], Math.min(1, dt * 1.4))); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(LT ? cur[0] : cur[2]);
-    la.intensity = (LT ? 150 : 260) + kick * 500; lb.intensity = (LT ? 130 : 220) + kick * 400; pm.size = .07 + kick * .08;
+    cur.forEach((c, i) => c.lerp(PAL[st][i], Math.min(1, dt * 1.4))); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(LT && !DKO ? cur[0] : cur[2]);
+    la.intensity = (LT ? DKO ? 230 : 150 : 260) + kick * 500; lb.intensity = (LT ? DKO ? 200 : 130 : 220) + kick * 400; pm.size = .07 + kick * .08;
     root.style.setProperty('--ga', '#' + cur[0].getHexString()); root.style.setProperty('--gb', '#' + cur[1].getHexString());
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
     const sc = scrollY / innerHeight; cam.position.set(sx * .5, -sy * .3, 9); cam.lookAt(sx * .15, -sy * .1, 0);
