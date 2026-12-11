@@ -34,7 +34,9 @@
   const PJ = $$('#projects .ft, #projects .cd'); PJ.forEach((el, i) => { el.classList.add('mk' + i); AC.push({el, n: txt(el, 'h3'), s: H2('projects'), im: pic(el, '.shot img'), pj: 1}); });
   // 프로젝트는 화면 가운데에 잠깐 멈춰 서서 만들어진다(형락 님 12/10 02:19 "빠르게 내리면 프로젝트 넘어가져"). 프로젝트마다 뒤에 빈 칸을 두고
   // sticky 로 화면(.shot) 가운데가 화면 50%에 오면 그 칸만큼 스크롤하는 동안 그 자리에 선다. 스크롤을 막지는 않는다.
-  $$('#projects img[loading=lazy]').forEach(im => im.loading = 'eager');   // 숨겨진(접힌) 동안에도 그림을 미리 받아, 펼쳐질 때 높이가 바뀌며 밀리지 않게
+  // 숨겨진(접힌) 동안에도 그림을 미리 받아, 펼쳐질 때 높이가 바뀌며 밀리지 않게. 첫 화면 무게를 줄이려고(12/12 점검 5번) 완성 구간이 2,500px 앞에 올 때 받기 시작한다
+  const prePJ = () => $$('#projects img[loading=lazy]').forEach(im => im.loading = 'eager'), finEl = document.getElementById('fin');
+  if ('IntersectionObserver' in window && finEl) { const pio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { prePJ(); pio.disconnect(); } }, {rootMargin: '0px 0px 2500px 0px'}); pio.observe(finEl); } else prePJ();
   const PIN = [.55, .4, .4, .4];
   PJ.forEach((el, i) => { const w = document.createElement('div'); w.className = 'pin'; el.before(w); w.append(el); const sp = document.createElement('i'); sp.className = 'pin-sp'; sp.setAttribute('aria-hidden', 'true'); sp.style.height = (PIN[i] || .34) * 100 + 'vh'; w.append(sp); });
   let pinK = '';

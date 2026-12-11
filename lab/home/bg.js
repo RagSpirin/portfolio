@@ -2,6 +2,7 @@
 // 구역이 하나 완성될 때마다 빛과 파티클 색이 바뀌고 물체가 한 번 살짝 떠오른다.
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const cv = document.getElementById('bg');
 const PILE = new URLSearchParams(location.search).get('bg') === 'pile';
 if (cv) {
@@ -83,7 +84,7 @@ if (cv) {
   // 같은 물체를 한 벌 더(형락 님 12/11 "양옆에서 계속 쌓이게": 계속 떨어뜨릴 몫). 표지는 복제, 게임기와 물체는 같은 번호로 새로 만든다(glb 가 오면 함께 바뀜)
   if (PILE) objs.slice().forEach(b => { const o = b.k === undefined ? b.o.clone() : mk[b.k](); o.rotation.set((rnd() - .5) * 1.2, (rnd() - .5) * 1.2, (rnd() - .5) * .8); o.scale.copy(b.o.scale).multiplyScalar(.9 + rnd() * .2); scene.add(o); objs.push(Object.assign({}, b, {o})); });
   // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
-  const swap = (url, pre, off) => new GLTFLoader().load(url, g => {
+  const swap = (url, pre, off) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(url, g => {
     g.scene.traverse(m => { if (m.isMesh && m.material && !m.material.__e) { const M_ = m.material; M_.__e = 1; if (M_.emissive && M_.emissive.getHex() === 0) { M_.emissive.copy(M_.color).multiplyScalar(.28); M_.emissiveIntensity = 1; } } });
     const HIDE = new T.MeshBasicMaterial({visible: false});
     objs.forEach(b => { if (b.k === undefined || (b.k >= 100) !== !!off) return; const n = g.scene.getObjectByName(pre + (b.k - off)); if (!n) return; const c = n.clone(); c.position.set(0, 0, 0);

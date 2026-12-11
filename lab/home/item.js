@@ -4,6 +4,7 @@
 // 아래 item() 의 부품 묶음은 오른쪽 캐릭터 이야기(작업대, 배낭, 게임 팩 복제, char.js grab)와 장착용 복제(gm)에 그대로 쓴다. 화면에는 so 부품의 복제만 그린다
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const root = document.documentElement, q = new URLSearchParams(location.search);
 if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 1100) {
@@ -36,7 +37,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   const items = [];
   // 아이템 하나: id = 구역, wu = 폭(단위), ty = 캐릭터에게 닿는 높이, ST = 덩어리 목록({f: 구역 → 요소들, n: 덩어리 이름, pn: 부품 이름}),
   // build(part, cvs) 가 부품을 만든다. part(메시들, 날아오는 자리, {s: 덩어리 번호, g: glb 노드 이름, card: 표지 번호, cv: 표지 줄 번호, nm: 부품 이름, fx: v => …})
-  const GL = q.get('fig') !== '0' ? new GLTFLoader() : null;
+  const GL = q.get('fig') !== '0' ? new GLTFLoader().setMeshoptDecoder(MeshoptDecoder) : null;
   function item(id, wu, ty, ST, build, file, oy = 0) { const sec = document.getElementById(id); if (!sec) return; const G = new T.Group(), IN = new T.Group(), parts = []; IN.position.y = oy; G.add(IN); scene.add(G);
     const cvs = [...sec.querySelectorAll('.cv')].map(c => [...c.querySelectorAll('button')].map(b => { const im = b.querySelector('img'); return {src: im ? im.getAttribute('src') : '', nm: b.getAttribute('aria-label') || ''}; }));
     // 12/11 14:09 형락 님 "왼쪽에 역량이나 그런게 해당 오브젝트가 되게끔, 왼쪽 막 그렇게 하는 거 별로": 큰 조립(작업대, 설계판, 받침대, 옅은 자리 선)은 왼쪽에 보이지 않는다.
@@ -141,7 +142,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   // ───── 개인 이력: 배지. 줄 하나가 덩어리 하나(실무 경력 → 리본, 교육 → 금 원판, 학력 → 안쪽 판, 병역 → 별)
   // ───── 개인 이력: 모험가의 배낭(형락 님 12/10 23:41 "개인 이력도 오브젝트 바꿔줘"). 이력 줄 하나 = 카드 한 장(기관 이름 → 물건)이 배낭의 자기 자리로 들어간다.
   // 실무 경력 → 배낭 몸체와 옆주머니의 돋보기(QA), 교육 → 덮개 위 기획 두루마리, 학력 → 맨 위 학사모, 병역 → 앞 끈에 걸린 군번줄. 완성되면 캐릭터가 메는 가방으로 이어진다
-  item('career', 4.6, .44, ['실무 경력', '교육', '학력', '병역'].map((n, i) => ({f: s => [Q(s, 'article.cr', i)], n, pn: ['배낭', '두루마리', '학사모', '군번줄'][i]})), (part, cvs) => {
+  item('career', 4.6, .44, ['교육', '실무 경력', '학력', '병역'].map((n, i) => ({f: s => [Q(s, 'article.cr', i)], n, pn: ['배낭', '두루마리', '학사모', '군번줄'][i]})), (part, cvs) => {
     cvs[8] = [...document.querySelectorAll('#career article.cr')].map(a => { const h = a.querySelector('h3'); return {src: '', nm: h ? h.textContent.trim() : ''}; });
     const vcyl = (r, h, n = 32, r2) => new T.CylinderGeometry(r, r2 ?? r, h, n);
     const flat = (g, p, r) => { if (p) g.position.set(...p); if (r) g.rotation.set(...r); g.updateMatrix(); const out = [...g.children]; out.forEach(c => { c.applyMatrix4(g.matrix); g.remove(c); }); return out; };

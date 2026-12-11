@@ -2,6 +2,7 @@
 // 주요 역량 = 얼굴과 머리, 개인 이력 = 옷과 장비, 플레이 스토리 = 색과 게임 팩, 영화와 책 = 도는 표지와 머리 위 고리. 끝나면 프로젝트를 하나씩 만들어 낸다.
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const cv = document.getElementById('cc'), TV = (new URLSearchParams(location.search).get('t') || 'c').toLowerCase();
 if (cv && !(TV && 'abd'.includes(TV))) {
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x);
@@ -126,7 +127,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   const mkGear = (d, n) => { const IN = fit1(n, d.sz); IN.visible = true; if (d.mir) IN.scale.x *= -1;
     const O = new T.Group(); O.add(IN); O.visible = false; W.add(O); const R = new T.Mesh(new T.RingGeometry(.78, 1, 40), ringMat(d.c)); R.visible = false; scene.add(R);
     const o = Object.assign({O, IN, R, e: 0, pe: 0, t0: 0, snap: 0}, d); GEAR.push(o); GK[d.k] = o; };
-  if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().load('items/gear.glb', g => { g.scene.updateMatrixWorld(true);
+  if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('items/gear.glb', g => { g.scene.updateMatrixWorld(true);
     GD.forEach(d => { const n = d.glb && g.scene.getObjectByName(d.k); if (n) mkGear(d, n); });
   });
   // 몸의 자리(캐릭터 기준 좌표, 앞이 +z). 손은 지금 모습 모델의 손 위치를 그대로 읽는다
@@ -221,7 +222,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   for (let k = 0; k < 6; k++) { const tx = new T.CanvasTexture(paint(k)); tx.colorSpace = T.SRGBColorSpace; tx.wrapS = T.RepeatWrapping; tx.repeat.x = -1; tx.offset.x = 1; // 안쪽에서 보므로 좌우를 뒤집는다
     const m = new T.Mesh(new T.CylinderGeometry(PR, PR, PH, 20, 1, true, k * Math.PI / 3 - Math.PI / 6, Math.PI / 3), new T.MeshBasicMaterial({map: tx, side: T.BackSide, transparent: true, opacity: 0, depthWrite: false}));
     m.position.y = .12 + PH / 2; PANO.add(m); SEG.push({m, k, v: 0, o: null, a: k * Math.PI / 3 + FA[k]}); }
-  if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().load('items/film.glb', g => { g.scene.updateMatrixWorld(true);
+  if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('items/film.glb', g => { g.scene.updateMatrixWorld(true);
     FOBJ.forEach((n, k) => { const nd = g.scene.getObjectByName(n); if (!nd) return; const O = new T.Group(); O.add(fit1(nd, FS[k])); const a = SEG[k].a, r = PR * .74; O.position.set(Math.sin(a) * r, FY[k], Math.cos(a) * r); O.rotation.y = a - Math.PI; O.scale.setScalar(.001); PANO.add(O); SEG[k].o = O; SEG[k].oy = FY[k]; }); });
   let phT = Math.PI, ph = Math.PI, flm = 0;
   const filmsIn = fc => { if (fc >= 4) return 6; const its = window.pfItem && window.pfItem.dbg && window.pfItem.dbg(), it = its && its.find(x => x.sec && x.sec.id === 'media'); if (!it) return 0; return it.parts.filter(p => p.cv === 0 && p.card != null && p.eq).length; };

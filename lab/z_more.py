@@ -23,6 +23,9 @@ for _old, _new in (('QA 근무일지 보기', 'QA 근무일지<small>3개월간 
 _aw = _one(r'<a class="award-zoom" href="([^"]+)"[^>]*><img src="[^"]+"[^>]*alt="([^"]+)"></a><figcaption>(.*?)</figcaption>')
 _a = _hm.index('디벨로켓(구 경일게임아카데미)'); _b = _hm.index('</ul>', _a) + 5
 _hm = _hm[:_b] + '<figure class="aw">%s<figcaption>%s</figcaption></figure>' % (_zm(_aw.group(1), _aw.group(2)), _aw.group(3)) + _hm[_b:]
+# 최신순(팀장님 피드백 9 "시간 순(최신순)으로, 맨 밑에 군대"): 시작한 때가 가장 늦은 디벨로켓(2026.03~)을 펄어비스(2025.10~) 위로. 학력, 병역은 그대로 아래
+_cr = _re.findall(r'<article class="cr">.*?</article>', _hm, flags=_re.S); assert len(_cr) == 4 and '펄어비스' in _cr[0] and '디벨로켓' in _cr[1], [c[:80] for c in _cr]
+_hm = _hm.replace(_cr[0] + _cr[1], _cr[1] + _cr[0], 1); assert _hm.count(_cr[1] + _cr[0]) == 1
 
 # 3. 주요 역량: 카드 앞면은 공개판의 한 줄 근거, 긴 문장은 펼친 근거 맨 위. 피드백 수용은 설문 원본과 플레이어가 남긴 말
 _fr = _re.findall(r'<p class="skill-line" data-front="([^"]+)">', _P); assert len(_fr) == 5

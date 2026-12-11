@@ -74,8 +74,9 @@
    H. glass(기본): 구역마다 판 한 장은 sheet 그대로, 판을 어두운 보랏빛 유리로. 뒤 물체는 흐림 18px 로 번진 빛만 비치고 글자는 밝게(night 처럼 lt 를 뺀 어두운 판 바탕).
    I. frost: 지금 흰 판을 반투명 젖빛 유리로(흐림 20px, 84%). 비교용 ?tone=frost, 예전 불투명 흰 판은 ?tone=sheet */
 :root:is([data-tone=glass],.lt[data-tone=frost]) .veil{display:none}
-:root:is([data-tone=glass],.lt[data-tone=frost]) .main .sec{position:relative;z-index:0;background:transparent!important;padding-top:40px}
-:root:is([data-tone=glass],.lt[data-tone=frost]) .main .sec::before{content:'';position:absolute;inset:-34px;z-index:-1;pointer-events:none;border-radius:3px;-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
+:root:is([data-tone=glass],.lt[data-tone=frost]) .main .sec{position:relative;z-index:0;background:transparent!important;padding-top:0}
+/* 구역 판 위 빈 띠(판 위 34px + 머리 위 40px)를 없애 머리 띠가 판 맨 위에 붙게(12/12 점검 5번) */
+:root:is([data-tone=glass],.lt[data-tone=frost]) .main .sec::before{content:'';position:absolute;inset:0 -34px -34px;z-index:-1;pointer-events:none;border-radius:3px;-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
 :root:is([data-tone=glass],.lt[data-tone=frost]) .sh{margin-left:-34px;margin-right:-34px;padding-left:34px;padding-right:34px;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
 :root[data-tone=glass] .main .sec::before{background:linear-gradient(180deg,#221b30b3,#1b1527a8);border:1px solid #ffffff17;box-shadow:inset 0 1px 0 #ffffff12,0 46px 100px 20px #05030a8c}
 :root[data-tone=glass] .sh{background:#201a2ddb!important;border-bottom-color:#ffffff14}
