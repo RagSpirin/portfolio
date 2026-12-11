@@ -204,6 +204,26 @@ if ONLY in ('', 'gear'):
     o.append(prism(star_pts(.3, .13), .12, (-.95, .75, .2), YS, .3, .04))
     grp('planet', o)
 
+    # 모두 아는 대표 아이템(형락 님 12/11 "A + B"): 블록 곡괭이, 파워업 버섯, 회복 물약. 특정 게임 그림을 베끼지 않은 일반 모양
+    HW, HW2, HD, HD2 = mat('pwood', 0x9a6a36, .8), mat('pwood2', 0x6e4824, .8), mat('pgem', 0x5fe3dc, .35, .1), mat('pgem2', 0x2aa9a6, .4, .1)
+    C = .26; o = []
+    for i in range(6): o.append(box(C * .98, C * .98, C * .98, ((i - 3.5) * C, (i - 3.5) * C, 0), HW if i % 2 else HW2, .02))
+    for (cx, cy, dk) in [(2, 7, 0), (3, 7, 0), (4, 7, 0), (5, 7, 1), (6, 6, 1), (7, 5, 1), (7, 4, 0), (7, 3, 0), (7, 2, 0), (5, 6, 1), (6, 5, 1)]:
+        o.append(box(C * .98, C * .98, C * 1.1, ((cx - 3.5) * C, (cy - 3.5) * C, 0), HD2 if dk else HD, .02))
+    grp('pickaxe', o)
+    RC, WS, ST2 = mat('mcap', 0xe8322f, .45), mat('mspot', 0xfbf7ee, .5), mat('mstem', 0xf1e3c4, .6)
+    o = [cyly(.42, .75, (0, -.35, 0), ST2, .15), sph(1.0, (0, .25, 0), RC, (1, .72, 1)), cyly(.98, .12, (0, .2, 0), ST2, .05)]
+    for (a, b, r) in [(0, .55, .3), (1.2, .45, .24), (2.4, .45, .24), (3.6, .45, .24), (4.8, .45, .24), (0, .05, .2)]:
+        el = math.radians(65 - b * 70) if b < .5 else math.radians(28)
+        x, z = math.cos(a + .6) * math.cos(el), math.sin(a + .6) * math.cos(el); y = math.sin(el)
+        if b == .05: x, y, z = 0, 1, 0
+        o.append(sph(r, (x * 1.0, .25 + y * .72, z * 1.0), WS, (1, .45, 1)))
+    grp('mushroom', o)
+    LQ, GL2, CK, HL = mat('liquid', 0xff2f5a, .15, 0, .9), mat('pglass', 0xcfe9f5, .08, .1), mat('cork', 0xa47447, .8), mat('phl', 0xffffff, .1, 0, 1.5)
+    o = [sph(.62, (0, -.25, 0), LQ), cyly(.2, .45, (0, .5, 0), GL2, .04), cyly(.24, .08, (0, .3, 0), GL2, .03), cyly(.17, .25, (0, .82, 0), CK, .05),
+         sph(.11, (-.28, -.02, .48), HL, (1, 1.6, .5)), torus_z(.2, .03, (0, .74, 0), mat('ptie', 0x6b3e8a, .6))]
+    grp('potion', o)
+
     save('gear'); sheet('gear', 4)
 
 # ───────── 영화 물건 ─────────

@@ -66,7 +66,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     items.push({sec, G, IN, parts, stand, ST, B: null, SU: ST.map(() => 0), cvs, hd: sec.querySelector(':scope > .sh'), title: h2 ? h2.textContent.trim() : '', wu, ty, fly: 0, dir: 0, ft: 0, gp: null, up: -1, sh: 0, done: 0, u: 0}); G.visible = false; }
 
   // ───── 주요 역량: 기획자의 작업대(형락 님 12/10 카드 선택). 역량 카드 다섯이 가운데를 지나면 카드 그림이 하나씩 떠올라 자기 물건이 되어 책상 위에 놓인다.
-  // 플레이어 학습 설계 = 등불(길을 비추는 빛), 게이머의 시선 = 게임패드, 피드백 수용 = 말풍선, 리더십 = 깃발, 재해석 = 프리즘(빛을 받아 여러 색으로)
+  // 12/11부터 역량 카드 다섯은 작업대 위 물건 대신 게임 아이템이 되어 하나씩 캐릭터에게 날아간다(아래)
   // 근거 = 모니터(실제 근거 화면), 다루는 도구 여섯 갈래 = 책상 소품 여섯(키보드, 노트와 펜, 탁상 달력, 서랍장, 그림 태블릿, AI 보조 로봇)
   item('skills', 6.0, .5, [
     {f: s => [Q(s, '.skc')], n: '역량 카드 다섯', pn: '작업대'},
@@ -79,34 +79,12 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     const flat = (g, p, r) => { if (p) g.position.set(...p); if (r) g.rotation.set(...r); g.updateMatrix(); const out = [...g.children]; out.forEach(c => { c.applyMatrix4(g.matrix); g.remove(c); }); return out; };
     // 작업대: 상판, 양옆 다리, 뒤 가로대
     part([mesh(slab(5.7, .26, .1, 2.5, .04), WOOD, [0, -1.0, 0]), mesh(slab(.24, 2.0, .06, 2.2, .03), LEG, [-2.6, -2.13, 0]), mesh(slab(.24, 2.0, .06, 2.2, .03), LEG, [2.6, -2.13, 0]), mesh(slab(5.0, .3, .05, .12, .02), LEG, [0, -1.6, -.95])], [0, -8, 2], {s: 0});
-    // 등불: 받침, 빛나는 유리, 기둥 넷, 지붕, 손잡이
-    const glassM = std(0xffd27a, {emissive: 0xffa53d, emissiveIntensity: 1.3, roughness: .15, clearcoat: 1, transparent: true, opacity: .92});
-    const lan = new T.Group(); lan.add(mesh(vcyl(.34, .1), LEG, [0, .05, 0]), mesh(vcyl(.24, .56, 24), glassM, [0, .4, 0]), mesh(vcyl(.1, .26, 6, .36), LEG, [0, .82, 0]), mesh(new T.TorusGeometry(.15, .035, 8, 24), GOLD, [0, 1.04, 0]));
-    [0, 1, 2, 3].forEach(i => { const a = i * Math.PI / 2 + Math.PI / 4; lan.add(mesh(vcyl(.03, .58, 8), GOLD, [Math.cos(a) * .27, .4, Math.sin(a) * .27])); });
-    part(flat(lan, [-2.2, TOP, -.6]), [0, 1.3, .9], {s: 0, card: 0, cv: 9, ip: 1, nm: '등불', fx: (v, t) => { glassM.emissiveIntensity = (1.1 + Math.sin(t * 2.2) * .25) * v; }});
-    // 게임패드: 몸통과 손잡이, 십자 단추, 색 단추 넷. 책상 앞쪽에 비스듬히 세워 둔다
-    const pad = new T.Group(), PB = std(0x2c3140, {roughness: .4}), cap = new T.Mesh(new T.CapsuleGeometry(.3, .62, 8, 20), PB); cap.rotation.z = Math.PI / 2; pad.add(cap);
-    [-1, 1].forEach(sx => pad.add(mesh(new T.SphereGeometry(.3, 20, 14), PB, [sx * .5, -.2, 0], 0, [1, 1.15, .9])));
-    pad.add(mesh(new T.BoxGeometry(.3, .09, .06), DK, [-.4, .03, .29]), mesh(new T.BoxGeometry(.09, .3, .06), DK, [-.4, .03, .29]));
-    [[0, .12, 0xff5b5b], [.12, 0, 0x4fd2ff], [0, -.12, 0xffd24a], [-.12, 0, 0x34d28c]].forEach(([x, y, c]) => pad.add(mesh(new T.SphereGeometry(.055, 12, 8), std(c, {emissive: c, emissiveIntensity: .35}), [.4 + x, .04 + y, .27])));
-    part(flat(pad, [-1.4, TOP + .38, .72], [-.55, .25, .08]), [0, 1.3, .9], {s: 0, card: 1, cv: 9, ip: 1, nm: '게임패드'});
-    // 말풍선: 책상 위에 떠 있고 점 셋이 차례로 튄다
-    const bub = new T.Group(), tail = new T.Shape(); tail.moveTo(-.18, 0); tail.lineTo(.12, 0); tail.lineTo(-.28, -.42); tail.closePath();
-    const dots = [0, 1, 2].map(i => mesh(new T.SphereGeometry(.09, 14, 10), DK, [-.3 + i * .3, 0, .14]));
-    bub.add(mesh(slab(1.45, .92, .38, .22, .04), WH, [0, 0, 0]), mesh(ext(tail, .18, .03), WH, [-.2, -.4, 0]), ...dots);
-    const bubM = flat(bub, [.35, 1.95, -.3], [0, -.1, 0]), bubY = bubM.map(m => m.position.y);
-    part(bubM, [0, 1.1, .9], {s: 0, card: 2, cv: 9, ip: 1, nm: '말풍선', fx: (v, t) => { bubM.forEach((m, i) => { m.position.y = bubY[i] + Math.sin(t * 1.5) * .07 * v; }); dots.forEach((d, i) => { d.position.y = bubY[2 + i] + Math.sin(t * 1.5) * .07 * v + Math.max(0, Math.sin(t * 5 - i * .9)) * .08 * v; }); }});
-    // 깃발: 받침, 깃대, 물결치는 천
-    const clothG = new T.PlaneGeometry(1.1, .72, 16, 4); clothG.translate(-.55, 0, 0); const cp = clothG.attributes.position, cx0 = Float32Array.from(cp.array);
-    const cloth = mesh(clothG, std(0xe5502a, {side: T.DoubleSide, roughness: .6, clearcoat: .2}), [2.3, TOP + 2.95, -.7]);
-    part([mesh(vcyl(.24, .1), LEG, [2.3, TOP + .05, -.7]), mesh(vcyl(.035, 3.35, 10), STEEL, [2.3, TOP + 1.72, -.7]), mesh(new T.SphereGeometry(.08, 12, 8), GOLD, [2.3, TOP + 3.42, -.7]), cloth], [0, 1.1, .9],
-      {s: 0, card: 3, cv: 9, ip: 1, nm: '깃발', fx: (v, t) => { for (let i = 0; i < cp.count; i++) { const x = cx0[i * 3]; cp.array[i * 3 + 2] = Math.sin(-x * 4.2 - t * 4) * .1 * (-x / 1.1) * v; } cp.needsUpdate = true; clothG.computeVertexNormals(); }});
-    // 프리즘: 흰 빛줄이 들어가 여러 색으로 갈라져 나온다
-    const PZ = [1.55, TOP + .25, .55], rays = [];
-    const prz = [mesh(vcyl(.5, .7, 3), std(0xd8f0ff, {transparent: true, opacity: .7, roughness: .04, clearcoat: 1, emissive: 0x7fc4ff, emissiveIntensity: .28, flatShading: true}), PZ, [-Math.PI / 2, 0, 0]),
-      mesh(new T.BoxGeometry(.85, .035, .035), new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: .9}), [PZ[0] - .7, PZ[1] + .05, PZ[2]])];
-    [0xff4d4d, 0xffa53d, 0xffe14d, 0x4fd27a, 0x4f9dff, 0x9a6bff].forEach((c, i) => { const a = .2 - i * .085, L = .95, m = mesh(new T.BoxGeometry(L, .03, .03), new T.MeshBasicMaterial({color: c, transparent: true, opacity: .9}), [PZ[0] + .22 + Math.cos(a) * L / 2, PZ[1] + .05 + Math.sin(a) * L / 2, PZ[2]], [0, 0, a]); rays.push(m); prz.push(m); });
-    part(prz, [0, 1.3, .9], {s: 0, card: 4, cv: 9, ip: 1, nm: '프리즘', fx: (v, t) => rays.forEach((m, i) => { m.material.opacity = (.55 + .4 * Math.sin(t * 3 + i)) * v; })});
+    // 역량 카드 하나 = 게임 아이템 하나(형락 님 12/11 "개인 역량별로 아이템 하나씩 생기고 그게 나한테 장착"). 카드가 작업대 위 자기 자리로 줄어 들어가면
+    // 그 자리에 아이템이 생기고, 잠깐 머문 뒤 글 뒤로 날아가 캐릭터에게 장착된다(char.js 가 p.eq 를 본다). 모델은 items/gear.glb(src/gear_build.py, 공식 디자인을 베끼지 않은 모양)
+    // 학습 설계 = 패러세일, 게이머의 시선 = 빨간 하트 영혼, 피드백 수용 = 스무 면 주사위, 리더십 = 서리 도끼, 재해석 = 두 색 문 장치
+    [['glider', 1.8, [-1.95, TOP + 1.2, -.3], '패러세일'], ['soul', .78, [-.95, TOP + .62, .5], '빨간 하트 영혼'], ['d20', .82, [.1, TOP + .58, .55], '스무 면 주사위'],
+     ['axe', 1.8, [1.15, TOP + 1.02, -.2], '서리 도끼'], ['portal', 1.2, [2.15, TOP + .5, .45], '두 색 문 장치']].forEach(([k, sz, at, nm], i) => {
+      part([mesh(new T.BoxGeometry(sz * .62, sz * .62, sz * .62), new T.MeshBasicMaterial({visible: false}), at)], [0, 1.3, .9], {s: 0, card: i, cv: 9, ip: 1, nm, gk: k, gsz: sz, ga: at}); });
     // 근거: 모니터 화면에 실제 근거 그림(탈출 구간 시선 유도 화면). 켜지면 등불과 단추가 함께 밝아진다
     const proofs = [...document.querySelectorAll('#skills .skd .prf img, #skills .skd .svp img')].map(i => i.getAttribute('src')).filter(Boolean).slice(0, 10), mon = new T.Group(); let scr = null;
     mon.add(mesh(slab(.9, .08, .03, .55, .02), LEG, [0, TOP + .04, 0]), mesh(slab(.14, .9, .04, .1, .02), LEG, [0, TOP + .5, -.02]), mesh(slab(2.6, 1.6, .1, .12, .03), DK, [0, .55, .04]));
@@ -218,6 +196,10 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     part([new T.Mesh(new T.TubeGeometry(curve, 28, .035, 6), std(0xe2324a, {roughness: .55})), mesh(new T.ConeGeometry(.08, .2, 12), GOLD, [tip.x, tip.y - .1, tip.z], [Math.PI, 0, 0]), mesh(new T.SphereGeometry(.06, 12, 8), GOLD, [tip.x, tip.y + .02, tip.z])], [3, 7, 5], {s: 6});
   }, 'media');
 
+  // 역량 게임 아이템 모델: 자리(ga)에 크기(gsz)로 맞춰 넣는다
+  if (GL) GL.load('items/gear.glb', g => { g.scene.updateMatrixWorld(true); items.forEach(it => it.parts.forEach(p => { if (!p.gk) return; const n = g.scene.getObjectByName(p.gk); if (!n) return;
+    const c = n.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.setScalar(1); c.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(c), cc = bb.getCenter(new T.Vector3()), v = bb.getSize(new T.Vector3()), s = p.gsz / Math.max(v.x, v.y, v.z);
+    c.scale.setScalar(s); c.position.copy(cc).multiplyScalar(-s); const G2 = new T.Group(); G2.add(c); G2.position.set(...p.ga); p.g.add(G2); p.gm = G2; })); });
   // 표지가 자기 부품이 되는 연출: 표지가 아이템 위로 떠올라 자기 칸으로 줄어 들어가고 그 뒤 부품이 끼워진다. 아래 이름표에 "작품 → 부품"
   const say = s => { lE.textContent = s; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); };
   // 역량 카드(형락 님 12/10 22:22 "카드 하나랑 요소 하나가 저기로 들어가게"): 카드 한 장(그림 + 이름)이 작업대 위에 떠서 잠깐 머물고,
@@ -277,7 +259,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       S.brM.opacity = sv * fo * (.55 + S.fl * .45); S.brs.forEach(c => { const k = 1 + (1 - sv) * 1.4; c.position.set(c.userData.p[0] * k, c.userData.p[1] * k, .05); });
       const gl = (1 + Math.sin(S.fl * Math.PI) * 2.2) * (.35 + .65 * ease(cl(S.v)));
       let full = 1; it.parts.forEach(p => { const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 4.8); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
-        const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)), sc = Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12); p.g.visible = p.v > .01;
+        const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)), sc = Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12); p.g.visible = p.v > .01 && !p.hd; if (p.gm) p.gm.rotation.y = Math.sin(t * .8 + p.card) * .5;
         // ip: 카드가 줄어든 그 자리에서 커진다(자기 가운데 기준으로 키우고 돌리지 않음)
         if (p.ip) { p.g.rotation.set(0, 0, 0); p.g.scale.setScalar(sc); p.g.position.copy(p.c).multiplyScalar(1 - sc).addScaledVector(p.from, f); }
         else { p.g.position.copy(p.from).multiplyScalar(f); p.g.rotation.set(f * 2.4, f * 3.2, f * 1.2); p.g.scale.setScalar(sc); }
@@ -295,6 +277,14 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
         const pa = c.big ? .2 : .32, mv = c.big ? .55 : .32, me = c.big ? .97 : .92, fs = c.big ? .86 : .8;
         let x, y, sc, o; if (u < mv) { const e = back(cl(u / pa)); x = gx; y = gy; sc = .5 + .5 * e; o = Math.min(1, u / .12); } else { const e = ease(cl((u - mv) / (me - mv))); x = gx + (X - gx) * e; y = gy + (Y - gy) * e; sc = 1 - (c.big ? .9 : .85) * e; o = 1 - cl((u - fs) / (1 - fs)); }
         c.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${sc})`; c.el.style.opacity = o; return true; }); });
+    // 역량 아이템: 작업대에 놓이고 잠깐 머문 뒤 글 뒤로 날아가 캐릭터에게. 도착하면 p.eq = 1 (char.js 가 받아 몸의 자리에 붙인다)
+    items.forEach(it => it.parts.forEach(p => { if (!p.gk) return; const now = performance.now();
+      if (!p.t || !p.at) { if (p.fo) { scene.remove(p.fo); p.fo = null; } p.eq = 0; p.hd = 0; return; }
+      if (!p.eq && !p.fo && p.gm && p.v > .98 && now - p.at > lift(p) + 1400) { if (now - p.at > 8000 || !it.G.visible) { p.eq = 1; p.hd = 1; return; }
+        it.G.updateMatrixWorld(true); const fo = p.gm.clone(true); p.gm.matrixWorld.decompose(fo.position, fo.quaternion, fo.scale); scene.add(fo); p.fo = fo; p.f0 = now; p.fp = fo.position.clone(); p.fs = fo.scale.x; p.hd = 1; say(p.nm + ' → 장착'); }
+      if (p.fo) { const u = cl((now - p.f0) / 1050), e = ease(u), E = window.pfChar && window.pfChar.entry && window.pfChar.entry(), rc = ccr(), tp = W2(E ? E.x : (rc ? rc.left + rc.width / 2 : w - 140), E ? E.y : h * .4);
+        p.fo.position.lerpVectors(p.fp, tp, e); p.fo.position.y += Math.sin(u * Math.PI) * 3.2; p.fo.scale.setScalar(p.fs * (1 + 1.5 * e)); p.fo.rotateY(.1); any = true;
+        if (u >= 1) { scene.remove(p.fo); p.fo = null; p.eq = 1; } } }));
     if (!any) { if (!blank) { R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }
     glow.color.lerp(gaC, .1); LB.emissive.lerp(gaC, .1); const P = lead.G.position;
     glow.position.set(P.x - 3, P.y + 2, 6); glow.intensity = 30 + lead.done * 140 + (lead.sn || 0) * 160; fill.position.set(P.x + 4, P.y - 3, 8); fill.intensity = 26;
