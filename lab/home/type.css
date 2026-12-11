@@ -1,0 +1,38 @@
+/* 글자 크기 표(12/12 점검 3번). 한 화면에 쓰인 크기가 27가지(10.5px~)여서 아래 13가지로 맞춘다.
+   13 작은 설명과 숫자, 14 작은 목록과 이름표, 15 목록과 설명, 17 본문과 단추, 20 첫 화면 역할 줄과 카드 제목, 22 소제목,
+   28 이력과 작품 제목, 36 큰 숫자와 프로젝트 제목, 40 구역 제목, 56, 64, 84 와 첫 화면 이름은 그대로.
+   다른 css 뒤에 읽고, 원래 규칙보다 한 단계 높게(:root) 써서 덮는다. */
+
+/* 13: 가장 작은 글자. 장비 창, 목차 숫자와 안내, 그림 번호, 작품 갈래 표시, 링크 설명 */
+:root #eqw .eh,:root #eqw .ec,:root #eqw .er i,:root #eqw .en b,:root #eqw .en span,:root #eqcap span{font-size:13px}
+:root .toc a small,:root .toc a em,:root .toc .sum,:root .toc .how{font-size:13px}
+:root .ev.pr .nb,:root .ev.sv .zm b,:root .ky span,:root .to>p span,:root .cr .lk small,:root .tool-list small{font-size:13px}
+:root .skp:has(.ev.pr) .pts li::before{width:20px;height:20px;font-size:13px;line-height:20px}
+
+/* 14: 13.5px 를 14px 로 */
+:root .tool-groups>li,:root .work-points,:root .sk .ln,:root .clip b,:root .svq,:root .svn div,:root .pj2 .ph figcaption,:root .lbx p{font-size:14px}
+
+/* 17: 16px, 16.8px 를 17px 로(단추는 모두 17px) */
+:root .bt,:root .rv em,:root .note h3 a i{font-size:17px}
+
+/* 20: 18px, 19px 를 20px 로 */
+:root .hero .role,:root .sk h3{font-size:20px}
+
+/* 22: 24px 를 22px 로 */
+:root .goal{font-size:22px}
+
+/* 28: 26px 를 28px 로 */
+:root .gate b,:root .cr h3,:root .cd h3{font-size:28px}
+
+/* 36: 34px 를 36px 로 */
+:root .pj2 h3,:root #eqpop{font-size:36px}
+
+/* 40: 38px 를 40px 로 */
+:root .sh h2{font-size:40px}
+
+/* 주요 역량 카드 제목은 카드가 좁은 1439px 이하에서 17px(20px 이면 "플레이어 학습 설계"가 두 줄로 꺾임) */
+@media (max-width:1439px){:root .sk h3{font-size:17px}}
+
+/* 장비 창: 줄 이름이 13px 로 커진 만큼 칸을 1px 줄이고 이름과 칸 사이를 띄운다(책 여덟 칸이 창 밖으로 2px 나가던 것도 같이) */
+:root #eqw .er{column-gap:3px}
+:root #eqw li{flex-basis:18px;height:18px}

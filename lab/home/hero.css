@@ -11,7 +11,7 @@
 #eqw .ec{color:#b9b1cc;font-variant-numeric:tabular-nums;font-size:11px}
 #eqw .er{display:grid;grid-template-columns:27px 1fr;align-items:center;margin:3px 0}
 #eqw .er i{font-style:normal;color:#aea6c2;font-size:10.5px}
-#eqw ol{display:flex;gap:3px;margin:0;padding:0;list-style:none}
+#eqw ol{display:flex;gap:2px;margin:0;padding:0;list-style:none}
 #eqw li{position:relative;flex:0 0 19px;height:19px;border-radius:3px;background:#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff17;cursor:default}
 #eqw li.f{background:#ffffff16;box-shadow:inset 0 0 0 1px #ffffff2e;cursor:pointer}
 #eqw li img{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:contain;border-radius:2px}
@@ -48,7 +48,9 @@
 /* 무대(hero.js #cs): 화면 전체 투명 캔버스. #cc 는 보이지 않는 틀(캐릭터 자리와 크기)만 맡는다. 틀은 예전보다 작게(오른쪽 크기 줄이기, 형락 님 12/11 21:40) */
 #cc{visibility:hidden}
 #cs{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s,filter .6s}
-:root.in #cs{opacity:1}
+/* 캐릭터는 첫 화면부터 보인다(12/12 점검 3번: 첫 화면 안내 글이 "오른쪽 캐릭터"를 말하는데 내리기 전에는 안 보였음). 처음 한 번만 서서히 나타난다 */
+#cs{opacity:1}
+@starting-style{#cs{opacity:0}}
 #cs.fl{animation:evofl 1.8s cubic-bezier(.2,.7,.2,1)}
 #cs.got{animation:cgot .9s ease-out}
 :root.mt:not(.end) #cc,:root.mt.mk #cc{--ch:calc(var(--is,220px) * 1.9)}

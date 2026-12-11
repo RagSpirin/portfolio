@@ -13,7 +13,9 @@ _zm = lambda src, alt='', cls='': '<a class="zm%s" href="../../%s"><img src="../
 
 # 1. 첫 화면 관심사 표시 일곱
 _b = _one(r'<ul class="practice-links profile-badges"[^>]*>(.*?)</ul>').group(1)
-_ins_after(r'<p class="one">.*?</p>', '<ul class="bdg">%s</ul>' % _b)
+# 첫 칩 "재미와 플레이어가 우선인 기획자"는 바로 위 역할 줄("재미가 먼저인 게임 기획자")과 같은 뜻이라 뺀다(12/12 점검 3번). 나머지 여섯은 단추처럼 안 보이게 more.css 에서 글자 목록으로.
+_b, _n = _re.subn(r'\s*<li class="design-badge">.*?</li>', '', _b, flags=_re.S); assert _n == 1
+_ins_after(r'<p class="one">.*?</p>', '<ul class="bdg" aria-label="관심사와 경험">%s</ul>' % _b)
 
 # 2. 개인 이력: 링크 글, 공로상 상장
 for _old, _new in (('QA 근무일지 보기', 'QA 근무일지<small>3개월간 성장의 기록</small>'), ('학생회장 활동 보기', '학생회장 활동<small>리더십 경험</small>')):
@@ -164,3 +166,7 @@ _TB = ('<div class="tbx"><button type="button" class="tbv" data-v="../../curtain
        '<div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a>'
        '<button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div>')
 _hm = _hm.replace(_a, '세로</a></p>' + _TB + '</header>')
+
+# 13. 글자 크기 표(12/12 점검 3번): 화면에 쓰인 크기 27가지를 13가지로 맞추고 가장 작은 글자를 13px 로 올린다. 다른 css 뒤에 읽어 덮는다.
+_a = '<link rel="stylesheet" href="hero.css">'; assert _hm.count(_a) == 1
+_hm = _hm.replace(_a, _a + '<link rel="stylesheet" href="type.css">')

@@ -34,5 +34,6 @@
     ST.forEach(([, , k], i) => { const x = k && g[k], sm = LI[i].querySelector('small'); if (!x) return; const s = x[0] + '/' + x[1]; if (sm.textContent !== s) sm.textContent = s; LI[i].classList.toggle('full', x[0] >= x[1]); a += x[0]; b += x[1]; });
     const s = a + ' / ' + b; if (sumB.textContent !== s) { sumB.textContent = s; bar.style.width = (b ? a / b * 100 : 0) + '%'; } nav.classList.toggle('has', b > 0); };
   addEventListener('scroll', on, {passive: true}); addEventListener('resize', () => { place(); on(); }); addEventListener('load', () => { on(); place(); }); on(); setInterval(cnt, 350);
+  addEventListener('pf:got', cnt); // 장비 칸이 바뀌는 순간 같이 바꾼다(장비 창 숫자와 맞춤)
   requestAnimationFrame(() => { nav.classList.add('in'); place(); });
 })();

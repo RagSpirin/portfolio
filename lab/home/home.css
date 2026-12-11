@@ -70,7 +70,7 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 /* 첫 화면: 사진과 이름 */
 .hero{display:grid;grid-template-columns:330px minmax(0,560px);gap:0 60px;justify-content:center;align-content:center;text-align:left}
 .hero>*{zoom:1;max-width:none;margin-left:0;margin-right:0}
-.hero .pt{grid-row:1/5;align-self:center;position:relative}
+.hero .pt{grid-row:1/6;align-self:center;position:relative}
 .hero .pt img{display:block;width:100%;-webkit-mask:url(../../assets/joo-portrait-mask.svg) center/100% 100% no-repeat;mask:url(../../assets/joo-portrait-mask.svg) center/100% 100% no-repeat}
 .hero .pt::before{content:'';position:absolute;inset:-8% -14% 0;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ga) 60%,transparent),transparent);filter:blur(18px)}
 .hero .pt::after{content:'';position:absolute;left:-10%;right:-10%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--ink),transparent);opacity:.5}
@@ -114,6 +114,8 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 :root.in #cl,:root.in #cr{opacity:1}
 .sh{background:color-mix(in srgb,var(--bg) 95%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .hero .how{color:var(--t3)}
+/* 누르는 법 안내는 사진 밑이 아니라 글 칸 맨 아래로(읽는 순서: 역할, 이름, 한 줄, 관심사, 안내). 12/12 점검 3번 */
+.hero .how{grid-column:2;margin-top:26px;max-width:520px}
 .hero .pt i{position:absolute;left:40%;width:20%;top:58%;bottom:0;background:#171a26;z-index:-1}
 /* 구역이 화면 가운데에서 뭉쳐 사라지고, 비는 자리에는 완성 문구가 크게 뜬다 */
 .gate b{visibility:hidden}

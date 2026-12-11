@@ -119,7 +119,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     const U = unitOf(E.p); U.rotation.set(.32, -.62, 0); TS.add(U); TR.setClearColor(0, 0); TR.clear(); TR.render(TS, TC); E.th = TR.domElement.toDataURL('image/png'); TS.remove(U); };
   const fillCell = (E, nw) => { const li = E.cell; if (!li.firstChild && E.th) { const im = new Image(); im.src = E.th; im.alt = ''; li.append(im); } li.classList.add('f'); if (nw) { li.classList.remove('nw'); void li.offsetWidth; li.classList.add('nw'); } count(); };
   const emptyCell = E => { E.cell.classList.remove('f', 'e', 'nw'); E.cell.textContent = ''; count(); };
-  const count = () => { if (!LIST) return; const n = LIST.filter(E => E.cell.classList.contains('f')).length; ecn.textContent = n + ' / ' + LIST.length; eqw.classList.toggle('full', n === LIST.length); };
+  const count = () => { if (!LIST) return; const n = LIST.filter(E => E.cell.classList.contains('f')).length; ecn.textContent = n + ' / ' + LIST.length; eqw.classList.toggle('full', n === LIST.length); dispatchEvent(new Event('pf:got')); };
 
   // ───── 모델
   let HY = 0, HS = 1;  // 키가 다른 시안: 모델을 HY 만큼 올린다(발이 바닥에). HS = 기본 판(키 2.57) 대비 키, 화면 맞춤에 씀
@@ -369,7 +369,8 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   const left = () => { const J = job; if (!J) return 0; let s = J.segs[J.i] ? J.segs[J.i].d - J.u : 0; for (let i = J.i + 1; i < J.segs.length; i++) s += J.segs[i].d; return s / (J.sp || 1); };
   const idle = (lead = 0) => !!ready && !!LIST && !Qu.length && !wantWear && !LIST.some(E => E.p.eq && !E.st) && (!job || left() <= lead);
   // 구역별 받은 수(목차 toc.js 가 씀): {skills: [받은 수, 전체], ...}
-  const got = () => { const o = {}; (LIST || []).forEach(E => { const id = E.p.it.sec.id, x = o[id] || (o[id] = [0, 0]); x[1]++; if (E.st === 2) x[0]++; }); return o; };
+  /* 목차의 받은 수도 장비 창과 같은 기준(장비 칸에 들어간 것)으로 센다. 전에는 받기 시작한 것(st 2)을 세서 연출 중에 두 숫자가 달랐다(12/12 점검 3번) */
+  const got = () => { const o = {}; (LIST || []).forEach(E => { const id = E.p.it.sec.id, x = o[id] || (o[id] = [0, 0]); x[1]++; if (E.cell.classList.contains('f')) x[0]++; }); return o; };
   window.pfChar = {entry, idle, got, fig: () => lvl.filter(x => x >= 1).length, dbg: () => ({LIST, SLOT, job, Qu, lvl, SW, ST, A, TOME, coverM, tomeE: () => tomeE, C, B, W, mixer, HY, HS})};
 
   // ───── 상태 읽기: 받은 것(p.eq)을 차례에 넣고, 위로 올려 되돌아간 것은 뺀다. 처음 열 때 이미 지난 구역은 바로 다 낀다
