@@ -11,7 +11,7 @@ if (cv) {
   // 밝은 테마(:root.lt): 안개는 바탕색으로, 빛은 고르게, 파티클은 진한 색으로(옅은 색은 밝은 바탕에 묻힌다)
   const LT = document.documentElement.classList.contains('lt');
   // 색감 시안(tone.css, 주소 ?tone=): 안개를 바탕색에 맞춘다. dusk 는 스크롤에 따라 하늘색이 바뀌므로 매 프레임 그 자리의 색으로
-  const TONE = LT ? document.documentElement.dataset.tone || '' : '', FOGT = {amb: 0xe1e4eb, desk: 0xc3c9d4, plum: 0x17131f}, DKO = TONE === 'plum'; // plum: 바깥이 어두워 안개는 어둡게, 빛 알갱이는 밝은 색으로
+  const TN_ = document.documentElement.dataset.tone || '', TONE = LT || TN_ === 'night' ? TN_ : '', FOGT = {amb: 0xe1e4eb, desk: 0xc3c9d4, plum: 0x17131f, sheet: 0x17131f, halo: 0x17131f, night: 0x17131f}, DKO = /^(plum|sheet|halo|night)$/.test(TONE); // 바깥이 어두운 보라 판(plum, sheet, halo, night): 안개는 어둡게, 빛 알갱이는 밝은 색으로
   const DUSK = [[0, 0xd3dfee], [.16, 0xe6edf5], [.36, 0xf1eee8], [.56, 0xf1e0d0], [.72, 0xe3c3bd], [.86, 0x9a8fae], [.95, 0x3d4366], [1, 0x262a44]].map(([k, c]) => [k, new T.Color(c)]);
   scene.fog = new T.Fog(FOGT[TONE] ?? (LT ? 0xeceef2 : 0x0b0c12), LT && !DKO ? 11 : 9, 30);
   // 단계별 색: [빛 하나, 빛 둘, 파티클]
@@ -136,8 +136,8 @@ if (cv) {
   const FL = PILE ? null : (() => {
     objs.forEach(b => { b.z = b.o.position.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
     return (t, dt, sc, kick) => {
-      objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp * .8 + b.ph) * .35 + (b.fly ? t * b.sp * .12 : 0) + sc * (.25 + b.sp * 1.1) + kick * kick * .35; b.py = ((yy + 9) % 18 + 18) % 18 - 9; b.px = b.x + Math.cos(t * b.sp * .55 + b.ph) * (b.fly ? b.fly * .45 : .22);
-        if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(t * b.sp * .8 + b.ph) * (b.fly ? .45 : .25); else { b.o.rotation.x += b.rx * dt; b.o.rotation.y += b.ry * dt; } });
+      objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp * .36 + b.ph) * .3 + (b.fly ? t * b.sp * .05 : 0) + sc * (.18 + b.sp * .7) + kick * kick * .25; b.py = ((yy + 9) % 18 + 18) % 18 - 9; b.px = b.x + Math.cos(t * b.sp * .25 + b.ph) * (b.fly ? b.fly * .4 : .2);
+        if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(t * b.sp * .36 + b.ph) * (b.fly ? .38 : .22); else { b.o.rotation.x += b.rx * dt * .45; b.o.rotation.y += b.ry * dt * .45; } });
       for (let i = 0; i < objs.length; i++) { const A = objs[i]; for (let j = i + 1; j < objs.length; j++) { const B = objs[j], dx = (A.px + A.ox) - (B.px + B.ox), dy = A.py - B.py, dz = (A.z + A.oz) - (B.z + B.oz), R_ = A.r + B.r, d2 = dx * dx + dy * dy + dz * dz;
           if (d2 < R_ * R_) { const d = Math.sqrt(d2) || .001, h = Math.hypot(dx, dz) || .001, k = (R_ - d) * Math.min(1, dt * 6) * .5, ux = h < .01 ? (i % 2 ? 1 : -1) : dx / h, uz = h < .01 ? 0 : dz / h; A.ox += ux * k; A.oz += uz * k; B.ox -= ux * k; B.oz -= uz * k; } } }
       objs.forEach(b => { const f = 1 - Math.min(1, dt * .25); b.ox *= f; b.oz *= f; b.o.position.set(b.px + b.ox, b.py, b.z + b.oz); });
@@ -159,7 +159,7 @@ if (cv) {
     const sc = scrollY / innerHeight; cam.position.set(sx * .5, -sy * .3, 9); cam.lookAt(sx * .15, -sy * .1, 0);
     if (PH) PH.step(t, dt, st); else FL(t, dt, sc, kick);
     if (TONE === 'dusk') { const H = document.documentElement.scrollHeight, f = Math.min(1, Math.max(0, (scrollY + innerHeight * .75) / H)); let k = 1; while (k < DUSK.length - 1 && DUSK[k][0] < f) k++; const [a, ca] = DUSK[k - 1], [b, cb] = DUSK[k]; scene.fog.color.copy(ca).lerp(cb, (f - a) / Math.max(1e-3, b - a)); }
-    pts.rotation.y = t * .012 + sx * .1; pts.position.y = (sc * .6) % 3;
+    pts.rotation.y = t * .006 + sx * .1; pts.position.y = (sc * .6) % 3;
     R.render(scene, cam); }
   requestAnimationFrame(loop);
 }

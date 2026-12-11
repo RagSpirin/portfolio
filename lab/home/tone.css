@@ -1,7 +1,7 @@
 /* 색감 시안(형락 님 12/11 14:01 "그냥 화이트는 별로, 미적 감각 있게, 그라데이션을 주거나 앰비언트로").
    주소 끝 ?tone=amb(앰비언트, 추천) | dusk(하루의 흐름 그라데이션) | desk(책상 위 종이). ?tone 이 없으면 지금 판 그대로.
    셋 다 글 단은 종이처럼 밝게 두어 글 대비는 그대로고, 바깥 공간의 색만 바꾼다. 매끈한 디지털 그라데이션 느낌을 줄이려고 아주 옅은 종이 결(노이즈)을 깐다 */
-:root.lt[data-tone]{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .18 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-tone]{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .18 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* A. 앰비언트: 바탕을 한 톤 내린 차가운 회색으로 두고, 양옆과 바닥에 지금 구역의 색(--ga, --gb, 구역마다 바뀜)이 은은한 조명처럼 번진다. 색 덩어리는 천천히 숨 쉬듯 */
 :root.lt[data-tone=amb]{--bg:#e1e4eb}
@@ -26,15 +26,36 @@
 
 /* D. 어두운 보라 바깥(형락 님 12/11 14:46 "내용 쪽 흰 배경은 놔두고 뒤에 배경을 어두운 색, 은은한 보라색"): 글 단은 흰 종이 그대로(글 대비 그대로),
    그 바깥만 짙은 보랏빛 먹색. 양옆에 보라 조명이 은은하게 번지고 구역 색은 살짝만 섞는다. 바깥에 놓인 글자(머리줄, 왼쪽 이름표)는 밝게 */
-:root.lt[data-tone=plum]{--pl:#17131f}
-:root.lt[data-tone=plum] body{background:var(--grain),linear-gradient(180deg,#1b1625,#141019 60%,#100d15)}
-:root.lt[data-tone=plum] body::before{background:none}
-:root.lt[data-tone=plum] body::after{background:radial-gradient(34% 50% at 3% 30%,color-mix(in srgb,color-mix(in srgb,#7a55d6 78%,var(--ga)) 46%,transparent),transparent 72%),radial-gradient(36% 54% at 98% 68%,color-mix(in srgb,color-mix(in srgb,#a24fc0 78%,var(--gb)) 38%,transparent),transparent 72%),radial-gradient(60% 28% at 50% 108%,#5a3d9a55,transparent 76%);animation:tnBr 12s ease-in-out infinite alternate}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]){--pl:#17131f}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) body{background:var(--grain),linear-gradient(180deg,#1b1625,#141019 60%,#100d15)}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) body::before{background:none}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) body::after{background:radial-gradient(34% 50% at 3% 30%,color-mix(in srgb,color-mix(in srgb,#7a55d6 78%,var(--ga)) 46%,transparent),transparent 72%),radial-gradient(36% 54% at 98% 68%,color-mix(in srgb,color-mix(in srgb,#a24fc0 78%,var(--gb)) 38%,transparent),transparent 72%),radial-gradient(60% 28% at 50% 108%,#5a3d9a55,transparent 76%);animation:tnBr 12s ease-in-out infinite alternate}
 /* 12/11 15:26 형락 님 "배경 투명도 높여 봐 살짝만": 흰 판을 불투명에서 90%로. 뒤 보라와 떠다니는 물체가 흐리게 비친다(판 안에서만 흐림 6px) */
 :root.lt[data-tone=plum] .veil{background:linear-gradient(90deg,transparent calc(50% - 500px),#f7f7f9e6 calc(50% - 500px),#f7f7f9e6 calc(50% + 500px),transparent calc(50% + 500px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 500px),#000 calc(50% - 500px),#000 calc(50% + 500px),transparent calc(50% + 500px));mask-image:linear-gradient(90deg,transparent calc(50% - 500px),#000 calc(50% - 500px),#000 calc(50% + 500px),transparent calc(50% + 500px));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 :root.lt[data-tone=plum] .main .sec{background:transparent}
-:root.lt[data-tone=plum] #bg{filter:blur(.8px) saturate(1.1) brightness(1.08)}
-:root.lt[data-tone=plum] .top{--ink:#f2eff8;--t3:#b4adc6;color:var(--ink);background:color-mix(in srgb,#17131f 84%,transparent);border-bottom-color:#ffffff14}
-:root.lt[data-tone=plum] .itl{--ink:#f2eff8;--t3:#b4adc6;--lift:#fff}
-:root.lt[data-tone=plum] .isp{display:none}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) #bg{filter:blur(.8px) saturate(1.1) brightness(1.08)}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) .top{--ink:#f2eff8;--t3:#b4adc6;color:var(--ink);background:color-mix(in srgb,#17131f 84%,transparent);border-bottom-color:#ffffff14}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) .itl{--ink:#f2eff8;--t3:#b4adc6;--lift:#fff}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) .isp{display:none}
 :root.lt[data-tone=plum] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:#e1e0e5!important}
+
+/* 12/11 15:35 형락 님 "배경이 어두운 게 좋은데 지금 사이트 레이아웃이랑 내용 배경이 문제": 바깥(어두운 보라, 양옆 조명)은 plum 그대로 두고 글 단만 세 가지로.
+   ?tone=sheet(구역마다 종이 한 장) | halo(이어진 종이, 가장자리 빛 번짐) | night(글 단까지 어둡게, 밝은 글자) */
+
+/* E. sheet: 위에서 아래까지 이어진 흰 판 하나 대신 구역마다 종이 한 장. 종이 사이로 어두운 바깥이 보이고, 첫 화면과 끝 목표 문구는 종이 없이 어두운 무대 위 밝은 글자 */
+:root.lt[data-tone=sheet] .veil{display:none}
+:root.lt[data-tone=sheet] .main .sec{--bg:#f4f3f7;--ink:#14161c;--t2:#24272e;--t3:#474c57;--t4:#5f6470;--ph:#e2e1e8;--lift:#0e1016;background:var(--bg)!important;color:var(--ink);padding-top:40px;box-shadow:0 0 0 34px var(--bg),0 46px 100px 20px #05030aa6}
+:root.lt[data-tone=sheet] .sh{margin-left:-34px;margin-right:-34px;padding-left:34px;padding-right:34px;background:var(--bg)!important}
+:root.lt[data-tone=sheet] .hero,:root.lt[data-tone=sheet] .fin{--ink:#f2eff8;--t2:#ddd8e8;--t3:#b8b1c9;--t4:#9a93ad;--lift:#fff;--bg:#17131f;--ph:#2a2335;color:var(--ink)}
+
+/* F. halo: 이어진 종이 한 장은 그대로 두되 회색으로 탁해진 반투명 대신 불투명한 연보랏빛 흰 종이. 칼로 자른 가장자리 대신 종이 빛이 바깥 어둠으로 은은하게 번진다 */
+:root.lt[data-tone=halo]{--bg:#f4f2f8}
+:root.lt[data-tone=halo] .veil{background:linear-gradient(90deg,transparent calc(50% - 660px),#8f78cc14 calc(50% - 610px),#b7a6e340 calc(50% - 552px),#e6e0f3c4 calc(50% - 522px),#f4f2f8 calc(50% - 506px),#f4f2f8 calc(50% + 506px),#e6e0f3c4 calc(50% + 522px),#b7a6e340 calc(50% + 552px),#8f78cc14 calc(50% + 610px),transparent calc(50% + 660px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root.lt[data-tone=halo] .main .sec{background:transparent}
+:root.lt[data-tone=halo] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:var(--bg)!important}
+
+/* G. night: 글 단까지 어두운 보라 판, 글자는 밝게(어두운 판 바탕). 12/10 "어두워서 잘 안 읽힌다"의 원인이던 뒤 물체 비침을 막으려고 판은 95% + 흐림 12px */
+:root[data-tone=night]{--bg:#1c1727;--ink:#f1edf7;--t2:#dcd6e7;--t3:#b0a8c2;--t4:#928aa6;--ph:#272033}
+:root[data-tone=night] .veil{background:linear-gradient(90deg,transparent calc(50% - 540px),#1c1727f2 calc(50% - 506px),#1c1727f2 calc(50% + 506px),transparent calc(50% + 540px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 540px),#000 calc(50% - 506px),#000 calc(50% + 506px),transparent calc(50% + 540px));mask-image:linear-gradient(90deg,transparent calc(50% - 540px),#000 calc(50% - 506px),#000 calc(50% + 506px),transparent calc(50% + 540px));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+:root[data-tone=night] .main .sec{background:transparent!important}
+:root[data-tone=night] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:var(--bg)!important}
