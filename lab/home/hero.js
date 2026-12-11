@@ -431,7 +431,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     const k = end ? `${Math.round(r.right + 18)},${Math.round(r.top + r.height * .42)},e` : `${Math.round(r.left + r.width / 2)},${Math.round(r.bottom - r.height * .07)},b,${root.classList.contains('mk') ? 1 : 0},${innerHeight}`; if (k === pr) return; pr = k;
     const [x, y] = k.split(','), col = document.querySelector('.main .sec'), cr = col ? col.getBoundingClientRect().right : 0, room = Math.min(innerWidth - x, x - cr) * 2 - 16;
     const es = end ? 1 : Math.max(.6, Math.min(1, room / 218)); eqw.style.setProperty('--eqs', es.toFixed(3));
-    const hh = eqw.offsetHeight * es * (root.classList.contains('mk') ? .84 : 1); eqw.style.left = x + 'px'; eqw.style.top = Math.min(+y, innerHeight - hh - 10) + 'px'; eqw.classList.toggle('side', end); };
+    const hh = eqw.offsetHeight * es * (root.classList.contains('mk') ? .84 : 1); eqw.style.left = x + 'px'; eqw.style.top = Math.min(+y, innerHeight - hh - 10) + 'px'; eqw.classList.toggle('eqside', end); };
   const rimTo = new T.Color(0xc9b8ff), rimBase = new T.Color(LT ? 0xb7a8ff : 0xc9b8ff), ga = new T.Color();
   let win = 0, winAt = 0, spinA = 0, endP = 0, castT = -1, T_ = 0;
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; T_ = t;

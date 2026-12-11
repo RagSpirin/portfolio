@@ -497,6 +497,8 @@ main{z-index:2}
 :root.mt.mk #cc{--cw:clamp(180px,calc(50vw - 500px),330px);width:var(--cw);height:min(500px,64vh);right:max(0px,calc((50vw - 490px - var(--cw)) / 2));top:56%}
 /* 끝 장면 글("완성 주형락")은 첫 프로젝트가 만들어지는 순간 걷힌다(캐릭터 없이 글만 남던 것, 너무 일찍 걷으면 빈 화면) */
 .fin .rv{transition:opacity .6s,transform .6s}
+/* 끝 장면 글은 캐릭터가 가운데로 오는 순간(:root.end) 바로 뜬다. 예전에는 모든 구역 연출이 끝나야(.fin.done) 떠서 빨리 내리면 한 번도 안 보였다(12/11 점검) */
+:root.end .fin .rv{opacity:1;transform:none}
 :root:has(#projects .made) .fin .rv{opacity:0;transform:translateY(-28px)}
 /* 양옆 키우기(형락 님 12/10): 오른쪽 캐릭터 판을 오른쪽 여백 가운데에 두고 여백 폭의 두 배쯤으로(판은 투명, 캐릭터 몸은 여백 안) */
 /* 캐릭터는 왼쪽 아이템과 거울처럼: 같은 높이(아이템 가운데 --iy), 같은 크기(아이템 상자 --is), 오른쪽 여백 가운데(--ix). 값은 item.js 가 넣는다.

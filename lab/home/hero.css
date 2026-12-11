@@ -5,7 +5,7 @@
 :root.in #eqw{opacity:1;pointer-events:auto}
 :root.me #eqw{opacity:0;pointer-events:none}
 :root.mk #eqw{transform:translateX(-50%) scale(calc(.84 * var(--eqs,1)));transform-origin:50% 0}
-#eqw.side{transform:translateY(-50%)}
+#eqw.eqside{transform:translateY(-50%)}
 #eqw .eh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 7px;font-size:12px;letter-spacing:-.01em}
 #eqw .eh b{font-weight:700}
 #eqw .ec{color:#b9b1cc;font-variant-numeric:tabular-nums;font-size:11px}
