@@ -66,8 +66,8 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   // 왼쪽 아이템을 그대로 옮겨 온다(부품을 다 조립된 자리로 복제, 형상과 재질은 함께 씀)
   const grab = id => { const its = window.pfItem && window.pfItem.dbg && window.pfItem.dbg(), it = its && its.find(x => x.sec && x.sec.id === id); if (!it || !it.parts.length) return null;
     const g = new T.Group(); it.parts.forEach(p => { const c = p.g.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.setScalar(1); c.traverse(o => { o.visible = true; }); c.userData.s = p.s; g.add(c); }); g.updateMatrixWorld(true); return {g, it}; };
-  const box = o => new T.Box3().setFromObject(o), LT = document.documentElement.classList.contains('lt'), HZ = .73, HY = .78, FACE = -1.15;
-  const SV = {dk: 0, bp: 0, pk: 0, bk: 0, wk: 0, fw: 0, sp: 1, ph: 0, pf: 0, kf: 0}; let DESK = null, BPK = null, PCK = null;
+  const box = o => new T.Box3().setFromObject(o), LT = document.documentElement.classList.contains('lt'), HZ = .73, HY = .78, FACE = -.62, F4 = -.42; // 사선(형락 님 12/11 "캐릭터 사선으로 해서 잘 보이게"): 글 쪽(왼쪽)을 비스듬히 보며 앞과 오른쪽 옆이 함께 보임, 마지막은 조금 더 정면
+  const SV = {dk: 0, bp: 0, pk: 0, bk: 0, wk: 0, fw: 0, f4: 0, sp: 1, ph: 0, pf: 0, kf: 0}; let DESK = null, BPK = null, PCK = null;
   // 1 작업대(역량 게임 아이템은 이미 몸에 붙어 있으니 책상 복제에서는 숨긴다): 키보드 윗면이 손 높이, 다리 밑이 바닥에 오게 줄여 캐릭터 앞에 놓고, 모니터만 화면 쪽으로 살짝 돌린다
   const mkDesk = () => { const r = grab('skills'); if (!r) return; const g = r.g, ki = r.it.parts.findIndex(p => p.s === 2), mi = r.it.parts.findIndex(p => p.s === 1);
     const all = box(g), kb = box(g.children[ki]), kc = kb.getCenter(new T.Vector3()), s = (HY - .02) / (kb.max.y - all.min.y), mon = g.children[mi];
@@ -101,10 +101,13 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   // 모양은 공식 디자인을 베끼지 않고 한눈에 알아볼 특징만 살렸다, 로고 없음(src/gear_build.py → items/gear.glb, film.glb)
   const back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const GEAR = [], GK = {}, gv = new T.Vector3(), gv2 = new T.Vector3(), sp = new T.Vector3(), ge = new T.Euler(), qa = new T.Quaternion(), qb = new T.Quaternion(), qw = new T.Quaternion(), XA = new T.Vector3(1, 0, 0);
-  const GD = [{k: 'glider', st: 1, card: 0, d: .25, sz: 1.3, c: 0xffd27a}, {k: 'soul', st: 1, card: 1, d: .95, sz: .26, c: 0xff3a52}, {k: 'd20', st: 1, card: 2, d: 1.65, sz: .27, c: 0xe0b04a},
-    {k: 'axe', st: 1, card: 3, d: 2.35, sz: 1.55, c: 0x8fdcff}, {k: 'portal', st: 1, card: 4, d: 3.05, sz: .74, c: 0x2fa8ff}, {k: 'gun', st: 3, d: .5, sz: .64, c: 0xffb21f}, {k: 'planet', st: 3, d: 1.15, sz: .34, c: 0x7fe07a},
-    // 모두 아는 대표 아이템(형락 님 12/11 "A + B"): 블록 곡괭이는 등에 도끼와 X자로, 회복 물약은 허리(붙을 때 회복 빛), 파워업 버섯은 먹으면 깜빡이며 커지는 연출
-    {k: 'pickaxe', st: 3, d: 1.8, sz: .95, c: 0x5fe3dc}, {k: 'potion', st: 3, d: 2.45, sz: .3, c: 0xff2f5a}, {k: 'mushroom', st: 3, d: 3.1, sz: .4, c: 0xe8322f, eat: 1}];
+  // 구역마다 제 것만(형락 님 12/11 13:48 "게임은 게임대로 영화는 영화대로 책은 책대로 역량은 역량대로"):
+  // 역량 = 작업대 물건(item.js 가 만든 것을 복제, sec skills), 게임 = 인생 게임 표지마다 그 게임 아이템(sec play, gear.glb), 게임 구역 끝 = 게임 팩에서 모두 아는 대표 아이템
+  const GD = [{k: 'lantern', sec: 'skills', st: 1, card: 0, sz: .62, c: 0xffd27a}, {k: 'pad', sec: 'skills', st: 1, card: 1, sz: .46, c: 0x4fd2ff}, {k: 'bubble', sec: 'skills', st: 1, card: 2, sz: .62, c: 0xffffff, mir: 1},
+    {k: 'flag', sec: 'skills', st: 1, card: 3, sz: 1.75, c: 0xe5502a}, {k: 'prism', sec: 'skills', st: 1, card: 4, sz: .95, c: 0x9fd8ff},
+    {k: 'glider', sec: 'play', st: 3, card: 0, sz: 1.3, c: 0xffd27a, glb: 1}, {k: 'soul', sec: 'play', st: 3, card: 1, sz: .26, c: 0xff3a52, glb: 1}, {k: 'axe', sec: 'play', st: 3, card: 2, sz: 1.55, c: 0x8fdcff, glb: 1},
+    {k: 'd20', sec: 'play', st: 3, card: 3, sz: .27, c: 0xe0b04a, glb: 1}, {k: 'gun', sec: 'play', st: 3, card: 4, sz: .64, c: 0xffb21f, glb: 1}, {k: 'planet', sec: 'play', st: 3, card: 5, sz: .34, c: 0x7fe07a, glb: 1},
+    {k: 'pickaxe', st: 3, d: .5, sz: .95, c: 0x5fe3dc, glb: 1}, {k: 'potion', st: 3, d: 1.15, sz: .3, c: 0xff2f5a, glb: 1}, {k: 'mushroom', st: 3, d: 1.8, sz: .4, c: 0xe8322f, eat: 1, glb: 1}];
   // 버섯을 먹으면 깜빡이며 커졌다가 조금 큰 채로 남는다(PU.f 를 몸 크기에 곱함), 물약이 붙으면 초록 회복 빛 알갱이가 몸을 감아 오른다
   const PU = {t0: 0, f: 1}, HEAL = {t: 0}, HG = new T.BufferGeometry(), HN = 30, hP = new Float32Array(HN * 3), hS = [];
   for (let k = 0; k < HN; k++) hS.push({a: Math.random() * 6.28, r: .38 + Math.random() * .4, o: Math.random(), v: .7 + Math.random() * .6});
@@ -112,12 +115,12 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   const ringMat = c => new T.MeshBasicMaterial({color: c, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide});
   const fit1 = (n, sz) => { const IN = n.clone(true); IN.position.set(0, 0, 0); IN.rotation.set(0, 0, 0); IN.scale.setScalar(1); IN.updateMatrixWorld(true);
     const bb = new T.Box3().setFromObject(IN), c = bb.getCenter(new T.Vector3()), v = bb.getSize(new T.Vector3()), s = sz / Math.max(v.x, v.y, v.z); IN.scale.setScalar(s); IN.position.copy(c).multiplyScalar(-s); return IN; };
-  let PRB = null, PRO = null;
+  const mkGear = (d, n) => { const IN = fit1(n, d.sz); IN.visible = true; if (d.mir) IN.scale.x *= -1;
+    const O = new T.Group(); O.add(IN); O.visible = false; W.add(O); const R = new T.Mesh(new T.RingGeometry(.78, 1, 40), ringMat(d.c)); R.visible = false; scene.add(R);
+    const o = Object.assign({O, IN, R, e: 0, pe: 0, t0: 0, snap: 0}, d); GEAR.push(o); GK[d.k] = o; };
   if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().load('items/gear.glb', g => { g.scene.updateMatrixWorld(true);
-    GD.forEach(d => { const n = g.scene.getObjectByName(d.k); if (!n) return; const IN = fit1(n, d.sz);
-      const O = new T.Group(); O.add(IN); O.visible = false; W.add(O); const R = new T.Mesh(new T.RingGeometry(.78, 1, 40), ringMat(d.c)); R.visible = false; scene.add(R);
-      const o = Object.assign({O, IN, R, e: 0, pe: 0, t0: 0, snap: 0}, d); GEAR.push(o); GK[d.k] = o; });
-    const rb = g.scene.getObjectByName('ring_b'), ro = g.scene.getObjectByName('ring_o'); if (rb && ro) { PRB = fit1(rb, .62); PRO = fit1(ro, .62); [PRB, PRO].forEach(r => { r.visible = false; W.add(r); }); } });
+    GD.forEach(d => { const n = d.glb && g.scene.getObjectByName(d.k); if (n) mkGear(d, n); });
+  });
   // 몸의 자리(캐릭터 기준 좌표, 앞이 +z). 손은 지금 모습 모델의 손 위치를 그대로 읽는다
   const hand = (nm, out) => { const o = FIG[figCur]; if (!o || !o.visible) return null; const h = o.userData[nm] || (o.userData[nm] = o.getObjectByName(nm)); if (!h) return null; new T.Box3().setFromObject(h).getCenter(out); return W.worldToLocal(out); };
   const SLOT = {
@@ -125,40 +128,43 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     soul: t => { gv.set(0, 1.36, .5 + Math.sin(t * 2) * .015); ge.set(0, -W.rotation.y + Math.sin(t * 1.3) * .25, 0, 'YXZ'); },
     d20: t => { const a = t * 1.05; gv.set(Math.cos(a) * .86, 1.02 + Math.sin(t * 2.2) * .06, Math.sin(a) * .86); ge.set(t * 1.4, t * .9, 0, 'XYZ'); },
     axe: t => { gv.set(.36, 1.42, -.58); ge.set(0, .45, -.45, 'ZXY'); }, // 날이 오른쪽 어깨 위, 머리 옆으로 나와 옆에서도 앞에서도 보이게
-    portal: (t, fc) => { if (fc >= 2 && hand('handL', gv)) { gv.z += .14; gv.y += .02; ge.set(0, -Math.PI / 2, 0, 'XYZ'); } else { gv.set(-.8, 1.1 + Math.sin(t * 2) * .05, .3); ge.set(0, -Math.PI / 2 + Math.sin(t * .9) * .25, 0, 'XYZ'); } },
+    // 역량 물건: 등불은 오른 허리에 매달려 흔들림, 게임패드는 손(서 있을 때 오른손, 마지막에는 책을 든 오른손 대신 왼손), 말풍선은 머리 왼쪽 위(꼬리가 머리 쪽),
+    // 깃발은 등에 꽂혀 천이 늘 화면 오른쪽으로 날림, 프리즘은 가슴 왼쪽 앞에서 돌며 빛을 가름
+    lantern: t => { gv.set(.46, .98, -.16); ge.set(0, -W.rotation.y * .3, Math.sin(t * 2.1) * .14, 'YXZ'); },
+    pad: (t, fc) => { if (fc >= 2 && hand(fc >= 4 ? 'handL' : 'handR', gv)) { gv.z += .1; gv.y += .03; ge.set(-.85, -W.rotation.y * .5, 0, 'YXZ'); } else { gv.set(.66, 1.22 + Math.sin(t * 2) * .04, .3); ge.set(-.45, -W.rotation.y, 0, 'YXZ'); } },
+    bubble: t => { gv.set(-.64, 2.28 + Math.sin(t * 1.5) * .05, .42); ge.set(0, -W.rotation.y, 0, 'YXZ'); },
+    flag: t => { gv.set(.12, 1.86, -.76); ge.set(0, Math.PI - W.rotation.y, Math.sin(t * 1.2) * .05, 'YXZ'); },
+    prism: t => { gv.set(-.68, 1.48 + Math.sin(t * 1.7) * .05, .4); ge.set(.2, t * .6, 0, 'XYZ'); },
     gun: t => { const r = RIG[figCur], a = r && r[1] && figCur < 4 ? r[1].rotation.x : 0; gv.set(.26, -.26, .08).applyAxisAngle(XA, a).add(gv2.set(.19, .76, 0)); ge.set(a, Math.PI / 4, -Math.PI / 2 + .35, 'XYZ'); }, // 총구는 아래, 옆면이 비스듬히 앞을 보게
     pickaxe: t => { gv.set(.38, 1.3, -.6); ge.set(0, .785, -.75, 'ZXY'); }, // 등 오른쪽에서 비스듬히(45도) 나와 옆모습에서는 도끼와 엇갈리고 앞모습에서는 팔 아래로 보이게
-    potion: t => { gv.set(.3, .98, .3); ge.set(0, .4, Math.sin(t * 3.1) * .12 * (SV.wk + .3), 'XYZ'); }, // 허리 앞 오른쪽(옆과 앞 모두 보이는 쪽)
+    potion: t => { gv.set(-.3, .96, .32); ge.set(0, .4, Math.sin(t * 3.1) * .12 * (SV.wk + .3), 'XYZ'); }, // 허리 앞 왼쪽(오른 허리는 등불)
     mushroom: t => { gv.set(0, 2.05, .35); ge.set(0, t * 3, 0, 'XYZ'); },
     planet: t => { const a = -t * .55; gv.set(Math.cos(a) * .74, 2.86 + Math.sin(t * 1.4) * .05, Math.sin(a) * .74); ge.set(.25, t * .9, 0, 'XYZ'); }};
   // 바뀌기 전 물건의 자리: 작업대 위 그 물건, 또는 허리의 게임 팩. 없으면 캐릭터 앞
   // 역량 아이템은 왼쪽 작업대에서 글 뒤로 날아와 이 자리(ENT, 캐릭터 앞 위)로 들어온다(item.js 가 pfChar.entry() 화면 위치로 날림)
   const ENT = new T.Vector3(0, 1.8, .8), entry = () => { const r = cv.getBoundingClientRect(); if (!r.width) return null; W.updateMatrixWorld(true); const v = W.localToWorld(ENT.clone()).project(cam); return {x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height}; };
   window.pfChar.entry = entry;
-  const skP = () => { const its = window.pfItem && window.pfItem.dbg && window.pfItem.dbg(), it = its && its.find(x => x.sec && x.sec.id === 'skills'); return it ? it.parts.filter(p => p.gk) : []; };
-  const src = (g, out) => { if (g.st === 1) return out.copy(ENT); if (g.st === 3 && PCK && PCK.visible) { PCK.getWorldPosition(out); return W.worldToLocal(out); } return out.set(g.st === 3 ? .5 : 0, g.st === 3 ? .9 : 1.5, .7); };
+  const secP = id => { const its = window.pfItem && window.pfItem.dbg && window.pfItem.dbg(), it = its && its.find(x => x.sec && x.sec.id === id); return it ? it.parts.filter(p => p.gk) : []; };
+  const src = (g, out) => { if (g.sec) return out.copy(ENT); if (g.st === 3 && PCK && PCK.visible) { PCK.getWorldPosition(out); return W.worldToLocal(out); } return out.set(g.st === 3 ? .5 : 0, g.st === 3 ? .9 : 1.5, .7); };
   const ringAt = (R, p, s, o) => { R.visible = o > .01; if (!R.visible) return; R.position.copy(p); W.localToWorld(R.position); R.quaternion.copy(cam.quaternion); R.scale.setScalar(Math.max(.001, s * W.scale.x)); R.material.opacity = o; };
   const gearTick = (t, dt, fc, now) => { W.updateMatrixWorld(true);
-    const SK = skP();
-    GEAR.forEach(g => { const eq = g.st === 1 && SK[g.card] && SK[g.card].eq, want = g.st === 1 ? !!eq || fc >= 2 : fc >= g.st, ready = g.st === 1 ? true : SV.pk > .97 || fc > 3; g.pe = g.e;
-      if (!want) { g.t0 = 0; g.e = g.st === 1 ? 0 : Math.max(0, g.e - dt * 2.4); } else if (fc > g.st + 1 && !g.t0) { g.e = 1; g.t0 = 1; }
-      else if (ready) { if (!g.t0) g.t0 = now + (eq ? 0 : g.d * 1000); if (now > g.t0) { if (g.st === 1 && g.e < .45) { g.e = .45; g.fl = 1; } g.e = Math.min(1, g.e + dt / 1.55); } }
-      const e = g.e, O = g.O; if (e <= .001 || (g.st === 1 && e < .45)) { O.visible = false; g.R.visible = false; return; }
+    const SP = {skills: secP('skills'), play: secP('play')};
+    GD.forEach(d => { if (d.glb || GK[d.k]) return; const p = SP[d.sec].find(q => q.card === d.card); if (p && p.gm) mkGear(d, p.gm); }); // 역량 물건은 작업대의 것을 복제
+    const fo = FIG[figCur]; if (fo && !fo.userData.np) { fo.userData.np = 1; fo.traverse(o => { if (/^(pad|pbtn|pdp)/.test(o.name)) o.visible = false; }); } // 모델 손의 패드 대신 장착한 게임패드
+    GEAR.forEach(g => { const cp = g.sec && SP[g.sec].find(q => q.card === g.card), eq = !!(cp && cp.eq), want = g.sec ? eq || fc >= g.st + 1 : fc >= g.st, ready = g.sec ? true : SV.pk > .97 || fc > 3; g.pe = g.e;
+      if (!want) { g.t0 = 0; g.e = g.sec ? 0 : Math.max(0, g.e - dt * 2.4); } else if (fc > g.st + 1 && !g.t0) { g.e = 1; g.t0 = 1; }
+      else if (ready) { if (!g.t0) g.t0 = now + (g.sec ? 0 : g.d * 1000); if (now > g.t0) { if (g.sec && g.e < .45) { g.e = .45; g.fl = 1; } g.e = Math.min(1, g.e + dt / 1.55); } }
+      const e = g.e, O = g.O; if (e <= .001 || (g.sec && e < .45)) { O.visible = false; g.R.visible = false; return; }
       SLOT[g.k](t, fc); qb.setFromEuler(ge); const slot = gv.clone(); src(g, sp);
       const show = Math.min(1.9, .55 / g.sz); let sc = 1;
       if (e < .3) { const k = e / .3; O.visible = false; ringAt(g.R, sp, .55 - k * .4, k * .85); }
       else if (e < .45) { const k = (e - .3) / .15; O.visible = true; O.position.copy(sp); O.position.y += k * .15; O.quaternion.setFromEuler(ge.set(0, t * 3, 0, 'XYZ')); sc = back(k) * show; ringAt(g.R, sp, .2 + k * .7, (1 - k) * .9); }
       else { const k = ease((e - .45) / .55); O.visible = true; g.R.visible = false; qa.setFromEuler(ge.set(0, t * 3, 0, 'XYZ')); O.quaternion.slerpQuaternions(qa, qb, k); sc = show + (1 - show) * k;
-        if (g.k === 'portal' && PRB && e < 1) { // 파란 문으로 들어가 주황 문에서 나온다
-          const a = Math.sin(Math.min(1, k * 1.15) * Math.PI); W.updateMatrixWorld(); qw.copy(W.quaternion).invert().multiply(cam.quaternion);
-          PRB.visible = PRO.visible = a > .01; PRB.position.copy(sp).add(gv2.set(.25, .15, 0)); PRO.position.copy(slot).add(gv2.set(0, 0, .1)); PRB.quaternion.copy(qw); PRO.quaternion.copy(qw); PRB.scale.setScalar(a); PRO.scale.setScalar(a);
-          if (k < .5) { O.position.copy(sp).lerp(PRB.position, k * 2); sc *= 1 - k * 2; } else { O.position.copy(PRO.position).lerp(slot, (k - .5) * 2); sc *= (k - .5) * 2; } }
-        else { if (g.k === 'portal' && PRB) PRB.visible = PRO.visible = false; O.position.lerpVectors(sp, slot, k); O.position.y += Math.sin(k * Math.PI) * .55; } }
+        O.position.lerpVectors(sp, slot, k); O.position.y += Math.sin(k * Math.PI) * .55; }
       if (g.fl > 0) { ringAt(g.R, sp, .25 + (1 - g.fl) * .8, g.fl * .9); g.fl = Math.max(0, g.fl - dt * 2.4); }
       if (g.pe < 1 && e >= 1) { if (g.eat) PU.t0 = now; if (g.k === 'potion') HEAL.t = 1; } if (g.eat && e >= 1) { O.visible = false; }
       if (g.pe < 1 && e >= 1) g.snap = 1; if (g.snap > 0) { ringAt(g.R, slot, .25 + (1 - g.snap) * .9, g.snap * .9); g.snap = Math.max(0, g.snap - dt * 2.2); } else if (e >= 1) g.R.visible = false;
       O.scale.setScalar(Math.max(.001, sc) * (1 + Math.sin(g.snap * Math.PI) * .3) * (g.k === 'soul' && e >= 1 ? 1 + Math.pow(Math.max(0, Math.sin(t * 4.2)), 6) * .16 : 1)); });
-    if (PRB && (!GK.portal || GK.portal.e < .45 || GK.portal.e >= 1)) PRB.visible = PRO.visible = false;
     const mu = GK.mushroom; if (mu && mu.e >= 1 && fc >= 3) { const k = (now - PU.t0) / 1100; PU.f = k < 1 ? (Math.floor(k * 9) % 2 ? 1.13 : .98) : 1.07; } else PU.f = 1;
     HEAL.t = Math.max(0, HEAL.t - dt / 1.8); HM.opacity = Math.min(1, HEAL.t * 2.5) * .9; HPTS.visible = HEAL.t > 0;
     if (HEAL.t > 0) { const u = 1 - HEAL.t; hS.forEach((q, k) => { const y = (u * q.v + q.o) % 1; hP[k * 3] = Math.cos(q.a + u * 3) * q.r; hP[k * 3 + 1] = .15 + y * 2.4; hP[k * 3 + 2] = Math.sin(q.a + u * 3) * q.r; }); HG.attributes.position.needsUpdate = true; } };
@@ -261,7 +267,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
       const fc = figCur; if (fc >= 1 && !DESK) mkDesk(); if (fc >= 2 && !BPK) mkPack(); if (fc >= 3 && !PCK) mkPck();
       if (fc !== SV.pf) { if (fc >= 2 && SV.pf < 2) SV.sp = 0; SV.pf = fc; } if (fc < 2) SV.sp = 1; else if (SV.sp < 1) SV.sp = Math.min(1, SV.sp + dt / 1.3);
       const ap = (k, tg, r) => { SV[k] += (tg - SV[k]) * Math.min(1, dt * r); if (Math.abs(tg - SV[k]) < .002) SV[k] = tg; };
-      ap('dk', fc === 1 ? 1 : 0, 3); ap('fw', fc >= 1 && fc <= 3 ? 1 : 0, 2.4); ap('wk', (fc === 2 || fc === 3) && SV.sp >= 1 ? 1 : 0, 2.5); ap('pk', fc >= 3 ? 1 : 0, 2.2); ap('bk', fc >= 4 ? 1 : 0, 1.8);
+      ap('dk', fc === 1 ? 1 : 0, 3); ap('fw', (fc >= 1 || GEAR.some(g => g.e > .4)) && !end ? 1 : 0, 2.4); ap('f4', fc >= 4 ? 1 : 0, 1.6); ap('wk', (fc === 2 || fc === 3) && SV.sp >= 1 ? 1 : 0, 2.5); ap('pk', fc >= 3 ? 1 : 0, 2.2); ap('bk', fc >= 4 ? 1 : 0, 1.8);
       SV.bp = fc >= 2 ? (SV.sp < 1 ? Math.max(SV.bp, ease(cl(SV.sp * 1.5 - .1))) : SV.bp + (1 - SV.bp) * Math.min(1, dt * 3)) : Math.max(0, SV.bp - dt * 2.5);
       if (DESK) { const e = ease(SV.dk); DESK.visible = SV.dk > .01; DESK.scale.setScalar(Math.max(.001, e)); DESK.position.y = (1 - e) * .6; DESK.userData.glow.intensity = e * (.45 + Math.sin(t * 3) * .08); }
       TYP.forEach(h => { h.m.position.y = h.y + (SV.dk > .9 ? Math.max(0, Math.sin(t * 15 + h.k * Math.PI)) * .028 : 0); });
@@ -286,7 +292,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     spin += ((end ? 1 : 0) - spin) * Math.min(1, dt * 2); mk = Math.max(0, mk - dt * 1.5); const up = Math.sin(mk * Math.PI);
     parts[3].g.rotation.z = .16 - up * 2.5; parts[4].g.rotation.z = -.16 + up * 2.5; parts[3].g.position.y = parts[4].g.position.y = 1.42 + up * .42;
     const sway = Math.sin(t * .45) * .55 * (1 - up) + spin * Math.sin(t * .5) * .5 - (RC.contains('mk') ? .45 : 0);
-    W.rotation.y = sway * (1 - SV.fw) + (FACE + Math.sin(t * .4) * .05) * SV.fw + (SV.sp < 1 ? ease(SV.sp) * Math.PI * 2 : 0); W.position.x = .12 * ease(SV.dk) - .3 * ease(SV.bk) * (1 - spin);
+    W.rotation.y = sway * (1 - SV.fw) + (FACE + (F4 - FACE) * ease(SV.f4) + Math.sin(t * .4) * .05) * SV.fw + (SV.sp < 1 ? ease(SV.sp) * Math.PI * 2 : 0); W.position.x = .12 * ease(SV.dk) - .3 * ease(SV.bk) * (1 - spin);
     { const bk = ease(SV.bk), op = ease(cl(SV.bk * 1.6 - .5)); BKG.visible = SV.bk > .01; BKG.scale.setScalar(Math.max(.001, bk)); BKG.position.y = 2.5 - .3 * spin - (1 - bk) * .5 + Math.sin(t * 1.6) * .03; BOOK.rotation.x = .3;
       HALF.forEach(({h, sx}) => { h.rotation.y = -sx * ((Math.PI / 2) * (1 - op) + .22 * op); });
       spS.forEach((q, k) => { const y = (t * q.v + q.o) % 1; spP[k * 3] = q.x * (1 + y); spP[k * 3 + 1] = .02 + y * .75; spP[k * 3 + 2] = q.z + .1; }); SPK.attributes.position.needsUpdate = true;

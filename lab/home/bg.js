@@ -1,5 +1,5 @@
 // lab/home 배경: 게임과 영화를 떠올리게 하는 물체가 위에서 떨어져 화면 바닥에 쌓인다(물리, 형락 님 12/11 "떠다니는 걸 물리 적용해서 쌓이게").
-// 구역이 하나 완성될 때마다 한 무더기씩 더 떨어지고 빛과 파티클 색이 바뀐다. 쌓인 뒤에는 잠들어 가만히 있다(글 뒤에서 움직이지 않게).
+// 처음 한 무더기 뒤에는 양옆에서 하나씩 계속 떨어지고, 구역이 하나 완성될 때마다 몇 개 더 떨어지며 빛과 파티클 색이 바뀐다. 쌓인 뒤에는 잠들어 가만히 있다(글 뒤에서 움직이지 않게).
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as C from 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/+esm';
@@ -75,6 +75,8 @@ if (cv) {
   const ORD = KIT ? [200, 205, 201, 206, 202, 207, 203, 208, 204, 209, 210, 211, 205, 200, 207, 202, 209, 204, 211, 201, 203, 206] : FIG ? [100, 106, 102, 4, 109, 111, 104, 8, 105, 101, 112, 5, 103, 108, 107, 110, 12, 106, 100, 109, 4, 111] : [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
   ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 || FLAT.has(k) ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * (k >= 100 ? .5 : .8)); o.scale.setScalar(k >= 100 ? .6 + rnd() * .3 : (big ? .72 : .45) + rnd() * .35);
     scene.add(o); objs.push({o, k, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
+  // 같은 물체를 한 벌 더(형락 님 12/11 "양옆에서 계속 쌓이게": 계속 떨어뜨릴 몫). 표지는 복제, 게임기와 물체는 같은 번호로 새로 만든다(glb 가 오면 함께 바뀜)
+  objs.slice().forEach(b => { const o = b.k === undefined ? b.o.clone() : mk[b.k](); o.rotation.set((rnd() - .5) * 1.2, (rnd() - .5) * 1.2, (rnd() - .5) * .8); o.scale.copy(b.o.scale).multiplyScalar(.9 + rnd() * .2); scene.add(o); objs.push(Object.assign({}, b, {o})); });
   // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
   const swap = (url, pre, off) => new GLTFLoader().load(url, g => {
     g.scene.traverse(m => { if (m.isMesh && m.material && !m.material.__e) { const M_ = m.material; M_.__e = 1; if (M_.emissive && M_.emissive.getHex() === 0) { M_.emissive.copy(M_.color).multiplyScalar(.28); M_.emissiveIntensity = 1; } } });
@@ -99,11 +101,18 @@ if (cv) {
   objs.forEach(b => { const r0 = b.o.rotation.clone(); b.o.rotation.set(0, 0, 0); b.o.updateMatrixWorld(true); const bx = new T.Box3().setFromObject(b.o), sz = bx.getSize(new T.Vector3()), c = bx.getCenter(new T.Vector3()).sub(b.o.position); b.o.rotation.copy(r0);
     const he = new C.Vec3(Math.max(.07, sz.x / 2), Math.max(.07, sz.y / 2), Math.max(.07, sz.z / 2)), body = new C.Body({mass: .6 + he.x * he.y * he.z * 2.5, linearDamping: .08, angularDamping: .25, sleepSpeedLimit: .3, sleepTimeLimit: .7, material: OM});
     body.addShape(new C.Box(he), new C.Vec3(c.x, c.y, c.z)); b.body = body; b.in = 0; b.o.visible = false; });
-  // 떨어지는 순서: 표지와 물체를 섞어서. 처음 한 무더기, 구역이 완성될 때마다 한 무더기씩
+  // 떨어지는 순서: 표지와 물체를 섞어서. 처음 한 무더기 뒤에는 양옆(글 단 밖 여백)에서 번갈아 하나씩 계속 떨어진다(형락 님 12/11 "뒤에 배경에서 오브젝트들이 양옆에서 계속 쌓이게").
+  // 구역이 완성될 때마다 몇 개 더. 화면에 쌓인 것이 LIVE 개를 넘으면 가장 오래된 것부터 작아져 사라지고 줄 끝으로 돌아간다(계속 떨어지되 너무 높이 쌓이지 않게)
   const SEQ = []; { const P = objs.filter(b => b.k === undefined), O = objs.filter(b => b.k !== undefined); while (P.length || O.length) { if (O.length) SEQ.push(O.shift()); if (P.length) SEQ.push(P.shift()); if (O.length) SEQ.push(O.shift()); } }
-  const B0 = Math.ceil(SEQ.length * .3), BN = Math.ceil((SEQ.length - B0) / 4); let shown = 0;
-  const drop = n => { let k = 0; while (shown < Math.min(n, SEQ.length)) { const b = SEQ[shown++], bd = b.body; bd.position.set((rnd() * 2 - 1) * (HW - 1.3), TOP + 1.2 + k * 1.1, Z1 + .7 + rnd() * (Z0 - Z1 - 1.4));
-      bd.quaternion.setFromEuler(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3); bd.velocity.set(0, -3, 0); bd.angularVelocity.set((rnd() - .5) * 4, (rnd() - .5) * 4, (rnd() - .5) * 4); PW.addBody(bd); b.in = 1; b.o.visible = true; k++; } };
+  const Q = SEQ.slice(), B0 = 10, DRIP = .85, LIVE = KIT ? 30 : 40; let live = [], sd = 1, nextT = 0;
+  objs.forEach(b => { b.s0 = b.o.scale.x; });
+  const spawn = (k = 0) => { const b = Q.shift(); if (!b) return; const bd = b.body; sd = -sd;
+    const xs = Math.min(HW * .8, HW * 540 / Math.max(600, innerWidth / 2)), span = Math.max(.5, HW - .9 - xs);
+    bd.position.set(sd * (xs + rnd() * span), TOP + 1.2 + k * 1.1, Z1 + .7 + rnd() * (Z0 - Z1 - 1.4)); bd.quaternion.setFromEuler(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3);
+    bd.velocity.set(-sd * (.3 + rnd() * .8), -3, 0); bd.angularVelocity.set((rnd() - .5) * 4, (rnd() - .5) * 4, (rnd() - .5) * 4); PW.addBody(bd); bd.wakeUp(); b.in = 1; b.out = 0; b.o.visible = true; b.o.scale.setScalar(b.s0); live.push(b); };
+  const tickDrop = t => { if (t > nextT) { nextT = t + DRIP; if (live.filter(b => !b.out).length >= LIVE) { const b = live.find(x => !x.out); if (b) b.out = t; } spawn(); }
+    live.forEach(b => { if (!b.out) return; const s = 1 - (t - b.out) / .45; if (s > 0) { b.o.scale.setScalar(b.s0 * s); return; } PW.removeBody(b.body); b.in = 0; b.o.visible = false; b.o.scale.setScalar(b.s0); b.gone = 1; Q.push(b); });
+    if (live.some(b => b.gone)) live = live.filter(b => { if (!b.gone) return true; b.gone = 0; return false; }); };
   // 마우스: 여백(글 단 밖)에서 움직이면 보이지 않는 공이 쌓인 물체를 밀어낸다
   const hand = new C.Body({mass: 0, type: C.Body.KINEMATIC, shape: new C.Sphere(.8)}); hand.position.set(0, 40, -3.4); PW.addBody(hand); let hx = 0, hy = 40, hOn = 0;
   addEventListener('pointermove', e => { const m = Math.abs(e.clientX - innerWidth / 2) > 540; hOn = m ? 1 : 0; if (!m) return; const v = new T.Vector3(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1, .5).unproject(cam).sub(cam.position).normalize(), d = (-3.4 - cam.position.z) / v.z; hx = cam.position.x + v.x * d; hy = cam.position.y + v.y * d; }, {passive: true});
@@ -122,7 +131,9 @@ if (cv) {
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
     const sc = scrollY / innerHeight; cam.position.set(sx * .5, -sy * .3, 9); cam.lookAt(sx * .15, -sy * .1, 0);
     // 물리: 고정 걸음으로 돌리고 메시를 몸에 맞춘다. 구역이 완성되면 한 무더기 더 떨어지고 쌓인 것이 살짝 튀어 오른다
-    if (st !== dst) { if (st > dst && dst >= 0) PW.bodies.forEach(bd => { if (bd.type === C.Body.DYNAMIC) { bd.wakeUp(); bd.applyImpulse(new C.Vec3((rnd() - .5) * 1.5, (2 + rnd() * 2.5) * bd.mass, (rnd() - .5) * 1.5)); } }); dst = Math.max(dst, st); drop(B0 + dst * BN); }
+    if (st !== dst) { if (st > dst && dst >= 0) { PW.bodies.forEach(bd => { if (bd.type === C.Body.DYNAMIC) { bd.wakeUp(); bd.applyImpulse(new C.Vec3((rnd() - .5) * 1.5, (2 + rnd() * 2.5) * bd.mass, (rnd() - .5) * 1.5)); } }); for (let k = 0; k < 4; k++) spawn(k); }
+      if (dst < 0) for (let k = 0; k < B0; k++) spawn(k); dst = Math.max(dst, st); nextT = t + DRIP; }
+    tickDrop(t);
     const tx = hOn ? hx : hand.position.x, ty = hOn ? hy : 40; hand.velocity.set(Math.max(-30, Math.min(30, (tx - hand.position.x) * 14)), Math.max(-30, Math.min(30, (ty - hand.position.y) * 14)), 0); if (Math.abs(ty - hand.position.y) > 8) { hand.position.set(tx, ty, -3.4); hand.velocity.set(0, 0, 0); }
     PW.step(1 / 60, dt, 4);
     objs.forEach(b => { if (!b.in) return; const p = b.body.position; if (p.y < FY - 3 || Math.abs(p.x) > HW + 3) { p.set((rnd() * 2 - 1) * (HW - 1.3), TOP + 2, (Z0 + Z1) / 2); b.body.velocity.set(0, 0, 0); } b.o.position.copy(p); b.o.quaternion.copy(b.body.quaternion); });
