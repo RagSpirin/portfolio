@@ -73,9 +73,9 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   // 구역 완성과 끝 장면: 캐릭터 가슴에서 화면 끝까지 뻗는 빛줄기(형락 님 12/11 21:40 "무대를 넓게, 연출 강화")
   const rayT = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 128, 0, 0); g.addColorStop(0, '#ffffff'); g.addColorStop(.3, '#ffffff80'); g.addColorStop(1, '#ffffff00'); x.fillStyle = g; x.fillRect(0, 0, 8, 128); return new T.CanvasTexture(c); })();
   const RAYS = new T.Group(); RAYS.visible = false; scene.add(RAYS); let rayK = 1;
-  for (let i = 0; i < 18; i++) { const g = new T.PlaneGeometry(1, 1); g.translate(0, .5, 0); const m = new T.Mesh(g, new T.MeshBasicMaterial({map: rayT, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, side: T.DoubleSide}));
+  for (let i = 0; i < 18; i++) { const g = new T.PlaneGeometry(1, 1); g.translate(0, .5, 0); const m = new T.Mesh(g, new T.MeshBasicMaterial({map: rayT, transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: T.AdditiveBlending, side: T.DoubleSide}));
     m.rotation.z = i / 18 * PI * 2 + (i % 2) * .07; m.userData.w = .05 + (i % 3) * .04; m.userData.l = .6 + ((i * 7) % 5) * .12; m.renderOrder = 4; RAYS.add(m); }
-  const rays = (at, col) => { RAYS.position.copy(at); RAYS.children.forEach(m => m.material.color.setHex(col)); rayK = 0; RAYS.visible = true; };
+  const _rv = new T.Vector3(), rays = (at, col, back = .6) => { RAYS.position.copy(at).addScaledVector(cam.getWorldDirection(_rv), back); RAYS.children.forEach(m => m.material.color.setHex(col)); rayK = 0; RAYS.visible = true; };  // 대상 뒤에서 뻗는 후광(앞을 덮지 않게)
   let FAN = null, fanK = 0, fanE = null;
   const mkFan = () => { FAN = new T.Group(); [0xff5a5a, 0xffa94d, 0xffe45c, 0x6be38f, 0x55c6ff, 0xa27bff].forEach((c, i) => { const g = new T.PlaneGeometry(1.5, .045); g.translate(.75, 0, 0);
       const m = new T.Mesh(g, new T.MeshBasicMaterial({color: c, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide})); m.rotation.z = PI + .5 + (i - 2.5) * .11; FAN.add(m); });
@@ -344,11 +344,12 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   const done = J => { const E = J.E; job = null; reset(); E.fs = 1; E.sv = null; E.st = 2;
     if (E.o && E.o.visible && !E.out) { if (E.slot && SLOT[E.slot] === E && E.slot !== 'screen' && E.slot !== 'tome') goMode(E, 'slot'); else if (E.mode !== 'slot') toCell(E); }
     if (!E.cell.classList.contains('f')) fillCell(E, 1); };
+  const RCOL = {skills: 0xff9cc0, career: 0xffd27a, play: 0x72e6d2, film: 0x9ab8ff, media: 0x9ab8ff, book: 0xc8b6ff};  // 받기 시작 빛: 줄마다 색(흰 덩어리가 물건을 가리지 않게)
   const start = (E, t, user) => { if (!E.p.gm) { flyThumb(E, entry()); if (E.slot) seat(E); E.st = 2; lastE = E; showEn(E); return; }
     obj(E); E.fs = 1; E.sv = null; E.out = 0; const was = user && E.o.visible; E.mode = ''; goMode(E, 'hands');
     if (!was) { E.o.position.copy(entryW()); E.fp.copy(E.o.position); E.fq.copy(E.o.quaternion); E.mt = 0; E.sc = .35; } E.pop = 1;
     job = {E, segs: (PLAY[E.p.gk] || (E.row === 'book' ? PLAY.book : PLAY.def))(E), i: -1, u: 0, T: 0, k: 0, sp: 1, user};
-    burst(E.o.position, 18, 1.1); flashAt(E.o.position, 0xffe2a8, 2); wv(E.o.position, 0xffe2a8, .45); capE = E; cap.querySelector('b').textContent = E.name; cap.querySelector('span').textContent = E.sub; lastE = E; showEn(E); next(job); };
+    { const c = RCOL[E.row] || 0xffe2a8; burst(E.o.position, 12, 1.4, c, .9, .4, .8); flashAt(_w2.copy(E.o.position).add(_w.set(0, .2, .5)), 0xffe2a8, 1.2); wv(E.o.position, c, .45); } capE = E; cap.querySelector('b').textContent = E.name; cap.querySelector('span').textContent = E.sub; lastE = E; showEn(E); next(job); };
   const stepJob = (t, dt) => { const J = job; if (!J) return; const pi = window.pfItem, wq = Qu.length + (pi && pi.wait ? pi.wait() : 0); J.sp = wq > 4 ? 1.7 : wq > 1 ? 1.3 : 1; const d = dt * J.sp; J.u += d; J.T += d; let g = J.segs[J.i];
     while (g && J.u >= g.d) { const over = J.u - g.d; if (g.c) ST[g.c] = g.f[1] / FR; if (g.tk) { J.k = 1; g.tk(J.E, J, 0); } if (!next(J)) { done(J); return; } J.u = over; g = J.segs[J.i]; }
     J.k = cl(J.u / g.d); if (g.c) { TW[g.c] = 1; ST[g.c] = (g.f[0] + (g.f[1] - g.f[0]) * J.k) / FR; } if (g.tk) g.tk(J.E, J, d); };
@@ -383,7 +384,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
         if (E.o) E.o.visible = false; unseat(E); E.st = 0; emptyCell(E); if (lastE === E) { lastE = null; showEn(null); } } });
     // 구역 단계: 그 구역 물건을 다 받았으면 색과 빛
     SECS.forEach((id, i) => { const es = LIST.filter(E => E.p.it.sec.id === id); const done = es.length && es.every(E => E.st === 2); const was = lvT[i]; lvT[i] = done ? 1 : 0;
-      if (done && !was && !boot) { lvAt = t; burst(vA.set(0, 1.2, 0).applyMatrix4(W.matrixWorld), 40, 1.6); flash.intensity = 3; wv(vA, SECC[i], 1.35); rays(vA, SECC[i]); } if (boot && done) lvl[i] = 1; }); };
+      if (done && !was && !boot) { lvAt = t; burst(vA.set(0, 1.2, 0).applyMatrix4(W.matrixWorld), 34, 1.7, SECC[i], 1.2, .5, 1.1); flashAt(_w2.copy(vA).add(_w.set(0, .3, .6)), SECC[i], 1.5); wv(vA, SECC[i], 1.35); rays(vA, SECC[i]); } if (boot && done) lvl[i] = 1; }); };
 
   // ───── 크기와 카메라
   let w = 0, h = 0, last = 0, tick = 0, pr = '';
@@ -397,7 +398,9 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   // 장비 창 자리: 캔버스 바로 아래(캐릭터 발 밑), 끝 장면에서는 커진 캐릭터 오른쪽
   const placeWin = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; const end = root.classList.contains('end') && !root.classList.contains('mk');
     const k = end ? `${Math.round(r.right + 18)},${Math.round(r.top + r.height * .42)},e` : `${Math.round(r.left + r.width / 2)},${Math.round(r.bottom - r.height * .07)},b,${root.classList.contains('mk') ? 1 : 0},${innerHeight}`; if (k === pr) return; pr = k;
-    const [x, y] = k.split(','), hh = eqw.offsetHeight * (root.classList.contains('mk') ? .84 : 1); eqw.style.left = x + 'px'; eqw.style.top = Math.min(+y, innerHeight - hh - 10) + 'px'; eqw.classList.toggle('side', end); };
+    const [x, y] = k.split(','), col = document.querySelector('.main .sec'), cr = col ? col.getBoundingClientRect().right : 0, room = Math.min(innerWidth - x, x - cr) * 2 - 16;
+    const es = end ? 1 : Math.max(.6, Math.min(1, room / 218)); eqw.style.setProperty('--eqs', es.toFixed(3));
+    const hh = eqw.offsetHeight * es * (root.classList.contains('mk') ? .84 : 1); eqw.style.left = x + 'px'; eqw.style.top = Math.min(+y, innerHeight - hh - 10) + 'px'; eqw.classList.toggle('side', end); };
   const rimTo = new T.Color(0xc9b8ff), rimBase = new T.Color(LT ? 0xb7a8ff : 0xc9b8ff), ga = new T.Color();
   let win = 0, winAt = 0, spinA = 0, endP = 0, castT = -1, T_ = 0;
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; T_ = t;
@@ -413,7 +416,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     if (mk && !job) { mk = 0; castT = t; only('catch', CATCH_AT); burst(entryW(), 20, 1.2); flash.intensity = 2.5; } if (castT >= 0 && !job) { const u = t - castT; ST.catch = Math.min(42 / FR, CATCH_AT + u * 1.3); TW.catch = u < .9 ? 1 : 0; if (u > 1.2) castT = -1; }
     // 끝 장면: 뛰어올라 완성, 한 바퀴. 7초마다 다시
     const endOn = root.classList.contains('end'); if (endOn && !endP) winAt = t + .6; if (!endOn) winAt = 0; endP = endOn;
-    if (endOn && winAt && !job && !Qu.length && !win && t >= winAt) { winAt = 0; win = 1; spinA = 0; only('victory', 0); burst(vA.set(0, 1.4, 0).applyMatrix4(W.matrixWorld), 48, 1.8); flash.intensity = 3; wv(vA, 0xffe6a0, 1.6); rays(vA, 0xffe6a0); }
+    if (endOn && winAt && !job && !Qu.length && !win && t >= winAt) { winAt = 0; win = 1; spinA = 0; only('victory', 0); burst(vA.set(0, 1.4, 0).applyMatrix4(W.matrixWorld), 48, 1.8); flashAt(_w2.copy(vA).add(_w.set(0, .3, .6)), 0xffe6a0, 1.8); wv(vA, 0xffe6a0, 1.6); rays(vA, 0xffe6a0); }
     if (win) { ST.victory += dt; spinA = Math.min(1, spinA + dt / 1.25); if (ST.victory > 2.6 || !endOn || job) { win = 0; TW.victory = 0; } }
     mixW(dt); mixer.update(dt);
     // 단계 색: 역량 = 얼굴과 머리, 이력 = 옷, 게임 = 신발과 윤곽 빛, 영화와 책 = 뒤 화면

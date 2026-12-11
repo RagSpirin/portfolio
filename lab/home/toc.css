@@ -33,5 +33,7 @@
 .toc .h-cell{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7.5' height='7.5' rx='1.5'/%3E%3Crect x='13.5' y='3' width='7.5' height='7.5' rx='1.5'/%3E%3Crect x='3' y='13.5' width='7.5' height='7.5' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='7.5' height='7.5' rx='1.5' fill='black'/%3E%3C/svg%3E")}
 /* 여백이 좁으면(1320 미만) 판을 줄이고 받은 수는 숨김 */
 @media (max-width:1319px){.toc{width:auto;padding:12px 8px 10px;font-size:13px}.toc a{grid-template-columns:18px auto;padding:7px 10px 7px 4px}.toc a small,.toc .sum,.toc .how{display:none!important}.toc .tt{font-size:14px;margin:0 4px 6px;padding-bottom:8px}}
+/* 1320~1599: 본문 판(home.css 가 줄인 폭) 왼쪽 끝에 닿지 않게 목차를 왼쪽으로 붙이고 조금 좁게 */
+@media (min-width:1320px) and (max-width:1599px){.toc{left:16px;width:192px}}
 @media (max-width:1099px){.toc{display:none}}
 :root.lt:is(:not([data-tone]),[data-tone=amb],[data-tone=dusk],[data-tone=desk]) .toc{--tk:#14161c;--tm:#4b515e;--tn:#767c89;--ln:#14161c1a;background:#fffffff2;border-color:#14161c17;box-shadow:0 20px 50px -24px #14161c59}

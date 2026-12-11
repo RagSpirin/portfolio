@@ -1,10 +1,10 @@
 /* lab/home 캐릭터 장비 창과 받은 물건 이름(hero.js). 판(tone) 기본은 어두운 유리, 밝은 판(lt)은 아래에서 덮음 */
-#eqw{position:fixed;left:0;top:0;z-index:4;width:218px;box-sizing:border-box;padding:10px 11px 9px;transform:translateX(-50%);
+#eqw{position:fixed;left:0;top:0;z-index:4;width:218px;box-sizing:border-box;padding:10px 11px 9px;transform:translateX(-50%) scale(var(--eqs,1));transform-origin:50% 0;
   background:linear-gradient(180deg,#231c31e6,#1b1527e0);border:1px solid #ffffff1c;border-radius:6px;box-shadow:0 14px 40px #0006,inset 0 1px 0 #ffffff12;
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#eeeaf7;font-size:11px;line-height:1.35;opacity:0;pointer-events:none;transition:opacity .6s}
 :root.in #eqw{opacity:1;pointer-events:auto}
 :root.me #eqw{opacity:0;pointer-events:none}
-:root.mk #eqw{transform:translateX(-50%) scale(.84);transform-origin:50% 0}
+:root.mk #eqw{transform:translateX(-50%) scale(calc(.84 * var(--eqs,1)));transform-origin:50% 0}
 #eqw.side{transform:translateY(-50%)}
 #eqw .eh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 7px;font-size:12px;letter-spacing:-.01em}
 #eqw .eh b{font-weight:700}

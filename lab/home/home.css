@@ -156,6 +156,9 @@ body::after{content:'';position:fixed;inset:-10%;z-index:-2;pointer-events:none;
 .sh{background:var(--bg)}
 /* ── 한눈에 보이는 구성: 확대를 풀고 촘촘하게, 주요 역량은 다섯 장이 한 줄 ── */
 .col>*{zoom:1;max-width:980px}
+/* 좁은 데스크톱(1101~1680)에서는 본문 폭을 줄여 왼쪽 목차, 오른쪽 캐릭터와 장비 창이 글과 그림을 가리지 않게(글은 가운데, 연출은 양옆). 목차 오른쪽 끝 + 16px 이 본문 왼쪽 끝보다 안쪽 */
+@media (min-width:1101px) and (max-width:1319px){.col>*{max-width:min(980px,calc(96vw - 340px))}}
+@media (min-width:1320px){.col>*{max-width:min(980px,calc(96vw - 444px))}}
 .sec{padding-top:84px}
 .sh{top:52px}
 .sh h2{font-size:38px}
