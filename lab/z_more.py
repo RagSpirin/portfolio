@@ -153,3 +153,14 @@ for _a, _b in [('../../curtaincall/index.html', '../cc/index.html'), ('../../pin
 _TH = "<script>(function(){var q=new URLSearchParams(location.search).get('theme'),k='pfTheme';try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(q!=='dark')document.documentElement.classList.add('lt')})()</script>"
 _hm = _hm.replace('<link rel="stylesheet" href="../maker/base.css">', _TH + '<link rel="stylesheet" href="../maker/base.css">', 1)
 _hm = _hm.replace('<link rel="stylesheet" href="more.css">', '<link rel="stylesheet" href="more.css"><link rel="stylesheet" href="light.css"><link rel="stylesheet" href="tone.css"><link rel="stylesheet" href="toc.css"><link rel="stylesheet" href="hero.css"><script>(function(){var t=new URLSearchParams(location.search).get(\'tone\');if(t==null)t=\'glass\';if(t&&/^(amb|dusk|desk|plum|sheet|halo|night|glass|frost)$/.test(t)){document.documentElement.dataset.tone=t;if(t===\'night\'||t===\'glass\')document.documentElement.classList.remove(\'lt\')}})()</script>', 1)
+
+# 12. 위 막대 단추(12/11 점검, 형락 님 카드 선택 "위 막대에 영상 단추"): 맨 오른쪽에 "플레이 영상"(대표 프로젝트 영상 창을 바로 연다)과 "연락하기"(전화, 이메일 작은 창).
+# 구역 순서와 끝에서 커튼콜이 드러나는 흐름은 그대로 둔다. 연락처는 맨 끝 연락 단추와 같은 두 가지만(연락 가능한 때는 받은 정보가 없어 안 씀).
+_a = '세로</a></p></header>'; assert _hm.count(_a) == 1
+_TB = ('<div class="tbx"><button type="button" class="tbv" data-v="../../curtaincall/assets/curtaincall-play.mp4" title="대표 프로젝트 플레이 영상" aria-label="대표 프로젝트 플레이 영상">'
+       '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.4 6z"/></svg>플레이 영상</button>'
+       '<div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button>'
+       '<div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a>'
+       '<div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a>'
+       '<button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div>')
+_hm = _hm.replace(_a, '세로</a></p>' + _TB + '</header>')

@@ -545,3 +545,32 @@ main{z-index:2}
 .ob.eqd::before{opacity:.5;transform:translateX(-50%) scale(.82);border-style:dashed;box-shadow:none}
 .ob.eqd::after{opacity:.62;transform:none;right:auto;top:auto;left:50%;bottom:calc(3% + 6px);margin-left:-12px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='17' r='2.5'/%3E%3Cpath d='M7.5 14.5C10 8 14 6 19 6' stroke-dasharray='2.5 2.5'/%3E%3Cpath d='M15.5 3.5 19 6l-3 3'/%3E%3C/svg%3E") center/16px no-repeat;animation:none}
 
+/* 위 막대 단추(12/12, 점검 2번): 맨 오른쪽 PDF 뒤에 "플레이 영상"(채운 단추, 대표 프로젝트 영상 창)과 "연락하기"(테두리 단추, 전화와 이메일 작은 창) */
+.tbx{display:flex;align-items:center;gap:8px}
+.tbx button{font:inherit;cursor:pointer}
+.tbv,.tbk{display:inline-flex;align-items:center;gap:7px;height:32px;margin:0;padding:0 13px;border-radius:4px;font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.tbv{border:0;background:var(--ink);color:var(--bg)}
+.tbv svg{width:11px;height:11px;fill:currentColor}
+.tbv:hover{background:color-mix(in srgb,var(--ink) 84%,var(--bg))}
+.tbk{border:1.5px solid color-mix(in srgb,var(--ink) 46%,transparent);background:transparent;color:var(--ink)}
+.tbk:hover,.tbk[aria-expanded=true]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.tbv:focus-visible,.tbk:focus-visible,.ctp :focus-visible{outline:2px solid var(--ga,#7d9bff);outline-offset:2px}
+.tbc{position:relative}
+.ctp{position:absolute;right:0;top:calc(100% + 11px);min-width:292px;padding:6px;border-radius:6px;box-sizing:border-box;
+  background:color-mix(in srgb,var(--bg) 97%,transparent);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:0 16px 36px #0000004d;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ctp[hidden]{display:none}
+.ctp a{display:grid;grid-template-columns:50px 1fr;align-items:center;min-height:40px;padding:0 10px;border-radius:4px;color:var(--ink);text-decoration:none;font-size:14px}
+.ctp a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ctp a b{font-weight:600;color:var(--t3)}
+.ctp a span{font-weight:700;font-variant-numeric:tabular-nums}
+.cte{display:flex;align-items:center;gap:4px}
+.cte a{flex:1}
+.cpy{flex:none;min-width:64px;height:30px;margin-right:4px;padding:0 10px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:4px;background:transparent;color:var(--ink);font-size:14px;font-weight:600}
+.cpy:hover{border-color:var(--ink)}
+.cpy.ok{border-color:var(--ga,#7d9bff);color:var(--ga,#7d9bff)}
+/* 위 막대가 어두운 톤(기본 glass 포함)에서는 막대 바탕색과 맞춘다(--bg 는 페이지 바탕이라 밝은 톤 판에서 어긋남) */
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) .tbv{color:#17131f}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) .ctp{background:color-mix(in srgb,#1a1628 97%,transparent)}
+:root.au[data-tone] .ctp{background:color-mix(in srgb,#111a33 97%,transparent);border-color:#ffffff24}
+:root.au[data-tone] .cpy.ok,:root[data-tone=glass] .cpy.ok{border-color:#9fb4ff;color:#b9c8ff}
