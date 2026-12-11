@@ -68,3 +68,4 @@
 :root.lt[data-tone=sheet] .fw::before{content:'';position:absolute;inset:-80px -220px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#15111ceb 60%,#15111ca6 80%,transparent)}
 :root.lt[data-tone=sheet] .isp,:root[data-tone=night] .isp{display:block;background:radial-gradient(closest-side,#15111c 34%,#15111cc4 58%,#15111c4d 80%,transparent)}
 :root.lt[data-tone=sheet] .fw{margin-top:120px}
+:root.lt[data-tone=sheet] .dn{color:#f2eff8}

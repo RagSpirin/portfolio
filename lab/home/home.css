@@ -516,3 +516,13 @@ main{z-index:2}
 .isp.on{opacity:1}
 .ipc.ipk.por b{padding:0 10px 0 12px}
 .ipc.ipk.por small{padding:4px 10px 0 12px}
+/* 물건 자리(형락 님 12/11 17:44 "왼쪽 오브젝트를 내용 쪽 위나 아래에, 누르면 작동"): 항목 바로 위. 3D 물건은 화면 전체 캔버스 #ci 가 이 자리에 그린다(item.js) */
+.ob{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.skc{margin-top:150px}
+.skc .sk{position:relative;overflow:visible}
+.skc .sk>.ob{position:absolute;left:6%;right:6%;bottom:calc(100% + 6px);height:136px}
+.obr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;height:120px;margin:30px 0 8px}
+.shelf.bk .obr{height:100px}
+#career .cr>.ob{position:absolute;right:4px;top:20px;width:150px;height:150px}
+#career .cr>div{padding-right:180px}
+#ci{z-index:3}

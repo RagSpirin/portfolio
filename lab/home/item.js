@@ -1,17 +1,13 @@
-// lab/home 왼쪽: 항목 하나가 그 자리에서 자기 물건 하나로 바뀐다(형락 님 12/11 14:09 "왼쪽에 역량이나 그런 게 해당 오브젝트가 되게").
-// 역량 카드, 이력 줄, 게임 표지, 영화 포스터, 책 표지가 가운데를 지나면 카드가 왼쪽에 떠올라 줄어들며 그 물건이 되고, 그 물건 하나만 보이다가
-// 글 뒤로 날아가 오른쪽 캐릭터에게 장착된다(영화는 캐릭터 뒤 배경, 책은 주문서). 한 줄의 여러 항목은 앞 물건이 날아가기 시작하면 다음 것이 이어진다.
+// lab/home 물건: 항목마다 자기 물건 하나가 글 단 안, 그 항목 바로 위에 떠 있다(형락 님 12/11 17:44 "왼쪽 오브젝트를 내용 쪽 위나 아래에, 넘어가면 오른쪽으로 합쳐지게, 누르면 작동").
+// 역량 카드 위, 이력 줄 오른쪽, 게임과 영화와 책 표지 줄 위. 누르면 물건마다 다른 동작, 구역을 지나면 하나씩 오른쪽 캐릭터에게 날아가 장착된다(영화는 캐릭터 뒤 배경, 책은 주문서).
 // 역량 = 등불, 게임패드, 말풍선, 깃발, 프리즘 / 이력 = 배낭, 두루마리, 학사모, 군번줄 / 게임 = gear.glb / 영화 = film.glb / 책 = 표지 붙은 책
+// 아래 item() 의 부품 묶음은 오른쪽 캐릭터 이야기(작업대, 배낭, 게임 팩 복제, char.js grab)와 장착용 복제(gm)에 그대로 쓴다. 화면에는 so 부품의 복제만 그린다
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const root = document.documentElement, q = new URLSearchParams(location.search);
 if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 1100) {
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const cv = document.createElement('canvas'); cv.id = 'ci'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
-  const lab = document.createElement('p'); lab.className = 'itl'; lab.setAttribute('aria-hidden', 'true'); lab.innerHTML = '<em></em><b></b><span></span><i><u></u></i>'; document.body.append(lab);
-  // 물건 뒤의 맑은 자리: 배경에 떠다니는 물체가 지금 바뀌는 물건 하나를 가리지 않게 바탕색으로 살짝 걷어 낸다(home.css .isp)
-  const spot = document.createElement('i'); spot.className = 'isp'; spot.setAttribute('aria-hidden', 'true'); document.body.append(spot);
-  const lE = lab.querySelector('em'), lB = lab.querySelector('b'), lS = lab.querySelector('span'), lU = lab.querySelector('u');
   root.classList.add('itm');
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), D = 40; cam.position.set(0, 0, D);
@@ -237,108 +233,102 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   if (GL) [['gear', p => !p.gf], ['film', p => p.gf === 'film']].forEach(([f, ok]) => GL.load('items/' + f + '.glb', g => { g.scene.updateMatrixWorld(true); items.forEach(it => it.parts.forEach(p => { if (!p.gk || p.gself || !ok(p)) return; const n = g.scene.getObjectByName(p.gk); if (!n) return;
     const c = n.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.setScalar(1); c.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(c), cc = bb.getCenter(new T.Vector3()), v = bb.getSize(new T.Vector3()), s = 1 / Math.max(v.x, v.y, v.z);
     c.scale.setScalar(s); c.position.copy(cc).multiplyScalar(-s); const G2 = new T.Group(); G2.add(c); G2.userData.keep = 1; p.g.add(G2); p.gm = G2; p.sk = 0; })); }));
-  // 표지가 자기 부품이 되는 연출: 표지가 아이템 위로 떠올라 자기 칸으로 줄어 들어가고 그 뒤 부품이 끼워진다. 아래 이름표에 "작품 → 부품"
-  const say = s => { lE.textContent = s; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); };
-  // 역량 카드(형락 님 12/10 22:22 "카드 하나랑 요소 하나가 저기로 들어가게"): 카드 한 장(그림 + 이름)이 작업대 위에 떠서 잠깐 머물고,
-  // 글 단의 그 카드도 같이 반짝인 뒤, 자기 물건 자리로 줄어 들어가면 그 자리에서 물건이 생긴다. 다음 카드는 앞 물건이 놓인 뒤
-  const spawn = (it, p) => { const c = (it.cvs[p.cv] || [])[p.card] || {}, el = document.createElement('i'), big = bigC(p); el.className = 'ipc' + (big ? ' ipk' : '') + (big && p.cv < 8 ? ' por' : ''); el.setAttribute('aria-hidden', 'true');
-    if (big) { el.innerHTML = (c.src ? `<img src="${c.src}" alt="">` : '') + `<span><b></b><small></small></span>`; if (!c.src) el.classList.add('nim'); el.querySelector('b').textContent = c.nm || ''; el.querySelector('small').textContent = '→ ' + p.nm;
-      const src = p.cv >= 8 ? document.querySelectorAll(p.cv === 9 ? '#skills .skc .sk' : '#career article.cr')[p.card] : null; if (src) { src.classList.remove('hit'); void src.offsetWidth; src.classList.add('hit'); setTimeout(() => src.classList.remove('hit'), 1300); } }
-    else if (c.src) el.innerHTML = `<img src="${c.src}" alt="">`; else el.classList.add('nop'); document.body.append(el);
-    (it.cards = it.cards || []).push({el, p, t0: performance.now(), big, T: big ? LIFTK + 450 : LIFT + 260}); say((c.nm || '') + ' → ' + p.nm); };
-  // 카드 시간: 큰 카드(역량, 이력, 게임, 영화) 1.1초, 책 표지 0.52초. 물건이 된 뒤 머무는 시간(HOLD) 뒤에 캐릭터에게 날아간다
-  const LIFT = 520, GAP = 380, LIFTK = 1100, GAPK = 1500, bigC = p => p.cv >= 8 || (p.so && p.cv === 0), lift = p => bigC(p) ? LIFTK : LIFT, HOLD = p => p.cv === 1 ? 260 : 700;
-  const prevSo = (it, k) => { for (let j = k - 1; j >= 0; j--) if (it.parts[j].so) return it.parts[j]; return null; };
-  // 부품 안에서 어떤 묶음이 차지하는 상자(부품 자신의 좌표로): 물건 하나를 가운데에 맞춰 키울 때 쓴다
-  const lbox = (root, obj) => { root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), bb = new T.Box3(); obj.traverse(m => { if (!m.isMesh || !m.geometry) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld).applyMatrix4(inv)); }); return bb; };
-  const qS = new T.Quaternion(), eS = new T.Euler(), vS = new T.Vector3();
-  let w = 0, h = 0, upp = 1, last = 0, armed = false, labCur = -2; setTimeout(() => armed = true, 400);
+  // ───── 물건은 글 단 안, 그 항목 바로 위에(형락 님 12/11 17:44 "왼쪽 오브젝트를 내용 쪽 위나 아래에 보이게, 넘어가면 오른쪽으로 합쳐지게,
+  // 누를 때마다 위에 떠 있는 오브젝트가 작동"). 자리(.ob)는 역량 카드 위, 이력 줄 오른쪽, 표지 줄 위의 띠(.obr)에 둔다. 3D 는 화면 전체 캔버스(#ci)에서 그 자리의 화면 위치에 그린다.
+  // 자리가 화면에 들어오면 물건이 하나씩 튀어나와 떠 있다. 누르면 물건마다 다른 동작(ACT), 올리면 살짝 들썩. 구역을 지나면(gone) 하나씩 캐릭터에게 날아가 장착(p.eq, char.js)
+  const SO = [], now0 = () => performance.now();
+  const ob0 = () => { const e = document.createElement('i'); e.className = 'ob'; e.setAttribute('aria-hidden', 'true'); return e; };
+  items.forEach(it => { const id = it.sec.id, cvs = [...it.sec.querySelectorAll('.cv')];
+    const rows = cvs.map(c => { const r = document.createElement('div'); r.className = 'obr'; r.style.setProperty('--n', c.children.length); for (let i = 0; i < c.children.length; i++) r.append(ob0()); c.before(r); return r; });
+    it.parts.forEach(p => { if (!p.so) return; let host = null, ob = null;
+      if (id === 'skills') { host = Q(it.sec, '.skc .sk', p.card); if (host) host.prepend(ob = ob0()); }
+      else if (id === 'career') { host = Q(it.sec, 'article.cr', p.card); if (host) host.append(ob = ob0()); }
+      else { const c = cvs[p.cv]; host = c && c.children[p.card]; ob = rows[p.cv] && rows[p.cv].children[p.card]; if (ob && host) ob.addEventListener('click', () => host.click()); }
+      if (!host || !ob) return; host.classList.add('hob'); Object.assign(p, {host, ob, it, a0: 0, hv: 0, ht: 0, k0: 0, f0: 0, fq: 0});
+      const go = () => { p.k0 = now0(); }; host.addEventListener('click', go); host.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(); });
+      [host, ob].forEach(el => { el.addEventListener('pointerenter', () => { p.ht = 1; }); el.addEventListener('pointerleave', () => { p.ht = 0; }); });
+      SO.push(p); }); });
+  // 보이는 물건: 장착용 묶음(gm)을 복제해 크기 1로 맞춘다(gm 은 glb 가 늦게 오면 그때 생김)
+  const mkD = p => { const c = p.gm.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.setScalar(1); c.traverse(o => { o.visible = true; }); c.updateMatrixWorld(true);
+    const bb = new T.Box3().setFromObject(c), v = bb.getSize(new T.Vector3()), s = 1 / Math.max(v.x, v.y, v.z, 1e-3); c.scale.setScalar(s); c.position.copy(bb.getCenter(new T.Vector3())).multiplyScalar(-s);
+    const S = new T.Group(), Rt = new T.Group(); Rt.add(c); S.add(Rt); S.visible = false; scene.add(S); return {S, Rt}; };
+  // 누르면 하는 동작(e: 0 → 1, 1.3초). y, x 는 물건 크기 배, r* 는 라디안, s 는 크기 배, fl 은 그 자리 빛
+  const PI = Math.PI, J = e => Math.sin(cl(e) * PI), Wb = (e, f) => Math.sin(e * f * PI * 2) * (1 - e), O3 = e => 1 - Math.pow(1 - cl(e), 3);
+  const ACT = {
+    lantern: e => ({y: .18 * J(e), s: 1 + .12 * J(e), ry: O3(e) * PI * 2, fl: 1.6 * (1 - e)}),
+    pad: e => ({x: .07 * Wb(e, 6), rz: .3 * Wb(e, 5), y: .12 * J(e), fl: .6 * (1 - e)}),
+    bubble: e => ({s: 1 + .3 * Math.max(0, Wb(e, 2.5)), y: .2 * J(e)}),
+    flag: e => ({rz: .35 * Wb(e, 3), ry: .5 * Wb(e, 2), y: .1 * J(e)}),
+    prism: e => ({ry: O3(e) * PI * 2, y: .16 * J(e), fl: 1.2 * (1 - e)}),
+    pack: e => ({y: .4 * J(e), rz: .22 * Wb(e, 2), s: 1 - .1 * Wb(e, 3)}),
+    scroll: e => ({ry: O3(e) * PI * 2, rx: .4 * Wb(e, 2), y: .22 * J(e)}),
+    cap: e => ({y: 1.25 * J(e), ry: O3(e) * PI * 4, rx: O3(e) * PI * 2}),
+    tags: e => ({rz: .55 * Wb(e, 3.5), y: .06 * J(e)}),
+    glider: e => ({y: .55 * J(e), x: .3 * Math.sin(e * PI * 2) * (1 - e * .5), rz: .25 * Wb(e, 1.5)}),
+    soul: e => ({s: 1 + .32 * Math.max(0, Math.sin(e * PI * 4)) * (1 - e), fl: 1.1 * (1 - e)}),
+    axe: e => ({x: 1.5 * J(e), y: .25 * J(e), rz: -O3(e) * PI * 4}),
+    d20: e => ({y: .55 * J(e), rx: O3(e) * PI * 5, ry: O3(e) * PI * 3}),
+    gun: e => { const k = e < .12 ? e / .12 : 1 - (e - .12) / .88; return {x: -.28 * k, rz: .45 * k, fl: e < .1 ? 2.2 : 0}; },
+    planet: e => ({ry: O3(e) * PI * 6, s: 1 + .12 * J(e)}),
+    saber: e => ({ry: O3(e) * PI * 4, y: .2 * J(e), fl: 1.5 * (1 - e)}),
+    rv: e => ({x: .35 * Wb(e, 1.2), y: .05 * Math.abs(Math.sin(e * PI * 10)) * (1 - e)}),
+    coin: e => ({y: .75 * J(e), rx: O3(e) * PI * 6, fl: .8 * (1 - e)}),
+    pillar: e => ({y: .35 * J(e), s: 1 - .12 * Math.max(0, Wb(e - .5, 2))}),
+    icewall: e => ({x: .06 * Wb(e, 8), fl: 1.1 * (1 - e)}),
+    ship: e => ({rz: .32 * Wb(e, 1.5), y: .1 * Wb(e, 2)}),
+    book: e => ({ry: O3(e) * PI * 2, y: .3 * J(e)})};
+  const pop = new T.PointLight(0xffe2a8, 0, 8); scene.add(pop);
+  let w = 0, h = 0, upp = 1, last = 0, armed = false, ikL = ''; setTimeout(() => armed = true, 400);
   const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
   const mainCol = document.querySelector('.main .sec') || document.querySelector('.col.main');
   const ccr = () => { const cc = document.getElementById('cc'), r = cc && cc.getBoundingClientRect(); return r && r.width ? r : null; };
-  // 덩어리가 화면 가운데를 지났는지: 덩어리(여러 요소면 합친 범위)의 가운데가 화면 50% 선 위로 올라가면. 화면보다 긴 덩어리는 위쪽 80%만 본다
+  // 덩어리가 화면 가운데를 지났는지(구역 머리줄의 읽음 표시 data-bu / data-bn 용)
   const blockOn = els => { let t = 1e9, b = -1e9; els.forEach(e => { const r = e.getBoundingClientRect(); if (r.height > 0) { t = Math.min(t, r.top); b = Math.max(b, r.bottom); } }); if (b <= t) return 0; return t + Math.min(b - t, innerHeight * .8) / 2 < innerHeight * .5 ? 1 : 0; };
-  window.pfItem = {has: s => s >= 0 && s < items.length, dbg: () => items};
-  const read = () => { const RC = root.classList, vis = RC.contains('in') && !RC.contains('end'), now = performance.now(); let cur = -1;
-    items.forEach((it, i) => { const gone = it.sec.classList.contains('gone'); if (!it.B || (it.Bn = (it.Bn || 0) + 1) < 90) it.B = it.ST.map(s => s.f(it.sec).filter(Boolean)); if ((!gone || it.hold) && cur < 0) cur = i;
-      // 구역이 끝날 때 마지막 한두 부품이 아직이면 바로 건너가지 않고, 그 카드와 물건이 들어가는 것을 보여 준 뒤 캐릭터에게(hold). 캐릭터 변신도 그만큼 기다린다(data-ih)
-      if (!gone) { it.hold = 0; if (it.sec.dataset.ih) delete it.sec.dataset.ih; } else if (armed && it.gp === false && !it.hold && !it.held) { const pend = it.parts.filter(p => p.so && !p.eq).length; if (pend && pend <= 2) { it.hold = 1; it.sec.dataset.ih = '1'; } else it.held = 1; }
-      if (!gone) it.held = 0;
+  window.pfItem = {has: s => s >= 0 && s < items.length, dbg: () => items, so: () => SO};
+  items.forEach(it => { it.G.visible = false; it.gp = null; });
+  const read = now => { items.forEach(it => { const gone = it.sec.classList.contains('gone'); if (!it.B || (it.Bn = (it.Bn || 0) + 1) < 90) it.B = it.ST.map(s => s.f(it.sec).filter(Boolean));
       let pv = 0; it.SU = it.B.map(els => pv = gone ? 1 : els.length ? blockOn(els) : pv); const u = it.SU.reduce((a, x) => a + x, 0);
       if (it.sec.dataset.bu !== String(u)) { it.sec.dataset.bu = u; it.sec.dataset.bn = it.B.length; }
-      const hd = gone || !!(it.hd && it.hd.classList.contains('used')); if (hd && !it.stand.t && armed) it.stand.fl = 1; it.stand.t = hd ? 1 : 0;
-      // 부품은 덩어리 순서대로 하나씩 이어 붙는다. 앞 부품이 자리 잡기 시작해야 다음 부품(표지면 앞 표지가 들어가고 0.38초 뒤)
-      // 숨은 부품(hid)은 덩어리를 지나면 바로 들어간다(오른쪽 캐릭터 이야기 몫). 물건(so)은 하나씩: 앞 물건이 캐릭터에게 날아가기 시작하면 다음 카드
-      it.parts.forEach((p, k) => { const su = !!it.SU[p.s];
-        if (p.hid) { p.t = su ? 1 : 0; if (p.t && !p.at) p.at = now; if (!p.t) p.at = 0; return; }
-        // 구역을 한 번에 지나쳤거나 막 연 페이지: 물건은 왼쪽에 보이지 않고 바로 캐릭터에게 붙는다(날아가는 중이던 것은 마저 날아감)
-        if ((gone && !it.hold) || !armed) { p.t = su ? 1 : 0; if (p.t && !p.at) p.at = now - 9e3; if (!p.t) p.at = 0; if (p.t && !p.fo) { p.eq = 1; p.hd = 1; } return; }
-        if (!su) { p.at = 0; p.t = 0; return; }
-        if (!p.at) { const pq = prevSo(it, k), ready = !pq || pq.eq || (pq.fo && now - pq.f0 > (pq.cv === 1 ? 180 : 380)) || (!pq.at && !it.SU[pq.s]);
-          if (ready) { p.at = now; spawn(it, p); } }
-        p.t = p.at && now - p.at > lift(p) ? 1 : 0; });
-      if (it.hold && it.parts.every(p => !p.so || p.eq)) { it.hold = 0; it.held = 1; delete it.sec.dataset.ih; }
-      if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; } else if (gone !== it.gp && !it.hold) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; }
-      it.u = u; it.gone = gone; });
-    items.forEach((it, i) => { it.want = vis && (i === cur || it.fly) ? 1 : 0; });
-    const it = items[cur]; lab.classList.toggle('on', !!(vis && it && !it.fly && (it.stand.t || it.u))); spot.classList.toggle('on', !!(vis && it && !it.fly && it.parts.some(p => p.so && p.at && !p.eq)));
-    if (it) { if (labCur !== cur) { labCur = cur; lB.textContent = it.title; it.up = -1; lab.classList.remove('nw'); }
-      const ne = it.parts.filter(p => p.so && p.eq).length, nt = it.parts.filter(p => p.so).length; if (ne !== it.up) { it.up = ne; lS.textContent = ne + ' / ' + nt; lU.style.width = (nt ? ne / nt * 100 : 0) + '%'; lab.classList.toggle('full', ne >= nt); } } };
-  let gaC = new T.Color(0x4fd2ff), blank = false, ikL = '';
-  function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size();
-    read(); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga);
-    const r = ccr(), colL = (mainCol && mainCol.getBoundingClientRect().left) || 230, A = [Math.max(100, colL / 2), h * .5 + 6], BS = Math.min(250, colL * .62); lab.style.top = (A[1] + BS * .6) + 'px'; let any = false, lead = null;
-    // 오른쪽 캐릭터가 왼쪽 아이템과 같은 높이, 같은 크기에 서도록 자리와 크기를 CSS 로 넘긴다(home.css :root.mt #cc)
+      it.parts.forEach(p => { if (p.hid) { p.t = it.SU[p.s] ? 1 : 0; if (p.t && !p.at) p.at = now; if (!p.t) p.at = 0; } });
+      const ps = it.parts.filter(p => p.so && p.ob);
+      if (it.gp !== gone) { const first = it.gp === null; it.gp = gone;
+        // 구역을 지나면 물건이 하나씩 캐릭터에게(앞에서부터 0.14초 간격). 되돌아오면 장착을 풀고 제자리에서 다시 튀어나온다
+        if (gone) ps.forEach((p, k) => { if (first || !armed) { p.eq = 1; p.fq = 0; p.f0 = 0; } else if (!p.eq) { p.fq = now + k * 140; p.f0 = 0; } });
+        else ps.forEach(p => { p.eq = 0; p.fq = 0; p.f0 = 0; p.a0 = 0; }); }
+      const pend = ps.some(p => p.fq || p.f0); if (pend && !it.sec.dataset.ih) it.sec.dataset.ih = '1'; else if (!pend && it.sec.dataset.ih) delete it.sec.dataset.ih;
+      // 자리가 화면 아래 90% 선을 넘으면 그 줄의 물건이 앞에서부터 하나씩 튀어나온다
+      ps.forEach(p => { if (p.a0 || gone) return; const r = p.ob.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) p.a0 = now + (armed ? p.card * 110 : 0); }); }); };
+  const gaC = new T.Color(0x4fd2ff), vT = new T.Vector3(); let blank = false;
+  function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size(); const now = now0();
+    read(now); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga);
+    // 오른쪽 캐릭터 자리와 크기(home.css :root.mt #cc 가 --ix, --iy, --is 를 씀). 왼쪽 물건은 없어졌지만 캐릭터 크기와 높이는 그대로 둔다
+    const colL = (mainCol && mainCol.getBoundingClientRect().left) || 230, A = [Math.max(100, colL / 2), h * .5 + 6], BS = Math.min(250, colL * .62);
     const ik = Math.round(A[0]) + ',' + Math.round(A[1]) + ',' + Math.round(BS); if (ik !== ikL) { ikL = ik; root.style.setProperty('--ix', Math.round(A[0]) + 'px'); root.style.setProperty('--iy', Math.round(A[1]) + 'px'); root.style.setProperty('--is', Math.round(BS) + 'px'); }
-    items.forEach(it => {
-      it.sh += (it.want - it.sh) * Math.min(1, dt * 4);
-      if (it.fly) { it.ft += it.dir * dt / (it.dir > 0 ? 1.3 : .9); if (it.ft >= 1 || it.ft <= 0) { it.ft = cl(it.ft); it.fly = 0; } }
-      const on = it.sh > .01 && !(it.ft >= 1 && !it.fly); it.G.visible = on; if (!on) return; any = true; if (!lead || it.fly) lead = it;
-      const S = it.stand; S.v += (S.t - S.v) * Math.min(1, dt * 4.2); if (Math.abs(S.t - S.v) < .003) S.v = S.t; S.fl = Math.max(0, S.fl - dt * .8);
-      S.g.visible = S.v > .01; S.g.scale.setScalar(Math.max(.001, back(cl(S.v)) * (1 - cl(it.ft * 1.6)))); S.g.position.x = 0; S.g.rotation.y = (1 - ease(cl(S.v))) * 2.2; S.ring.color.copy(gaC); S.ring.opacity = .5 + S.fl * .5 + Math.sin(t * 2.4) * .12;
-      const sv = ease(cl(S.v)), fo = 1 - cl(it.ft * 2);
-      S.bp.visible = S.v > .01; S.bp.scale.set(1, Math.max(.001, ease(cl(S.v * 1.25))), 1); S.grid.color.copy(gaC); S.pan.color.copy(gaC);
-      S.grid.opacity = (.16 + S.fl * .45) * sv * fo * (1 - it.done * .55); S.pan.opacity = (.05 + S.fl * .12) * sv * fo * (1 - it.done * .6);
-      S.scan.visible = S.fl > .02; S.scan.position.y = S.ph / 2 - (1 - S.fl) * S.ph; S.scanM.opacity = Math.sin(S.fl * Math.PI) * .9 * fo;
-      S.brM.opacity = sv * fo * (.55 + S.fl * .45); S.brs.forEach(c => { const k = 1 + (1 - sv) * 1.4; c.position.set(c.userData.p[0] * k, c.userData.p[1] * k, .05); });
-      const gl = (1 + Math.sin(S.fl * Math.PI) * 2.2) * (.35 + .65 * ease(cl(S.v)));
-      let full = 1; it.parts.forEach(p => { if (p.so && !p.t) p.v = 0; const pv = p.v; p.v += (p.t - p.v) * Math.min(1, dt * 4.8); if (Math.abs(p.t - p.v) < .003) p.v = p.t; if (pv < .93 && p.v >= .93 && p.t === 1) p.snap = 1; p.snap = Math.max(0, p.snap - dt * 2.4);
-        if (p.hid) { p.g.visible = false; return; }
-        const e = p.v <= 0 ? 0 : back(cl(p.v)), f = 1 - ease(cl(p.v)), sc = Math.max(.001, Math.min(1.12, e)) * (1 + Math.sin(p.snap * Math.PI) * .12); p.g.visible = p.v > .01 && !p.hd && !(p.so && (it.fly || it.ft > .01));
-        // so: 카드가 줄어든 가운데에서 그 물건 하나가 돌며 커진다(물건 가운데를 왼쪽 자리 가운데에, 크기는 아이템 폭의 ss 배)
-        if (p.so) { if (p.sk !== (p.gm ? 2 : 1)) { p.sk = p.gm ? 2 : 1; p.g.children.forEach(c => { c.visible = p.gm ? c === p.gm : c !== p.gm; }); if (p.gm) p.gm.visible = true; const bb = lbox(p.g, p.gm || p.g); p.sc0 = bb.getCenter(new T.Vector3()); bb.getSize(vS); p.sz0 = Math.max(vS.x, vS.y, vS.z, .01); }
-          const K = Math.max(1e-4, it.wu * (p.ss || .8) / p.sz0 * sc); qS.setFromEuler(eS.set(f * .6, f * 3.4 + Math.sin(t * .9 + (p.card || 0)) * .25, p.sr || 0)); p.g.quaternion.copy(qS); p.g.scale.setScalar(K); p.g.position.copy(p.sc0).multiplyScalar(K).applyQuaternion(qS).negate(); p.g.position.y -= it.IN.position.y; }
-        // ip: 카드가 줄어든 그 자리에서 커진다(자기 가운데 기준으로 키우고 돌리지 않음)
-        else if (p.ip) { p.g.rotation.set(0, 0, 0); p.g.scale.setScalar(sc); p.g.position.copy(p.c).multiplyScalar(1 - sc).addScaledVector(p.from, f); }
-        else { p.g.position.copy(p.from).multiplyScalar(f); p.g.rotation.set(f * 2.4, f * 3.2, f * 1.2); p.g.scale.setScalar(sc); }
-        if (p.fx) p.fx(cl(p.v), t);
-        if (p.v < .999) full = 0; });
-      it.done += (full - it.done) * Math.min(1, dt * 3); it.sn = it.parts.reduce((a, p) => a + p.snap, 0);
-      // 자리: 왼쪽 여백 가운데 → (글 뒤로) → 캐릭터
-      const B = r ? [r.left + r.width / 2, r.top + r.height * it.ty] : [w - 140, h * .5], k = ease(it.ft), px = A[0] + (B[0] - A[0]) * k, py = A[1] + (B[1] - A[1]) * k - Math.sin(k * Math.PI) * 70;
-      it.G.position.copy(W2(px, py)); const base = BS * upp / (it.wu * 1.2), sc = base * (1 - .66 * k) * (it.ft > .9 ? 1 - (it.ft - .9) / .1 : 1) * ease(cl(it.sh));
-      it.G.scale.setScalar(Math.max(.0001, sc)); it.G.rotation.set(.08 + Math.sin(t * .8) * .06 + k * .5, Math.sin(t * .55) * .42 * .55 + k * Math.PI * 2, Math.sin(t * .7) * .05); it.G.position.y += Math.sin(t * 1.3) * .12 * (1 - k); });
-    items.forEach(it => { if (!it.cards || !it.cards.length) return; const now = performance.now();
-      it.G.updateMatrixWorld(true); it.cards = it.cards.filter(c => { const u = (now - c.t0) / c.T; if (u >= 1 || !it.G.visible) { c.el.remove(); return false; }
-        const q2 = (c.p.so ? it.G.position.clone() : it.IN.localToWorld(c.p.c.clone())).project(cam), X = (q2.x + 1) / 2 * w, Y = (1 - q2.y) / 2 * h, g = it.G.position.clone().project(cam), gx = (g.x + 1) / 2 * w, gy = (1 - g.y) / 2 * h - (c.big ? BS * .5 + 78 : 190);
-        // 큰 카드: 떠오름 0~.2, 머묾 ~.55, 자리로 줄어 들어감 .55~.97 / 표지: 떠오름과 머묾 ~.32, 들어감 .32~.92
-        const pa = c.big ? .2 : .32, mv = c.big ? .55 : .32, me = c.big ? .97 : .92, fs = c.big ? .86 : .8;
-        let x, y, sc, o; if (u < mv) { const e = back(cl(u / pa)); x = gx; y = gy; sc = .5 + .5 * e; o = Math.min(1, u / .12); } else { const e = ease(cl((u - mv) / (me - mv))); x = gx + (X - gx) * e; y = gy + (Y - gy) * e; sc = 1 - (c.big ? .9 : .85) * e; o = 1 - cl((u - fs) / (1 - fs)); }
-        const hw = c.hw || (c.hw = c.el.offsetWidth / 2); x = Math.max(hw * sc + 8, x);
-        c.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${sc})`; c.el.style.opacity = o; return true; }); });
-    // 장착 아이템(역량 물건, 게임 표지의 아이템): 자리에 놓이고 잠깐 머문 뒤 글 뒤로 날아가 캐릭터에게. 도착하면 p.eq = 1 (char.js 가 받아 몸의 자리에 붙인다)
-    items.forEach(it => it.parts.forEach(p => { if (!p.so) return; const now = performance.now();
-      if (!p.t || !p.at) { if (p.fo) { scene.remove(p.fo); p.fo = null; } p.eq = 0; p.hd = 0; return; }
-      if (!p.eq && !p.fo && p.v > .98 && now - p.at > lift(p) + HOLD(p)) { if (now - p.at > 8000 || !it.G.visible) { p.eq = 1; p.hd = 1; return; }
-        it.G.updateMatrixWorld(true); const sg = p.gm || p.g, fo = sg.clone(true); fo.visible = true; sg.matrixWorld.decompose(fo.position, fo.quaternion, fo.scale); scene.add(fo); p.fo = fo; p.f0 = now; p.fp = fo.position.clone(); p.fs = fo.scale.x; p.hd = 1; say(p.nm + ' → ' + (p.to || '장착')); }
-      if (p.fo) { const u = cl((now - p.f0) / (p.cv === 1 ? 800 : 1050)), e = ease(u), E = window.pfChar && window.pfChar.entry && window.pfChar.entry(), rc = ccr(), tp = W2(E ? E.x : (rc ? rc.left + rc.width / 2 : w - 140), E ? E.y : h * .4);
-        p.fo.position.lerpVectors(p.fp, tp, e); p.fo.position.y += Math.sin(u * Math.PI) * 3.2; p.fo.scale.setScalar(p.fs * (1 + .3 * Math.sin(u * Math.PI) - .62 * e)); p.fo.rotateY(.1); any = true;
-        if (u >= 1) { scene.remove(p.fo); p.fo = null; p.eq = 1; } } }));
-    if (!any) { if (!blank) { R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }
-    glow.color.lerp(gaC, .1); LB.emissive.lerp(gaC, .1); const P = lead.G.position;
-    glow.position.set(P.x - 3, P.y + 2, 6); glow.intensity = 30 + lead.done * 140 + (lead.sn || 0) * 160; fill.position.set(P.x + 4, P.y - 3, 8); fill.intensity = 26;
-    LB.emissiveIntensity = .5 + lead.done * 2.2 + Math.sin(t * 3) * .25 * lead.done;
-    R.render(scene, cam); }
+    items.forEach(it => it.parts.forEach(p => { if (p.fx) p.fx(1, t); }));
+    // 위쪽 가림: 머리줄과 지금 붙어 있는 구역 머리줄(.sh) 아래로만 그린다(물건이 글 머리 위로 올라오지 않게)
+    let clipTop = 52; document.querySelectorAll('.main .sec > .sh').forEach(sh => { const r = sh.getBoundingClientRect(); if (r.top < 70 && r.bottom > 52) clipTop = Math.max(clipTop, r.bottom); });
+    const E = window.pfChar && window.pfChar.entry && window.pfChar.entry(), rc = ccr(), EP = [E ? E.x : rc ? rc.left + rc.width / 2 : w - 140, E ? E.y : h * .4];
+    let any = false, flash = 0, fpos = null;
+    SO.forEach(p => { if (!p.gm) return; if (!p.d) p.d = mkD(p); const {S, Rt} = p.d;
+      const r = p.ob.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, side = Math.min(r.width, r.height) * (p.cv === 1 ? .9 : .84);
+      p.hv += (p.ht - p.hv) * Math.min(1, dt * 7);
+      if (p.fq && now >= p.fq) { p.fq = 0; p.f0 = now; p.fp = [cx, Math.max(clipTop + side * .55, Math.min(h - side * .55, cy))]; p.fsd = side; }
+      if (p.f0) { const u = cl((now - p.f0) / 1050), e = ease(u), px = p.fp[0] + (EP[0] - p.fp[0]) * e, py = p.fp[1] + (EP[1] - p.fp[1]) * e - Math.sin(u * PI) * 90;
+        S.visible = true; any = true; S.position.copy(W2(px, py)); S.scale.setScalar(p.fsd * upp * (1 + .25 * Math.sin(u * PI) - .62 * e)); Rt.rotation.set(.15, u * PI * 3, p.sr || 0);
+        if (u >= 1) { p.f0 = 0; p.eq = 1; S.visible = false; } return; }
+      if (p.eq || !p.a0 || now < p.a0 || r.bottom < clipTop - side || r.top > h + side) { S.visible = false; return; }
+      const ap = cl((now - p.a0) / 520), ae = back(ap), k = p.k0 ? (now - p.k0) / 1300 : 1, A2 = k < 1 ? (ACT[p.gk] || ACT.book)(k) : {};
+      if (k >= 1) p.k0 = 0;
+      const sz = side * upp, bob = Math.sin(t * 1.4 + p.card * .9) * .035;
+      S.visible = true; any = true; S.position.copy(W2(cx, cy)); S.position.x += (A2.x || 0) * sz; S.position.y += ((A2.y || 0) + bob + p.hv * .08) * sz;
+      S.scale.setScalar(Math.max(1e-4, sz * ae * (A2.s || 1) * (1 + p.hv * .06)));
+      Rt.rotation.set(.14 + (A2.rx || 0) + (1 - ap) * .6, Math.sin(t * .7 + p.card) * .38 + (A2.ry || 0) + (1 - ap) * PI * 1.4 + p.hv * .35, (p.sr || 0) + (A2.rz || 0));
+      if (A2.fl && A2.fl > flash) { flash = A2.fl; fpos = S.position.clone(); fpos.z += sz * .9; } });
+    if (!any) { if (!blank) { R.setScissorTest(false); R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }
+    pop.intensity = flash * 60; if (fpos) pop.position.copy(fpos);
+    glow.color.lerp(gaC, .1); glow.position.set(-6, 6, 10); glow.intensity = 40; fill.position.set(6, -4, 12); fill.intensity = 34; LB.emissive.lerp(gaC, .1); LB.emissiveIntensity = 1.2 + Math.sin(t * 3) * .2;
+    R.setScissorTest(false); R.clear(); R.setScissorTest(true); R.setScissor(0, 0, w, Math.max(0, h - clipTop)); R.render(scene, cam); }
+  R.autoClear = false;
   requestAnimationFrame(loop);
 }
