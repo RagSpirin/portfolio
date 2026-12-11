@@ -66,7 +66,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   // 왼쪽 아이템을 그대로 옮겨 온다(부품을 다 조립된 자리로 복제, 형상과 재질은 함께 씀)
   const grab = id => { const its = window.pfItem && window.pfItem.dbg && window.pfItem.dbg(), it = its && its.find(x => x.sec && x.sec.id === id); if (!it || !it.parts.length) return null;
     const g = new T.Group(); it.parts.forEach(p => { const c = p.g.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.setScalar(1); c.traverse(o => { o.visible = true; }); c.userData.s = p.s; g.add(c); }); g.updateMatrixWorld(true); return {g, it}; };
-  const box = o => new T.Box3().setFromObject(o), LT = document.documentElement.classList.contains('lt'), HZ = .73, HY = .78, FACE = -1.45;
+  const box = o => new T.Box3().setFromObject(o), LT = document.documentElement.classList.contains('lt'), HZ = .73, HY = .78, FACE = -1.15;
   const SV = {dk: 0, bp: 0, pk: 0, bk: 0, wk: 0, fw: 0, sp: 1, ph: 0, pf: 0, kf: 0}; let DESK = null, BPK = null, PCK = null;
   // 1 작업대: 키보드 윗면이 손 높이, 다리 밑이 바닥에 오게 줄여 캐릭터 앞에 놓고, 모니터만 화면 쪽으로 살짝 돌린다
   const mkDesk = () => { const r = grab('skills'); if (!r) return; const g = r.g, ki = r.it.parts.findIndex(p => p.s === 2), mi = r.it.parts.findIndex(p => p.s === 1);
@@ -74,7 +74,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     const tl = r.it.parts.map((p, i) => p.s === 2 ? i : -1).filter(i => i >= 0); if (tl[3] != null) g.children[tl[3]].visible = false; // 서랍장은 작게 보면 검은 덩어리라 뺀다
     if (mon) { const c = box(mon).getCenter(new T.Vector3()), d = -.75; mon.rotation.y = d; mon.position.copy(c).sub(c.clone().applyAxisAngle(new T.Vector3(0, 1, 0), d)); }
     const IN = new T.Group(); IN.add(g); IN.rotation.y = Math.PI; IN.scale.setScalar(s); IN.position.set(kc.x * s, -all.min.y * s, kc.z * s - .3);
-    const glow = new T.PointLight(0x9fd0ff, 0, 4); glow.position.set(0, 1.25, -.1); DESK = new T.Group(); DESK.add(IN, glow); DESK.userData.glow = glow; DESK.position.z = HZ + .3; DESK.scale.setScalar(.001); W.add(DESK); };
+    const glow = new T.PointLight(0x9fd0ff, 0, 4); glow.position.set(0, 1.25, -.1); DESK = new T.Group(); DESK.add(IN, glow); DESK.userData.glow = glow; DESK.userData.obj = r.it.parts.map((p, i) => p.cv === 9 ? g.children[i] : null).filter(Boolean); DESK.position.z = HZ + .3; DESK.scale.setScalar(.001); W.add(DESK); };
   // 2 배낭: 본체 폭을 등 폭에 맞춰 등 뒤에 메고(앞주머니가 바깥), 생성기 모델의 기본 가방은 숨긴다
   const mkPack = () => { const r = grab('career'); if (!r) return; const g = r.g, body = g.children[0].children[0], bb = box(body), bc = bb.getCenter(new T.Vector3()), s = .54 / (bb.max.x - bb.min.x);
     const IN = new T.Group(); IN.add(g); IN.rotation.y = Math.PI; IN.scale.setScalar(s); IN.position.set(bc.x * s, 1.12 - bc.y * s, -.27 + bb.min.z * s); BPK = new T.Group(); BPK.add(IN); BPK.scale.setScalar(.001); W.add(BPK); };
@@ -83,7 +83,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     const IN = new T.Group(); IN.add(g); IN.scale.setScalar(s); IN.position.set(-bc.x * s, -bc.y * s, -bc.z * s); const P = new T.Group(); P.add(IN); P.rotation.set(0, Math.PI / 2, -.12);
     const fl = new T.PointLight(0x7fd0ff, 0, 3); fl.position.set(.3, 0, 0); P.add(fl); P.userData.fl = fl; PCK = new T.Group(); PCK.add(P); PCK.position.set(.47, .86, .04); PCK.scale.setScalar(.001); W.add(PCK); };
   // 4 주문서: 든 손 위로 책이 떠올라 펼쳐지고, 아래에 금색 고리가 돌며 빛 알갱이가 오른다
-  window.pfChar = {SV, fig: () => figCur};
+  window.pfChar = {SV, fig: () => figCur, dbg: () => ({GEAR, W, FIG, figCur, hand})};
   const BOOK = new T.Group(), HALF = [], PAGE = new T.MeshStandardMaterial({color: 0xf6ead0, roughness: .7, emissive: 0xffd9a0, emissiveIntensity: .3}), COV = new T.MeshStandardMaterial({color: 0x2c3e8f, roughness: .45, metalness: .2});
   [-1, 1].forEach(sx => { const h = new T.Group(), c = new T.Mesh(new T.BoxGeometry(.36, .48, .025), COV), p = new T.Mesh(new T.BoxGeometry(.33, .45, .035), PAGE); c.position.set(sx * .18, 0, -.012); p.position.set(sx * .17, 0, .018);
     const gl = new T.Mesh(new T.BoxGeometry(.22, .01, .004), new T.MeshBasicMaterial({color: 0x9a7a4a})); for (let k = 0; k < 7; k++) { const l = gl.clone(); l.scale.x = k === 6 ? .55 : k === 0 ? .7 : 1; l.position.set(sx * (.17 - (k === 6 ? .045 : 0)), .16 - k * .05, .037); h.add(l); } h.add(c, p); BOOK.add(h); HALF.push({h, sx}); });
@@ -93,6 +93,109 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   const RUNE = new T.Mesh(new T.TorusGeometry(.4, .012, 6, 64), new T.MeshBasicMaterial({color: 0xe0aa3e, transparent: true, opacity: 0})), RUNE2 = new T.Mesh(new T.TorusGeometry(.33, .006, 6, 6), RUNE.material);
   RUNE.position.set(0, .02, -.08); RUNE2.position.set(0, .02, -.07); const BL = new T.PointLight(0xfff0d0, 0, 4); BL.position.set(0, .05, .35);
   const BKG = new T.Group(); BKG.add(BOOK, SPR, RUNE, RUNE2, BL); BKG.position.set(.8, 2.5, .12); BKG.scale.setScalar(0); W.add(BKG);
+  // ───── 장착(형락 님 12/11 "역량 같은 물건이 유명 게임 아이템, 무기로 변해 나에게 장착, 최종적으로 다 장착한 내가 된다. 영화는 영화 물건과 배경")
+  // 주요 역량 다섯: 작업대 위 물건이 차례로 빛을 모았다가 번쩍이며 게임 아이템이 되어 몸의 자기 자리로 날아가 붙는다.
+  // 등불(학습 설계) → 패러세일(등 위), 게임패드(게이머의 시선) → 빨간 하트 영혼(가슴 앞), 말풍선(피드백 수용) → 스무 면 주사위(허리를 돈다),
+  // 깃발(리더십) → 서리 도끼(등에 비스듬히), 프리즘(재해석) → 두 색 문 장치(파란 문으로 들어가 주황 문에서 나와 왼손에).
+  // 플레이 스토리: 게임 팩이 허리에 붙은 뒤 만화풍 외곽선 총(오른 허벅지)과 작은 행성(머리 위를 돈다)이 팩에서 튀어나온다.
+  // 모양은 공식 디자인을 베끼지 않고 한눈에 알아볼 특징만 살렸다, 로고 없음(src/gear_build.py → items/gear.glb, film.glb)
+  const back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const GEAR = [], GK = {}, gv = new T.Vector3(), gv2 = new T.Vector3(), sp = new T.Vector3(), ge = new T.Euler(), qa = new T.Quaternion(), qb = new T.Quaternion(), qw = new T.Quaternion(), XA = new T.Vector3(1, 0, 0);
+  const GD = [{k: 'glider', st: 1, card: 0, d: .25, sz: 1.3, c: 0xffd27a}, {k: 'soul', st: 1, card: 1, d: .95, sz: .26, c: 0xff3a52}, {k: 'd20', st: 1, card: 2, d: 1.65, sz: .27, c: 0xe0b04a},
+    {k: 'axe', st: 1, card: 3, d: 2.35, sz: 1.55, c: 0x8fdcff}, {k: 'portal', st: 1, card: 4, d: 3.05, sz: .74, c: 0x2fa8ff}, {k: 'gun', st: 3, d: .5, sz: .64, c: 0xffb21f}, {k: 'planet', st: 3, d: 1.15, sz: .34, c: 0x7fe07a}];
+  const ringMat = c => new T.MeshBasicMaterial({color: c, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide});
+  const fit1 = (n, sz) => { const IN = n.clone(true); IN.position.set(0, 0, 0); IN.rotation.set(0, 0, 0); IN.scale.setScalar(1); IN.updateMatrixWorld(true);
+    const bb = new T.Box3().setFromObject(IN), c = bb.getCenter(new T.Vector3()), v = bb.getSize(new T.Vector3()), s = sz / Math.max(v.x, v.y, v.z); IN.scale.setScalar(s); IN.position.copy(c).multiplyScalar(-s); return IN; };
+  let PRB = null, PRO = null;
+  if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().load('items/gear.glb', g => { g.scene.updateMatrixWorld(true);
+    GD.forEach(d => { const n = g.scene.getObjectByName(d.k); if (!n) return; const IN = fit1(n, d.sz);
+      const O = new T.Group(); O.add(IN); O.visible = false; W.add(O); const R = new T.Mesh(new T.RingGeometry(.78, 1, 40), ringMat(d.c)); R.visible = false; scene.add(R);
+      const o = Object.assign({O, IN, R, e: 0, pe: 0, t0: 0, snap: 0}, d); GEAR.push(o); GK[d.k] = o; });
+    const rb = g.scene.getObjectByName('ring_b'), ro = g.scene.getObjectByName('ring_o'); if (rb && ro) { PRB = fit1(rb, .62); PRO = fit1(ro, .62); [PRB, PRO].forEach(r => { r.visible = false; W.add(r); }); } });
+  // 몸의 자리(캐릭터 기준 좌표, 앞이 +z). 손은 지금 모습 모델의 손 위치를 그대로 읽는다
+  const hand = (nm, out) => { const o = FIG[figCur]; if (!o || !o.visible) return null; const h = o.userData[nm] || (o.userData[nm] = o.getObjectByName(nm)); if (!h) return null; new T.Box3().setFromObject(h).getCenter(out); return W.worldToLocal(out); };
+  const SLOT = {
+    glider: t => { gv.set(0, 2.56, -.3); ge.set(.55, -W.rotation.y, 0, 'YXZ'); }, // 늘 화면 쪽을 보며 머리 뒤 위에 펼쳐 둔다
+    soul: t => { gv.set(0, 1.36, .5 + Math.sin(t * 2) * .015); ge.set(0, -W.rotation.y + Math.sin(t * 1.3) * .25, 0, 'YXZ'); },
+    d20: t => { const a = t * 1.05; gv.set(Math.cos(a) * .86, 1.02 + Math.sin(t * 2.2) * .06, Math.sin(a) * .86); ge.set(t * 1.4, t * .9, 0, 'XYZ'); },
+    axe: t => { gv.set(.36, 1.42, -.58); ge.set(0, .45, -.45, 'ZXY'); }, // 날이 오른쪽 어깨 위, 머리 옆으로 나와 옆에서도 앞에서도 보이게
+    portal: (t, fc) => { if (fc >= 2 && hand('handL', gv)) { gv.z += .14; gv.y += .02; ge.set(0, -Math.PI / 2, 0, 'XYZ'); } else { gv.set(-.8, 1.1 + Math.sin(t * 2) * .05, .3); ge.set(0, -Math.PI / 2 + Math.sin(t * .9) * .25, 0, 'XYZ'); } },
+    gun: t => { const r = RIG[figCur], a = r && r[1] && figCur < 4 ? r[1].rotation.x : 0; gv.set(.26, -.26, .08).applyAxisAngle(XA, a).add(gv2.set(.19, .76, 0)); ge.set(a, Math.PI / 4, -Math.PI / 2 + .35, 'XYZ'); }, // 총구는 아래, 옆면이 비스듬히 앞을 보게
+    planet: t => { const a = -t * .55; gv.set(Math.cos(a) * .74, 2.86 + Math.sin(t * 1.4) * .05, Math.sin(a) * .74); ge.set(.25, t * .9, 0, 'XYZ'); }};
+  // 바뀌기 전 물건의 자리: 작업대 위 그 물건, 또는 허리의 게임 팩. 없으면 캐릭터 앞
+  const src = (g, out) => { const ob = g.st === 1 && DESK && DESK.visible && DESK.userData.obj && DESK.userData.obj[g.card];
+    if (ob) { new T.Box3().setFromObject(ob).getCenter(out); return W.worldToLocal(out); } if (g.st === 3 && PCK && PCK.visible) { PCK.getWorldPosition(out); return W.worldToLocal(out); } return out.set(g.st === 3 ? .5 : 0, g.st === 3 ? .9 : 1.5, .7); };
+  const ringAt = (R, p, s, o) => { R.visible = o > .01; if (!R.visible) return; R.position.copy(p); W.localToWorld(R.position); R.quaternion.copy(cam.quaternion); R.scale.setScalar(Math.max(.001, s * W.scale.x)); R.material.opacity = o; };
+  const gearTick = (t, dt, fc, now) => { W.updateMatrixWorld(true);
+    GEAR.forEach(g => { const want = fc >= g.st, ready = g.st === 1 ? SV.dk > .9 || fc > 1 : SV.pk > .97 || fc > 3; g.pe = g.e;
+      if (!want) { g.t0 = 0; g.e = Math.max(0, g.e - dt * 2.4); } else if (fc > g.st + 1 && !g.t0) { g.e = 1; g.t0 = 1; } else if (ready) { if (!g.t0) g.t0 = now + g.d * 1000; if (now > g.t0) g.e = Math.min(1, g.e + dt / 1.55); }
+      const ob = g.st === 1 && DESK && DESK.userData.obj && DESK.userData.obj[g.card]; if (ob) ob.visible = g.e < .3;
+      const e = g.e, O = g.O; if (e <= .001) { O.visible = false; g.R.visible = false; return; }
+      SLOT[g.k](t, fc); qb.setFromEuler(ge); const slot = gv.clone(); src(g, sp);
+      const show = Math.min(1.9, .55 / g.sz); let sc = 1;
+      if (e < .3) { const k = e / .3; O.visible = false; ringAt(g.R, sp, .55 - k * .4, k * .85); }
+      else if (e < .45) { const k = (e - .3) / .15; O.visible = true; O.position.copy(sp); O.position.y += k * .15; O.quaternion.setFromEuler(ge.set(0, t * 3, 0, 'XYZ')); sc = back(k) * show; ringAt(g.R, sp, .2 + k * .7, (1 - k) * .9); }
+      else { const k = ease((e - .45) / .55); O.visible = true; g.R.visible = false; qa.setFromEuler(ge.set(0, t * 3, 0, 'XYZ')); O.quaternion.slerpQuaternions(qa, qb, k); sc = show + (1 - show) * k;
+        if (g.k === 'portal' && PRB && e < 1) { // 파란 문으로 들어가 주황 문에서 나온다
+          const a = Math.sin(Math.min(1, k * 1.15) * Math.PI); W.updateMatrixWorld(); qw.copy(W.quaternion).invert().multiply(cam.quaternion);
+          PRB.visible = PRO.visible = a > .01; PRB.position.copy(sp).add(gv2.set(.25, .15, 0)); PRO.position.copy(slot).add(gv2.set(0, 0, .1)); PRB.quaternion.copy(qw); PRO.quaternion.copy(qw); PRB.scale.setScalar(a); PRO.scale.setScalar(a);
+          if (k < .5) { O.position.copy(sp).lerp(PRB.position, k * 2); sc *= 1 - k * 2; } else { O.position.copy(PRO.position).lerp(slot, (k - .5) * 2); sc *= (k - .5) * 2; } }
+        else { if (g.k === 'portal' && PRB) PRB.visible = PRO.visible = false; O.position.lerpVectors(sp, slot, k); O.position.y += Math.sin(k * Math.PI) * .55; } }
+      if (g.pe < 1 && e >= 1) g.snap = 1; if (g.snap > 0) { ringAt(g.R, slot, .25 + (1 - g.snap) * .9, g.snap * .9); g.snap = Math.max(0, g.snap - dt * 2.2); } else if (e >= 1) g.R.visible = false;
+      O.scale.setScalar(Math.max(.001, sc) * (1 + Math.sin(g.snap * Math.PI) * .3) * (g.k === 'soul' && e >= 1 ? 1 + Math.pow(Math.max(0, Math.sin(t * 4.2)), 6) * .16 : 1)); });
+    if (PRB && (!GK.portal || GK.portal.e < .45 || GK.portal.e >= 1)) PRB.visible = PRO.visible = false; };
+
+  // ───── 영화: 고른 영화가 들어올 때마다 캐릭터 뒤 배경이 그 영화의 장면으로 바뀌고(둥근 필름 띠가 돌아 그 칸이 뒤로 온다) 영화 물건이 놓인다.
+  // 스타워즈 = 우주와 빛 검, 브레이킹 배드 = 사막과 낡은 캠핑카, 존 윅 = 네온 밤거리와 금화, 브루탈리스트 = 콘크리트 홀과 기둥, 왕좌의 게임 = 얼음 성벽, 오디세이 = 노을 바다와 돛단배.
+  // 여섯이 다 오면(영화와 책 구역 끝) 필름 띠 전체가 캐릭터 뒤를 천천히 도는 파노라마가 된다
+  const FOBJ = ['saber', 'rv', 'coin', 'pillar', 'icewall', 'ship'], FS = [1.0, 1.0, .46, 1.45, .7, 1.0], FY = [1.45, .36, 1.75, .95, .62, .42], FA = [.44, -.44, .42, -.46, .46, -.44];
+  const PANO = new T.Group(), PR = 1.8, PH = 2.75, SEG = []; PANO.visible = false; scene.add(PANO);
+  const paint = k => { const c = document.createElement('canvas'), W_ = 512, H_ = 640, x = c.getContext('2d'), T0 = 44, B0 = H_ - 44, rnd = (a => () => (a = (a * 9301 + 49297) % 233280) / 233280)(k * 7 + 3); c.width = W_; c.height = H_;
+    const lg = (y0, y1, st) => { const g = x.createLinearGradient(0, y0, 0, y1); st.forEach(([o, col]) => g.addColorStop(o, col)); return g; }, rect = (col, a, b, w, h) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
+    const poly = (col, pts) => { x.fillStyle = col; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fill(); };
+    if (k === 0) { rect(lg(T0, B0, [[0, '#050818'], [.6, '#121a44'], [1, '#26306a']]), 0, T0, W_, B0 - T0);
+      [[140, 300, '#5b3fa8'], [380, 420, '#2a6fb0']].forEach(([a, b, col]) => { const g = x.createRadialGradient(a, b, 0, a, b, 190); g.addColorStop(0, col + '88'); g.addColorStop(1, col + '00'); x.fillStyle = g; x.fillRect(0, T0, W_, B0 - T0); });
+      for (let i = 0; i < 170; i++) { x.globalAlpha = .35 + rnd() * .65; x.fillStyle = '#fff'; x.beginPath(); x.arc(rnd() * W_, T0 + rnd() * (B0 - T0), .5 + rnd() * 1.5, 0, 7); x.fill(); } x.globalAlpha = 1;
+      const pg = x.createRadialGradient(320, 200, 10, 350, 230, 95); pg.addColorStop(0, '#f6d49a'); pg.addColorStop(1, '#a5552a'); x.fillStyle = pg; x.beginPath(); x.arc(350, 230, 86, 0, 7); x.fill();
+      x.strokeStyle = '#f3d9a6aa'; x.lineWidth = 5; x.beginPath(); x.ellipse(350, 230, 150, 28, -.25, 0, 7); x.stroke(); x.fillStyle = '#9aa3b5'; x.beginPath(); x.arc(110, 150, 20, 0, 7); x.fill(); }
+    if (k === 1) { rect(lg(T0, 420, [[0, '#f59a52'], [1, '#fde3b4']]), 0, T0, W_, 420 - T0); x.fillStyle = '#fff3d2'; x.beginPath(); x.arc(150, 210, 44, 0, 7); x.fill();
+      poly('#b5673a', [[0, 420], [0, 330], [70, 330], [90, 300], [190, 300], [215, 350], [260, 350], [280, 420]]); poly('#9a5230', [[250, 420], [300, 340], [330, 312], [450, 312], [470, 350], [512, 360], [512, 420]]);
+      rect(lg(420, B0, [[0, '#e2ab72'], [1, '#c4834b']]), 0, 420, W_, B0 - 420); for (let i = 0; i < 26; i++) { x.fillStyle = i % 2 ? '#7a8a3e' : '#5f6d30'; x.beginPath(); x.ellipse(rnd() * W_, 440 + rnd() * 140, 6 + rnd() * 10, 3 + rnd() * 4, 0, 0, 7); x.fill(); }
+      x.strokeStyle = '#fff6e255'; x.lineWidth = 2; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(60 + i * 90, 400); x.quadraticCurveTo(80 + i * 90, 392, 100 + i * 90, 400); x.stroke(); } }
+    if (k === 2) { rect(lg(T0, B0, [[0, '#0b0a1c'], [.7, '#251242'], [1, '#170d2a']]), 0, T0, W_, B0 - T0);
+      [[0, 210, 110], [100, 150, 90], [180, 250, 120], [290, 120, 100], [380, 190, 132]].forEach(([a, b, w]) => { rect('#120f24', a, b, w, 470 - b); for (let i = 0; i < 18; i++) { x.fillStyle = rnd() > .5 ? '#ffd36a' : '#7fe3ff'; x.globalAlpha = .25 + rnd() * .5; x.fillRect(a + 8 + rnd() * (w - 20), b + 12 + rnd() * (440 - b), 7, 10); } x.globalAlpha = 1; });
+      const neon = (col, a, b, w, h) => { x.save(); x.shadowColor = col; x.shadowBlur = 22; x.strokeStyle = col; x.lineWidth = 6; x.beginPath(); x.roundRect(a, b, w, h, 8); x.stroke(); x.restore(); };
+      neon('#ff3c8e', 60, 260, 120, 44); neon('#33e1ff', 330, 220, 46, 150); neon('#ffd24a', 210, 330, 90, 30);
+      rect(lg(470, B0, [[0, '#1d1236'], [1, '#0d0a19']]), 0, 470, W_, B0 - 470); [['#ff3c8e', 120], ['#33e1ff', 353], ['#ffd24a', 255]].forEach(([col, a]) => { x.fillStyle = col; x.globalAlpha = .3; x.fillRect(a - 10, 480, 20, 110); }); x.globalAlpha = 1;
+      x.strokeStyle = '#9fb6ff33'; x.lineWidth = 1.5; for (let i = 0; i < 60; i++) { const a = rnd() * W_, b = T0 + rnd() * (B0 - T0); x.beginPath(); x.moveTo(a, b); x.lineTo(a - 6, b + 22); x.stroke(); } }
+    if (k === 3) { rect(lg(T0, B0, [[0, '#d9d8d2'], [1, '#a9a8a1']]), 0, T0, W_, B0 - T0); rect('#b4b2ab', 30, 120, 150, 420); rect('#c3c1ba', 330, 90, 160, 450); rect('#9d9b94', 0, 90, W_, 60); rect('#8f8d86', 210, 150, 90, 390);
+      x.strokeStyle = '#00000014'; x.lineWidth = 2; for (let yy = 160; yy < 540; yy += 34) { x.beginPath(); x.moveTo(30, yy); x.lineTo(180, yy); x.moveTo(330, yy - 20); x.lineTo(490, yy - 20); x.stroke(); }
+      x.fillStyle = '#ffffff40'; poly('#fff7e055', [[205, 150], [305, 150], [420, 540], [150, 540]]); rect('#8c8a84', 0, 540, W_, B0 - 540); }
+    if (k === 4) { rect(lg(T0, B0, [[0, '#cfd9df'], [1, '#e9eef1']]), 0, T0, W_, B0 - T0); const wy = 120; x.fillStyle = lg(wy, 520, [[0, '#f2fafd'], [1, '#93c4dc']]); x.beginPath(); x.moveTo(0, 520); x.lineTo(0, wy + 10);
+      for (let a = 0; a <= W_; a += 32) x.lineTo(a, wy + (a / 32 % 2 ? 0 : 14) + rnd() * 8); x.lineTo(W_, 520); x.closePath(); x.fill();
+      for (let i = 0; i < 40; i++) { x.strokeStyle = rnd() > .5 ? '#ffffff88' : '#6fa9c855'; x.lineWidth = 1 + rnd() * 3; const a = rnd() * W_; x.beginPath(); x.moveTo(a, wy + 20 + rnd() * 60); x.lineTo(a + (rnd() - .5) * 8, 520); x.stroke(); }
+      rect('#2b2f36', 236, 470, 40, 50); rect(lg(520, B0, [[0, '#f6f9fb'], [1, '#dfe8ee']]), 0, 520, W_, B0 - 520); x.fillStyle = '#fff'; for (let i = 0; i < 90; i++) { x.globalAlpha = .5 + rnd() * .5; x.beginPath(); x.arc(rnd() * W_, T0 + rnd() * (B0 - T0), 1 + rnd() * 2, 0, 7); x.fill(); } x.globalAlpha = 1; }
+    if (k === 5) { rect(lg(T0, 410, [[0, '#5f6fb8'], [.55, '#ef8a77'], [1, '#ffd28c']]), 0, T0, W_, 410 - T0); x.fillStyle = '#ffe6ae'; x.beginPath(); x.arc(370, 410, 58, Math.PI, 0); x.fill();
+      poly('#4a3f5c', [[30, 410], [80, 380], [130, 372], [190, 410]]); rect(lg(410, B0, [[0, '#2f5684'], [1, '#132b48']]), 0, 410, W_, B0 - 410);
+      x.fillStyle = '#ffe1a066'; for (let i = 0; i < 12; i++) x.fillRect(340 + (rnd() - .5) * 40 * (1 + i / 4), 420 + i * 14, 18 + rnd() * 30, 3);
+      x.strokeStyle = '#8fb8e266'; x.lineWidth = 2; for (let i = 0; i < 16; i++) { const a = rnd() * W_, b = 440 + rnd() * 140; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(a + 14, b - 6, a + 28, b); x.stroke(); } }
+    // 필름 띠: 위아래 검은 띠와 구멍, 칸 사이 선
+    rect('#17181c', 0, 0, W_, T0); rect('#17181c', 0, B0, W_, H_ - B0); x.fillStyle = '#eceae4'; for (let i = 0; i < 10; i++) { x.beginPath(); x.roundRect(i * 51.2 + 13, 12, 25, 20, 4); x.fill(); x.beginPath(); x.roundRect(i * 51.2 + 13, B0 + 12, 25, 20, 4); x.fill(); }
+    rect('#17181c', 0, T0, 5, B0 - T0); rect('#17181c', W_ - 5, T0, 5, B0 - T0); return c; };
+  for (let k = 0; k < 6; k++) { const tx = new T.CanvasTexture(paint(k)); tx.colorSpace = T.SRGBColorSpace; tx.wrapS = T.RepeatWrapping; tx.repeat.x = -1; tx.offset.x = 1; // 안쪽에서 보므로 좌우를 뒤집는다
+    const m = new T.Mesh(new T.CylinderGeometry(PR, PR, PH, 20, 1, true, k * Math.PI / 3 - Math.PI / 6, Math.PI / 3), new T.MeshBasicMaterial({map: tx, side: T.BackSide, transparent: true, opacity: 0, depthWrite: false}));
+    m.position.y = .12 + PH / 2; PANO.add(m); SEG.push({m, k, v: 0, o: null, a: k * Math.PI / 3 + FA[k]}); }
+  if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().load('items/film.glb', g => { g.scene.updateMatrixWorld(true);
+    FOBJ.forEach((n, k) => { const nd = g.scene.getObjectByName(n); if (!nd) return; const O = new T.Group(); O.add(fit1(nd, FS[k])); const a = SEG[k].a, r = PR * .74; O.position.set(Math.sin(a) * r, FY[k], Math.cos(a) * r); O.rotation.y = a - Math.PI; O.scale.setScalar(.001); PANO.add(O); SEG[k].o = O; SEG[k].oy = FY[k]; }); });
+  let phT = Math.PI, ph = Math.PI, flm = 0;
+  const filmsIn = fc => { if (fc >= 4) return 6; const its = window.pfItem && window.pfItem.dbg && window.pfItem.dbg(), it = its && its.find(x => x.sec && x.sec.id === 'media'); if (!it) return 0; return it.parts.filter(p => p.cv === 0 && p.card != null && p.v > .55).length; };
+  const panoTick = (t, dt, fc) => { const n = filmsIn(fc); if (n !== flm) { if (n > flm) hit = 1; flm = n; }
+    if (fc >= 4) { phT -= dt * .14; ph = phT; } else if (n) { phT = Math.PI - (n - 1) * Math.PI / 3; let d = phT - ph; d = Math.atan2(Math.sin(d), Math.cos(d)); ph += d * Math.min(1, dt * 2.6); }
+    let any = 0; PANO.rotation.y = ph; PANO.position.set(W.position.x * .5, 0, 0); PANO.scale.copy(W.scale);
+    SEG.forEach(s => { s.v += ((s.k < n ? 1 : 0) - s.v) * Math.min(1, dt * 2.4); if (s.v < .003) s.v = 0; s.m.visible = s.v > .003; s.m.material.opacity = s.v; if (s.v) any = 1;
+      if (s.o) { const aw = s.a + ph, vis = cl((-Math.cos(aw) - .25) / .4) * s.v; s.o.visible = vis > .01; s.o.scale.setScalar(Math.max(.001, ease(vis) * (fc >= 4 ? .72 : 1)));
+        s.o.position.y = s.oy + (s.k === 5 ? Math.sin(t * 1.6) * .04 : s.k === 0 || s.k === 2 ? Math.sin(t * 1.2 + s.k) * .06 : 0); if (s.k === 2) s.o.children[0].rotation.y = t * 2.2; if (s.k === 0) s.o.rotation.z = .35 + Math.sin(t) * .05; } });
+    PANO.visible = !!any; };
   // 걷는 길: 받침 위로 돌판이 발밑을 지나 뒤로 흘러간다(받침 가장자리에서 흐려짐)
   const ROAD = new T.Group(), RT = []; W.add(ROAD);
   for (let k = 0; k < 8; k++) { const m = new T.Mesh(new T.BoxGeometry(.46, .03, .2), new T.MeshStandardMaterial({color: LT ? 0xc3cad8 : 0x3a3f52, roughness: .85, transparent: true, opacity: 0})); ROAD.add(m); RT.push({m, k, x: 0}); }
@@ -149,6 +252,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
       if (PCK) { const e = ease(SV.pk), f = 1 - e, P = PCK.children[0]; if (SV.pk > .97 && !SV.kl) { SV.kf = 1; SV.kl = 1; } if (SV.pk < .5) SV.kl = 0;
         PCK.visible = SV.pk > .01; PCK.scale.setScalar(Math.max(.001, e) * (1 + Math.sin(SV.kf * Math.PI) * .3)); PCK.position.set(.47 - 1.3 * f, .86 + 1.1 * f + Math.sin(f * Math.PI) * .3, .04 + .7 * f); PCK.rotation.y = f * 5;
         P.userData.fl.intensity = SV.kf * 5 + e * (.6 + Math.sin(t * 4) * .3); SV.kf = Math.max(0, SV.kf - dt * 1.3); }
+      gearTick(t, dt, fc, now); panoTick(t, dt, fc);
       SV.ph += dt * 7 * SV.wk; const sw = Math.sin(SV.ph) * .42 * SV.wk;
       RIG.forEach((r, i) => r && r.forEach((pv, k) => { pv.rotation.x = i === figCur ? (k ? -sw : sw) : 0; }));
       FIG.forEach((o, i) => { if (o) o.position.y = i === figCur ? Math.abs(Math.sin(SV.ph)) * .045 * SV.wk : 0; });
@@ -158,7 +262,8 @@ if (cv && !(TV && 'abd'.includes(TV))) {
       q.m.scale.setScalar(Math.min(1, q.v * 2.4) * (1 + Math.sin(q.snap * Math.PI) * .4)); q.m.material.color.copy(GREY).lerp(q.col, IT ? 1 : g3); q.m.material.emissive.copy(q.col).multiplyScalar(g3 * .25).addScalar(q.snap * .8); });
     const st = PS.filter(x => x >= .999).length; const tint = st === 2 && pc; rim.color.lerp(tint ? pc : RIM[st], Math.min(1, dt * 3)); rim.intensity = 14 + s3 * 60 + pop * 120 + (tint ? 40 + pcP * 110 : 0); under.color.lerp(tint ? pc : RIM[4], Math.min(1, dt * 3)); under.intensity = s3 * 9 + (tint ? 9 + pcP * 14 : 0); pcP = Math.max(0, pcP - dt * 1.4);
     ring.material.opacity = .15 + s3 * .7 + (tint ? .5 : 0); ring.material.color.copy(rim.color); ring.scale.setScalar(1 + Math.sin(pop * Math.PI) * .25);
-    orb.forEach(o => { const a = ease(cl(s3 * 5 - o.k)); o.m.scale.setScalar(a * (1 + Math.sin(o.p * Math.PI) * .45)); o.p = Math.max(0, o.p - dt * 1.6); const ang = t * .7 + o.k * Math.PI / 2; o.m.position.set(Math.cos(ang) * 1.25, 1.5 + Math.sin(t * 1.2 + o.k) * .25 + (o.k - 1.5) * .28, Math.sin(ang) * 1.25); o.m.rotation.set(0, Math.sin(t * .7 + o.k) * .55, Math.sin(t * .9 + o.k * 2) * .08); });
+    orb.forEach(o => { o.m.visible = false; }); // 도는 표지는 영화 파노라마로 바뀜(12/11)
+    if (0) orb.forEach(o => { const a = ease(cl(s3 * 5 - o.k)); o.m.scale.setScalar(a * (1 + Math.sin(o.p * Math.PI) * .45)); o.p = Math.max(0, o.p - dt * 1.6); const ang = t * .7 + o.k * Math.PI / 2; o.m.position.set(Math.cos(ang) * 1.25, 1.5 + Math.sin(t * 1.2 + o.k) * .25 + (o.k - 1.5) * .28, Math.sin(ang) * 1.25); o.m.rotation.set(0, Math.sin(t * .7 + o.k) * .55, Math.sin(t * .9 + o.k * 2) * .08); });
     pop = Math.max(0, pop - dt * .9);
     spin += ((end ? 1 : 0) - spin) * Math.min(1, dt * 2); mk = Math.max(0, mk - dt * 1.5); const up = Math.sin(mk * Math.PI);
     parts[3].g.rotation.z = .16 - up * 2.5; parts[4].g.rotation.z = -.16 + up * 2.5; parts[3].g.position.y = parts[4].g.position.y = 1.42 + up * .42;
