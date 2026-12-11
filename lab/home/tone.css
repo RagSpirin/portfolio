@@ -30,9 +30,11 @@
 :root.lt[data-tone=plum] body{background:var(--grain),linear-gradient(180deg,#1b1625,#141019 60%,#100d15)}
 :root.lt[data-tone=plum] body::before{background:none}
 :root.lt[data-tone=plum] body::after{background:radial-gradient(34% 50% at 3% 30%,color-mix(in srgb,color-mix(in srgb,#7a55d6 78%,var(--ga)) 46%,transparent),transparent 72%),radial-gradient(36% 54% at 98% 68%,color-mix(in srgb,color-mix(in srgb,#a24fc0 78%,var(--gb)) 38%,transparent),transparent 72%),radial-gradient(60% 28% at 50% 108%,#5a3d9a55,transparent 76%);animation:tnBr 12s ease-in-out infinite alternate}
-:root.lt[data-tone=plum] .veil{background:linear-gradient(90deg,transparent calc(50% - 560px),#05020c33 calc(50% - 516px),#05020c66 calc(50% - 501px),#f7f7f9 calc(50% - 500px),#f7f7f9 calc(50% + 500px),#05020c66 calc(50% + 501px),#05020c33 calc(50% + 516px),transparent calc(50% + 560px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 12/11 15:26 형락 님 "배경 투명도 높여 봐 살짝만": 흰 판을 불투명에서 90%로. 뒤 보라와 떠다니는 물체가 흐리게 비친다(판 안에서만 흐림 6px) */
+:root.lt[data-tone=plum] .veil{background:linear-gradient(90deg,transparent calc(50% - 500px),#f7f7f9e6 calc(50% - 500px),#f7f7f9e6 calc(50% + 500px),transparent calc(50% + 500px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 500px),#000 calc(50% - 500px),#000 calc(50% + 500px),transparent calc(50% + 500px));mask-image:linear-gradient(90deg,transparent calc(50% - 500px),#000 calc(50% - 500px),#000 calc(50% + 500px),transparent calc(50% + 500px));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+:root.lt[data-tone=plum] .main .sec{background:transparent}
 :root.lt[data-tone=plum] #bg{filter:blur(.8px) saturate(1.1) brightness(1.08)}
 :root.lt[data-tone=plum] .top{--ink:#f2eff8;--t3:#b4adc6;color:var(--ink);background:color-mix(in srgb,#17131f 84%,transparent);border-bottom-color:#ffffff14}
 :root.lt[data-tone=plum] .itl{--ink:#f2eff8;--t3:#b4adc6;--lift:#fff}
 :root.lt[data-tone=plum] .isp{display:none}
-:root.lt[data-tone=plum] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:#f7f7f9!important}
+:root.lt[data-tone=plum] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:#e1e0e5!important}
