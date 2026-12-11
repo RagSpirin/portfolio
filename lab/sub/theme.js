@@ -1,9 +1,10 @@
 // lab 하위 페이지 공용 양옆(커튼콜 lab/cc 와 lab/sub/*). 홈(lab/home)과 같은 방식을 페이지 주제로:
 // 왼쪽에는 이 페이지의 아이템 하나(kits/<페이지>.glb, src/kits_build.py)가 옅은 선으로 자리만 있고, 장(h2)이 화면 가운데를 지날 때마다
-// 그 장의 부품이 끼워진다. 아래 이름표에 "장 → 부품". 마지막 장을 다 읽으면 완성된 아이템이 오른쪽 캐릭터에게 건너가 캐릭터가 받아 든다.
+// 그 장의 부품이 끼워진다. 아래 이름표 위 줄에 끼운 부품 이름. 마지막 장을 다 읽으면 완성된 아이템이 오른쪽 캐릭터에게 건너가 캐릭터가 받아 든다.
 // 위로 올리면 되돌아간다. 배경(lab/home/bg.js)의 물체, 빛, 파티클 색도 페이지마다 다르다(body data-kit).
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const root = document.documentElement; root.classList.add('ccx');
 const KIT = document.body.dataset.kit || '';
 // 페이지마다 아이템 이름과 부품 이름(부품 순서 = kits_build.py 의 p0, p1, …)
@@ -50,14 +51,14 @@ addEventListener('scroll', readCh, {passive: true}); readCh();
 
 const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const gaC = new T.Color(0x4fd2ff), readGa = () => { const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga); };
-const GL = new GLTFLoader(), kitUrl = new URL('kits/' + KIT + '.glb', import.meta.url).href;
+const GL = new GLTFLoader(), kitUrl = new URL('kits/' + KIT + '.glb', import.meta.url).href; GL.setMeshoptDecoder(MeshoptDecoder);
 let kitScene = null; const kitWait = []; if (cfg) GL.load(kitUrl, g => { kitScene = g.scene; kitWait.forEach(f => f(g.scene)); });
 const onKit = f => kitScene ? f(kitScene) : kitWait.push(f);
 // 밝은 부품(이름 light, exit 등 빛나는 재질)은 배경 빛 색을 따라 함께 밝아진다
 const glowMats = new Set();
 const prepMats = s => s.traverse(m => { if (!m.isMesh) return; const M = m.material; if (M && M.emissive && M.emissiveIntensity > 0 && M.emissive.getHex() !== 0) glowMats.add(M); });
 
-// 오른쪽 캐릭터: 홈에서 완성된 캐릭터(st4). 장이 바뀌면 한 번 뛰고, 끝에서 이 페이지의 아이템을 받아 손 위에 띄운다.
+// 오른쪽 캐릭터: 홈과 같은 새 캐릭터(hero.glb). 장이 바뀌면 한 번 뛰고, 끝에서 이 페이지의 아이템을 받아 손 위에 띄운다.
 const fgEv = new EventTarget();
 const cvR = document.getElementById('fg');
 if (cvR && innerWidth > 1100) {
@@ -68,12 +69,22 @@ if (cvR && innerWidth > 1100) {
   const W = new T.Group(); scene.add(W);
   const base = new T.Mesh(new T.CylinderGeometry(.95, 1.05, .1, 48), new T.MeshStandardMaterial(root.classList.contains('lt') ? {color: 0xe3e7ee, roughness: .8, emissive: 0xc9d0dc, emissiveIntensity: .4} : {color: 0x232634, roughness: .8})); base.position.y = -.05; W.add(base);
   const ring = new T.Mesh(new T.TorusGeometry(1.02, .025, 8, 64), new T.MeshBasicMaterial({color: 0xff9a3d, transparent: true, opacity: .8})); ring.rotation.x = Math.PI / 2; ring.position.y = .02; W.add(ring);
-  GL.load(new URL('../home/char/st4.glb', import.meta.url).href, g => W.add(g.scene));
+  // 캐릭터는 홈과 같은 새 캐릭터(hero.glb, 12/12 형락 님 "하위 페이지도 싹다 수정해"). 옷은 홈 끝에서처럼 제 색.
+  // 숨쉬기(idle, 두 팔 뺀 몸)와 두 팔 쉬는 자세(armL_rest, armR_rest)를 같이 튼다(홈 hero.js 와 같은 방식: 동작마다 모든 뼈가 담겨 있어 자기 뼈만 남긴다)
+  let heroM = null, mixer = null; const heroWait = [], whenHero = f => heroM ? f(heroM) : heroWait.push(f);
+  GL.load(new URL('../home/char/hero.glb', import.meta.url).href, g => { const m = g.scene; m.traverse(o => { if (o.isMesh) o.frustumCulled = false; }); W.add(m);
+    const AL = /^(upperarm|forearm|hand)_L\./, AR = /^(upperarm|forearm|hand)_R\./, KEEP = {idle: tr => !AL.test(tr.name) && !AR.test(tr.name), armL_rest: tr => AL.test(tr.name), armR_rest: tr => AR.test(tr.name)};
+    mixer = new T.AnimationMixer(m); g.animations.forEach(a => { const k = KEEP[a.name]; if (!k) return; const c = a.clone(); c.tracks = c.tracks.filter(k); mixer.clipAction(c).play(); });
+    mixer.update(0); m.updateMatrixWorld(true); heroM = m; heroWait.splice(0).forEach(f => f(m)); });
   // 페이지마다 캐릭터가 걸치는 것 하나(배경 물체에서): 커튼콜 실크해트, 핀볼 단추 배지, G'olem 머리 옆 말풍선, 학생회장 명찰, QA 왼손 돋보기, 분석서 왼손 둥근 방패
-  const ACC = {cc: ['b3', [0, 2.55, -.04], .82, 'bot'], pinball: ['b1', [.22, 1.34, .37], .22], golem: ['b7', [-.8, 2.5, .05], .5], council: ['b4', [.23, 1.31, .36], .3], qa: ['b0', [-.7, 1.0, .24], .52], axe: ['b4', [-.76, .98, .22], .58]}[KIT];
+  // [부품 이름, 자리, 크기, 'bot'(바닥을 자리에), 붙일 뼈]. 뼈가 있으면 자리는 그 뼈에서 떨어진 거리이고 뼈를 따라 움직인다(새 캐릭터는 숨쉬며 움직여서)
+  const ACC = {cc: ['b3', [0, -.01, -.02], .82, 'bot', 'sock_head'], pinball: ['b1', [.2, .1, .3], .22, null, 'chest'], golem: ['b7', [-.8, 2.45, .05], .5], council: ['b4', [.21, .07, .3], .3, null, 'chest'], qa: ['b0', [-.02, .14, .14], .52, null, 'sock_hand_L'], axe: ['b4', [-.06, .1, .18], .58, null, 'sock_hand_L']}[KIT];
   const acc = new T.Group(); W.add(acc);
   if (ACC) onKit(s => { const n = s.getObjectByName(ACC[0]); if (!n) return; const c = n.clone(true); c.position.set(0, 0, 0); const bb = new T.Box3().setFromObject(c), sz = bb.getSize(new T.Vector3()), ct = bb.getCenter(new T.Vector3()), k = ACC[2] / Math.max(sz.x, sz.y, sz.z);
-    c.scale.setScalar(k); c.position.set(-ct.x * k, ACC[3] === 'bot' ? -bb.min.y * k : -ct.y * k, -ct.z * k); acc.add(c); acc.position.set(...ACC[1]); acc.userData.y = ACC[1][1]; });
+    c.scale.setScalar(k); c.position.set(-ct.x * k, ACC[3] === 'bot' ? -bb.min.y * k : -ct.y * k, -ct.z * k); acc.add(c);
+    if (!ACC[4]) { acc.position.set(...ACC[1]); acc.userData.y = ACC[1][1]; return; }
+    acc.visible = false; whenHero(m => { const bn = m.getObjectByName(ACC[4]); if (!bn) return; W.updateMatrixWorld(true);
+      acc.position.copy(W.worldToLocal(bn.getWorldPosition(new T.Vector3())).add(new T.Vector3(...ACC[1]))); W.updateMatrixWorld(true); bn.attach(acc); acc.visible = true; }); });
   // 받은 아이템: 캐릭터 오른쪽 위에서 천천히 돈다
   const H = new T.Group(); H.position.set(.78, 2.05, .25); H.visible = false; W.add(H); let hv = 0, ht = 0;
   onKit(s => { const c = new T.Group(); s.children.filter(n => /^p\d+$/.test(n.name)).forEach(n => c.add(n.clone(true))); const bb = new T.Box3().setFromObject(c), sz = bb.getSize(new T.Vector3()), ctr = bb.getCenter(new T.Vector3());
@@ -83,6 +94,7 @@ if (cvR && innerWidth > 1100) {
   const size = () => { const a = cvR.clientWidth, b = cvR.clientHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(2.6 / 2 / (tv * cam.aspect), 3.4 / 2 / tv); cam.position.set(0, 1.7, d); cam.lookAt(0, 1.4, 0); } };
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size(); readGa();
     rim.color.copy(gaC); ring.material.color.lerp(gaC, .05);
+    if (mixer) mixer.update(dt);
     hop = Math.max(0, hop - dt * 1.4); const up = Math.sin(hop * Math.PI);
     W.position.y = Math.sin(t * 1.3) * .03 + up * .35; W.rotation.y = Math.sin(t * .45) * .5 + hop * Math.PI * 2 * (1 - hop) * .5 - .25;
     if (KIT === 'golem' && acc.userData.y) acc.position.y = acc.userData.y + Math.sin(t * 1.8) * .05;
@@ -138,7 +150,7 @@ if (cfg && innerWidth > 1100) {
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
   // 왼쪽 여백(가운데 단 바깥)의 가운데. 단 폭은 cc.css, sub.css 와 같은 규칙: min(1040, 화면 - 460)
   // 실제 글 단의 왼쪽 끝을 한 번 재서(페이지마다 단 폭이 조금씩 다르다) 그보다 안쪽으로는 들어가지 않는다
-  let colL = 1e9; const meas = () => { let L = 1e9; document.querySelectorAll('main :is(h1,h2,h3,p,li,img,video,figure,table,dl)').forEach(e => { const r = e.getBoundingClientRect(); if (r.width > 40 && r.height > 0 && r.left > 60) L = Math.min(L, r.left); }); colL = L; };
+  let colL = 1e9; const meas = () => { let L = 1e9; document.querySelectorAll('main :is(h1,h2,h3,p,li,img,video,figure,table,dl)').forEach(e => { const r = e.getBoundingClientRect(); if (r.width > 40 && r.height > 0 && r.left > 60) L = Math.min(L, r.left); }); let G = L; const tp = document.body.dataset.top && document.querySelector(document.body.dataset.top); if (tp) { const r = tp.getBoundingClientRect(); if (r.width > 300 && r.width < innerWidth - 100 && r.left > 60) G = Math.min(G, r.left); } colL = G; if (G < 1e9) document.documentElement.style.setProperty('--colL', Math.round(G) + 'px'); };
   setTimeout(meas, 300); setTimeout(meas, 2500); addEventListener('load', meas); addEventListener('resize', () => setTimeout(meas, 200));
   const margin = () => Math.min((w - Math.min(1040, w - 460)) / 2, colL);
   const place = () => { const m = margin(), px = Math.min(250, m * .68), ax = Math.max(m / 2, px / 2 + 8), ay = h * .4;
@@ -151,14 +163,14 @@ if (cfg && innerWidth > 1100) {
     // 끝: 완성품이 캐릭터에게 건너간다(되돌리면 돌아온다)
     const gone = endOn;
     if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; if (gone) fgEv.dispatchEvent(new CustomEvent('got', {detail: true})); }
-    else if (gone !== it.gp) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; say(cfg[0] + (gone ? ' 완성 → 캐릭터에게' : ' ← 다시 왼쪽으로')); if (!gone) fgEv.dispatchEvent(new CustomEvent('got', {detail: false})); }
+    else if (gone !== it.gp) { it.gp = gone; it.fly = 1; it.dir = gone ? 1 : -1; say(cfg[0] + (gone ? ' 완성' : '')); if (!gone) fgEv.dispatchEvent(new CustomEvent('got', {detail: false})); }
     const hd = vis && used > 0 || gone; if (hd && !stand.t && armed) stand.fl = 1; stand.t = hd ? 1 : 0;
     // 부품은 장 순서대로 하나씩. 앞 부품이 자리 잡기 시작해야 다음 부품
     let u = 0; parts.forEach((p, k) => { const su = gone || (p.ch >= 0 && p.ch < used);
       if (gone || !armed) { p.t = su ? 1 : 0; if (p.t && !p.at) p.at = now - 9e3; if (!p.t) p.at = 0; }
       else if (!su) { p.at = 0; p.t = 0; }
       else if (!p.at) { const pq = parts[k - 1], rd = !k ? stand.v > .85 && stand.fl < .45 : !!pq.at && pq.v > .32;
-        if (rd) { p.at = now; const c = CH[p.ch]; say((c ? c[1] : '') + ' → ' + p.nm); } }
+        if (rd) { p.at = now; say(p.nm); } }
       if (p.at) p.t = 1; if (p.t) u++; });
     if (u !== lastU) { lastU = u; lab.classList.toggle('full', u >= parts.length); }
     it.want = vis ? 1 : 0; }

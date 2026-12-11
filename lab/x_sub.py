@@ -2,11 +2,12 @@
 # 공개 원본 index.html 의 글과 구성은 그대로 두고 <base> 로 원본 자원을 읽는다.
 # 겉모습: lab/cc/cc.css(공용 어두운 테마) + lab/sub/sub.css(+ 페이지별 덧칠), 양옆: lab/sub/theme.js(왼쪽 페이지 아이템 조립, 오른쪽 캐릭터) 와 lab/home/bg.js(페이지별 물체와 색).
 # 쓰는 법: python3 lab/x_sub.py
-import os, re
+import os, re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import x_glass
 H = os.path.dirname(os.path.abspath(__file__))
 R = os.path.dirname(H)
-IMAP = ('<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",'
-        '"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>')
 # 키, 원본 폴더, 왼쪽 위 이름, 첫 화면 선택자, 배경에 띄울 그림, 가로 그림, 돌아갈 홈 구역
 PAGES = [
     ('pinball', 'pinball', '핀볼', '.pin-cover', '.pin-gallery img, .pin-chapter img', '.pin-gallery, .pin-chapter', 'projects'),
@@ -31,7 +32,7 @@ for key, sd, name, top, pics, wide, back in PAGES:
     # 밝은 바탕용 보정 스크립트는 뺀다(글자 색을 인라인으로 바꾸고 body 에 zoom 을 건다)
     s = re.sub(r'<script[^>]*claude-polish\.js[^>]*></script>', '', s)
     s = re.sub(r'<script[^>]*text-contrast\.js[^>]*></script>', '', s)
-    s = s.replace('</head>', IMAP + "<script>(function(){var q=new URLSearchParams(location.search).get('theme'),k='pfTheme';try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(q!=='dark')document.documentElement.classList.add('lt');if(new URLSearchParams(location.search).get('tone')!=='base')document.documentElement.dataset.tone='sheet'})()</script>" + '<link rel="stylesheet" href="%scc/cc.css"><link rel="stylesheet" href="%ssub/sub.css"><link rel="stylesheet" href="%scc/light.css"></head>' % (lab, lab, lab), 1)
+    s = s.replace('</head>', x_glass.head(lab, ['cc/cc.css', 'sub/sub.css', 'cc/light.css']) + '</head>', 1)
     s = re.sub(r'<body([^>]*)>', lambda m: '<body%s data-page="%s" data-kit="%s" data-top="%s" data-pics="%s" data-wide="%s">'
                '<canvas id="bg" aria-hidden="true"></canvas><canvas id="fg" aria-hidden="true"></canvas>'
                '<p class="chp" aria-hidden="true"><em>%s</em><b></b><span></span><i><u></u></i></p>'
@@ -39,7 +40,12 @@ for key, sd, name, top, pics, wide, back in PAGES:
     # 공개 홈으로 돌아가는 링크는 lab 홈으로
     s, n = re.subn(r'href="(?:\.\./)+index\.html#[a-z-]+"', 'href="%shome/index.html#%s"' % (lab, back), s)
     assert n >= 1, key
-    s = s.replace('</body>', '<script type="module" src="%shome/bg.js"></script><script type="module" src="%ssub/theme.js"></script></body>' % (lab, lab), 1)
+    s = x_glass.top(s)
+    if key == 'council':
+        # 긴 제목이 낱말 가운데("융합대/학")에서 끊기지 않게 줄바꿈 자리만 둔다(글자는 그대로)
+        assert s.count('<h1>소프트웨어융합대학<br>') == 1
+        s = s.replace('<h1>소프트웨어융합대학<br>', '<h1>소프트웨어<wbr>융합대학<br>')
+    s = s.replace('</body>', '<script type="module" src="%shome/bg.js"></script><script type="module" src="%ssub/theme.js"></script>' % (lab, lab) + x_glass.tail(lab) + '</body>', 1)
     os.makedirs(out_dir, exist_ok=True)
     open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write(s)
     print('lab/sub/%s/index.html' % key, len(s), 'back', n)

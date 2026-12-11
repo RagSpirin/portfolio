@@ -166,6 +166,11 @@ _TB = ('<div class="tbx"><button type="button" class="tbv" data-v="../../curtain
        '<div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a>'
        '<button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div>')
 _hm = _hm.replace(_a, '세로</a></p>' + _TB + '</header>')
+# 단추 모양과 연락하기 동작은 하위 페이지와 같이 쓰는 topbar.css, topbar.js 에 둔다
+_a = '<link rel="stylesheet" href="more.css">'; assert _hm.count(_a) == 1
+_hm = _hm.replace(_a, _a + '<link rel="stylesheet" href="topbar.css">')
+_a = '<script src="more.js" defer></script>'; assert _hm.count(_a) == 1
+_hm = _hm.replace(_a, _a + '<script src="topbar.js" defer></script>')
 
 # 13. 글자 크기 표(12/12 점검 3번): 화면에 쓰인 크기 27가지를 13가지로 맞추고 가장 작은 글자를 13px 로 올린다. 다른 css 뒤에 읽어 덮는다.
 _a = '<link rel="stylesheet" href="hero.css">'; assert _hm.count(_a) == 1

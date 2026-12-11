@@ -62,7 +62,7 @@ if (cv) {
   ];
   // 떠 있는 것은 직접 플레이하고 본 것들: 게임 표지, 영화 포스터, 책 표지, 올해의 게임 장면
   const objs = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const TL = new T.TextureLoader(), pics = [...document.querySelectorAll(document.body.dataset.pics || '#play .cv img, #media .cv img, .goty img')].slice(0, document.body.dataset.pics ? 10 : 14).map(im => [im.getAttribute('src') || im.getAttribute('poster'), !!im.closest('.goty, .sequence, .reel-grid, .doc-thumb' + (document.body.dataset.wide ? ', ' + document.body.dataset.wide : ''))]);
+  const TL = new T.TextureLoader(), pics = [...document.querySelectorAll(document.body.dataset.pics || '#play .cv img, #media .cv img, .goty img')].slice(0, document.body.dataset.pics ? 10 : 14).map(im => [im.getAttribute('src') || im.getAttribute('poster'), !!im.closest('.goty, .sequence, .reel-grid, .doc-thumb' + (document.body.dataset.wide ? ', ' + document.body.dataset.wide : ''))]).filter(p => p[0]);
   const edge = new T.MeshStandardMaterial({color: 0x20222c, roughness: .8});
   pics.forEach(([src, wide], i) => { const w = wide ? 2.4 : 1.5, h = wide ? 1.35 : 2.25, tex = TL.load(src); tex.colorSpace = T.SRGBColorSpace;
     const face = new T.MeshStandardMaterial({map: tex, roughness: .6, metalness: 0, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .32});
