@@ -34,3 +34,15 @@
 :root.lt main .ondk:not(#_z),:root.lt main .ondk:not(#_z) :is(p,li,dd,td,figcaption,span,div,small,label,cite,em,time,a,h1,h2,h3,h4,h5,b,strong,th,dt,summary){color:#f1f0ec!important}
 :root.lt main .ondk:not(#_z) :is(small,.fine,figcaption span,.serif,h1 span,dt){color:#c9c7c1!important}
 :root.lt main .ondk:not(#_z) .kicker{color:color-mix(in srgb,var(--accent) 45%,#fff)!important}
+
+/* 12/11 16시 형락 님 "개선점 싹 다": 홈과 같은 판. 바깥은 어두운 보라(양옆 보라 조명), 가운데 글 단은 가장자리가 또렷한 불투명 종이 한 장. 예전 밝은 판은 주소 끝 ?tone=base */
+:root.lt[data-tone=sheet]{background:linear-gradient(180deg,#1b1625,#141019 60%,#100d15) fixed!important}
+:root.lt[data-tone=sheet] body{background:transparent!important}
+:root.lt[data-tone=sheet] body::after{background:radial-gradient(34% 50% at 3% 30%,color-mix(in srgb,color-mix(in srgb,#7a55d6 78%,var(--ga)) 46%,transparent),transparent 72%),radial-gradient(36% 54% at 98% 68%,color-mix(in srgb,color-mix(in srgb,#a24fc0 78%,var(--gb)) 38%,transparent),transparent 72%),radial-gradient(60% 28% at 50% 108%,#5a3d9a55,transparent 76%)}
+:root.lt[data-tone=sheet] main::before{background:linear-gradient(90deg,transparent calc(50% - 566px),#05030a40 calc(50% - 552px),#05030a73 calc(50% - 531px),#f4f3f7 calc(50% - 530px),#f4f3f7 calc(50% + 530px),#05030a73 calc(50% + 531px),#05030a40 calc(50% + 552px),transparent calc(50% + 566px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root.lt[data-tone=sheet] .resume-navigation{background:#17131fe6!important;border-color:#ffffff14!important}
+:root.lt[data-tone=sheet] .chp{left:max(16px,calc(50vw - 530px - 186px));width:min(170px,calc(50vw - 530px - 30px))}
+:root.lt[data-tone=sheet] .chp b{color:#f2eff8!important}
+:root.lt[data-tone=sheet] .chp span{color:#b4adc6!important}
+:root.lt[data-tone=sheet] .chp em{color:color-mix(in srgb,var(--accent) 45%,#fff)!important}
+:root.lt[data-tone=sheet] .chp i{background:#ffffff1f}

@@ -59,3 +59,12 @@
 :root[data-tone=night] .veil{background:linear-gradient(90deg,transparent calc(50% - 540px),#1c1727f2 calc(50% - 506px),#1c1727f2 calc(50% + 506px),transparent calc(50% + 540px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 540px),#000 calc(50% - 506px),#000 calc(50% + 506px),transparent calc(50% + 540px));mask-image:linear-gradient(90deg,transparent calc(50% - 540px),#000 calc(50% - 506px),#000 calc(50% + 506px),transparent calc(50% + 540px));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 :root[data-tone=night] .main .sec{background:transparent!important}
 :root[data-tone=night] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:var(--bg)!important}
+
+/* 12/11 16시 형락 님 "개선점 싹 다": sheet 를 기본으로(주소에 ?tone 이 없으면 sheet, 예전 흰 판은 ?tone=base).
+   어두운 무대 위 글(첫 화면, 끝 목표) 뒤로 떠다니는 물체가 지나가며 글자와 겹쳤음 → 글 덩어리 뒤에 가장자리가 흐린 어두운 막.
+   왼쪽 물건 뒤로도 배경 물체가 겹쳐 보였음 → 물건이 나와 있는 동안 그 자리만 어둡게(종이는 그 위라 영향 없음) */
+:root.lt[data-tone=sheet] .hero,:root.lt[data-tone=sheet] .fw{position:relative}
+:root.lt[data-tone=sheet] .hero::before{content:'';position:absolute;left:50%;top:50%;width:min(1280px,98vw);height:90%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#15111ceb 52%,#15111ca6 76%,transparent)}
+:root.lt[data-tone=sheet] .fw::before{content:'';position:absolute;inset:-80px -220px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#15111ceb 60%,#15111ca6 80%,transparent)}
+:root.lt[data-tone=sheet] .isp,:root[data-tone=night] .isp{display:block;background:radial-gradient(closest-side,#15111c 34%,#15111cc4 58%,#15111c4d 80%,transparent)}
+:root.lt[data-tone=sheet] .fw{margin-top:120px}
