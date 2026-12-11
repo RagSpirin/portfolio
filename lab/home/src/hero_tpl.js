@@ -52,11 +52,25 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   let tomeE = null, tomeV = 0, tomeSpin = 1, tomeNext = null;
   const tomeTo = E => { if (tomeE === E && !tomeNext) return; tomeNext = E; if (tomeSpin >= 1) tomeSpin = 0; };
 
-  // ───── 빛 알갱이(받을 때 터짐)
-  const NB = 64, bP = new Float32Array(NB * 3), bV = new Float32Array(NB * 3), bL = new Float32Array(NB), bG = new T.BufferGeometry(); bG.setAttribute('position', new T.BufferAttribute(bP, 3));
-  const bM = new T.PointsMaterial({color: 0xffe6b0, size: .05, transparent: true, opacity: 1, depthWrite: false, blending: T.AdditiveBlending}), BUR = new T.Points(bG, bM); BUR.frustumCulled = false; scene.add(BUR); let bI = 0;
-  const burst = (at, n = 22, sp = 1.3) => { for (let k = 0; k < n; k++) { const i = bI++ % NB, a = Math.random() * PI * 2, u = Math.random() * 2 - 1, r = Math.sqrt(1 - u * u), s = sp * (.5 + Math.random() * .7);
-    bP.set([at.x, at.y, at.z], i * 3); bV.set([Math.cos(a) * r * s, u * s + .6, Math.sin(a) * r * s], i * 3); bL[i] = 1; } };
+  // ───── 효과: 색과 무게가 있는 빛 알갱이, 퍼지는 고리, 떠오르는 글자(주사위 20), 등불 빛, 프리즘 무지개, 흔들림
+  const NB = 260, bP = new Float32Array(NB * 3), bV = new Float32Array(NB * 3), bC = new Float32Array(NB * 3), bK = new Float32Array(NB * 3), bL = new Float32Array(NB), bR = new Float32Array(NB), bGr = new Float32Array(NB);
+  const bG = new T.BufferGeometry(); bG.setAttribute('position', new T.BufferAttribute(bP, 3)); bG.setAttribute('color', new T.BufferAttribute(bC, 3));
+  const bM = new T.PointsMaterial({size: .055, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending}), BUR = new T.Points(bG, bM); BUR.frustumCulled = false; scene.add(BUR); let bI = 0;
+  const _col = new T.Color();
+  // at 에서 n 개를 sp 빠르기로 사방에 터뜨림. g = 무게(음수면 떠오름), up = 처음 위로 더하는 빠르기, life = 사는 시간(초)
+  const burst = (at, n = 22, sp = 1.3, col = 0xffe6b0, g = 1.6, up = .6, life = 1) => { _col.setHex(col); for (let k = 0; k < n; k++) { const i = bI++ % NB, a = Math.random() * PI * 2, u = Math.random() * 2 - 1, r = Math.sqrt(1 - u * u), s = sp * (.5 + Math.random() * .7);
+    bP.set([at.x, at.y, at.z], i * 3); bV.set([Math.cos(a) * r * s, u * s + up, Math.sin(a) * r * s], i * 3); bK.set([_col.r, _col.g, _col.b], i * 3); bL[i] = bR[i] = life * (.7 + Math.random() * .3); bGr[i] = g; } };
+  const WV = [...Array(8)].map(() => { const m = new T.Mesh(new T.RingGeometry(.9, 1, 64), new T.MeshBasicMaterial({transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide})); m.visible = false; scene.add(m); return {m, a: 1, d: 1, r: 1}; });
+  let wI = 0;
+  const wave = (at, col, r = 1, d = .6, flat = 1) => { const w = WV[wI++ % WV.length]; w.m.position.copy(at); w.m.material.color.setHex(col); w.a = 0; w.d = d; w.r = r; w.m.visible = true; if (flat) w.m.rotation.set(-PI / 2, 0, 0); else w.m.quaternion.copy(cam.quaternion); };
+  const pop = document.createElement('p'); pop.id = 'eqpop'; pop.setAttribute('aria-hidden', 'true'); document.body.append(pop);
+  const lamp = new T.PointLight(0xffb45a, 0, 2.6, 1.4); scene.add(lamp); let lampB = 0;
+  const fl = new T.Vector3(), flashAt = (at, col, i = 2.6) => { fl.copy(at); flash.color.setHex(col); flash.intensity = Math.max(flash.intensity, i); };
+  let FAN = null, fanK = 0, fanE = null;
+  const mkFan = () => { FAN = new T.Group(); [0xff5a5a, 0xffa94d, 0xffe45c, 0x6be38f, 0x55c6ff, 0xa27bff].forEach((c, i) => { const g = new T.PlaneGeometry(1.5, .045); g.translate(.75, 0, 0);
+      const m = new T.Mesh(g, new T.MeshBasicMaterial({color: c, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide})); m.rotation.z = PI + .5 + (i - 2.5) * .11; FAN.add(m); });
+    const g = new T.PlaneGeometry(1.7, .04); g.translate(-.85, 0, 0); const m = new T.Mesh(g, new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide})); m.rotation.z = -PI / 2; m.name = 'beam'; FAN.add(m); FAN.visible = false; scene.add(FAN); };
+  let shk = 0, yawV = 0, yawT = 0;
 
   // ───── 장비 창(캐릭터 아래 DOM): 역량 5, 이력 4, 게임 6, 영화 6, 책 8 칸
   const ROWS = [['skills', '역량'], ['career', '이력'], ['play', '게임'], ['film', '영화'], ['book', '책']];
@@ -74,7 +88,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   const srcOf = p => (p.host.getAttribute('aria-label') || ((p.host.querySelector('div h3') || p.host.querySelector('h3') || {}).textContent || '')).trim();
   // 자리별 크기와 드는 법: grip = 쥠(손뼈를 따라 돎), 나머지는 손바닥 위에 떠서 돎. g = 쥐는 점(크기 1 기준), r = 캐릭터 기준 방향
   const HOLD = {axe: {m: 'grip', s: 1.0, g: [0, -.3, 0], r: [.42, 0, 0]}, gun: {m: 'grip', s: .6, g: [-.22, -.16, 0], r: [0, -PI / 2, -.08]},
-    glider: {s: .6}, soul: {s: .34}, d20: {s: .36}, planet: {s: .48}, cap: {s: .6, o: [0, .2, -.02], r: [-.16, 0, 0]}, pack: {s: .8, o: [0, -.06, -.1], r: [0, PI, 0]}};
+    glider: {s: .6}, soul: {s: .34}, d20: {s: .36}, planet: {s: .48}, saber: {m: 'grip', s: .75, g: [0, -.36, 0], r: [.42, 0, 0]}, cap: {s: .6, o: [0, .2, -.02], r: [-.16, 0, 0]}, pack: {s: .8, o: [0, -.06, -.1], r: [0, PI, 0]}};
   const hold = E => HOLD[E.p.gk] || {s: E.row === 'skills' ? .5 : .42};
   let LIST = null, BY = new Map();
   const build = () => { const so = window.pfItem && window.pfItem.so && window.pfItem.so(); if (!so || !so.length) return false;
@@ -98,12 +112,14 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   const count = () => { if (!LIST) return; const n = LIST.filter(E => E.cell.classList.contains('f')).length; ecn.textContent = n + ' / ' + LIST.length; eqw.classList.toggle('full', n === LIST.length); };
 
   // ───── 모델
+  let HY = 0, HS = 1;  // 키가 다른 시안: 모델을 HY 만큼 올린다(발이 바닥에). HS = 기본 판(키 2.57) 대비 키, 화면 맞춤에 씀
   let model = null, mixer = null, A = {}, B = {}, MATS = [], straps = [], C = {}, ready = 0, bootAt = 0;
-  const SHOTS = ['catch', 'equip_head', 'equip_back', 'swing', 'show', 'victory'], SW = {}, TW = {}, ST = {}; SHOTS.forEach(n => { SW[n] = TW[n] = ST[n] = 0; });
+  const SHOTS = ['catch', 'equip_head', 'equip_back', 'swing', 'show', 'victory', 'toss', 'salute', 'read', 'unroll', 'glide', 'heart', 'recall', 'roll', 'twirl', 'spin', 'plant', 'pad', 'think', 'flip'], SW = {}, TW = {}, ST = {}; SHOTS.forEach(n => { SW[n] = TW[n] = ST[n] = 0; });
   const FR = 30, CATCH_AT = 15 / FR, LIFT_TOP = 34 / FR;
   const GREY = new T.Color(LT ? 0xa3a6b2 : 0x8e909e), STAGE = {skin: 0, hair: 0, hood: 1, pants: 1, cord: 1, strap: 1, shoe: 2, sole: 2};
   const LD = new GLTFLoader(); LD.setMeshoptDecoder(MeshoptDecoder);
-  LD.load('char/hero.glb', g => { model = g.scene; W.add(model);
+  const HERO = {b: 'char/hero_b.glb', c: 'char/hero_c.glb'}[QS.get('hero')] || 'char/hero.glb';
+  LD.load(HERO, g => { model = g.scene; W.add(model); model.updateMatrixWorld(true); { const bb = new T.Box3().setFromObject(model); HY = Math.max(0, -bb.min.y); HS = (bb.max.y - bb.min.y) / 2.57; model.position.y = HY; w = 0; }
     model.traverse(o => { if (o.isMesh) { o.frustumCulled = false; const m = o.material; if (m && STAGE[m.name] != null && !MATS.some(x => x.m === m)) MATS.push({m, c: m.color.clone(), s: STAGE[m.name]}); }
       if (/^strap[LR]$/.test(o.name)) straps.push(o); });
     ['sock_hand_R', 'sock_hand_L', 'sock_head', 'sock_back', 'head', 'hand_R', 'hand_L'].forEach(n => { B[n] = model.getObjectByName(n); });
@@ -126,31 +142,45 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     wL += (l - wL) * Math.min(1, dt * 5); wRg += (g - wRg) * Math.min(1, dt * 5); wRp += (p - wRp) * Math.min(1, dt * 5);
     A.idle.setEffectiveWeight(bB - sh); A.armL_rest.setEffectiveWeight(bL * (1 - wL)); A.armL_palm.setEffectiveWeight(bL * wL);
     A.armR_rest.setEffectiveWeight(bB * Math.max(0, 1 - wRg - wRp)); A.armR_grip.setEffectiveWeight(bB * wRg); A.armR_palm.setEffectiveWeight(bB * wRp);
-    SHOTS.forEach(n => { const a = A[n]; a.setEffectiveWeight(SW[n] * (n === 'show' ? 1 : 1)); a.time = Math.min(a.getClip().duration - 1e-3, Math.max(0, ST[n])); }); };
+    SHOTS.forEach(n => { const a = A[n]; if (!a) return; a.setEffectiveWeight(SW[n] * (n === 'show' ? 1 : 1)); a.time = Math.min(a.getClip().duration - 1e-3, Math.max(0, ST[n])); }); };
   const only = (n, t) => { SHOTS.forEach(k => { TW[k] = k === n ? 1 : 0; }); if (n) ST[n] = t; };
 
   // ───── 자리: 오른손(R), 왼손(L), 머리, 등, 뒤 화면, 책
   const SLOT = {R: null, L: null, head: null, back: null, screen: null, tome: null};
   const qW = Qt(), vA = V(), vB = V(), vC = V(), qA = Qt(), qB = Qt(), eul = new T.Euler();
-  const wpos = (o, out) => o.getWorldPosition(out), wq = (o, out) => o.getWorldQuaternion(out);
-  // 물건의 목표 자리(세계 좌표). mode: hands(두 손 사이, 받을 때), handR(오른손 따라), slot(제자리)
-  const _a = V(), _b = V(), _c = V(), _q1 = Qt(), _q2 = Qt(), pT = V(), qT = Qt();
-  const target = (E, mode, t, outP, outQ) => { const h = hold(E); W.getWorldQuaternion(qW);
-    if (mode === 'hands') { wpos(B.sock_hand_L, _a); wpos(B.sock_hand_R, _b); outP.copy(_a).add(_b).multiplyScalar(.5).add(_c.set(0, .1 + h.s * .45, .08).applyQuaternion(qW)); outQ.copy(qW).multiply(_q1.setFromEuler(eul.set(.2, t * 1.4, 0))); return; }
-    if (mode === 'handR' || (mode === 'slot' && E.slot === 'R' && h.m === 'grip')) { wpos(B.sock_hand_R, _a); wq(B.sock_hand_R, _q1); outQ.copy(_q1).multiply(C.R).multiply(_q2.setFromEuler(eul.set(...(h.r || [0, 0, 0]))));
-      outP.copy(_a).add(_c.set(...(h.g || [0, 0, 0])).multiplyScalar(-h.s).applyQuaternion(outQ)); return; }
-    if (E.slot === 'head' || E.slot === 'back') { const s = E.slot === 'head' ? B.sock_head : B.sock_back; wpos(s, _a); wq(s, _q1); _q1.multiply(C[E.slot]); outQ.copy(_q1).multiply(_q2.setFromEuler(eul.set(...h.r)));
+  const wpos = (o, out) => o.getWorldPosition(out), wqo = (o, out) => o.getWorldQuaternion(out);
+  const _a = V(), _b = V(), _c = V(), _q1 = Qt(), _q2 = Qt(), pT = V(), qT = Qt(), _w = V(), _w2 = V(), _qq = Qt(), qWf = Qt();
+  // 캐릭터 기준 좌표(앞 +z, 오른손 쪽 +x, 위 +y)를 세계 좌표로
+  const wl = (x, y, z, o) => o.set(x, y, z).applyMatrix4(W.matrixWorld);
+  const wb = (x, y, z, o) => o.set(x, y + HY, z).applyMatrix4(W.matrixWorld);  // 몸 기준 높이(키가 다른 시안은 HY 만큼 올림)
+  const wrot = (rx, ry, rz, o) => o.copy(qWf).multiply(_qq.setFromEuler(eul.set(rx, ry, rz)));
+  const lofs = (o, x, y, z) => o.add(_w2.set(x, y, z).applyQuaternion(qWf));
+  const hpos = (sd, o) => wpos(sd === 'L' ? B.sock_hand_L : B.sock_hand_R, o);
+  const hmid = o => { wpos(B.sock_hand_L, o); wpos(B.sock_hand_R, _w2); return o.add(_w2).multiplyScalar(.5); };
+  const arcTo = (o, a, b, h, k) => o.copy(a).lerp(b, k).add(_w2.set(0, 4 * h * k * (1 - k), 0));
+  // 쥔 물건(오른손 손뼈를 따라 돎)
+  const gripAt = (E, P, Q) => { const h = hold(E); wpos(B.sock_hand_R, _a); wqo(B.sock_hand_R, _q1); Q.copy(_q1).multiply(C.R).multiply(_q2.setFromEuler(eul.set(...(h.r || [0, 0, 0]))));
+    P.copy(_a).add(_c.set(...(h.g || [0, 0, 0])).multiplyScalar(-h.s * (E.fs == null || E.mode !== 'fn' ? 1 : E.fs)).applyQuaternion(Q)); };
+  // 손바닥 위에 떠서 천천히 돈다
+  const palmAt = (E, sd, P, Q, t) => { const h = hold(E), sx = sd === 'L' ? -1 : 1; hpos(sd, _a); P.copy(_a).add(_c.set(sx * .2, .08 + h.s * .5 + Math.sin(t * 2.1) * .025, -.02).applyQuaternion(qWf));
+    Q.copy(qWf).multiply(_q1.setFromEuler(eul.set(.18, t * (E.p.gk === 'planet' ? 1.6 : .9), E.p.gk === 'd20' ? t * .7 : 0))); };
+  // 물건의 목표 자리(세계 좌표). mode: hands(두 손 사이, 받을 때), handR(오른손에 쥠), slot(제자리), fn(연출마다 정한 길)
+  const target = (E, mode, t, outP, outQ) => { const h = hold(E);
+    if (mode === 'fn') { if (job && job.E === E && E.fn) E.fn(outP, outQ, job, E); else { outP.copy(E.o.position); outQ.copy(E.o.quaternion); } return; }
+    if (mode === 'hands') { hmid(outP).add(_c.set(0, .1 + h.s * .45, .08).applyQuaternion(qWf)); outQ.copy(qWf).multiply(_q1.setFromEuler(eul.set(.2, t * 1.4, 0))); return; }
+    if (mode === 'handR' || (mode === 'slot' && E.slot === 'R' && h.m === 'grip')) { gripAt(E, outP, outQ); return; }
+    if (E.slot === 'head' || E.slot === 'back') { const s = E.slot === 'head' ? B.sock_head : B.sock_back; wpos(s, _a); wqo(s, _q1); _q1.multiply(C[E.slot]); outQ.copy(_q1).multiply(_q2.setFromEuler(eul.set(...h.r)));
       outP.copy(_a).add(_c.set(...h.o).applyQuaternion(_q1)); return; }
-    // 손바닥 위에 떠서 천천히 돈다
-    const sx = E.slot === 'L' ? -1 : 1, hb = sx < 0 ? B.sock_hand_L : B.sock_hand_R; wpos(hb, _a); outP.copy(_a).add(_c.set(sx * .2, .08 + h.s * .5 + Math.sin(t * 2.1) * .025, -.02).applyQuaternion(qW));
-    outQ.copy(qW).multiply(_q1.setFromEuler(eul.set(.18, t * (E.p.gk === 'planet' ? 1.6 : .9), E.p.gk === 'd20' ? t * .7 : 0))); };
-  const obj = E => { if (!E.o) { if (!E.p.gm) return null; const O = new T.Group(); O.add(unitOf(E.p)); O.visible = false; scene.add(O); E.o = O; E.mt = 1; E.mode = ''; E.fp = V(); E.fq = Qt(); E.sc = 0; } return E.o; };
+    palmAt(E, E.slot === 'L' ? 'L' : 'R', outP, outQ, t); };
+  const obj = E => { if (!E.o) { if (!E.p.gm) return null; const O = new T.Group(), U = unitOf(E.p); O.add(U); O.visible = false; scene.add(O); E.o = O; E.mt = 1; E.mode = ''; E.fp = V(); E.fq = Qt(); E.sc = 0;
+      U.updateMatrixWorld(true); E.uy = new T.Box3().setFromObject(U).getSize(V()).y; } return E.o; };
   const goMode = (E, mode) => { const O = obj(E); if (!O || E.mode === mode) return; if (O.visible) { E.fp.copy(O.position); E.fq.copy(O.quaternion); E.mt = 0; } else E.mt = 1; E.mode = mode; O.visible = true; };
   const placeAll = (t, dt) => { if (!LIST) return; LIST.forEach(E => { const O = E.o; if (!O || !O.visible) return;
       if (E.out) { E.sc = Math.max(0, E.sc - dt * 4); O.scale.setScalar(Math.max(1e-3, E.sc * hold(E).s)); if (E.sc <= 0) { O.visible = false; E.out = 0; E.mode = ''; } return; }
-      target(E, E.mode, t, pT, qT); E.mt = Math.min(1, E.mt + dt / .32); const k = ease(E.mt);
+      target(E, E.mode, t, pT, qT); E.mt = Math.min(1, E.mt + dt / .3); const k = ease(E.mt);
       O.position.lerpVectors(E.fp, pT, k); O.quaternion.slerpQuaternions(E.fq, qT, k); if (E.mt >= 1) { O.position.copy(pT); O.quaternion.copy(qT); }
-      E.sc = Math.min(1, E.sc + dt * 5); O.scale.setScalar(Math.max(1e-3, back(E.sc) * (E.mode === 'hands' || E.mode === 'handR' && E.slot !== 'R' ? Math.min(.5, hold(E).s) : hold(E).s) * (1 + (E.pop || 0) * .25))); E.pop = Math.max(0, (E.pop || 0) - dt * 2.5); }); };
+      E.sc = Math.min(1, E.sc + dt * 5); const base = E.mode === 'fn' ? hold(E).s * (E.fs == null ? 1 : E.fs) : E.mode === 'hands' || E.mode === 'handR' && E.slot !== 'R' ? Math.min(.5, hold(E).s) : hold(E).s;
+      O.scale.setScalar(Math.max(1e-3, back(E.sc) * base * (1 + (E.pop || 0) * .25))); if (E.sv && E.mode === 'fn') O.scale.multiply(E.sv); E.pop = Math.max(0, (E.pop || 0) - dt * 2.5); }); };
   const takeOff = E => { if (E && E.o && E.o.visible) E.out = 1; if (E) E.cell.classList.remove('e'); };
   // 자리에 끼우기(같은 자리의 것은 빼서 칸으로)
   const seat = E => { const s = E.slot; if (!s) return; const old = SLOT[s]; if (old && old !== E) takeOff(old); SLOT[s] = E; E.cell.classList.add('e');
@@ -160,43 +190,145 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     const alt = LIST.filter(x => x !== E && x.slot === s && x.st === 2).pop(); if (alt) seat(alt);
     else { if (s === 'screen') screenOff(); if (s === 'tome') tomeNext = null, tomeV = 0; if (s === 'back') straps.forEach(o => { o.visible = false; }); } };
 
-  // ───── 받기 순서: 날아온 물건(p.eq)을 차례로. lift 동안 머리 위로 들고 이름을 띄움 → stow 동안 자리로(자리마다 다른 동작) 또는 장비 창 칸으로
-  const Qu = []; let job = null, inc = 0, capV = 0, capE = null, lvl = [0, 0, 0, 0], lvT = [0, 0, 0, 0], lvAt = 0;
-  const EQC = {head: ['equip_head', 8, 14], back: ['equip_back', 6, 16], R: ['swing', 5, 6], L: ['show', 6, 6]};  // 동작, 시작 프레임, 자리에 닿는 프레임
+  // ───── 받기 연출(형락 님 12/11 20:18 "오브젝트마다 연출 다르게"): 날아온 물건(p.eq)을 차례로, 물건마다 정한 연출(PLAY)을 구간 순서대로 돌린다.
+  // 구간 S(길이 초, 동작 이름, 시작 프레임, 끝 프레임, 물건 자리, 시작 때 할 일, 매 프레임 할 일). 동작 이름 0 = 기본 자세로, undefined = 앞 동작 그대로.
+  // 물건 자리: 'hands' 두 손 사이, 'handR' 오른손에 쥠, 'slot' 제자리, 함수 = 그 구간의 길(P, Q 에 세계 위치와 방향을 씀)
+  const Qu = []; let job = null, inc = 0, capV = 0, capE = null, lvl = [0, 0, 0, 0], lvT = [0, 0, 0, 0], lvAt = 0, spinY = 0;
+  const S = (d, c, f0, f1, m, on, tk) => ({d, c, f: [f0 || 0, f1 || 0], m, on, tk});
   const flyThumb = (E, from) => { const li = E.cell, b = li.getBoundingClientRect(); if (!E.th || !b.width || !from) { fillCell(E, 1); return; }
     const im = new Image(); im.src = E.th; im.alt = ''; im.className = 'eqfly'; im.style.left = from.x + 'px'; im.style.top = from.y + 'px'; document.body.append(im);
     const dx = b.left + b.width / 2 - from.x, dy = b.top + b.height / 2 - from.y;
     im.animate([{transform: 'translate(-50%,-50%) scale(1.5)', opacity: .9}, {offset: .3, transform: `translate(-50%,-50%) translate(${dx * .15}px,${dy * .15 - 26}px) scale(1.7)`, opacity: 1},
       {transform: `translate(-50%,-50%) translate(${dx}px,${dy}px) scale(.72)`, opacity: 1}], {duration: 620, easing: 'cubic-bezier(.45,0,.25,1)'}).onfinish = () => { im.remove(); fillCell(E, 1); }; };
   const scr = v => { const r = cv.getBoundingClientRect(); if (!r.width) return null; const p = v.clone().project(cam); return {x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height}; };
-  const start = (E, t) => { const busy = Qu.length > 0; if (!E.p.gm) { flyThumb(E, entry()); if (E.slot) seat(E); E.st = 2; lastE = E; showEn(E); return; }
-    job = {E, t0: t, L: Qu.length > 5 ? .2 : busy ? .3 : .62, S: 0, ph: 0, busy}; goMode(E, 'hands'); E.o.position.copy(entryW()); E.fp.copy(E.o.position); E.fq.copy(E.o.quaternion); E.mt = 0; E.sc = .35; E.pop = 1;
-    only('catch', CATCH_AT); burst(entryW(), busy ? 14 : 26); flash.intensity = busy ? 1.5 : 2.5; flash.color.setHex(0xffe2a8); capE = E; cap.querySelector('b').textContent = E.name; cap.querySelector('span').textContent = E.sub; lastE = E; showEn(E); };
-  const finish = () => { job = null; };
-  const stepJob = (t, dt) => { if (!job) return; const J = job, E = J.E, u = t - J.t0;
-    if (J.ph === 0) { ST.catch = CATCH_AT + (LIFT_TOP - CATCH_AT) * (J.busy ? .45 : 1) * ease(u / J.L); TW.catch = 1;
-      if (u >= J.L) { J.ph = 1; J.t1 = t; const eqc = E.slot && EQC[E.slot];
-        const later = (E.slot === 'R' || E.slot === 'L') && Qu.some(x => x.slot === E.slot); if (eqc && !later) { only(eqc[0], eqc[1] / FR); J.clip = eqc[0]; J.at = (eqc[2] - eqc[1]) / FR; J.S = (A[eqc[0]].getClip().duration - eqc[1] / FR) / (J.busy || Qu.length ? 1.5 : 1); J.sp = J.busy || Qu.length ? 1.5 : 1; if (E.slot !== 'head') goMode(E, E.slot === 'back' ? 'handR' : 'slot'); if (E.slot === 'R') seat(E); if (E.slot === 'L') seat(E); }
-        else { J.S = .34; const from = scr(E.o.position); E.o.visible = false; E.mode = ''; flyThumb(E, from); if (E.slot && !later) seat(E); } } return; }
-    const v = t - J.t1;
-    if (J.clip) { ST[J.clip] += dt * J.sp; if (!J.seated && v * J.sp >= J.at) { J.seated = 1; if (E.slot === 'head' || E.slot === 'back') { seat(E); E.pop = 1; burst(vA.copy(E.o.position), 12, .8); } fillCell(E, 1); }
-      if (v >= J.S) { E.st = 2; TW[J.clip] = 0; finish(); } return; }
-    // 칸으로 보낸 물건: 다음 것이 오면 손을 다시 앞으로, 아니면 내림
-    const more = Qu.length || inc; ST.catch = more ? LIFT_TOP - (LIFT_TOP - CATCH_AT) * ease(v / J.S) : LIFT_TOP + v * 1.1; if (!more) TW.catch = v > .2 ? 0 : 1;
-    if (v >= J.S) { E.st = 2; finish(); } };
-  // 표지, 역량 카드, 장비 칸을 누르면 그 물건으로 바꿔 든다(이미 받은 것만)
+  const popTxt = (s, at, cls) => { const p = scr(at); if (!p) return; pop.textContent = s; pop.style.left = p.x + 'px'; pop.style.top = p.y + 'px'; pop.className = ''; void pop.offsetWidth; pop.className = 'on ' + (cls || ''); };
+  const toCell = E => { if (!E.o || !E.o.visible) { fillCell(E, 1); return; } flyThumb(E, scr(E.o.position)); E.o.visible = false; E.mode = ''; };
+  const seatFx = (E, col = 0xffe6b0) => { seat(E); fillCell(E, 1); E.pop = 1; if (E.o && E.o.visible) burst(E.o.position, 14, .8, col); };
+  const every = (J, key, iv, dt, f) => { J[key] = (J[key] || 0) + dt; if (J[key] >= iv) { J[key] = 0; f(); } };
+  const once = (J, key, cond, f) => { if (!J[key] && cond) { J[key] = 1; f(); } };
+  const keep = (E, J) => { J.p0 = E.o.position.clone(); J.q0 = E.o.quaternion.clone(); };
+  const tP = V(), tQ = Qt(), _sv = V();
+  const CATCH = (d = .28) => S(d, 'catch', 15, 18, 'hands');
+  const SEAT = (d = .35, c, f0, f1, col) => S(d, c, f0, f1, 'slot', E => seatFx(E, col));
+  const tomeAt = o => { wpos(B.sock_head, o); return o.add(_w2.set(.68, -.12, -.1)); };
+  const SCRP = o => o.set(0, 1.58, -1.6);
+  // 영화: 물건이 뒤 화면 속으로 날아들고, 캐릭터가 돌아서서 화면을 봄
+  const toScreen = () => [S(.45, 0, 0, 0, (P, Q, J, E) => { const k = ease(J.k); P.copy(J.p0).lerp(SCRP(tP), k); P.y += Math.sin(k * PI) * .35; Q.copy(J.q0); E.fs = J.fs0 * (1 - .9 * k); yawT = -2.2 * Math.min(1, J.k * 1.5); }, (E, J) => { keep(E, J); J.fs0 = E.fs == null ? 1 : E.fs; E.sv = null; }),
+    S(.55, undefined, 0, 0, null, E => { const c = FCOL[E.p.card] || 0xffffff; seat(E); fillCell(E, 1); burst(SCRP(tP), 34, 1.3, c, .4, .2, 1.1); flashAt(_w.set(0, 1.6, -1.2), c, 3); wave(SCRP(tP), c, 1.1, .7, 0); }, () => { yawT = -2.2; }),
+    S(.35, undefined, 0, 0, null, null, () => { yawT = 0; })];
+  const gl = (a, b) => (P, Q, J, E) => { hmid(P); lofs(P, 0, .32, 0); wrot(0, 0, Math.sin(J.T * 2.2) * .08, Q); E.fs = a + (b - a) * ease(J.k); };
+  const ht = beat => (P, Q, J, E) => { wb(0, 1.33, .45, P); wrot(0, J.T * .8, 0, Q); const b = beat ? Math.max(0, Math.sin(J.k * PI * 4)) : 0; E.fs = 1 + .35 * b * b; };
+  const frost = (E, J, d) => every(J, 'ft', .03, d, () => burst(E.o.position, 2, .2, 0xa8e8ff, .3, 0, .5));
+  const inR = (P, Q, J, E) => { hpos('R', P); lofs(P, 0, .06, .04); wrot(J.T * 2, J.T, 0, Q); };
+  const inRc = (P, Q, J, E) => { hpos('R', P); lofs(P, 0, .08, .04); wrot(1.2, .4, 0, Q); E.fs = .75; };
+  const chest = (P, Q, J, E) => { wb(0, 1.3, .43, P); wrot(.1, 0, Math.sin(J.T * 3) * .15, Q); };
+  const sink = (P, Q, J, E) => { P.copy(J.p0); P.y -= J.k * .3; Q.copy(J.q0); E.fs = Math.max(.01, 1 - J.k); };
+  const muzzle = E => { const p = _w.set(.55, 0, 0).applyQuaternion(E.o.quaternion).multiplyScalar(hold(E).s).add(E.o.position); burst(p, 12, 1.1, 0xffd36b, .6, .2, .35); wave(p, 0xffe9a8, .35, .25, 0); flashAt(p, 0xffd36b, 3.4); shk = .03; };
+  const PADC = [0xff5a6e, 0x5ce38c, 0x5cb8ff, 0xffd45c];
+  const PLAY = {
+    // 역량(왼손): 등불은 켜지며 반딧불, 게임패드는 연타, 말풍선은 번뜩, 깃발은 바닥에 꽂음, 프리즘은 빛을 무지개로 나눔
+    lantern: () => [CATCH(), S(1.05, 'show', 0, 22, 'slot', E => { seat(E); fillCell(E, 1); }, (E, J, d) => { lampB = 1.8 * Math.sin(J.k * PI);
+        once(J, 'on', J.k > .25, () => { flashAt(E.o.position, 0xffb45a, 2.4); burst(E.o.position, 18, .7, 0xffc46b, -.15, .2, 1.4); });
+        every(J, 'ff', .09, d, () => burst(E.o.position, 2, .45, 0xffd27a, -.35, .15, 1.6)); }), S(.5, 'show', 22, 30)],
+    pad: () => [CATCH(), S(1.0, 'pad', 0, 30, (P, Q, J, E) => { hmid(P); lofs(P, 0, .06, .07); wrot(-1.05, 0, 0, Q); }, null,
+        (E, J, d) => every(J, 'bt', .13, d, () => { J.n = (J.n || 0) + 1; burst(E.o.position, 3, .55, PADC[J.n % 4], 1.2, .9, .6); })),
+      S(.4, 'pad', 30, 38, (P, Q, J, E) => { hmid(P); lofs(P, 0, .12, .05); wrot(-.3, 0, 0, Q); }, E => { flashAt(E.o.position, 0xa6f0ff, 2); PADC.forEach(c => burst(E.o.position, 6, 1.1, c)); }),
+      SEAT(.3, 'pad', 38, 44)],
+    bubble: () => [S(.3, 'think', 0, 8, (P, Q, J, E) => { P.copy(J.p0).lerp(wb(-.55, 2.72, .3, tP), ease(J.k)); wrot(0, .3, 0, Q); E.fs = .3 + .85 * back(J.k); }, keep),
+      S(.45, 'think', 8, 22, (P, Q, J, E) => { wb(-.55, 2.72 + Math.sin(J.T * 5) * .03, .3, P); wrot(0, .3, Math.sin(J.T * 7) * .12, Q); E.fs = 1.15; }),
+      S(.35, 'think', 22, 30, (P, Q, J, E) => { wb(-.55, 2.72 + Math.sin(J.k * PI) * .18, .3, P); wrot(0, .3, 0, Q); E.fs = 1.15 + .3 * Math.sin(J.k * PI); },
+        E => { burst(E.o.position, 22, 1.2, 0xffffff, .8); flashAt(E.o.position, 0xffffff, 2.4); popTxt('!', _w.copy(E.o.position).add(_w2.set(0, .32, 0)), 'idea'); }),
+      SEAT(.45, 'think', 30, 46)],
+    flag: () => [CATCH(), S(.5, 'plant', 0, 15, (P, Q, J, E) => { hpos('L', P); lofs(P, 0, hold(E).s * .25, 0); wrot(0, 0, 0, Q); }),
+      S(.95, 'plant', 15, 42, (P, Q, J, E) => { E.fs = 1.8; wl(-.6, hold(E).s * 1.8 * E.uy * .5 - .02, .52, P); wrot(0, Math.sin(J.T * 6) * .35 * (1 - J.k * .7), 0, Q); },
+        E => { const g = wl(-.6, .02, .52, _w); wave(g, 0xd9c7a8, .9, .6); burst(g, 18, .9, 0xc9b28f, 2.2, .5, .7); shk = .05; flashAt(g, 0xfff1d0, 1.6); }),
+      SEAT(.4, 'plant', 42, 50)],
+    prism: () => [CATCH(), S(1.25, 'show', 0, 22, 'slot', E => { seat(E); fillCell(E, 1); if (!FAN) mkFan(); fanE = E; },
+        (E, J) => { fanK = Math.min(1, J.k * 4) * (J.k > .8 ? (1 - J.k) * 5 : 1); once(J, 'hit', J.k > .2, () => { flashAt(E.o.position, 0xffffff, 2.6); burst(E.o.position, 24, 1, 0xd9ccff); }); }),
+      S(.4, 'show', 22, 30, null, null, () => { fanK = 0; })],
+    // 이력: 배낭은 등에 메고, 두루마리는 펼쳐 읽고, 학사모는 높이 던졌다 머리로 받고, 군번줄은 가슴에 걸고 경례
+    pack: () => [CATCH(), S(.35, 'catch', 18, 28, 'hands'), S(.4, 'equip_back', 6, 16, 'handR'), S(.75, 'equip_back', 16, 36, 'slot', E => { seatFx(E); shk = .03; })],
+    scroll: () => [CATCH(), S(1.3, 'unroll', 0, 40, (P, Q, J, E) => { hmid(P); lofs(P, 0, .1, .1); wrot(-.5, 0, 0, Q); E.sv = _sv.set(.35 + .65 * ease(Math.min(1, J.k * 3)), 1, 1); }, null,
+        (E, J, d) => every(J, 'gl', .08, d, () => burst(E.o.position, 2, .35, 0xffd98a, -.45, .25, 1.2))),
+      S(.45, 'unroll', 40, 56, (P, Q, J, E) => { hmid(P); lofs(P, 0, .1, .1); wrot(-.5, 0, 0, Q); E.sv = _sv.set(.35 + .65 * (1 - ease(J.k)), 1, 1); }), S(.1, 'unroll', 56, 56, null, toCell)],
+    cap: () => [S(.3, 'toss', 0, 8, (P, Q) => { hpos('R', P); lofs(P, 0, .1, .05); wrot(.25, 0, 0, Q); }), S(.17, 'toss', 8, 13, (P, Q) => { hpos('R', P); lofs(P, 0, .12, .05); wrot(.25, 0, 0, Q); }),
+      S(.78, 'toss', 13, 36, (P, Q, J, E) => { target(E, 'slot', J.T, tP, tQ); arcTo(P, J.p0, tP, 1.0, J.k); Q.copy(tQ).multiply(_qq.setFromEuler(eul.set((1 - ease(J.k)) * PI * 6, 0, 0))); },
+        (E, J) => { keep(E, J); burst(E.o.position, 10, .8); }, (E, J, d) => every(J, 'tr', .05, d, () => burst(E.o.position, 1, .15, 0xfff0c0, .2, 0, .6))),
+      S(.15, 'toss', 36, 40, 'slot', E => { seatFx(E); [0xff6b8a, 0xffd45c, 0x6be3a0, 0x6bb8ff, 0xc89bff].forEach(c => burst(E.o.position, 7, 1.3, c, 1.4, .9, 1.3)); flashAt(E.o.position, 0xfff0c0, 2.4); }),
+      S(.3, 'toss', 40, 48)],
+    tags: () => [CATCH(), S(.35, 'salute', 0, 10, chest, E => flashAt(E.o.position, 0xffffff, 1.6)),
+      S(1.0, 'salute', 10, 42, chest, null, (E, J, d) => every(J, 'gl', .3, d, () => burst(E.o.position, 4, .4, 0xffffff, 0, 0, .5))), S(.4, 'salute', 42, 54, null, toCell)],
+    // 게임(오른손): 패러세일은 뛰어올라 활공, 하트는 가슴에서 고동, 도끼는 던졌다 되불러 받음, 주사위는 굴려 20, 총은 돌리고 세 발, 행성은 몸 둘레를 돎
+    glider: () => [S(.27, 'glide', 0, 8, gl(.5, 1.6)), S(1.2, 'glide', 8, 44, gl(1.6, 1.6), E => { burst(E.o.position, 20, 1, 0xd8f4ff); flashAt(E.o.position, 0xcfeeff, 1.8); },
+        (E, J, d) => every(J, 'wd', .05, d, () => { const p = E.o.position; burst(_w.set(p.x + (Math.random() - .5) * .9, p.y - .5 - Math.random() * .9, p.z + (Math.random() - .5) * .4), 1, .15, 0xe6f6ff, -2, .2, .5); })),
+      S(.33, 'glide', 44, 54, gl(1.6, .7)), SEAT(.3, 'glide', 54, 60)],
+    soul: () => [S(.4, 'heart', 0, 12, ht(0)), S(.65, 'heart', 12, 30, ht(1), null, (E, J) => [.1, .6].forEach((b, i) => once(J, 'b' + i, J.k > b, () => { wave(E.o.position, 0xff3b5c, .45, .5, 0); burst(E.o.position, 10, .6, 0xff4d6d, .5, .2, .7); }))),
+      S(.3, 'heart', 30, 37, (P, Q, J, E) => { P.copy(J.p0).lerp(wb(0, 2.45, .5, tP), ease(J.k)); wrot(0, J.T * 3, 0, Q); E.fs = 1.3; }, (E, J) => { keep(E, J); burst(E.o.position, 30, 1.4, 0xff4d6d); flashAt(E.o.position, 0xff3b5c, 3); }),
+      SEAT(.36, 'heart', 37, 46, 0xff8095)],
+    axe: () => [S(.3, 'recall', 0, 9, 'handR'), S(.17, 'recall', 9, 14, 'handR'),
+      S(.42, 'recall', 14, 24, (P, Q, J, E) => { arcTo(P, J.p0, wb(1.85, 2.35, 1.0, tP), .25, 1 - Math.pow(1 - J.k, 2)); wrot(0, 0, -J.T * 20, Q); }, (E, J) => { keep(E, J); burst(E.o.position, 8, .6, 0xcfefff); }, frost),
+      S(.32, 'recall', 24, 33, (P, Q, J, E) => { gripAt(E, tP, tQ); const k = J.k * J.k; P.copy(wb(1.85, 2.35, 1.0, _w)).lerp(tP, k); Q.copy(tQ).multiply(_qq.setFromEuler(eul.set(0, 0, (1 - k) * PI * 5))); }, null, frost),
+      S(.3, 'recall', 33, 42, 'handR', E => { hpos('R', _w); burst(_w, 40, 1.6, 0x9fe3ff, 1.2, .5, 1); wave(_w, 0x9fe3ff, .8, .5, 0); shk = .08; flashAt(_w, 0x9fe3ff, 3.2); E.pop = 1; }),
+      S(.8, 'swing', 0, 26, 'slot', E => { seat(E); fillCell(E, 1); }, (E, J) => once(J, 'sw', J.k > .45, () => { burst(E.o.position, 26, 1.3, 0xbff0ff, 1.5, .3, .8); wave(wl(.3, .03, .8, _w), 0x9fe3ff, 1.2, .6); }))],
+    d20: () => [CATCH(), S(.33, 'roll', 0, 10, inR), S(.17, 'roll', 10, 15, inR),
+      S(.8, 'roll', 15, 36, (P, Q, J, E) => { const k = J.k, h = hold(E).s * .5, a = wl(.1, h, .95, _a), b = wl(.2, h, 1.12, _b), c = wl(.26, h, 1.2, _c);
+          if (k < .42) arcTo(P, J.p0, a, .12, k / .42); else if (k < .72) arcTo(P, a, b, .16, (k - .42) / .3); else if (k < .9) arcTo(P, b, c, .05, (k - .72) / .18); else P.copy(c);
+          const r = 1 - Math.pow(1 - k, 2); wrot(r * 11, r * 5, r * 7, Q); }, keep, (E, J) => [.42, .72].forEach((b, i) => once(J, 'bn' + i, J.k > b, () => burst(E.o.position, 6, .5, 0xd9d0ff, 2, .4, .5)))),
+      S(.5, 'roll', 36, 40, (P, Q, J, E) => { wl(.26, hold(E).s * .5 + Math.sin(Math.min(1, J.k * 2.5) * PI) * .08, 1.2, P); Q.copy(J.q0); }, (E, J) => { keep(E, J); popTxt('20', _w.copy(E.o.position).add(_w2.set(0, .45, 0)), 'crit');
+          burst(E.o.position, 34, 1.3, 0xffd45c, 1.4, .8, 1.1); wave(E.o.position, 0xffd45c, .7, .6); flashAt(E.o.position, 0xffc94d, 3); }),
+      SEAT(.35, 0)],
+    gun: () => [S(.27, 'catch', 15, 18, 'handR'), S(.55, 'twirl', 0, 16, (P, Q, J, E) => { gripAt(E, P, Q); Q.multiply(_qq.setFromAxisAngle(_w.set(0, 0, 1), ease(J.k) * PI * 4)); }, null,
+        (E, J, d) => every(J, 'tw', .05, d, () => burst(E.o.position, 1, .2, 0xffe08a, .2, 0, .4))),
+      S(.42, 'twirl', 16, 29, 'handR'), S(.42, 'twirl', 29, 41, 'handR', null, (E, J) => [.05, .3, .55].forEach((b, i) => once(J, 'sh' + i, J.k > b, () => muzzle(E)))),
+      S(.25, 'twirl', 41, 48, 'slot', E => seatFx(E))],
+    planet: () => [CATCH(), S(1.3, 'spin', 0, 34, (P, Q, J, E) => { const a = ease(J.k) * PI * 4 - PI / 2, r = 1.05 * Math.min(1, J.k * 5); P.set(Math.cos(a) * r, 1.85 + HY + Math.sin(a * .5) * .3, Math.sin(a) * r * .8 + .1); wrot(0, J.T * 4, .3, Q); E.fs = 1.2; },
+        E => flashAt(E.o.position, 0xffe066, 2), (E, J, d) => { spinY = ease(J.k) * PI * 2; every(J, 'st', .035, d, () => burst(E.o.position, 1, .25, 0xffe066, .1, 0, .7)); }),
+      SEAT(.35, 'spin', 34, 40, 0xffe066)],
+    // 영화: 물건마다 한 장면(빛 검 켜고 휘두르기, 캠핑카 지나가기, 동전 튕기기, 기둥 솟기, 얼음 성벽 솟기, 배 지나가기) → 뒤 화면 속으로
+    saber: () => [CATCH(), S(.5, 'catch', 18, 30, (P, Q, J, E) => { hmid(P); lofs(P, 0, .45, .05); wrot(0, 0, 0, Q); E.fs = 1.2; }, E => { flashAt(E.o.position, 0x58b8ff, 3.2); burst(E.o.position, 30, 1.2, 0x7cc8ff, .6, .3, .9); wave(E.o.position, 0x58b8ff, .6, .45, 0); }),
+      S(.75, 'swing', 0, 26, (P, Q, J, E) => { E.fs = 1.2; gripAt(E, P, Q); }, null, (E, J, d) => { flashAt(E.o.position, 0x58b8ff, 1.4); every(J, 'sb', .025, d, () => burst(E.o.position, 2, .25, 0x7cc8ff, 0, 0, .35)); }), ...toScreen()],
+    rv: () => [CATCH(), S(1.25, 0, 0, 0, (P, Q, J, E) => { const k = J.k, h = hold(E).s * 1.5 * E.uy * .5 + .02; if (k < .22) arcTo(P, J.p0, wl(-1.5, h, .95, tP), .2, ease(k / .22)); else wl(-1.5 + 3 * (k - .22) / .78, h + Math.abs(Math.sin(J.T * 22)) * .012, .95, P);
+          wrot(0, 0, 0, Q); E.fs = 1.5; yawT = -.6 + k; }, keep, (E, J, d) => { if (J.k > .22) every(J, 'ds', .05, d, () => { const p = E.o.position; burst(_w.copy(p).add(lofs(_w2.set(0, 0, 0), -.38, -.1, 0)), 2, .25, 0xc9a77a, -.3, .1, .8); }); }), ...toScreen()],
+    coin: () => [CATCH(), S(.3, 'flip', 0, 9, inRc), S(.7, 'flip', 9, 31, (P, Q, J, E) => { hpos('R', tP); lofs(tP, 0, .08, .04); arcTo(P, J.p0, tP, 1.15, J.k); wrot(J.k * PI * 9, .4, 0, Q); E.fs = .75; }, keep,
+        (E, J) => once(J, 'tp', J.k > .5, () => { burst(E.o.position, 14, .7, 0xffd45c, .3, 0, .8); flashAt(E.o.position, 0xffd45c, 2); })),
+      S(.35, 'flip', 31, 40, inRc, E => { burst(E.o.position, 18, .9, 0xffe08a); E.pop = 1; }), ...toScreen()],
+    pillar: () => [CATCH(), S(.3, 0, 0, 0, sink, keep), S(1.0, 0, 0, 0, (P, Q, J, E) => { const k = ease(J.k), H = hold(E).s * 1.9 * E.uy; wl(.78, H * k * .5, .25, P); wrot(0, .3, 0, Q); E.fs = 1.9; E.sv = _sv.set(1, Math.max(.02, k), 1); yawT = .5 * Math.min(1, J.k * 3); },
+        E => { const g = wl(.78, .02, .25, _w); wave(g, 0xbdb7ac, 1.1, .7); shk = .06; }, (E, J, d) => every(J, 'du', .05, d, () => { if (J.k < .9) burst(wl(.78 + (Math.random() - .5) * .5, .05, .25 + (Math.random() - .5) * .5, _w), 2, .35, 0xa9a39a, 1, .5, .7); })), ...toScreen()],
+    icewall: () => [CATCH(), S(.3, 0, 0, 0, sink, keep), S(1.05, 0, 0, 0, (P, Q, J, E) => { const k = ease(J.k), H = hold(E).s * 2.1 * E.uy; wl(-.9, H * k * .5, -.35, P); wrot(0, .45, 0, Q); E.fs = 2.1; E.sv = _sv.set(1, Math.max(.02, k), 1); yawT = -.4 * Math.min(1, J.k * 3); },
+        E => { const g = wl(-.9, .02, -.35, _w); wave(g, 0x9fe3ff, 1.3, .8); flashAt(g, 0x9fe3ff, 2.4); }, (E, J, d) => every(J, 'mi', .04, d, () => burst(wl(-.9 + (Math.random() - .5) * 1.1, .1, -.35 + (Math.random() - .5) * .4, _w), 2, .25, 0xd8f4ff, -.4, .2, 1.2))), ...toScreen()],
+    ship: () => [CATCH(), S(1.3, 0, 0, 0, (P, Q, J, E) => { const k = J.k, h = .22; if (k < .2) { arcTo(P, J.p0, wl(1.55, h, .95, tP), .2, ease(k / .2)); wrot(0, PI, 0, Q); } else { wl(1.55 - 3.1 * (k - .2) / .8, h + Math.sin(J.T * 3) * .04, .95, P); wrot(0, PI, Math.sin(J.T * 3.4) * .12, Q); }
+          E.fs = 1.5; yawT = .6 - k; }, keep, (E, J, d) => { if (J.k > .2) every(J, 'wv', .045, d, () => { const p = E.o.position; burst(_w.copy(p).add(lofs(_w2.set(0, 0, 0), .35, -.15, 0)), 2, .3, 0x9fd8ff, 1.5, .5, .6); }); }), ...toScreen()],
+    // 책: 두 손으로 펴 읽으면 빛 알갱이가 머리로 오르고, 옆에 뜬 책으로 날아감
+    book: () => [CATCH(.22), S(.95, 'read', 0, 40, (P, Q, J, E) => { hmid(P); lofs(P, 0, .1, .1); wrot(-1.1, 0, 0, Q); }, null,
+        (E, J, d) => every(J, 'pg', .07, d, () => { burst(E.o.position, 1, .35, 0xfff6e0, -.2, .3, .8); wpos(B.sock_head, _w); burst(_w.add(_w2.set((Math.random() - .5) * .3, .35, 0)), 1, .15, 0xffd98a, -.5, .1, .9); })),
+      S(.45, 'read', 40, 58, (P, Q, J, E) => { const k = ease(J.k); P.copy(J.p0).lerp(tomeAt(tP), k); P.y += Math.sin(k * PI) * .25; Q.copy(J.q0); E.fs = 1 - .3 * k; }, keep),
+      S(.12, 'read', 58, 60, null, E => { seat(E); fillCell(E, 1); burst(tomeAt(_w), 22, .9, 0xffd98a); flashAt(_w, 0xffd98a, 1.6); })],
+    def: E => [CATCH(), S(.6, 'catch', 18, 34, 'hands'), E.slot ? SEAT(.4, 0) : S(.3, 0, 0, 0, null, toCell)],
+  };
+  const next = J => { J.i++; J.u = 0; J.k = 0; const g = J.segs[J.i]; if (!g) return 0; if (g.c) only(g.c, g.f[0] / FR); else if (g.c === 0) only(null);
+    if (g.m) { const E = J.E; E.mode = '~'; if (typeof g.m === 'function') { E.fn = g.m; goMode(E, 'fn'); } else goMode(E, g.m); } if (g.on) g.on(J.E, J); return 1; };
+  const reset = () => { yawT = 0; spinY = 0; fanK = 0; fanE = null; lampB = 0; };
+  const done = J => { const E = J.E; job = null; reset(); E.fs = 1; E.sv = null; E.st = 2;
+    if (E.o && E.o.visible && !E.out) { if (E.slot && SLOT[E.slot] === E && E.slot !== 'screen' && E.slot !== 'tome') goMode(E, 'slot'); else if (E.mode !== 'slot') toCell(E); }
+    if (!E.cell.classList.contains('f')) fillCell(E, 1); };
+  const start = (E, t, user) => { if (!E.p.gm) { flyThumb(E, entry()); if (E.slot) seat(E); E.st = 2; lastE = E; showEn(E); return; }
+    obj(E); E.fs = 1; E.sv = null; E.out = 0; const was = user && E.o.visible; E.mode = ''; goMode(E, 'hands');
+    if (!was) { E.o.position.copy(entryW()); E.fp.copy(E.o.position); E.fq.copy(E.o.quaternion); E.mt = 0; E.sc = .35; } E.pop = 1;
+    job = {E, segs: (PLAY[E.p.gk] || (E.row === 'book' ? PLAY.book : PLAY.def))(E), i: -1, u: 0, T: 0, k: 0, sp: 1, user};
+    burst(E.o.position, 18, 1.1); flashAt(E.o.position, 0xffe2a8, 2); capE = E; cap.querySelector('b').textContent = E.name; cap.querySelector('span').textContent = E.sub; lastE = E; showEn(E); next(job); };
+  const stepJob = (t, dt) => { const J = job; if (!J) return; J.sp = Qu.length > 4 ? 1.9 : Qu.length > 1 ? 1.35 : 1; const d = dt * J.sp; J.u += d; J.T += d; let g = J.segs[J.i];
+    while (g && J.u >= g.d) { const over = J.u - g.d; if (g.c) ST[g.c] = g.f[1] / FR; if (g.tk) { J.k = 1; g.tk(J.E, J, 0); } if (!next(J)) { done(J); return; } J.u = over; g = J.segs[J.i]; }
+    J.k = cl(J.u / g.d); if (g.c) { TW[g.c] = 1; ST[g.c] = (g.f[0] + (g.f[1] - g.f[0]) * J.k) / FR; } if (g.tk) g.tk(J.E, J, d); };
+  // 표지, 역량 카드, 장비 칸을 누르면 그 물건의 연출을 다시 보여 주고 그 물건으로 바꿔 든다(이미 받은 것만)
   let wantWear = null;
-  const wear = (E, user) => { if (!E || E.st !== 2 || !E.slot) return; if (job || Qu.length) { wantWear = E; return; } if (SLOT[E.slot] === E) { if (E.o && E.slot.length === 1) E.pop = 1; return; }
-    lastE = E; showEn(E); const eqc = EQC[E.slot]; if (!eqc) { seat(E); return; } obj(E); E.o.visible = false; E.mode = ''; E.sc = 0;
-    job = {E, t0: 0, ph: 1, t1: T_, clip: eqc[0], at: (eqc[2] - eqc[1]) / FR, S: A[eqc[0]].getClip().duration - eqc[1] / FR, sp: 1.2, seated: 0, pick: 1}; only(eqc[0], eqc[1] / FR);
-    if (E.slot === 'R' || E.slot === 'L') { seat(E); E.sc = 0; } else { goMode(E, E.slot === 'back' ? 'handR' : 'hands'); E.sc = 0; } };
-  addEventListener('pf:pick', e => { const d = e.detail || {}; if (!LIST || !d.user) return; const E = BY.get(d.el); if (E) wear(E, 1); });
+  const wear = E => { if (!E || E.st !== 2) return; if (job || Qu.length) { wantWear = E; return; } start(E, T_, 1); };
+  addEventListener('pf:pick', e => { const d = e.detail || {}; if (!LIST || !d.user) return; const E = BY.get(d.el); if (E) wear(E); });
   let mk = 0; addEventListener('pf:make', () => { mk = 1; });
 
   // 들어오는 물건이 손에 닿을 화면 위치(item.js 가 이리로 날린다): 두 손을 모은 자리
-  const ENT = new T.Vector3(0, 1.48, .62), entryW = () => { W.updateMatrixWorld(true); return W.localToWorld(ENT.clone()); };
+  const ENT = new T.Vector3(0, 1.48, .62), entryW = () => { W.updateMatrixWorld(true); return W.localToWorld(ENT.clone().setY(1.48 + HY)); };
   const entry = () => { const r = cv.getBoundingClientRect(); if (!r.width) return null; const v = entryW().project(cam); return {x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height}; };
-  window.pfChar = {entry, fig: () => lvl.filter(x => x >= 1).length, dbg: () => ({LIST, SLOT, job, Qu, lvl, SW, ST, A, TOME, coverM, tomeE: () => tomeE, C, B, W, mixer})};
+  window.pfChar = {entry, fig: () => lvl.filter(x => x >= 1).length, dbg: () => ({LIST, SLOT, job, Qu, lvl, SW, ST, A, TOME, coverM, tomeE: () => tomeE, C, B, W, mixer, HY, HS})};
 
   // ───── 상태 읽기: 받은 것(p.eq)을 차례에 넣고, 위로 올려 되돌아간 것은 뺀다. 처음 열 때 이미 지난 구역은 바로 다 낀다
   const SECS = ['skills', 'career', 'play', 'media'];
@@ -206,7 +338,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
       if (p.f0 && !eq && nw - p.f0 > 300) inc = 1;
       if (E.st === 2 && E.slot && SLOT[E.slot] === E && !E.o && p.gm && E.slot !== 'screen' && E.slot !== 'tome') { goMode(E, 'slot'); if (E.o) { E.mt = 1; E.sc = 1; } }
       if (eq && !E.st) { if (boot) { E.st = 2; fillCell(E, 0); if (E.slot) { seat(E); E.mt = 1; E.sc = 1; } } else { E.st = 1; Qu.push(E); } }
-      else if (!eq && E.st) { const i = Qu.indexOf(E); if (i >= 0) Qu.splice(i, 1); if (job && job.E === E) { job = null; SHOTS.forEach(n => { TW[n] = 0; }); }
+      else if (!eq && E.st) { const i = Qu.indexOf(E); if (i >= 0) Qu.splice(i, 1); if (job && job.E === E) { job = null; reset(); SHOTS.forEach(n => { TW[n] = 0; }); }
         if (E.o) E.o.visible = false; unseat(E); E.st = 0; emptyCell(E); if (lastE === E) { lastE = null; showEn(null); } } });
     // 구역 단계: 그 구역 물건을 다 받았으면 색과 빛
     SECS.forEach((id, i) => { const es = LIST.filter(E => E.p.it.sec.id === id); const done = es.length && es.every(E => E.st === 2); const was = lvT[i]; lvT[i] = done ? 1 : 0;
@@ -215,7 +347,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   // ───── 크기와 카메라
   let w = 0, h = 0, last = 0, tick = 0, pr = '';
   const size = () => { const a = cv.clientWidth, b = cv.clientHeight; if (!a || !b) return false; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b;
-      const tv = Math.tan(cam.fov * PI / 360), d = Math.max(3.55 / 2 / tv, 2.5 / 2 / (tv * cam.aspect)); cam.position.set(0, 1.52, d); cam.lookAt(0, 1.42, 0); cam.updateProjectionMatrix();
+      const tv = Math.tan(cam.fov * PI / 360), d = Math.max(3.55 * HS / 2 / tv, 2.5 / 2 / (tv * cam.aspect)); cam.position.set(0, 1.52 * HS, d); cam.lookAt(0, 1.42 * HS, 0); cam.updateProjectionMatrix();
       const dz = d + 1.6, vh = 2 * dz * tv, sh = Math.min(vh * .62, vh * cam.aspect * .82 / .8); SCR.forEach(m => { m.scale.set(sh * .8 / 1, sh / 1.25, 1); m.position.y = 1.58; }); const zz = d + 1.9; shade.scale.set(2 * zz * tv * cam.aspect * 1.25, 2 * zz * tv * .95, 1); } return true; };
   // 장비 창 자리: 캔버스 바로 아래(캐릭터 발 밑), 끝 장면에서는 커진 캐릭터 오른쪽
   const placeWin = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; const end = root.classList.contains('end') && !root.classList.contains('mk');
@@ -245,9 +377,11 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     const lvP = Math.max(0, 1 - (t - lvAt) / 1.1); ring2.material.opacity = lvP * .9; ring2.scale.setScalar(1 + (1 - lvP) * .9); ring.material.opacity = .22 + .3 * ease(lvl[2]) + lvP * .4;
     const gv = getComputedStyle(root).getPropertyValue('--ga').trim(); if (gv && !(tick % 30)) { try { ga.set(gv); } catch (e) {} ring.material.color.lerp(ga, .2); }
     rim.color.lerp(scrK >= 0 ? rimTo : rimBase, Math.min(1, dt * 2)); rim.intensity = (LT ? 1.5 : 3.4) * (.7 + .5 * ease(lvl[2]));
-    flash.intensity = Math.max(0, flash.intensity - dt * 9); vA.copy(entryW()); vA.y += .3; vA.z += .35; flash.position.copy(vA);
+    flash.intensity = Math.max(0, flash.intensity - dt * 9); flash.position.copy(fl);
+    const lnE = SLOT.L && SLOT.L.p.gk === 'lantern' && SLOT.L.o && SLOT.L.o.visible && !SLOT.L.out ? SLOT.L : null; lamp.intensity += ((lnE ? .9 : 0) + lampB - lamp.intensity) * Math.min(1, dt * 6); if (lnE) lamp.position.copy(lnE.o.position);
     // 캐릭터 몸: 천천히 숨쉬듯 살짝 돎, 끝에서는 한 바퀴
-    W.rotation.y = FACE + Math.sin(t * .35) * .05 + (win ? ease(spinA) * PI * 2 : 0); W.position.y = 0;
+    yawV += (yawT - yawV) * Math.min(1, dt * 5); shk = Math.max(0, shk - dt * .25);
+    W.rotation.y = FACE + Math.sin(t * .35) * .05 + yawV + spinY + (win ? ease(spinA) * PI * 2 : 0); W.position.set(Math.sin(t * 73) * shk, 0, 0); W.updateMatrixWorld(); W.getWorldQuaternion(qWf);
     placeAll(t, dt);
     // 뒤 화면
     scrF = Math.min(1, scrF + dt / .7); SCR.forEach((m, i) => { const on = i === scrA && scrK >= 0; const o = on ? ease(scrF) * (LT ? .9 : .82) * (.94 + .06 * Math.sin(t * 7.3) * (1 - scrF)) : (1 - ease(scrF)) * m.material.opacity; m.material.opacity = Math.max(0, o); m.visible = m.material.opacity > .005; m.position.z = on ? -1.6 : -1.62; });
@@ -256,11 +390,14 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     tomeSpin = Math.min(1, tomeSpin + dt / .7); tomeV += ((SLOT.tome ? 1 : 0) - tomeV) * Math.min(1, dt * 4); TOME.visible = tomeV > .01;
     if (TOME.visible) { wpos(B.sock_head, vA); TOME.position.copy(vA).add(vB.set(.68, -.12 + Math.sin(t * 1.3) * .05, -.1)); TOME.rotation.set(-.08, -.35 + Math.sin(t * .6) * .12 + ease(tomeSpin) * PI * 2 * (tomeSpin < 1 ? 1 : 0), .1);
       TOME.scale.setScalar(Math.max(.001, tomeV * 1.25)); tomeGlow.rotation.z = t; tomeGlow.material.opacity = .35 + .2 * Math.sin(t * 2); }
-    // 빛 알갱이
-    let anyB = 0; for (let i = 0; i < NB; i++) { if (bL[i] <= 0) { bP[i * 3 + 1] = -99; continue; } anyB = 1; bL[i] -= dt * 1.4; bV[i * 3 + 1] -= dt * 1.6; for (let k = 0; k < 3; k++) bP[i * 3 + k] += bV[i * 3 + k] * dt; }
-    bG.attributes.position.needsUpdate = true; bM.opacity = anyB ? 1 : 0;
+    // 빛 알갱이(색은 남은 시간만큼 옅어짐), 퍼지는 고리, 프리즘 무지개
+    let anyB = 0; for (let i = 0; i < NB; i++) { if (bL[i] <= 0) { bP[i * 3 + 1] = -99; continue; } anyB = 1; bL[i] -= dt; bV[i * 3 + 1] -= dt * bGr[i]; const f = Math.max(0, bL[i] / bR[i]);
+      for (let k = 0; k < 3; k++) { bP[i * 3 + k] += bV[i * 3 + k] * dt; bC[i * 3 + k] = bK[i * 3 + k] * f; } }
+    bG.attributes.position.needsUpdate = true; bG.attributes.color.needsUpdate = true; BUR.visible = !!anyB;
+    WV.forEach(w => { if (!w.m.visible) return; w.a += dt / w.d; if (w.a >= 1) { w.m.visible = false; return; } const k = w.a; w.m.scale.setScalar(.05 + w.r * (1 - (1 - k) * (1 - k))); w.m.material.opacity = (1 - k) * .85; });
+    if (FAN) { FAN.visible = fanK > .01 && !!(fanE && fanE.o); if (FAN.visible) { FAN.position.copy(fanE.o.position); FAN.quaternion.copy(qWf); FAN.children.forEach(m => { m.material.opacity = fanK * (m.name === 'beam' ? .9 : .7); }); } }
     // 받은 물건 이름(머리 위로 든 동안)
-    const capOn = !!(job && job.E === capE && (job.ph === 0 || t - job.t1 < .35)); capV += ((capOn ? 1 : 0) - capV) * Math.min(1, dt * 9);
+    const capOn = !!(job && job.E === capE && job.T < 1.25); capV += ((capOn ? 1 : 0) - capV) * Math.min(1, dt * 9);
     if (capV > .01 && capE && capE.o) { const s1 = scr(_c.copy(capE.o.position).add(_b.set(0, hold(capE).s * .62 + .08, 0))), s2 = scr(wpos(B.sock_head, _c).add(_b.set(0, .42, 0))), r = cv.getBoundingClientRect(), s = s1 && s2 && s2.y < s1.y ? s2 : s1; if (s) { const x = Math.min(r.right - 90, Math.max(r.left + 90, s.x)); cap.style.transform = `translate(${x}px,${s.y}px) translate(-50%,-100%) translateY(${(1 - capV) * 8}px)`; } }
     cap.style.opacity = capV.toFixed(3);
     R.render(scene, cam); }

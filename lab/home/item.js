@@ -298,7 +298,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       const ps = it.parts.filter(p => p.so && p.ob);
       if (it.gp !== gone) { const first = it.gp === null; it.gp = gone;
         // 구역을 지나면 물건이 하나씩 캐릭터 손으로(받아서 이름을 보여 주고 자리에 끼울 시간만큼 간격, hero.js). 되돌아오면 장착을 풀고 제자리에서 다시 튀어나온다
-        if (gone) { let at = now; ps.forEach(p => { if (first || !armed) { p.eq = 1; p.fq = 0; p.f0 = 0; } else if (!p.eq) { p.fq = at; p.f0 = 0; at += p.cv === 1 ? 700 : it.sec.id === 'media' ? 1250 : 1750; } }); }
+        if (gone) { let at = now; ps.forEach(p => { if (first || !armed) { p.eq = 1; p.fq = 0; p.f0 = 0; } else if (!p.eq) { p.fq = at; p.f0 = 0; at += p.cv === 1 ? 1300 : it.sec.id === 'media' ? 2500 : it.sec.id === 'play' ? 2300 : 2000; /* hero.js 물건별 연출 길이에 맞춘 간격 */ } }); }
         else ps.forEach(p => { p.eq = 0; p.fq = 0; p.f0 = 0; p.a0 = 0; }); }
       const pend = ps.some(p => p.fq || p.f0); if (pend && !it.sec.dataset.ih) it.sec.dataset.ih = '1'; else if (!pend && it.sec.dataset.ih) delete it.sec.dataset.ih;
       // 자리가 화면 아래 90% 선을 넘으면 그 줄의 물건이 앞에서부터 하나씩 튀어나온다
