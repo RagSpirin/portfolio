@@ -26,17 +26,17 @@
 
 /* D. 어두운 보라 바깥(형락 님 12/11 14:46 "내용 쪽 흰 배경은 놔두고 뒤에 배경을 어두운 색, 은은한 보라색"): 글 단은 흰 종이 그대로(글 대비 그대로),
    그 바깥만 짙은 보랏빛 먹색. 양옆에 보라 조명이 은은하게 번지고 구역 색은 살짝만 섞는다. 바깥에 놓인 글자(머리줄, 왼쪽 이름표)는 밝게 */
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]){--pl:#17131f}
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) body{background:var(--grain),linear-gradient(180deg,#1b1625,#141019 60%,#100d15)}
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) body::before{background:none}
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) body::after{background:radial-gradient(34% 50% at 3% 30%,color-mix(in srgb,color-mix(in srgb,#7a55d6 78%,var(--ga)) 46%,transparent),transparent 72%),radial-gradient(36% 54% at 98% 68%,color-mix(in srgb,color-mix(in srgb,#a24fc0 78%,var(--gb)) 38%,transparent),transparent 72%),radial-gradient(60% 28% at 50% 108%,#5a3d9a55,transparent 76%);animation:tnBr 12s ease-in-out infinite alternate}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]){--pl:#17131f}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) body{background:var(--grain),linear-gradient(180deg,#1b1625,#141019 60%,#100d15)}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) body::before{background:none}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) body::after{background:radial-gradient(34% 50% at 3% 30%,color-mix(in srgb,color-mix(in srgb,#7a55d6 78%,var(--ga)) 46%,transparent),transparent 72%),radial-gradient(36% 54% at 98% 68%,color-mix(in srgb,color-mix(in srgb,#a24fc0 78%,var(--gb)) 38%,transparent),transparent 72%),radial-gradient(60% 28% at 50% 108%,#5a3d9a55,transparent 76%);animation:tnBr 12s ease-in-out infinite alternate}
 /* 12/11 15:26 형락 님 "배경 투명도 높여 봐 살짝만": 흰 판을 불투명에서 90%로. 뒤 보라와 떠다니는 물체가 흐리게 비친다(판 안에서만 흐림 6px) */
 :root.lt[data-tone=plum] .veil{background:linear-gradient(90deg,transparent calc(50% - 500px),#f7f7f9e6 calc(50% - 500px),#f7f7f9e6 calc(50% + 500px),transparent calc(50% + 500px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 500px),#000 calc(50% - 500px),#000 calc(50% + 500px),transparent calc(50% + 500px));mask-image:linear-gradient(90deg,transparent calc(50% - 500px),#000 calc(50% - 500px),#000 calc(50% + 500px),transparent calc(50% + 500px));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 :root.lt[data-tone=plum] .main .sec{background:transparent}
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) #bg{filter:blur(.8px) saturate(1.1) brightness(1.08)}
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) .top{--ink:#f2eff8;--t3:#b4adc6;color:var(--ink);background:color-mix(in srgb,#17131f 84%,transparent);border-bottom-color:#ffffff14}
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) .itl{--ink:#f2eff8;--t3:#b4adc6;--lift:#fff}
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night]) .isp{display:none}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) #bg{filter:blur(.8px) saturate(1.1) brightness(1.08)}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) .top{--ink:#f2eff8;--t3:#b4adc6;color:var(--ink);background:color-mix(in srgb,#17131f 84%,transparent);border-bottom-color:#ffffff14}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) .itl{--ink:#f2eff8;--t3:#b4adc6;--lift:#fff}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) .isp{display:none}
 :root.lt[data-tone=plum] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:#e1e0e5!important}
 
 /* 12/11 15:35 형락 님 "배경이 어두운 게 좋은데 지금 사이트 레이아웃이랑 내용 배경이 문제": 바깥(어두운 보라, 양옆 조명)은 plum 그대로 두고 글 단만 세 가지로.
@@ -55,7 +55,7 @@
 :root.lt[data-tone=halo] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:var(--bg)!important}
 
 /* G. night: 글 단까지 어두운 보라 판, 글자는 밝게(어두운 판 바탕). 12/10 "어두워서 잘 안 읽힌다"의 원인이던 뒤 물체 비침을 막으려고 판은 95% + 흐림 12px */
-:root[data-tone=night]{--bg:#1c1727;--ink:#f1edf7;--t2:#dcd6e7;--t3:#b0a8c2;--t4:#928aa6;--ph:#272033}
+:root:is([data-tone=night],[data-tone=glass]){--bg:#1c1727;--ink:#f1edf7;--t2:#dcd6e7;--t3:#b0a8c2;--t4:#928aa6;--ph:#272033}
 :root[data-tone=night] .veil{background:linear-gradient(90deg,transparent calc(50% - 540px),#1c1727f2 calc(50% - 506px),#1c1727f2 calc(50% + 506px),transparent calc(50% + 540px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 540px),#000 calc(50% - 506px),#000 calc(50% + 506px),transparent calc(50% + 540px));mask-image:linear-gradient(90deg,transparent calc(50% - 540px),#000 calc(50% - 506px),#000 calc(50% + 506px),transparent calc(50% + 540px));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 :root[data-tone=night] .main .sec{background:transparent!important}
 :root[data-tone=night] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:var(--bg)!important}
@@ -69,3 +69,29 @@
 :root.lt[data-tone=sheet] .isp,:root[data-tone=night] .isp{display:block;background:radial-gradient(closest-side,#15111c 34%,#15111cc4 58%,#15111c4d 80%,transparent)}
 :root.lt[data-tone=sheet] .fw{margin-top:120px}
 :root.lt[data-tone=sheet] .dn{color:#f2eff8}
+
+/* 12/11 18:23 형락 님 "지금 배경 반투명으로 해 주거나 지금 배경에 어울리게 하되 글자랑 내용은 보이게, 물건이 흰 배경에 가려져 잘 안 보이는 것도".
+   H. glass(기본): 구역마다 판 한 장은 sheet 그대로, 판을 어두운 보랏빛 유리로. 뒤 물체는 흐림 18px 로 번진 빛만 비치고 글자는 밝게(night 처럼 lt 를 뺀 어두운 판 바탕).
+   I. frost: 지금 흰 판을 반투명 젖빛 유리로(흐림 20px, 84%). 비교용 ?tone=frost, 예전 불투명 흰 판은 ?tone=sheet */
+:root:is([data-tone=glass],.lt[data-tone=frost]) .veil{display:none}
+:root:is([data-tone=glass],.lt[data-tone=frost]) .main .sec{position:relative;z-index:0;background:transparent!important;padding-top:40px}
+:root:is([data-tone=glass],.lt[data-tone=frost]) .main .sec::before{content:'';position:absolute;inset:-34px;z-index:-1;pointer-events:none;border-radius:3px;-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
+:root:is([data-tone=glass],.lt[data-tone=frost]) .sh{margin-left:-34px;margin-right:-34px;padding-left:34px;padding-right:34px;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
+:root[data-tone=glass] .main .sec::before{background:linear-gradient(180deg,#221b30b3,#1b1527a8);border:1px solid #ffffff17;box-shadow:inset 0 1px 0 #ffffff12,0 46px 100px 20px #05030a8c}
+:root[data-tone=glass] .sh{background:#201a2ddb!important;border-bottom-color:#ffffff14}
+:root.lt[data-tone=frost] .main .sec{--bg:#f4f3f7;--ink:#14161c;--t2:#24272e;--t3:#434852;--t4:#4f545e;--ph:#e2e1e8;--lift:#0e1016;color:var(--ink)}
+:root.lt[data-tone=frost] .main .sec::before{background:#f4f3f7d6;border:1px solid #ffffff66;box-shadow:0 46px 100px 20px #05030a8c}
+:root.lt[data-tone=frost] .sh{background:#f4f3f7f0!important}
+:root.lt[data-tone=frost] .hero,:root.lt[data-tone=frost] .fin{--ink:#f2eff8;--t2:#ddd8e8;--t3:#b8b1c9;--t4:#9a93ad;--lift:#fff;--bg:#17131f;--ph:#2a2335;color:var(--ink)}
+:root.lt[data-tone=frost] .dn{color:#f2eff8}
+:root:is([data-tone=glass],.lt[data-tone=frost]) .hero,:root:is([data-tone=glass],.lt[data-tone=frost]) .fw{position:relative}
+:root:is([data-tone=glass],.lt[data-tone=frost]) .hero::before{content:'';position:absolute;left:50%;top:50%;width:min(1280px,98vw);height:90%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#15111ceb 52%,#15111ca6 76%,transparent)}
+:root:is([data-tone=glass],.lt[data-tone=frost]) .fw::before{content:'';position:absolute;inset:-80px -220px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#15111ceb 60%,#15111ca6 80%,transparent)}
+:root:is([data-tone=glass],.lt[data-tone=frost]) .fw{margin-top:120px}
+
+/* 물건 뒤 은은한 빛: 어두운 유리 위에서는 어두운 물건(게임패드, 도끼, 총)이 묻히지 않게 밝은 빛, 흰 판 위에서는 흰 물건(말풍선, 얼음벽, 프리즘)이 묻히지 않게 짙은 보랏빛 그늘. 올리면 조금 밝아짐 */
+.ob{background:radial-gradient(closest-side,var(--obc,#2a204226),transparent 78%);transition:filter .3s}
+:root[data-tone=glass] .ob{--obc:color-mix(in srgb,var(--ga,#a593ff) 34%,#ffffff1f)}
+:root.lt:is([data-tone=sheet],[data-tone=frost],[data-tone=halo],[data-tone=plum],:not([data-tone])) .ob{--obc:#3a2c5c40}
+.ob:hover,.sk:hover>.ob{filter:brightness(1.35)}
+:root[data-tone=glass]{--t3:#bdb6cd;--t4:#a9a1bc}

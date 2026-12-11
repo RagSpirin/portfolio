@@ -11,7 +11,7 @@ if (cv) {
   // 밝은 테마(:root.lt): 안개는 바탕색으로, 빛은 고르게, 파티클은 진한 색으로(옅은 색은 밝은 바탕에 묻힌다)
   const LT = document.documentElement.classList.contains('lt');
   // 색감 시안(tone.css, 주소 ?tone=): 안개를 바탕색에 맞춘다. dusk 는 스크롤에 따라 하늘색이 바뀌므로 매 프레임 그 자리의 색으로
-  const TN_ = document.documentElement.dataset.tone || '', TONE = LT || TN_ === 'night' ? TN_ : '', FOGT = {amb: 0xe1e4eb, desk: 0xc3c9d4, plum: 0x17131f, sheet: 0x17131f, halo: 0x17131f, night: 0x17131f}, DKO = /^(plum|sheet|halo|night)$/.test(TONE); // 바깥이 어두운 보라 판(plum, sheet, halo, night): 안개는 어둡게, 빛 알갱이는 밝은 색으로
+  const TN_ = document.documentElement.dataset.tone || '', TONE = LT || /^(night|glass)$/.test(TN_) ? TN_ : '', FOGT = {amb: 0xe1e4eb, desk: 0xc3c9d4, plum: 0x17131f, sheet: 0x17131f, halo: 0x17131f, night: 0x17131f, glass: 0x17131f, frost: 0x17131f}, DKO = /^(plum|sheet|halo|night|glass|frost)$/.test(TONE); // 바깥이 어두운 보라 판(plum, sheet, halo, night): 안개는 어둡게, 빛 알갱이는 밝은 색으로
   const DUSK = [[0, 0xd3dfee], [.16, 0xe6edf5], [.36, 0xf1eee8], [.56, 0xf1e0d0], [.72, 0xe3c3bd], [.86, 0x9a8fae], [.95, 0x3d4366], [1, 0x262a44]].map(([k, c]) => [k, new T.Color(c)]);
   scene.fog = new T.Fog(FOGT[TONE] ?? (LT ? 0xeceef2 : 0x0b0c12), LT && !DKO ? 11 : 9, 30);
   // 단계별 색: [빛 하나, 빛 둘, 파티클]

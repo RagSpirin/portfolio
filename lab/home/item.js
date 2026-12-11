@@ -13,6 +13,8 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), D = 40; cam.position.set(0, 0, D);
   const hemi = new T.HemisphereLight(0xffffff, 0x262a3c, 1.0), key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(-4, 7, 9);
   const glow = new T.PointLight(0x4fd2ff, 0, 30), fill = new T.PointLight(0xffffff, 0, 30); scene.add(hemi, key, glow, fill);
+  // 윤곽 빛(12/11 18시 "물건이 배경에 가려져 잘 안 보임"): 뒤 위에서 비춰 물건 테두리가 밝게 떠서 어두운 유리 위 어두운 물건, 흰 판 위 흰 물건 모두 모양이 읽힘. 어두운 판(lt 없음)이면 전체 빛도 조금 올림
+  const DKT = !root.classList.contains('lt'), rim = new T.DirectionalLight(0xdcd2ff, DKT ? 2.8 : 1.8); rim.position.set(3, 6, -10); scene.add(rim); if (DKT) { hemi.intensity = 1.35; key.intensity = 2.2; }
 
   const rr = (w, h, r) => { const s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
   const ext = (shape, d, bv) => { const g = new T.ExtrudeGeometry(shape, {depth: d, bevelEnabled: bv > 0, bevelThickness: bv, bevelSize: bv, bevelSegments: 4, curveSegments: 22}); g.translate(0, 0, -d / 2); return g; };

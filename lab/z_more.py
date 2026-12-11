@@ -110,7 +110,7 @@ _hm = _hm.replace(_a, '<p class="lb">%s</p><p class="goal">' % _g)
 
 # 8. 예전 lab/maker 콘셉트 문구("머릿속으로 들어가") 줄은 지금 방식과 맞지 않아 뺀다
 _hm, _n = _re.subn(r'<p class="makes">.*?</p>', '', _hm); assert _n == 4
-_hm = _hm.replace('<script src="home.js" defer></script>', '<script src="home.js" defer></script><script src="more.js" defer></script>', 1)
+_hm = _hm.replace('<script src="home.js" defer></script>', '<script src="home.js" defer></script><script src="more.js" defer></script><script src="toc.js" defer></script>', 1)
 _hm = _hm.replace('<link rel="stylesheet" href="home.css">', '<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="more.css">', 1)
 
 # 9. 주요 역량 그림: 공개판은 skill-deck.js 가 카드 앞면 그림(ART)과 사례 번호별 근거 그림(PROOF)으로 바꿔 보여 준다. 같은 그림을 쓴다.
@@ -152,4 +152,4 @@ for _a, _b in [('../../curtaincall/index.html', '../cc/index.html'), ('../../pin
 # 11. 밝은 테마(형락 님 12/10 "어두워서 잘 안 읽힌다, 전체적으로 밝은 테마로"): 기본은 밝게, 주소 끝 ?theme=dark 면 예전 어두운 판(고른 것은 브라우저에 기억)
 _TH = "<script>(function(){var q=new URLSearchParams(location.search).get('theme'),k='pfTheme';try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(q!=='dark')document.documentElement.classList.add('lt')})()</script>"
 _hm = _hm.replace('<link rel="stylesheet" href="../maker/base.css">', _TH + '<link rel="stylesheet" href="../maker/base.css">', 1)
-_hm = _hm.replace('<link rel="stylesheet" href="more.css">', '<link rel="stylesheet" href="more.css"><link rel="stylesheet" href="light.css"><link rel="stylesheet" href="tone.css"><script>(function(){var t=new URLSearchParams(location.search).get(\'tone\');if(t==null)t=\'sheet\';if(t&&/^(amb|dusk|desk|plum|sheet|halo|night)$/.test(t)){document.documentElement.dataset.tone=t;if(t==='night')document.documentElement.classList.remove('lt')}})()</script>', 1)
+_hm = _hm.replace('<link rel="stylesheet" href="more.css">', '<link rel="stylesheet" href="more.css"><link rel="stylesheet" href="light.css"><link rel="stylesheet" href="tone.css"><link rel="stylesheet" href="toc.css"><script>(function(){var t=new URLSearchParams(location.search).get(\'tone\');if(t==null)t=\'glass\';if(t&&/^(amb|dusk|desk|plum|sheet|halo|night|glass|frost)$/.test(t)){document.documentElement.dataset.tone=t;if(t===\'night\'||t===\'glass\')document.documentElement.classList.remove(\'lt\')}})()</script>', 1)

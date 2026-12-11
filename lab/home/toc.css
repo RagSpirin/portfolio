@@ -1,0 +1,23 @@
+/* 왼쪽 목차(toc.js). 어두운 바깥(plum, sheet, halo, night, glass, frost) 기준 밝은 글자, 바깥이 밝은 판(base, amb, dusk, desk)은 아래에서 먹색 글자 */
+.toc{position:fixed;left:clamp(20px,2.6vw,48px);top:50%;transform:translateY(-50%);z-index:5;font:500 13.5px/1.25 'Pretendard Variable',Pretendard,system-ui,sans-serif;letter-spacing:-.01em;opacity:0;transition:opacity .8s;--tk:#f4f1fa;--tm:#a8a1bb;--tl:#ffffff2e;--td:#ffffff5c;--tb:#17131f}
+.toc.in{opacity:1}
+.toc::before{content:'';position:absolute;inset:-70px -80px -70px -60px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#110d17d9,#110d1770 62%,transparent)}
+.toc ol{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:20px}
+.toc ol::before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--tl)}
+.toc li{position:relative}
+.toc a{display:flex;align-items:center;gap:15px;color:var(--tm);text-decoration:none;white-space:nowrap;padding:2px 6px 2px 0;transition:color .25s}
+.toc a i{flex:none;width:9px;height:9px;border-radius:50%;border:1px solid var(--td);background:var(--tb);transition:background .5s,border-color .5s,box-shadow .5s}
+.toc a:hover{color:var(--tk)}
+.toc a:focus-visible{outline:2px solid var(--ga,#b7a8ff);outline-offset:4px;border-radius:2px}
+.toc li.got a i{background:var(--ga,#a593ff);border-color:transparent;box-shadow:0 0 8px color-mix(in srgb,var(--ga,#a593ff) 70%,transparent)}
+.toc li.on a{color:var(--tk);font-weight:700}
+.toc .mk{position:absolute;left:-3px;top:0;width:15px;height:15px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--ga,#b7a8ff);box-shadow:0 0 14px color-mix(in srgb,var(--ga,#b7a8ff) 60%,transparent);transition:transform .55s cubic-bezier(.2,.75,.2,1),border-color .6s;pointer-events:none}
+/* 여백이 좁으면(1360 미만) 점만, 이름은 올렸을 때 */
+@media (max-width:1359px){
+  .toc a span{position:absolute;left:22px;padding:4px 9px;background:#17131ff2;color:var(--tk);border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toc a:hover span,.toc a:focus-visible span{opacity:1}
+  .toc li.on a span{font-weight:700}
+}
+@media (max-width:1099px){.toc{display:none}}
+:root.lt:is(:not([data-tone]),[data-tone=amb],[data-tone=dusk],[data-tone=desk]) .toc{--tk:#14161c;--tm:#5f6470;--tl:#14161c2e;--td:#14161c59;--tb:#fff}
+:root.lt:is(:not([data-tone]),[data-tone=amb],[data-tone=dusk],[data-tone=desk]) .toc::before{display:none}
