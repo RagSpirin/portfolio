@@ -152,4 +152,4 @@ for _a, _b in [('../../curtaincall/index.html', '../cc/index.html'), ('../../pin
 # 11. 밝은 테마(형락 님 12/10 "어두워서 잘 안 읽힌다, 전체적으로 밝은 테마로"): 기본은 밝게, 주소 끝 ?theme=dark 면 예전 어두운 판(고른 것은 브라우저에 기억)
 _TH = "<script>(function(){var q=new URLSearchParams(location.search).get('theme'),k='pfTheme';try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(q!=='dark')document.documentElement.classList.add('lt')})()</script>"
 _hm = _hm.replace('<link rel="stylesheet" href="../maker/base.css">', _TH + '<link rel="stylesheet" href="../maker/base.css">', 1)
-_hm = _hm.replace('<link rel="stylesheet" href="more.css">', '<link rel="stylesheet" href="more.css"><link rel="stylesheet" href="light.css">', 1)
+_hm = _hm.replace('<link rel="stylesheet" href="more.css">', '<link rel="stylesheet" href="more.css"><link rel="stylesheet" href="light.css"><link rel="stylesheet" href="tone.css"><script>(function(){var t=new URLSearchParams(location.search).get(\'tone\');if(t&&/^(amb|dusk|desk)$/.test(t))document.documentElement.dataset.tone=t})()</script>', 1)

@@ -65,7 +65,9 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     for (let i = 0; i < 5; i++) L.load('char/' + FN[i] + '.glb', g => { const o = g.scene; o.visible = false; prep(i, o); W.add(o); FIG[i] = o; if (++n === 5) figOn = 1; }); }
   // 왼쪽 아이템을 그대로 옮겨 온다(부품을 다 조립된 자리로 복제, 형상과 재질은 함께 씀)
   const grab = id => { const its = window.pfItem && window.pfItem.dbg && window.pfItem.dbg(), it = its && its.find(x => x.sec && x.sec.id === id); if (!it || !it.parts.length) return null;
-    const g = new T.Group(); it.parts.forEach(p => { const c = p.g.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.setScalar(1); c.traverse(o => { o.visible = true; }); c.userData.s = p.s; g.add(c); }); g.updateMatrixWorld(true); return {g, it}; };
+    const g = new T.Group(); it.parts.forEach(p => { const c = p.g.clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.setScalar(1); c.traverse(o => { o.visible = true; });
+      if (p.gm) { const gi = p.g.children.indexOf(p.gm); if (gi >= 0 && c.children[gi]) c.children[gi].visible = false; } // 장착용 복제(왼쪽에 보이는 물건)는 겹치므로 뺀다
+      c.userData.s = p.s; g.add(c); }); g.updateMatrixWorld(true); return {g, it}; };
   const box = o => new T.Box3().setFromObject(o), LT = document.documentElement.classList.contains('lt'), HZ = .73, HY = .78, FACE = -.62, F4 = -.42; // 사선(형락 님 12/11 "캐릭터 사선으로 해서 잘 보이게"): 글 쪽(왼쪽)을 비스듬히 보며 앞과 오른쪽 옆이 함께 보임, 마지막은 조금 더 정면
   const SV = {dk: 0, bp: 0, pk: 0, bk: 0, wk: 0, fw: 0, f4: 0, sp: 1, ph: 0, pf: 0, kf: 0}; let DESK = null, BPK = null, PCK = null;
   // 1 작업대(역량 게임 아이템은 이미 몸에 붙어 있으니 책상 복제에서는 숨긴다): 키보드 윗면이 손 높이, 다리 밑이 바닥에 오게 줄여 캐릭터 앞에 놓고, 모니터만 화면 쪽으로 살짝 돌린다
@@ -76,7 +78,8 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     const IN = new T.Group(); IN.add(g); IN.rotation.y = Math.PI; IN.scale.setScalar(s); IN.position.set(kc.x * s, -all.min.y * s, kc.z * s - .3);
     const glow = new T.PointLight(0x9fd0ff, 0, 4); glow.position.set(0, 1.25, -.1); DESK = new T.Group(); DESK.add(IN, glow); DESK.userData.glow = glow; r.it.parts.forEach((p, i) => { if (p.gk && g.children[i]) g.children[i].visible = false; }); DESK.position.z = HZ + .3; DESK.scale.setScalar(.001); W.add(DESK); };
   // 2 배낭: 본체 폭을 등 폭에 맞춰 등 뒤에 메고(앞주머니가 바깥), 생성기 모델의 기본 가방은 숨긴다
-  const mkPack = () => { const r = grab('career'); if (!r) return; const g = r.g, body = g.children[0].children[0], bb = box(body), bc = bb.getCenter(new T.Vector3()), s = .54 / (bb.max.x - bb.min.x);
+  const mkPack = () => { const r = grab('career'); if (!r) return; const g = r.g; r.it.parts.forEach((p, i) => { if (p.card > 0 && g.children[i]) g.children[i].visible = false; }); // 두루마리, 학사모, 군번줄은 따로 장착
+    const body = g.children[0].children[0], bb = box(body), bc = bb.getCenter(new T.Vector3()), s = .54 / (bb.max.x - bb.min.x);
     const IN = new T.Group(); IN.add(g); IN.rotation.y = Math.PI; IN.scale.setScalar(s); IN.position.set(bc.x * s, 1.12 - bc.y * s, -.27 + bb.min.z * s); BPK = new T.Group(); BPK.add(IN); BPK.scale.setScalar(.001); W.add(BPK); };
   // 3 게임 팩: 허리 오른쪽(화면 쪽)에 차는 장비
   const mkPck = () => { const r = grab('play'); if (!r) return; const g = r.g, bb = box(g), bc = bb.getCenter(new T.Vector3()), s = .3 / (bb.max.y - bb.min.y);
@@ -93,6 +96,9 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   const RUNE = new T.Mesh(new T.TorusGeometry(.4, .012, 6, 64), new T.MeshBasicMaterial({color: 0xe0aa3e, transparent: true, opacity: 0})), RUNE2 = new T.Mesh(new T.TorusGeometry(.33, .006, 6, 6), RUNE.material);
   RUNE.position.set(0, .02, -.08); RUNE2.position.set(0, .02, -.07); const BL = new T.PointLight(0xfff0d0, 0, 4); BL.position.set(0, .05, .35);
   const BKG = new T.Group(); BKG.add(BOOK, SPR, RUNE, RUNE2, BL); BKG.position.set(.8, 2.5, .12); BKG.scale.setScalar(0); W.add(BKG);
+  // 책(형락 님 12/11 "책은 책대로"): 책 표지가 책 한 권이 되어 날아와 몸에 스며들면 금빛 고리가 번지고, 마지막 주문서의 쪽이 그만큼 밝다
+  const BR = new T.Mesh(new T.RingGeometry(.78, 1, 40), new T.MeshBasicMaterial({color: 0xffc45a, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide})); BR.visible = false; scene.add(BR); let bkN = 0, bkF = 0;
+  const booksIn = () => { const its = window.pfItem && window.pfItem.dbg && window.pfItem.dbg(), it = its && its.find(x => x.sec && x.sec.id === 'media'); return it ? it.parts.filter(p => p.cv === 1 && p.so && p.eq).length : 0; };
   // ───── 장착(형락 님 12/11 "역량 같은 물건이 유명 게임 아이템, 무기로 변해 나에게 장착, 최종적으로 다 장착한 내가 된다. 영화는 영화 물건과 배경")
   // 주요 역량 다섯: 작업대 위 물건이 차례로 빛을 모았다가 번쩍이며 게임 아이템이 되어 몸의 자기 자리로 날아가 붙는다.
   // 등불(학습 설계) → 패러세일(등 위), 게임패드(게이머의 시선) → 빨간 하트 영혼(가슴 앞), 말풍선(피드백 수용) → 스무 면 주사위(허리를 돈다),
@@ -105,6 +111,8 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   // 역량 = 작업대 물건(item.js 가 만든 것을 복제, sec skills), 게임 = 인생 게임 표지마다 그 게임 아이템(sec play, gear.glb), 게임 구역 끝 = 게임 팩에서 모두 아는 대표 아이템
   const GD = [{k: 'lantern', sec: 'skills', st: 1, card: 0, sz: .62, c: 0xffd27a}, {k: 'pad', sec: 'skills', st: 1, card: 1, sz: .46, c: 0x4fd2ff}, {k: 'bubble', sec: 'skills', st: 1, card: 2, sz: .62, c: 0xffffff, mir: 1},
     {k: 'flag', sec: 'skills', st: 1, card: 3, sz: 1.75, c: 0xe5502a}, {k: 'prism', sec: 'skills', st: 1, card: 4, sz: .95, c: 0x9fd8ff},
+    // 개인 이력(형락 님 12/11 14:09 왼쪽 항목이 그 물건으로): 펄어비스 = 배낭(등, BPK), 디벨로켓 = 두루마리(배낭 위), 한양대 = 학사모(머리), 해병대 = 군번줄(가슴)
+    {k: 'scroll', sec: 'career', st: 2, card: 1, sz: .7, c: 0xf3ead2}, {k: 'cap', sec: 'career', st: 2, card: 2, sz: 1.1, c: 0x8fa0ff}, {k: 'tags', sec: 'career', st: 2, card: 3, sz: .34, c: 0xd5dae3},
     {k: 'glider', sec: 'play', st: 3, card: 0, sz: 1.3, c: 0xffd27a, glb: 1}, {k: 'soul', sec: 'play', st: 3, card: 1, sz: .26, c: 0xff3a52, glb: 1}, {k: 'axe', sec: 'play', st: 3, card: 2, sz: 1.55, c: 0x8fdcff, glb: 1},
     {k: 'd20', sec: 'play', st: 3, card: 3, sz: .27, c: 0xe0b04a, glb: 1}, {k: 'gun', sec: 'play', st: 3, card: 4, sz: .64, c: 0xffb21f, glb: 1}, {k: 'planet', sec: 'play', st: 3, card: 5, sz: .34, c: 0x7fe07a, glb: 1},
     {k: 'pickaxe', st: 3, d: .5, sz: .95, c: 0x5fe3dc, glb: 1}, {k: 'potion', st: 3, d: 1.15, sz: .3, c: 0xff2f5a, glb: 1}, {k: 'mushroom', st: 3, d: 1.8, sz: .4, c: 0xe8322f, eat: 1, glb: 1}];
@@ -139,7 +147,10 @@ if (cv && !(TV && 'abd'.includes(TV))) {
     pickaxe: t => { gv.set(.38, 1.3, -.6); ge.set(0, .785, -.75, 'ZXY'); }, // 등 오른쪽에서 비스듬히(45도) 나와 옆모습에서는 도끼와 엇갈리고 앞모습에서는 팔 아래로 보이게
     potion: t => { gv.set(-.3, .96, .32); ge.set(0, .4, Math.sin(t * 3.1) * .12 * (SV.wk + .3), 'XYZ'); }, // 허리 앞 왼쪽(오른 허리는 등불)
     mushroom: t => { gv.set(0, 2.05, .35); ge.set(0, t * 3, 0, 'XYZ'); },
-    planet: t => { const a = -t * .55; gv.set(Math.cos(a) * .74, 2.86 + Math.sin(t * 1.4) * .05, Math.sin(a) * .74); ge.set(.25, t * .9, 0, 'XYZ'); }};
+    planet: t => { const a = -t * .55; gv.set(Math.cos(a) * .74, 3.05 + Math.sin(t * 1.4) * .05, Math.sin(a) * .74); ge.set(.25, t * .9, 0, 'XYZ'); }, // 학사모 위를 돈다
+    scroll: t => { gv.set(0, 1.66, -.44); ge.set(0, 0, 0, 'XYZ'); }, // 배낭 윗덮개 위에 가로로
+    cap: t => { gv.set(0, (figCur === 1 ? 2.38 : 2.63) + .1, -.04); ge.set(-.1, .35, 0, 'XYZ'); }, // 머리 위(앉아 타자 칠 때는 머리가 .25 내려감)
+    tags: t => { gv.set(-.22, 1.36, .45); ge.set(.08, -W.rotation.y * .3, Math.sin(t * 1.7) * .06, 'YXZ'); }}; // 가슴 앞, 하트 영혼 왼쪽
   // 바뀌기 전 물건의 자리: 작업대 위 그 물건, 또는 허리의 게임 팩. 없으면 캐릭터 앞
   // 역량 아이템은 왼쪽 작업대에서 글 뒤로 날아와 이 자리(ENT, 캐릭터 앞 위)로 들어온다(item.js 가 pfChar.entry() 화면 위치로 날림)
   const ENT = new T.Vector3(0, 1.8, .8), entry = () => { const r = cv.getBoundingClientRect(); if (!r.width) return null; W.updateMatrixWorld(true); const v = W.localToWorld(ENT.clone()).project(cam); return {x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height}; };
@@ -148,7 +159,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   const src = (g, out) => { if (g.sec) return out.copy(ENT); if (g.st === 3 && PCK && PCK.visible) { PCK.getWorldPosition(out); return W.worldToLocal(out); } return out.set(g.st === 3 ? .5 : 0, g.st === 3 ? .9 : 1.5, .7); };
   const ringAt = (R, p, s, o) => { R.visible = o > .01; if (!R.visible) return; R.position.copy(p); W.localToWorld(R.position); R.quaternion.copy(cam.quaternion); R.scale.setScalar(Math.max(.001, s * W.scale.x)); R.material.opacity = o; };
   const gearTick = (t, dt, fc, now) => { W.updateMatrixWorld(true);
-    const SP = {skills: secP('skills'), play: secP('play')};
+    const SP = {skills: secP('skills'), career: secP('career'), play: secP('play')};
     GD.forEach(d => { if (d.glb || GK[d.k]) return; const p = SP[d.sec].find(q => q.card === d.card); if (p && p.gm) mkGear(d, p.gm); }); // 역량 물건은 작업대의 것을 복제
     const fo = FIG[figCur]; if (fo && !fo.userData.np) { fo.userData.np = 1; fo.traverse(o => { if (/^(pad|pbtn|pdp)/.test(o.name)) o.visible = false; }); } // 모델 손의 패드 대신 장착한 게임패드
     GEAR.forEach(g => { const cp = g.sec && SP[g.sec].find(q => q.card === g.card), eq = !!(cp && cp.eq), want = g.sec ? eq || fc >= g.st + 1 : fc >= g.st, ready = g.sec ? true : SV.pk > .97 || fc > 3; g.pe = g.e;
@@ -166,6 +177,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
       if (g.pe < 1 && e >= 1) g.snap = 1; if (g.snap > 0) { ringAt(g.R, slot, .25 + (1 - g.snap) * .9, g.snap * .9); g.snap = Math.max(0, g.snap - dt * 2.2); } else if (e >= 1) g.R.visible = false;
       O.scale.setScalar(Math.max(.001, sc) * (1 + Math.sin(g.snap * Math.PI) * .3) * (g.k === 'soul' && e >= 1 ? 1 + Math.pow(Math.max(0, Math.sin(t * 4.2)), 6) * .16 : 1)); });
     const mu = GK.mushroom; if (mu && mu.e >= 1 && fc >= 3) { const k = (now - PU.t0) / 1100; PU.f = k < 1 ? (Math.floor(k * 9) % 2 ? 1.13 : .98) : 1.07; } else PU.f = 1;
+    { const nb = booksIn(); if (nb > bkN) { bkF = 1; hit = 1; } bkN = nb; if (bkF > 0) { ringAt(BR, ENT, .2 + (1 - bkF) * 1.1, bkF * .9); bkF = Math.max(0, bkF - dt * 2); } else BR.visible = false; }
     HEAL.t = Math.max(0, HEAL.t - dt / 1.8); HM.opacity = Math.min(1, HEAL.t * 2.5) * .9; HPTS.visible = HEAL.t > 0;
     if (HEAL.t > 0) { const u = 1 - HEAL.t; hS.forEach((q, k) => { const y = (u * q.v + q.o) % 1; hP[k * 3] = Math.cos(q.a + u * 3) * q.r; hP[k * 3 + 1] = .15 + y * 2.4; hP[k * 3 + 2] = Math.sin(q.a + u * 3) * q.r; }); HG.attributes.position.needsUpdate = true; } };
 
@@ -212,7 +224,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
   if (new URLSearchParams(location.search).get('fig') !== '0') new GLTFLoader().load('items/film.glb', g => { g.scene.updateMatrixWorld(true);
     FOBJ.forEach((n, k) => { const nd = g.scene.getObjectByName(n); if (!nd) return; const O = new T.Group(); O.add(fit1(nd, FS[k])); const a = SEG[k].a, r = PR * .74; O.position.set(Math.sin(a) * r, FY[k], Math.cos(a) * r); O.rotation.y = a - Math.PI; O.scale.setScalar(.001); PANO.add(O); SEG[k].o = O; SEG[k].oy = FY[k]; }); });
   let phT = Math.PI, ph = Math.PI, flm = 0;
-  const filmsIn = fc => { if (fc >= 4) return 6; const its = window.pfItem && window.pfItem.dbg && window.pfItem.dbg(), it = its && its.find(x => x.sec && x.sec.id === 'media'); if (!it) return 0; return it.parts.filter(p => p.cv === 0 && p.card != null && p.v > .55).length; };
+  const filmsIn = fc => { if (fc >= 4) return 6; const its = window.pfItem && window.pfItem.dbg && window.pfItem.dbg(), it = its && its.find(x => x.sec && x.sec.id === 'media'); if (!it) return 0; return it.parts.filter(p => p.cv === 0 && p.card != null && p.eq).length; };
   const panoTick = (t, dt, fc) => { const n = filmsIn(fc); if (n !== flm) { if (n > flm) hit = 1; flm = n; }
     if (fc >= 4) { phT -= dt * .14; ph = phT; } else if (n) { phT = Math.PI - (n - 1) * Math.PI / 3; let d = phT - ph; d = Math.atan2(Math.sin(d), Math.cos(d)); ph += d * Math.min(1, dt * 2.6); }
     let any = 0; PANO.rotation.y = ph; PANO.position.set(W.position.x * .5, 0, 0); PANO.scale.copy(W.scale);
@@ -264,11 +276,12 @@ if (cv && !(TV && 'abd'.includes(TV))) {
       FIG.forEach((o, i) => { const old = i === figPrev && figSw < .5, now_ = i === figCur && (figSw >= .5 || figPrev < 0); o.visible = old || now_;
         if (old) o.scale.setScalar(1 - ease(figSw * 2) * .9); else if (now_) { const x = figPrev < 0 ? 1 : cl((figSw - .5) * 2); o.scale.setScalar(.1 + ease(x) * .9 + Math.sin(x * Math.PI) * .14); } });
       // 이야기 단계: 작업대(1), 배낭 메고 걷기(2, 3), 게임 팩 장비(3), 주문서(4)
-      const fc = figCur; if (fc >= 1 && !DESK) mkDesk(); if (fc >= 2 && !BPK) mkPack(); if (fc >= 3 && !PCK) mkPck();
+      const fc = figCur, cp0 = secP('career').find(p => p.card === 0), pkEq = !!(cp0 && cp0.eq); if (pkEq && !SV.pq) hit = 1; SV.pq = pkEq; // 배낭은 펄어비스 카드가 배낭이 되어 날아오면 멘다
+      if (fc >= 1 && !DESK) mkDesk(); if ((fc >= 2 || pkEq) && !BPK) mkPack(); if (fc >= 3 && !PCK) mkPck();
       if (fc !== SV.pf) { if (fc >= 2 && SV.pf < 2) SV.sp = 0; SV.pf = fc; } if (fc < 2) SV.sp = 1; else if (SV.sp < 1) SV.sp = Math.min(1, SV.sp + dt / 1.3);
       const ap = (k, tg, r) => { SV[k] += (tg - SV[k]) * Math.min(1, dt * r); if (Math.abs(tg - SV[k]) < .002) SV[k] = tg; };
       ap('dk', fc === 1 ? 1 : 0, 3); ap('fw', (fc >= 1 || GEAR.some(g => g.e > .4)) && !end ? 1 : 0, 2.4); ap('f4', fc >= 4 ? 1 : 0, 1.6); ap('wk', (fc === 2 || fc === 3) && SV.sp >= 1 ? 1 : 0, 2.5); ap('pk', fc >= 3 ? 1 : 0, 2.2); ap('bk', fc >= 4 ? 1 : 0, 1.8);
-      SV.bp = fc >= 2 ? (SV.sp < 1 ? Math.max(SV.bp, ease(cl(SV.sp * 1.5 - .1))) : SV.bp + (1 - SV.bp) * Math.min(1, dt * 3)) : Math.max(0, SV.bp - dt * 2.5);
+      SV.bp = fc >= 2 || pkEq ? (SV.sp < 1 ? Math.max(SV.bp, ease(cl(SV.sp * 1.5 - .1))) : SV.bp + (1 - SV.bp) * Math.min(1, dt * 3)) : Math.max(0, SV.bp - dt * 2.5);
       if (DESK) { const e = ease(SV.dk); DESK.visible = SV.dk > .01; DESK.scale.setScalar(Math.max(.001, e)); DESK.position.y = (1 - e) * .6; DESK.userData.glow.intensity = e * (.45 + Math.sin(t * 3) * .08); }
       TYP.forEach(h => { h.m.position.y = h.y + (SV.dk > .9 ? Math.max(0, Math.sin(t * 15 + h.k * Math.PI)) * .028 : 0); });
       if (BPK) { const e = SV.bp; BPK.visible = e > .01; BPK.scale.setScalar(Math.max(.001, e)); BPK.position.y = (1 - e) * .9; }
@@ -297,7 +310,7 @@ if (cv && !(TV && 'abd'.includes(TV))) {
       HALF.forEach(({h, sx}) => { h.rotation.y = -sx * ((Math.PI / 2) * (1 - op) + .22 * op); });
       spS.forEach((q, k) => { const y = (t * q.v + q.o) % 1; spP[k * 3] = q.x * (1 + y); spP[k * 3 + 1] = .02 + y * .75; spP[k * 3 + 2] = q.z + .1; }); SPK.attributes.position.needsUpdate = true;
       spM.opacity = op * .9; RUNE.rotation.z = t * .8; RUNE2.rotation.z = -t * 1.3; RUNE.material.opacity = op * .75; RUNE.scale.setScalar(.6 + op * .4); RUNE2.scale.setScalar(.6 + op * .4);
-      BL.intensity = op * (1 + up * 8); PAGE.emissiveIntensity = .2 + op * .35 + up * 1.4; }
+      BL.intensity = op * (1 + up * 8); PAGE.emissiveIntensity = .2 + op * (.2 + bkN * .04) + up * 1.4; }
     W.position.y = Math.sin(t * 1.3) * .025 + g4 * .1 + up * .22;
     W.scale.setScalar((.6 + .1 * (ease(s0) + ease(s1) + ease(s2) + ease(s3))) * (1 + Math.sin(pop * Math.PI) * .05) * PU.f); rim.intensity += up * 160 + hit * 70; hit = Math.max(0, hit - dt * 1.6);
     R.render(scene, cam); }

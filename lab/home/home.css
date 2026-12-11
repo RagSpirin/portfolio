@@ -508,3 +508,11 @@ main{z-index:2}
 /* 이력 카드(그림 없음): 왼쪽 구역 색 띠 + 기관 이름 + 들어갈 물건 */
 .ipc.ipk.nim{width:170px;border-left:4px solid var(--ga)}
 .ipc.ipk.nim b{padding-top:10px}
+/* 12/11 왼쪽 물건 하나: 카드 안 글 묶음, 게임과 영화 표지 카드는 표지 세로 그림 옆에 이름 */
+.ipc.ipk>span{display:block}
+.ipc.ipk.por{width:214px;flex-direction:row;align-items:center}
+.ipc.ipk.por img{width:54px;height:81px}
+.isp{position:fixed;left:var(--ix,115px);top:var(--iy,50vh);width:calc(var(--is,200px) * 1.75);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--bg) 40%,color-mix(in srgb,var(--bg) 72%,transparent) 66%,transparent);pointer-events:none;z-index:0;opacity:0;transition:opacity .5s}
+.isp.on{opacity:1}
+.ipc.ipk.por b{padding:0 10px 0 12px}
+.ipc.ipk.por small{padding:4px 10px 0 12px}

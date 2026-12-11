@@ -1,15 +1,19 @@
-// lab/home 배경: 게임과 영화를 떠올리게 하는 물체가 위에서 떨어져 화면 바닥에 쌓인다(물리, 형락 님 12/11 "떠다니는 걸 물리 적용해서 쌓이게").
-// 처음 한 무더기 뒤에는 양옆에서 하나씩 계속 떨어지고, 구역이 하나 완성될 때마다 몇 개 더 떨어지며 빛과 파티클 색이 바뀐다. 쌓인 뒤에는 잠들어 가만히 있다(글 뒤에서 움직이지 않게).
+// lab/home 배경: 게임과 영화를 떠올리게 하는 물체가 양옆에서 조금씩 떠다닌다(형락 님 12/11 14:09). 주소 ?bg=pile 이면 예전 쌓기 판(물리, cannon-es).
+// 구역이 하나 완성될 때마다 빛과 파티클 색이 바뀌고 물체가 한 번 살짝 떠오른다.
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import * as C from 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/+esm';
 const cv = document.getElementById('bg');
+const PILE = new URLSearchParams(location.search).get('bg') === 'pile';
 if (cv) {
+  const C = PILE ? await import('https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/+esm') : null;
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(46, 1, .1, 80); cam.position.set(0, 0, 9);
   // 밝은 테마(:root.lt): 안개는 바탕색으로, 빛은 고르게, 파티클은 진한 색으로(옅은 색은 밝은 바탕에 묻힌다)
   const LT = document.documentElement.classList.contains('lt');
-  scene.fog = new T.Fog(LT ? 0xeceef2 : 0x0b0c12, LT ? 11 : 9, 30);
+  // 색감 시안(tone.css, 주소 ?tone=): 안개를 바탕색에 맞춘다. dusk 는 스크롤에 따라 하늘색이 바뀌므로 매 프레임 그 자리의 색으로
+  const TONE = LT ? document.documentElement.dataset.tone || '' : '', FOGT = {amb: 0xe1e4eb, desk: 0xc3c9d4};
+  const DUSK = [[0, 0xd3dfee], [.16, 0xe6edf5], [.36, 0xf1eee8], [.56, 0xf1e0d0], [.72, 0xe3c3bd], [.86, 0x9a8fae], [.95, 0x3d4366], [1, 0x262a44]].map(([k, c]) => [k, new T.Color(c)]);
+  scene.fog = new T.Fog(FOGT[TONE] ?? (LT ? 0xeceef2 : 0x0b0c12), LT ? 11 : 9, 30);
   // 단계별 색: [빛 하나, 빛 둘, 파티클]
   // 하위 페이지(body data-kit)는 페이지 주제의 색으로: 커튼콜 붉은 막과 금빛, 핀볼 청록과 분홍, G'olem 초록 돌, 학생회장 호박색과 파랑, QA 연두와 빨강, 분석서 얼음 파랑
   const KIT = document.body.dataset.kit || '';
@@ -21,7 +25,8 @@ if (cv) {
     qa: [[0x9aff6a, 0x3d6bff, 0xe0ffd0], [0xff5b5b, 0x9aff6a, 0xffd0d0], [0xffd34f, 0x9aff6a, 0xfff0b8], [0x4fd2ff, 0x9aff6a, 0xcfeeff], [0x9aff6a, 0xff5b5b, 0xe8ffd8]],
     axe: [[0x6fb6ff, 0x9fe8ff, 0xdff6ff], [0x9fe8ff, 0x3d6bff, 0xe8faff], [0xd8f4ff, 0x6fb6ff, 0xffffff], [0x6fb6ff, 0xff6a3d, 0xdff6ff], [0x9fe8ff, 0xff6a3d, 0xffffff]],
   };
-  const PAL = (KPAL[KIT] || [[0x3d6bff, 0x8a5bff, 0x9fb6ff], [0x4fd2ff, 0x3d6bff, 0xbfe9ff], [0xa9b0c4, 0x6674ff, 0xd9dcea], [0x34d28c, 0x2aa7ff, 0xb6f5d6], [0xff9a3d, 0xff3d6a, 0xffd9a8]]).map(p => p.map(c => new T.Color(c)));
+  if (TONE && !KIT) KPAL._t = [[0x4d6bff, 0x9a6bff, 0x9fb6ff], [0x2ec4e6, 0x4d6bff, 0xbfe9ff], [0x2fc98a, 0x2a9dff, 0xb6f5d6], [0xff8a3d, 0xff4f7a, 0xffd9a8], [0xffb52e, 0x8a5bff, 0xffe6b0]];
+  const PAL = (KPAL[KIT || (TONE ? '_t' : '')] || [[0x3d6bff, 0x8a5bff, 0x9fb6ff], [0x4fd2ff, 0x3d6bff, 0xbfe9ff], [0xa9b0c4, 0x6674ff, 0xd9dcea], [0x34d28c, 0x2aa7ff, 0xb6f5d6], [0xff9a3d, 0xff3d6a, 0xffd9a8]]).map(p => p.map(c => new T.Color(c)));
   const amb = new T.AmbientLight(0xffffff, LT ? 1.05 : .22), la = new T.PointLight(0xffffff, 260, 60), lb = new T.PointLight(0xffffff, 220, 60); la.position.set(-9, 5, 2); lb.position.set(9, -4, 0); scene.add(amb, la, lb);
   const M = () => new T.MeshStandardMaterial({color: 0xe8eaf2, roughness: .5, metalness: .1, emissive: 0x8a93c0, emissiveIntensity: .38});
   const box = (w, h, d) => new T.Mesh(new T.BoxGeometry(w, h, d), M()), cyl = (r, h, s = 28) => new T.Mesh(new T.CylinderGeometry(r, r, h, s), M());
@@ -76,7 +81,7 @@ if (cv) {
   ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 || FLAT.has(k) ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * (k >= 100 ? .5 : .8)); o.scale.setScalar(k >= 100 ? .6 + rnd() * .3 : (big ? .72 : .45) + rnd() * .35);
     scene.add(o); objs.push({o, k, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
   // 같은 물체를 한 벌 더(형락 님 12/11 "양옆에서 계속 쌓이게": 계속 떨어뜨릴 몫). 표지는 복제, 게임기와 물체는 같은 번호로 새로 만든다(glb 가 오면 함께 바뀜)
-  objs.slice().forEach(b => { const o = b.k === undefined ? b.o.clone() : mk[b.k](); o.rotation.set((rnd() - .5) * 1.2, (rnd() - .5) * 1.2, (rnd() - .5) * .8); o.scale.copy(b.o.scale).multiplyScalar(.9 + rnd() * .2); scene.add(o); objs.push(Object.assign({}, b, {o})); });
+  if (PILE) objs.slice().forEach(b => { const o = b.k === undefined ? b.o.clone() : mk[b.k](); o.rotation.set((rnd() - .5) * 1.2, (rnd() - .5) * 1.2, (rnd() - .5) * .8); o.scale.copy(b.o.scale).multiplyScalar(.9 + rnd() * .2); scene.add(o); objs.push(Object.assign({}, b, {o})); });
   // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
   const swap = (url, pre, off) => new GLTFLoader().load(url, g => {
     g.scene.traverse(m => { if (m.isMesh && m.material && !m.material.__e) { const M_ = m.material; M_.__e = 1; if (M_.emissive && M_.emissive.getHex() === 0) { M_.emissive.copy(M_.color).multiplyScalar(.28); M_.emissiveIntensity = 1; } } });
@@ -85,40 +90,62 @@ if (cv) {
       if (b.o.isMesh) b.o.material = HIDE; else [...b.o.children].forEach(x => b.o.remove(x)); b.o.add(c); }); });
   if (KIT) swap(new URL('../sub/kits/' + KIT + '.glb', import.meta.url).href, 'b', 200);
   else if (FIG) { swap(new URL('items/bgkit.glb', import.meta.url).href, 'k', 0); swap(new URL('items/consoles.glb', import.meta.url).href, 'c', 100); }
-  // 물리 세계: 바닥(화면 아래 끝), 양옆 벽(화면 가장자리), 앞뒤 벽 사이의 얕은 상자에 쌓인다
-  const PW = new C.World({gravity: new C.Vec3(0, -16, 0), allowSleep: true}); PW.broadphase = new C.SAPBroadphase(PW); PW.solver.iterations = 12;
-  PW.defaultContactMaterial.friction = .5; PW.defaultContactMaterial.restitution = .12; PW.defaultContactMaterial.contactEquationStiffness = 5e6;
-  const Z0 = -1.4, Z1 = -4.6, WL = [[0, 1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].map(n => { const b = new C.Body({mass: 0, shape: new C.Plane()}); b.quaternion.setFromVectors(new C.Vec3(0, 0, 1), new C.Vec3(...n)); PW.addBody(b); return b; });
-  // 가운데 낮은 등성이(마찰 거의 없음): 가운데 떨어진 것은 양옆으로 미끄러져 쌓여 글 단 뒤가 덜 붐빈다
-  const OM = new C.Material('o'), RM = new C.Material('r'); PW.addContactMaterial(new C.ContactMaterial(RM, OM, {friction: .03, restitution: .08}));
-  const RG = [-1, 1].map(() => { const b = new C.Body({mass: 0, material: RM}); b.addShape(new C.Box(new C.Vec3(1, .12, (Z0 - Z1) / 2 + .2))); PW.addBody(b); return b; });
-  let FY = -4, HW = 7, TOP = 4; const walls = () => { const tv = Math.tan(cam.fov * Math.PI / 360), D = 9 - Z0; FY = -D * tv * 1.02; HW = D * tv * cam.aspect * .98; TOP = D * tv;
-    WL[0].position.set(0, FY, 0); WL[1].position.set(-HW, 0, 0); WL[2].position.set(HW, 0, 0); WL[3].position.set(0, 0, Z1); WL[4].position.set(0, 0, Z0);
-    const a = Math.min(HW * .5, 5), h = Math.min(1.1, a * .26), L = Math.hypot(a, h), th = Math.atan2(h, a);
-    RG.forEach((b, i) => { const sd = i ? 1 : -1; b.shapes[0].halfExtents.set(L / 2, .12, (Z0 - Z1) / 2 + .2); b.shapes[0].updateConvexPolyhedronRepresentation(); b.shapes[0].updateBoundingSphereRadius(); b.updateBoundingRadius(); b.updateAABB && b.updateAABB();
-      b.position.set(sd * a / 2, FY + h / 2 - .12 / Math.cos(th), (Z0 + Z1) / 2); b.quaternion.setFromEuler(0, 0, -sd * th); }); };
-  // 물체마다 겉 상자 하나(돌림 없이 잰 크기와 가운데)
-  objs.forEach(b => { const r0 = b.o.rotation.clone(); b.o.rotation.set(0, 0, 0); b.o.updateMatrixWorld(true); const bx = new T.Box3().setFromObject(b.o), sz = bx.getSize(new T.Vector3()), c = bx.getCenter(new T.Vector3()).sub(b.o.position); b.o.rotation.copy(r0);
-    const he = new C.Vec3(Math.max(.07, sz.x / 2), Math.max(.07, sz.y / 2), Math.max(.07, sz.z / 2)), body = new C.Body({mass: .6 + he.x * he.y * he.z * 2.5, linearDamping: .08, angularDamping: .25, sleepSpeedLimit: .3, sleepTimeLimit: .7, material: OM});
-    body.addShape(new C.Box(he), new C.Vec3(c.x, c.y, c.z)); b.body = body; b.in = 0; b.o.visible = false; });
-  // 떨어지는 순서: 표지와 물체를 섞어서. 처음 한 무더기 뒤에는 양옆(글 단 밖 여백)에서 번갈아 하나씩 계속 떨어진다(형락 님 12/11 "뒤에 배경에서 오브젝트들이 양옆에서 계속 쌓이게").
-  // 구역이 완성될 때마다 몇 개 더. 화면에 쌓인 것이 LIVE 개를 넘으면 가장 오래된 것부터 작아져 사라지고 줄 끝으로 돌아간다(계속 떨어지되 너무 높이 쌓이지 않게)
-  const SEQ = []; { const P = objs.filter(b => b.k === undefined), O = objs.filter(b => b.k !== undefined); while (P.length || O.length) { if (O.length) SEQ.push(O.shift()); if (P.length) SEQ.push(P.shift()); if (O.length) SEQ.push(O.shift()); } }
-  const Q = SEQ.slice(), B0 = 10, DRIP = .85, LIVE = KIT ? 30 : 40; let live = [], sd = 1, nextT = 0;
-  objs.forEach(b => { b.s0 = b.o.scale.x; });
-  const spawn = (k = 0) => { const b = Q.shift(); if (!b) return; const bd = b.body; sd = -sd;
-    const xs = Math.min(HW * .8, HW * 540 / Math.max(600, innerWidth / 2)), span = Math.max(.5, HW - .9 - xs);
-    bd.position.set(sd * (xs + rnd() * span), TOP + 1.2 + k * 1.1, Z1 + .7 + rnd() * (Z0 - Z1 - 1.4)); bd.quaternion.setFromEuler(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3);
-    bd.velocity.set(-sd * (.3 + rnd() * .8), -3, 0); bd.angularVelocity.set((rnd() - .5) * 4, (rnd() - .5) * 4, (rnd() - .5) * 4); PW.addBody(bd); bd.wakeUp(); b.in = 1; b.out = 0; b.o.visible = true; b.o.scale.setScalar(b.s0); live.push(b); };
-  const tickDrop = t => { if (t > nextT) { nextT = t + DRIP; if (live.filter(b => !b.out).length >= LIVE) { const b = live.find(x => !x.out); if (b) b.out = t; } spawn(); }
-    live.forEach(b => { if (!b.out) return; const s = 1 - (t - b.out) / .45; if (s > 0) { b.o.scale.setScalar(b.s0 * s); return; } PW.removeBody(b.body); b.in = 0; b.o.visible = false; b.o.scale.setScalar(b.s0); b.gone = 1; Q.push(b); });
-    if (live.some(b => b.gone)) live = live.filter(b => { if (!b.gone) return true; b.gone = 0; return false; }); };
-  // 마우스: 여백(글 단 밖)에서 움직이면 보이지 않는 공이 쌓인 물체를 밀어낸다
-  const hand = new C.Body({mass: 0, type: C.Body.KINEMATIC, shape: new C.Sphere(.8)}); hand.position.set(0, 40, -3.4); PW.addBody(hand); let hx = 0, hy = 40, hOn = 0;
-  addEventListener('pointermove', e => { const m = Math.abs(e.clientX - innerWidth / 2) > 540; hOn = m ? 1 : 0; if (!m) return; const v = new T.Vector3(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1, .5).unproject(cam).sub(cam.position).normalize(), d = (-3.4 - cam.position.z) / v.z; hx = cam.position.x + v.x * d; hy = cam.position.y + v.y * d; }, {passive: true});
+  // 쌓기 판(주소 ?bg=pile): 12/11 13시 "양옆에서 계속 쌓이게" 판. 기본은 아래의 떠다니기(형락 님 12/11 14:09 "뒤에 조금씩 떠다니는게 낫겠다")
+  const PH = PILE ? (() => { let dst = -1;
+    // 물리 세계: 바닥(화면 아래 끝), 양옆 벽(화면 가장자리), 앞뒤 벽 사이의 얕은 상자에 쌓인다
+    const PW = new C.World({gravity: new C.Vec3(0, -16, 0), allowSleep: true}); PW.broadphase = new C.SAPBroadphase(PW); PW.solver.iterations = 12;
+    PW.defaultContactMaterial.friction = .5; PW.defaultContactMaterial.restitution = .12; PW.defaultContactMaterial.contactEquationStiffness = 5e6;
+    const Z0 = -1.4, Z1 = -4.6, WL = [[0, 1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].map(n => { const b = new C.Body({mass: 0, shape: new C.Plane()}); b.quaternion.setFromVectors(new C.Vec3(0, 0, 1), new C.Vec3(...n)); PW.addBody(b); return b; });
+    // 가운데 낮은 등성이(마찰 거의 없음): 가운데 떨어진 것은 양옆으로 미끄러져 쌓여 글 단 뒤가 덜 붐빈다
+    const OM = new C.Material('o'), RM = new C.Material('r'); PW.addContactMaterial(new C.ContactMaterial(RM, OM, {friction: .03, restitution: .08}));
+    const RG = [-1, 1].map(() => { const b = new C.Body({mass: 0, material: RM}); b.addShape(new C.Box(new C.Vec3(1, .12, (Z0 - Z1) / 2 + .2))); PW.addBody(b); return b; });
+    let FY = -4, HW = 7, TOP = 4; const walls = () => { const tv = Math.tan(cam.fov * Math.PI / 360), D = 9 - Z0; FY = -D * tv * 1.02; HW = D * tv * cam.aspect * .98; TOP = D * tv;
+      WL[0].position.set(0, FY, 0); WL[1].position.set(-HW, 0, 0); WL[2].position.set(HW, 0, 0); WL[3].position.set(0, 0, Z1); WL[4].position.set(0, 0, Z0);
+      const a = Math.min(HW * .5, 5), h = Math.min(1.1, a * .26), L = Math.hypot(a, h), th = Math.atan2(h, a);
+      RG.forEach((b, i) => { const sd = i ? 1 : -1; b.shapes[0].halfExtents.set(L / 2, .12, (Z0 - Z1) / 2 + .2); b.shapes[0].updateConvexPolyhedronRepresentation(); b.shapes[0].updateBoundingSphereRadius(); b.updateBoundingRadius(); b.updateAABB && b.updateAABB();
+        b.position.set(sd * a / 2, FY + h / 2 - .12 / Math.cos(th), (Z0 + Z1) / 2); b.quaternion.setFromEuler(0, 0, -sd * th); }); };
+    // 물체마다 겉 상자 하나(돌림 없이 잰 크기와 가운데)
+    objs.forEach(b => { const r0 = b.o.rotation.clone(); b.o.rotation.set(0, 0, 0); b.o.updateMatrixWorld(true); const bx = new T.Box3().setFromObject(b.o), sz = bx.getSize(new T.Vector3()), c = bx.getCenter(new T.Vector3()).sub(b.o.position); b.o.rotation.copy(r0);
+      const he = new C.Vec3(Math.max(.07, sz.x / 2), Math.max(.07, sz.y / 2), Math.max(.07, sz.z / 2)), body = new C.Body({mass: .6 + he.x * he.y * he.z * 2.5, linearDamping: .08, angularDamping: .25, sleepSpeedLimit: .3, sleepTimeLimit: .7, material: OM});
+      body.addShape(new C.Box(he), new C.Vec3(c.x, c.y, c.z)); b.body = body; b.in = 0; b.o.visible = false; });
+    // 떨어지는 순서: 표지와 물체를 섞어서. 처음 한 무더기 뒤에는 양옆(글 단 밖 여백)에서 번갈아 하나씩 계속 떨어진다(형락 님 12/11 "뒤에 배경에서 오브젝트들이 양옆에서 계속 쌓이게").
+    // 구역이 완성될 때마다 몇 개 더. 화면에 쌓인 것이 LIVE 개를 넘으면 가장 오래된 것부터 작아져 사라지고 줄 끝으로 돌아간다(계속 떨어지되 너무 높이 쌓이지 않게)
+    const SEQ = []; { const P = objs.filter(b => b.k === undefined), O = objs.filter(b => b.k !== undefined); while (P.length || O.length) { if (O.length) SEQ.push(O.shift()); if (P.length) SEQ.push(P.shift()); if (O.length) SEQ.push(O.shift()); } }
+    const Q = SEQ.slice(), B0 = 10, DRIP = .85, LIVE = KIT ? 30 : 40; let live = [], sd = 1, nextT = 0;
+    objs.forEach(b => { b.s0 = b.o.scale.x; });
+    const spawn = (k = 0) => { const b = Q.shift(); if (!b) return; const bd = b.body; sd = -sd;
+      const xs = Math.min(HW * .8, HW * 540 / Math.max(600, innerWidth / 2)), span = Math.max(.5, HW - .9 - xs);
+      bd.position.set(sd * (xs + rnd() * span), TOP + 1.2 + k * 1.1, Z1 + .7 + rnd() * (Z0 - Z1 - 1.4)); bd.quaternion.setFromEuler(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3);
+      bd.velocity.set(-sd * (.3 + rnd() * .8), -3, 0); bd.angularVelocity.set((rnd() - .5) * 4, (rnd() - .5) * 4, (rnd() - .5) * 4); PW.addBody(bd); bd.wakeUp(); b.in = 1; b.out = 0; b.o.visible = true; b.o.scale.setScalar(b.s0); live.push(b); };
+    const tickDrop = t => { if (t > nextT) { nextT = t + DRIP; if (live.filter(b => !b.out).length >= LIVE) { const b = live.find(x => !x.out); if (b) b.out = t; } spawn(); }
+      live.forEach(b => { if (!b.out) return; const s = 1 - (t - b.out) / .45; if (s > 0) { b.o.scale.setScalar(b.s0 * s); return; } PW.removeBody(b.body); b.in = 0; b.o.visible = false; b.o.scale.setScalar(b.s0); b.gone = 1; Q.push(b); });
+      if (live.some(b => b.gone)) live = live.filter(b => { if (!b.gone) return true; b.gone = 0; return false; }); };
+    // 마우스: 여백(글 단 밖)에서 움직이면 보이지 않는 공이 쌓인 물체를 밀어낸다
+    const hand = new C.Body({mass: 0, type: C.Body.KINEMATIC, shape: new C.Sphere(.8)}); hand.position.set(0, 40, -3.4); PW.addBody(hand); let hx = 0, hy = 40, hOn = 0;
+    addEventListener('pointermove', e => { const m = Math.abs(e.clientX - innerWidth / 2) > 540; hOn = m ? 1 : 0; if (!m) return; const v = new T.Vector3(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1, .5).unproject(cam).sub(cam.position).normalize(), d = (-3.4 - cam.position.z) / v.z; hx = cam.position.x + v.x * d; hy = cam.position.y + v.y * d; }, {passive: true});
+    const step = (t, dt, st) => {
+      if (st !== dst) { if (st > dst && dst >= 0) { PW.bodies.forEach(bd => { if (bd.type === C.Body.DYNAMIC) { bd.wakeUp(); bd.applyImpulse(new C.Vec3((rnd() - .5) * 1.5, (2 + rnd() * 2.5) * bd.mass, (rnd() - .5) * 1.5)); } }); for (let k = 0; k < 4; k++) spawn(k); }
+        if (dst < 0) for (let k = 0; k < B0; k++) spawn(k); dst = Math.max(dst, st); nextT = t + DRIP; }
+      tickDrop(t);
+      const tx = hOn ? hx : hand.position.x, ty = hOn ? hy : 40; hand.velocity.set(Math.max(-30, Math.min(30, (tx - hand.position.x) * 14)), Math.max(-30, Math.min(30, (ty - hand.position.y) * 14)), 0); if (Math.abs(ty - hand.position.y) > 8) { hand.position.set(tx, ty, -3.4); hand.velocity.set(0, 0, 0); }
+      PW.step(1 / 60, dt, 4);
+      objs.forEach(b => { if (!b.in) return; const p = b.body.position; if (p.y < FY - 3 || Math.abs(p.x) > HW + 3) { p.set((rnd() * 2 - 1) * (HW - 1.3), TOP + 2, (Z0 + Z1) / 2); b.body.velocity.set(0, 0, 0); } b.o.position.copy(p); b.o.quaternion.copy(b.body.quaternion); });
+    };
+    return {walls, step}; })() : null;
+  // 떠다니기(기본): 양옆에서 천천히 오르내리고 살짝 흔들린다. 서로 가까워지면 옆과 앞뒤로 비켜 간다. 구역이 완성되면 한 번 살짝 떠오른다
+  const FL = PILE ? null : (() => {
+    objs.forEach(b => { b.z = b.o.position.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
+    return (t, dt, sc, kick) => {
+      objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp * .8 + b.ph) * .35 + (b.fly ? t * b.sp * .12 : 0) + sc * (.25 + b.sp * 1.1) + kick * kick * .35; b.py = ((yy + 9) % 18 + 18) % 18 - 9; b.px = b.x + Math.cos(t * b.sp * .55 + b.ph) * (b.fly ? b.fly * .45 : .22);
+        if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(t * b.sp * .8 + b.ph) * (b.fly ? .45 : .25); else { b.o.rotation.x += b.rx * dt; b.o.rotation.y += b.ry * dt; } });
+      for (let i = 0; i < objs.length; i++) { const A = objs[i]; for (let j = i + 1; j < objs.length; j++) { const B = objs[j], dx = (A.px + A.ox) - (B.px + B.ox), dy = A.py - B.py, dz = (A.z + A.oz) - (B.z + B.oz), R_ = A.r + B.r, d2 = dx * dx + dy * dy + dz * dz;
+          if (d2 < R_ * R_) { const d = Math.sqrt(d2) || .001, h = Math.hypot(dx, dz) || .001, k = (R_ - d) * Math.min(1, dt * 6) * .5, ux = h < .01 ? (i % 2 ? 1 : -1) : dx / h, uz = h < .01 ? 0 : dz / h; A.ox += ux * k; A.oz += uz * k; B.ox -= ux * k; B.oz -= uz * k; } } }
+      objs.forEach(b => { const f = 1 - Math.min(1, dt * .25); b.ox *= f; b.oz *= f; b.o.position.set(b.px + b.ox, b.py, b.z + b.oz); });
+    };
+  })();
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: LT ? .5 : .8, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
-  const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); walls(); }; addEventListener('resize', size); size();
+  const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (PH) PH.walls(); }; addEventListener('resize', size); size();
   let mx = 0, my = 0, sx = 0, sy = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
   const cur = PAL[0].map(c => c.clone()); let last = 0, st = 0, kick = 0, pst = 0, dst = -1;
   const root = document.documentElement;
@@ -130,13 +157,8 @@ if (cv) {
     root.style.setProperty('--ga', '#' + cur[0].getHexString()); root.style.setProperty('--gb', '#' + cur[1].getHexString());
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
     const sc = scrollY / innerHeight; cam.position.set(sx * .5, -sy * .3, 9); cam.lookAt(sx * .15, -sy * .1, 0);
-    // 물리: 고정 걸음으로 돌리고 메시를 몸에 맞춘다. 구역이 완성되면 한 무더기 더 떨어지고 쌓인 것이 살짝 튀어 오른다
-    if (st !== dst) { if (st > dst && dst >= 0) { PW.bodies.forEach(bd => { if (bd.type === C.Body.DYNAMIC) { bd.wakeUp(); bd.applyImpulse(new C.Vec3((rnd() - .5) * 1.5, (2 + rnd() * 2.5) * bd.mass, (rnd() - .5) * 1.5)); } }); for (let k = 0; k < 4; k++) spawn(k); }
-      if (dst < 0) for (let k = 0; k < B0; k++) spawn(k); dst = Math.max(dst, st); nextT = t + DRIP; }
-    tickDrop(t);
-    const tx = hOn ? hx : hand.position.x, ty = hOn ? hy : 40; hand.velocity.set(Math.max(-30, Math.min(30, (tx - hand.position.x) * 14)), Math.max(-30, Math.min(30, (ty - hand.position.y) * 14)), 0); if (Math.abs(ty - hand.position.y) > 8) { hand.position.set(tx, ty, -3.4); hand.velocity.set(0, 0, 0); }
-    PW.step(1 / 60, dt, 4);
-    objs.forEach(b => { if (!b.in) return; const p = b.body.position; if (p.y < FY - 3 || Math.abs(p.x) > HW + 3) { p.set((rnd() * 2 - 1) * (HW - 1.3), TOP + 2, (Z0 + Z1) / 2); b.body.velocity.set(0, 0, 0); } b.o.position.copy(p); b.o.quaternion.copy(b.body.quaternion); });
+    if (PH) PH.step(t, dt, st); else FL(t, dt, sc, kick);
+    if (TONE === 'dusk') { const H = document.documentElement.scrollHeight, f = Math.min(1, Math.max(0, (scrollY + innerHeight * .75) / H)); let k = 1; while (k < DUSK.length - 1 && DUSK[k][0] < f) k++; const [a, ca] = DUSK[k - 1], [b, cb] = DUSK[k]; scene.fog.color.copy(ca).lerp(cb, (f - a) / Math.max(1e-3, b - a)); }
     pts.rotation.y = t * .012 + sx * .1; pts.position.y = (sc * .6) % 3;
     R.render(scene, cam); }
   requestAnimationFrame(loop);
