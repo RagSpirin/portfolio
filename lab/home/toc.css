@@ -37,3 +37,5 @@
 @media (min-width:1320px) and (max-width:1599px){.toc{left:16px;width:192px}}
 @media (max-width:1099px){.toc{display:none}}
 :root.lt:is(:not([data-tone]),[data-tone=amb],[data-tone=dusk],[data-tone=desk]) .toc{--tk:#14161c;--tm:#4b515e;--tn:#767c89;--ln:#14161c1a;background:#fffffff2;border-color:#14161c17;box-shadow:0 20px 50px -24px #14161c59}
+/* 안내 세 줄은 13px 로 커진 뒤 마지막 낱말 하나만 다음 줄로 떨어지지 않게 줄을 고르게 나눈다(12/12) */
+.toc .how p{text-wrap:balance}
