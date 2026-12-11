@@ -1,0 +1,38 @@
+/* lab/home 캐릭터 장비 창과 받은 물건 이름(hero.js). 판(tone) 기본은 어두운 유리, 밝은 판(lt)은 아래에서 덮음 */
+#eqw{position:fixed;left:0;top:0;z-index:4;width:218px;box-sizing:border-box;padding:10px 11px 9px;transform:translateX(-50%);
+  background:linear-gradient(180deg,#231c31e6,#1b1527e0);border:1px solid #ffffff1c;border-radius:6px;box-shadow:0 14px 40px #0006,inset 0 1px 0 #ffffff12;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#eeeaf7;font-size:11px;line-height:1.35;opacity:0;pointer-events:none;transition:opacity .6s}
+:root.in #eqw{opacity:1;pointer-events:auto}
+:root.me #eqw{opacity:0;pointer-events:none}
+:root.mk #eqw{transform:translateX(-50%) scale(.84);transform-origin:50% 0}
+#eqw.side{transform:translateY(-50%)}
+#eqw .eh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 7px;font-size:12px;letter-spacing:-.01em}
+#eqw .eh b{font-weight:700}
+#eqw .ec{color:#b9b1cc;font-variant-numeric:tabular-nums;font-size:11px}
+#eqw .er{display:grid;grid-template-columns:27px 1fr;align-items:center;margin:3px 0}
+#eqw .er i{font-style:normal;color:#aea6c2;font-size:10.5px}
+#eqw ol{display:flex;gap:3px;margin:0;padding:0;list-style:none}
+#eqw li{position:relative;flex:0 0 19px;height:19px;border-radius:3px;background:#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff17;cursor:default}
+#eqw li.f{background:#ffffff16;box-shadow:inset 0 0 0 1px #ffffff2e;cursor:pointer}
+#eqw li img{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:contain;border-radius:2px}
+#eqw .er[data-r="book"] li img{object-fit:cover}
+#eqw li.e::after{content:"";position:absolute;inset:-3px;border-radius:5px;box-shadow:0 0 0 1.5px var(--ga,#a593ff),0 0 10px color-mix(in srgb,var(--ga,#a593ff) 55%,transparent)}
+#eqw li.f:hover{background:#ffffff26}
+#eqw li.nw{animation:eqnw .9s ease-out}
+@keyframes eqnw{0%{transform:scale(1.35);background:#fff6}100%{transform:scale(1)}}
+#eqw .en{margin:8px 0 0;padding-top:7px;border-top:1px solid #ffffff17;min-height:30px}
+#eqw .en b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#eqw .en span{display:block;margin-top:1px;color:#b4acc8;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#eqw.full{animation:eqfull 2.6s ease-in-out infinite}
+@keyframes eqfull{50%{box-shadow:0 14px 40px #0006,0 0 0 1px color-mix(in srgb,var(--ga,#a593ff) 60%,transparent),0 0 26px color-mix(in srgb,var(--ga,#a593ff) 35%,transparent)}}
+.eqfly{position:fixed;z-index:7;width:30px;height:30px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 8px #fff8)}
+#eqcap{position:fixed;left:0;top:0;z-index:6;margin:0;padding:5px 9px 6px;max-width:200px;box-sizing:border-box;text-align:center;pointer-events:none;opacity:0;
+  background:#17121fe0;border:1px solid #ffffff24;border-radius:4px;box-shadow:0 8px 22px #0007;color:#fff}
+#eqcap b{display:block;font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+#eqcap span{display:block;font-size:10.5px;color:#c9c1dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root.lt #eqw{background:linear-gradient(180deg,#fbfaffe6,#f3f1f8e0);border-color:#2a204222;box-shadow:0 14px 34px #2a20421f;color:#1d1a24}
+:root.lt #eqw .ec,:root.lt #eqw .er i,:root.lt #eqw .en span{color:#575262}
+:root.lt #eqw li{background:#2a20420a;box-shadow:inset 0 0 0 1px #2a20421c}
+:root.lt #eqw li.f{background:#2a204214}
+:root.lt #eqw .en{border-top-color:#2a20421a}
+@media (max-width:1100px){#eqw,#eqcap{display:none}}

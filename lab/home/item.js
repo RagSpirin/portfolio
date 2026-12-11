@@ -4,6 +4,7 @@
 // 아래 item() 의 부품 묶음은 오른쪽 캐릭터 이야기(작업대, 배낭, 게임 팩 복제, char.js grab)와 장착용 복제(gm)에 그대로 쓴다. 화면에는 so 부품의 복제만 그린다
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const root = document.documentElement, q = new URLSearchParams(location.search);
 if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 1100) {
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
@@ -11,6 +12,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   root.classList.add('itm');
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), D = 40; cam.position.set(0, 0, D);
+  { const pm = new T.PMREMGenerator(R); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose(); } // 금속(금화, 도끼 날, 경첩)이 검게 죽지 않게 방 빛을 비춤(12/11)
   const hemi = new T.HemisphereLight(0xffffff, 0x262a3c, 1.0), key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(-4, 7, 9);
   const glow = new T.PointLight(0x4fd2ff, 0, 30), fill = new T.PointLight(0xffffff, 0, 30); scene.add(hemi, key, glow, fill);
   // 윤곽 빛(12/11 18시 "물건이 배경에 가려져 잘 안 보임"): 뒤 위에서 비춰 물건 테두리가 밝게 떠서 어두운 유리 위 어두운 물건, 흰 판 위 흰 물건 모두 모양이 읽힘. 어두운 판(lt 없음)이면 전체 빛도 조금 올림
@@ -295,8 +297,8 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       it.parts.forEach(p => { if (p.hid) { p.t = it.SU[p.s] ? 1 : 0; if (p.t && !p.at) p.at = now; if (!p.t) p.at = 0; } });
       const ps = it.parts.filter(p => p.so && p.ob);
       if (it.gp !== gone) { const first = it.gp === null; it.gp = gone;
-        // 구역을 지나면 물건이 하나씩 캐릭터에게(앞에서부터 0.14초 간격). 되돌아오면 장착을 풀고 제자리에서 다시 튀어나온다
-        if (gone) ps.forEach((p, k) => { if (first || !armed) { p.eq = 1; p.fq = 0; p.f0 = 0; } else if (!p.eq) { p.fq = now + k * 140; p.f0 = 0; } });
+        // 구역을 지나면 물건이 하나씩 캐릭터 손으로(받아서 이름을 보여 주고 자리에 끼울 시간만큼 간격, hero.js). 되돌아오면 장착을 풀고 제자리에서 다시 튀어나온다
+        if (gone) { let at = now; ps.forEach(p => { if (first || !armed) { p.eq = 1; p.fq = 0; p.f0 = 0; } else if (!p.eq) { p.fq = at; p.f0 = 0; at += p.cv === 1 ? 700 : it.sec.id === 'media' ? 1250 : 1750; } }); }
         else ps.forEach(p => { p.eq = 0; p.fq = 0; p.f0 = 0; p.a0 = 0; }); }
       const pend = ps.some(p => p.fq || p.f0); if (pend && !it.sec.dataset.ih) it.sec.dataset.ih = '1'; else if (!pend && it.sec.dataset.ih) delete it.sec.dataset.ih;
       // 자리가 화면 아래 90% 선을 넘으면 그 줄의 물건이 앞에서부터 하나씩 튀어나온다

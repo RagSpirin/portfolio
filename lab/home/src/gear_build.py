@@ -57,6 +57,25 @@ def outline(objs, th=.035):
     return objs
 
 
+def prism2(pts, d, pos, m, bev=.02):
+    """오목한 외곽선도 깨지지 않는 판: 외곽선을 삼각형으로 채우고 앞뒤로 d 두께, 모서리만 둥글림(각도 제한)"""
+    me = bpy.data.meshes.new('pr2'); bm = bmesh.new()
+    vs = [bm.verts.new((x, 0, y)) for x, y in pts]; es = [bm.edges.new((vs[i], vs[(i + 1) % len(vs)])) for i in range(len(vs))]
+    bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=es)
+    r = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:]); nv = [e for e in r['geom'] if isinstance(e, bmesh.types.BMVert)]
+    bmesh.ops.translate(bm, verts=nv, vec=(0, -d, 0)); bmesh.ops.translate(bm, verts=bm.verts[:], vec=(0, d / 2, 0))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new('pr2', me); bkit.col.objects.link(o); o.location = B(*pos)
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+    if bev > 0:
+        bv = o.modifiers.new('b', 'BEVEL'); bv.width = bev; bv.segments = 2; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(40); bpy.ops.object.modifier_apply(modifier='b')
+    bpy.ops.object.shade_smooth(); o.data.materials.append(m)
+    try:
+        bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
+    except Exception: pass
+    return o
+
+
 def flat(o):
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.shade_flat(); return o
 
@@ -156,21 +175,21 @@ if ONLY in ('', 'gear'):
     grp('d20', [ico, wf, t20])
 
     # 4 리더십 → 서리 도끼(갓 오브 워 라그나로크): 외날 큰 도끼, 가죽 감은 자루, 서리빛 날과 무늬
-    ST, ST2, LT, WD2, ICE = mat('steel', 0x9aa3ad, .3, .85), mat('steel2', 0x5d6670, .35, .8), mat('leather', 0x3f2a1d, .8), mat('haft', 0x6b4a2f, .7), mat('ice', 0x8fdcff, .2, 0, 2.6)
+    ST, ST2, LT, WD2, ICE = mat('steel', 0xcfd9e3, .3, .55), mat('steel2', 0x8a95a1, .38, .55), mat('leather', 0x4a3122, .8), mat('haft', 0x7a5636, .7), mat('ice', 0x7fd4ff, .2, 0, 1.0)
     o = [cyly(.085, 3.1, (0, -.3, 0), WD2, .02, 20), sph(.085, (0, 1.25, 0), WD2)]
     for j in range(7): o.append(cyly(.1, .13, (0, -1.55 + j * .17, 0), LT, .03, 20))
     o.append(sph(.15, (0, -1.95, 0), ST2, (1, .8, 1)))
     o.append(box(.34, .62, .24, (0, .95, 0), ST2, .05))
     edge = [(1.35 * math.cos(a), .92 * math.sin(a) + .55) for a in [math.radians(d) for d in range(-58, 59, 6)]]
     blade = [(.12, .78), (.62, 1.1), edge[-1]] + [(x, y) for x, y in reversed(edge)][1:-1] + [edge[0], (.62, .18), (.12, .5)]
-    o.append(prism(blade, .1, (0, 0, 0), ST, 0, .025))
+    o.append(prism2(blade, .1, (0, 0, 0), ST, .02))
     rim = [(1.36 * math.cos(a), .93 * math.sin(a) + .55) for a in [math.radians(d) for d in range(-56, 57, 4)]]
     rim2 = [(x * .9, (y - .55) * .9 + .55) for x, y in rim]
-    o.append(prism(rim + list(reversed(rim2)), .115, (0, 0, 0), ICE, 0, .01))
+    o.append(prism2(rim + list(reversed(rim2)), .115, (0, 0, 0), ICE, .008))
     for k, (x, y) in enumerate([(.55, .78), (.72, .55), (.6, .32)]):
         o.append(slab(.05, .22, .02, .02, .005, (x, y, .065), ICE, .5 - k * .5))
         o.append(slab(.05, .22, .02, .02, .005, (x, y, -.065), ICE, .5 - k * .5))
-    o.append(prism([(-.12, .62), (-.42, .74), (-.48, .95), (-.12, 1.15)], .09, (0, 0, 0), ST2, 0, .02))
+    o.append(prism2([(-.12, .62), (-.42, .74), (-.48, .95), (-.12, 1.15)], .09, (0, 0, 0), ST2, .015))
     grp('axe', o)
 
     # 5 재해석 → 두 색 문 장치(포탈 2): 흰 몸통, 검은 통, 앞 집게 셋, 파랑과 주황 빛
