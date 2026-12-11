@@ -15,7 +15,11 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   const root = document.documentElement, LT = root.classList.contains('lt'), PI = Math.PI;
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => { x = cl(x); return x * x * (3 - 2 * x); }, now0 = () => performance.now();
   const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-  const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  // 무대(형락 님 12/11 21:40 "오른쪽 크기는 줄이고 무대를 넓게, 연출에 힘을"): 그림은 화면 전체 캔버스(#cs)에 그리고, 예전 #cc 는 보이지 않는 틀로만 남겨
+  // 캐릭터가 설 자리와 크기(틀)를 CSS 그대로 정한다. 카메라는 틀에 맞춘 시야를 화면 전체로 넓혀(setViewOffset) 빛, 고리, 입자가 틀 밖 무대까지 퍼진다
+  const cs = document.createElement('canvas'); cs.id = 'cs'; cs.setAttribute('aria-hidden', 'true'); cv.after(cs);
+  new MutationObserver(() => { cs.className = cv.className; }).observe(cv, {attributes: true, attributeFilter: ['class']});
+  const R = new T.WebGLRenderer({canvas: cs, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 100);
   const envT = (r => { const pm = new T.PMREMGenerator(r), t = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose(); return t; })(R); scene.environment = envT;
   const hemi = new T.HemisphereLight(0xffffff, LT ? 0x8a8fa0 : 0x2c2542, LT ? .55 : .6), key = new T.DirectionalLight(0xfff4e8, LT ? 1.5 : 1.7); key.position.set(-3, 5, 5);
@@ -33,7 +37,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   const ring2 = ring.clone(); ring2.material = ring.material.clone(); ring2.material.opacity = 0; W.add(ring2);
 
   // 캐릭터 뒤 옅은 그늘(뒤에서 떠다니는 물체와 겹쳐도 몸이 보이게)
-  const shade = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: radTex(LT ? '#f4f2f8d0' : '#120d1cd9', LT ? '#f4f2f800' : '#120d1c00'), transparent: true, depthWrite: false})); shade.position.set(0, 1.45, -1.9); shade.renderOrder = -3; scene.add(shade);
+  const shade = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: radTex(LT ? '#f4f2f8d0' : '#0a1024b0', LT ? '#f4f2f800' : '#0a102400'), transparent: true, opacity: LT ? 1 : .55, depthWrite: false})); shade.position.set(0, 1.45, -1.9); shade.renderOrder = -3; scene.add(shade);
   // ───── 영화: 캐릭터 뒤 화면(필름 칸 그림). 마지막에 받은(또는 고른) 영화의 장면, 화면 빛이 캐릭터 윤곽 빛 색이 된다
   const paint = k => { const c = document.createElement('canvas'), W_ = 512, H_ = 640, x = c.getContext('2d'), T0 = 44, B0 = H_ - 44, rnd = (a => () => (a = (a * 9301 + 49297) % 233280) / 233280)(k * 7 + 3); c.width = W_; c.height = H_;
     const lg = (y0, y1, st) => { const g = x.createLinearGradient(0, y0, 0, y1); st.forEach(([o, col]) => g.addColorStop(o, col)); return g; }, rect = (col, a, b, w, h) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
@@ -84,9 +88,9 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   const tomeTo = E => { if (tomeE === E && !tomeNext) return; tomeNext = E; if (tomeSpin >= 1) tomeSpin = 0; };
 
   // ───── 효과: 색과 무게가 있는 빛 알갱이, 퍼지는 고리, 떠오르는 글자(주사위 20), 등불 빛, 프리즘 무지개, 흔들림
-  const NB = 260, bP = new Float32Array(NB * 3), bV = new Float32Array(NB * 3), bC = new Float32Array(NB * 3), bK = new Float32Array(NB * 3), bL = new Float32Array(NB), bR = new Float32Array(NB), bGr = new Float32Array(NB);
-  const bG = new T.BufferGeometry(); bG.setAttribute('position', new T.BufferAttribute(bP, 3)); bG.setAttribute('color', new T.BufferAttribute(bC, 3));
-  const bM = new T.PointsMaterial({size: .055, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending}), BUR = new T.Points(bG, bM); BUR.frustumCulled = false; scene.add(BUR); let bI = 0;
+  const NB = 260, bP = new Float32Array(NB * 3), bV = new Float32Array(NB * 3), bC = new Float32Array(NB * 4), bK = new Float32Array(NB * 3), bL = new Float32Array(NB), bR = new Float32Array(NB), bGr = new Float32Array(NB);
+  const bG = new T.BufferGeometry(); bG.setAttribute('position', new T.BufferAttribute(bP, 3)); bG.setAttribute('color', new T.BufferAttribute(bC, 4));
+  const bM = new T.PointsMaterial({size: .095, map: radTex('#ffffff', '#ffffff00'), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending}), BUR = new T.Points(bG, bM); BUR.frustumCulled = false; scene.add(BUR); let bI = 0;
   const _col = new T.Color();
   // at 에서 n 개를 sp 빠르기로 사방에 터뜨림. g = 무게(음수면 떠오름), up = 처음 위로 더하는 빠르기, life = 사는 시간(초)
   const burst = (at, n = 22, sp = 1.3, col = 0xffe6b0, g = 1.6, up = .6, life = 1) => { _col.setHex(col); for (let k = 0; k < n; k++) { const i = bI++ % NB, a = Math.random() * PI * 2, u = Math.random() * 2 - 1, r = Math.sqrt(1 - u * u), s = sp * (.5 + Math.random() * .7);
@@ -97,6 +101,12 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   const pop = document.createElement('p'); pop.id = 'eqpop'; pop.setAttribute('aria-hidden', 'true'); document.body.append(pop);
   const lamp = new T.PointLight(0xffb45a, 0, 2.6, 1.4); scene.add(lamp); let lampB = 0;
   const fl = new T.Vector3(), flashAt = (at, col, i = 2.6) => { fl.copy(at); flash.color.setHex(col); flash.intensity = Math.max(flash.intensity, i); };
+  // 구역 완성과 끝 장면: 캐릭터 가슴에서 화면 끝까지 뻗는 빛줄기(형락 님 12/11 21:40 "무대를 넓게, 연출 강화")
+  const rayT = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 128, 0, 0); g.addColorStop(0, '#ffffff'); g.addColorStop(.3, '#ffffff80'); g.addColorStop(1, '#ffffff00'); x.fillStyle = g; x.fillRect(0, 0, 8, 128); return new T.CanvasTexture(c); })();
+  const RAYS = new T.Group(); RAYS.visible = false; scene.add(RAYS); let rayK = 1;
+  for (let i = 0; i < 18; i++) { const g = new T.PlaneGeometry(1, 1); g.translate(0, .5, 0); const m = new T.Mesh(g, new T.MeshBasicMaterial({map: rayT, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, side: T.DoubleSide}));
+    m.rotation.z = i / 18 * PI * 2 + (i % 2) * .07; m.userData.w = .05 + (i % 3) * .04; m.userData.l = .6 + ((i * 7) % 5) * .12; m.renderOrder = 4; RAYS.add(m); }
+  const rays = (at, col) => { RAYS.position.copy(at); RAYS.children.forEach(m => m.material.color.setHex(col)); rayK = 0; RAYS.visible = true; };
   let FAN = null, fanK = 0, fanE = null;
   const mkFan = () => { FAN = new T.Group(); [0xff5a5a, 0xffa94d, 0xffe45c, 0x6be38f, 0x55c6ff, 0xa27bff].forEach((c, i) => { const g = new T.PlaneGeometry(1.5, .045); g.translate(.75, 0, 0);
       const m = new T.Mesh(g, new T.MeshBasicMaterial({color: c, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide})); m.rotation.z = PI + .5 + (i - 2.5) * .11; FAN.add(m); });
@@ -231,10 +241,12 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     const dx = b.left + b.width / 2 - from.x, dy = b.top + b.height / 2 - from.y;
     im.animate([{transform: 'translate(-50%,-50%) scale(1.5)', opacity: .9}, {offset: .3, transform: `translate(-50%,-50%) translate(${dx * .15}px,${dy * .15 - 26}px) scale(1.7)`, opacity: 1},
       {transform: `translate(-50%,-50%) translate(${dx}px,${dy}px) scale(.72)`, opacity: 1}], {duration: 620, easing: 'cubic-bezier(.45,0,.25,1)'}).onfinish = () => { im.remove(); fillCell(E, 1); }; };
-  const scr = v => { const r = cv.getBoundingClientRect(); if (!r.width) return null; const p = v.clone().project(cam); return {x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height}; };
+  const scr = v => { const r = cs.getBoundingClientRect(); if (!r.width) return null; const p = v.clone().project(cam); return {x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height}; };
   const popTxt = (s, at, cls) => { const p = scr(at); if (!p) return; pop.textContent = s; pop.style.left = p.x + 'px'; pop.style.top = p.y + 'px'; pop.className = ''; void pop.offsetWidth; pop.className = 'on ' + (cls || ''); };
+  // 뒤 배경(aura.js)에 파동: 물건이 자리에 들어가거나 구역을 끝낼 때
+  const wv = (at, c, k = .6) => { const p = scr(at); if (p) dispatchEvent(new CustomEvent('pf:wave', {detail: {x: p.x, y: p.y, c, s: k}})); };
   const toCell = E => { if (!E.o || !E.o.visible) { fillCell(E, 1); return; } flyThumb(E, scr(E.o.position)); E.o.visible = false; E.mode = ''; };
-  const seatFx = (E, col = 0xffe6b0) => { seat(E); fillCell(E, 1); E.pop = 1; if (E.o && E.o.visible) burst(E.o.position, 14, .8, col); };
+  const seatFx = (E, col = 0xffe6b0) => { seat(E); fillCell(E, 1); E.pop = 1; if (E.o && E.o.visible) { burst(E.o.position, 14, .8, col); wv(E.o.position, col, .7); } };
   const every = (J, key, iv, dt, f) => { J[key] = (J[key] || 0) + dt; if (J[key] >= iv) { J[key] = 0; f(); } };
   const once = (J, key, cond, f) => { if (!J[key] && cond) { J[key] = 1; f(); } };
   const keep = (E, J) => { J.p0 = E.o.position.clone(); J.q0 = E.o.quaternion.clone(); };
@@ -245,7 +257,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
   const SCRP = o => o.set(0, 1.58, -1.6);
   // 영화: 물건이 뒤 화면 속으로 날아들고, 캐릭터가 돌아서서 화면을 봄
   const toScreen = () => [S(.45, 0, 0, 0, (P, Q, J, E) => { const k = ease(J.k); P.copy(J.p0).lerp(SCRP(tP), k); P.y += Math.sin(k * PI) * .35; Q.copy(J.q0); E.fs = J.fs0 * (1 - .9 * k); yawT = -2.2 * Math.min(1, J.k * 1.5); }, (E, J) => { keep(E, J); J.fs0 = E.fs == null ? 1 : E.fs; E.sv = null; }),
-    S(.55, undefined, 0, 0, null, E => { const c = FCOL[E.p.card] || 0xffffff; seat(E); fillCell(E, 1); burst(SCRP(tP), 34, 1.3, c, .4, .2, 1.1); flashAt(_w.set(0, 1.6, -1.2), c, 3); wave(SCRP(tP), c, 1.1, .7, 0); }, () => { yawT = -2.2; }),
+    S(.55, undefined, 0, 0, null, E => { const c = FCOL[E.p.card] || 0xffffff; seat(E); fillCell(E, 1); burst(SCRP(tP), 34, 1.3, c, .4, .2, 1.1); flashAt(_w.set(0, 1.6, -1.2), c, 3); wave(SCRP(tP), c, 1.1, .7, 0); wv(SCRP(tP), c, 1.1); }, () => { yawT = -2.2; }),
     S(.35, undefined, 0, 0, null, null, () => { yawT = 0; })];
   const gl = (a, b) => (P, Q, J, E) => { hmid(P); lofs(P, 0, .32, 0); wrot(0, 0, Math.sin(J.T * 2.2) * .08, Q); E.fs = a + (b - a) * ease(J.k); };
   const ht = beat => (P, Q, J, E) => { wb(0, 1.33, .45, P); wrot(0, J.T * .8, 0, Q); const b = beat ? Math.max(0, Math.sin(J.k * PI * 4)) : 0; E.fs = 1 + .35 * b * b; };
@@ -346,8 +358,8 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     obj(E); E.fs = 1; E.sv = null; E.out = 0; const was = user && E.o.visible; E.mode = ''; goMode(E, 'hands');
     if (!was) { E.o.position.copy(entryW()); E.fp.copy(E.o.position); E.fq.copy(E.o.quaternion); E.mt = 0; E.sc = .35; } E.pop = 1;
     job = {E, segs: (PLAY[E.p.gk] || (E.row === 'book' ? PLAY.book : PLAY.def))(E), i: -1, u: 0, T: 0, k: 0, sp: 1, user};
-    burst(E.o.position, 18, 1.1); flashAt(E.o.position, 0xffe2a8, 2); capE = E; cap.querySelector('b').textContent = E.name; cap.querySelector('span').textContent = E.sub; lastE = E; showEn(E); next(job); };
-  const stepJob = (t, dt) => { const J = job; if (!J) return; J.sp = Qu.length > 4 ? 1.9 : Qu.length > 1 ? 1.35 : 1; const d = dt * J.sp; J.u += d; J.T += d; let g = J.segs[J.i];
+    burst(E.o.position, 18, 1.1); flashAt(E.o.position, 0xffe2a8, 2); wv(E.o.position, 0xffe2a8, .45); capE = E; cap.querySelector('b').textContent = E.name; cap.querySelector('span').textContent = E.sub; lastE = E; showEn(E); next(job); };
+  const stepJob = (t, dt) => { const J = job; if (!J) return; const pi = window.pfItem, wq = Qu.length + (pi && pi.wait ? pi.wait() : 0); J.sp = wq > 4 ? 1.7 : wq > 1 ? 1.3 : 1; const d = dt * J.sp; J.u += d; J.T += d; let g = J.segs[J.i];
     while (g && J.u >= g.d) { const over = J.u - g.d; if (g.c) ST[g.c] = g.f[1] / FR; if (g.tk) { J.k = 1; g.tk(J.E, J, 0); } if (!next(J)) { done(J); return; } J.u = over; g = J.segs[J.i]; }
     J.k = cl(J.u / g.d); if (g.c) { TW[g.c] = 1; ST[g.c] = (g.f[0] + (g.f[1] - g.f[0]) * J.k) / FR; } if (g.tk) g.tk(J.E, J, d); };
   // 표지, 역량 카드, 장비 칸을 누르면 그 물건의 연출을 다시 보여 주고 그 물건으로 바꿔 든다(이미 받은 것만)
@@ -358,26 +370,38 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
 
   // 들어오는 물건이 손에 닿을 화면 위치(item.js 가 이리로 날린다): 두 손을 모은 자리
   const ENT = new T.Vector3(0, 1.48, .62), entryW = () => { W.updateMatrixWorld(true); return W.localToWorld(ENT.clone().setY(1.48 + HY)); };
-  const entry = () => { const r = cv.getBoundingClientRect(); if (!r.width) return null; const v = entryW().project(cam); return {x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height}; };
-  window.pfChar = {entry, fig: () => lvl.filter(x => x >= 1).length, dbg: () => ({LIST, SLOT, job, Qu, lvl, SW, ST, A, TOME, coverM, tomeE: () => tomeE, C, B, W, mixer, HY, HS})};
+  const entry = () => { const r = cs.getBoundingClientRect(); if (!r.width) return null; const v = entryW().project(cam); return {x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height}; };
+  // 밀린 물건(읽는 줄을 이미 한참 지난 것): 받기 연출 없이 바로 자리로, 칸에는 썸네일이 날아감
+  const quick = E => { E.st = 2; lastE = E; showEn(E); const at = entryW(); flyThumb(E, scr(at)); if (E.slot) { seat(E); if (E.o && E.o.visible) { E.fp.copy(at); E.mt = 0; E.sc = .4; E.pop = 1; } }
+    burst(at, 10, .9, FCOL[E.p.card] && E.row === 'media' ? FCOL[E.p.card] : 0xffe6b0, .8, .3, .7); wv(at, 0xffe2a8, .3); };
+  // 지금 하는 연출이 lead 초 안에 끝나는지(item.js 가 다음 물건을 그때 날린다)
+  const left = () => { const J = job; if (!J) return 0; let s = J.segs[J.i] ? J.segs[J.i].d - J.u : 0; for (let i = J.i + 1; i < J.segs.length; i++) s += J.segs[i].d; return s / (J.sp || 1); };
+  const idle = (lead = 0) => !!ready && !!LIST && !Qu.length && !wantWear && !LIST.some(E => E.p.eq && !E.st) && (!job || left() <= lead);
+  // 구역별 받은 수(목차 toc.js 가 씀): {skills: [받은 수, 전체], ...}
+  const got = () => { const o = {}; (LIST || []).forEach(E => { const id = E.p.it.sec.id, x = o[id] || (o[id] = [0, 0]); x[1]++; if (E.st === 2) x[0]++; }); return o; };
+  window.pfChar = {entry, idle, got, fig: () => lvl.filter(x => x >= 1).length, dbg: () => ({LIST, SLOT, job, Qu, lvl, SW, ST, A, TOME, coverM, tomeE: () => tomeE, C, B, W, mixer, HY, HS})};
 
   // ───── 상태 읽기: 받은 것(p.eq)을 차례에 넣고, 위로 올려 되돌아간 것은 뺀다. 처음 열 때 이미 지난 구역은 바로 다 낀다
-  const SECS = ['skills', 'career', 'play', 'media'];
+  const SECS = ['skills', 'career', 'play', 'media'], SECC = [0xff9cc0, 0xffd27a, 0x72e6d2, 0x9ab8ff];
   const read = t => { if (!LIST) { if (!build()) return; count(); } inc = 0; const boot = now0() - bootAt < 900, nw = now0();
     LIST.forEach(E => { if (!E.th && E.p.gm && !E.cover) thumb(E); }); if (!ready) return;
     LIST.forEach(E => { const p = E.p, eq = !!p.eq;
       if (p.f0 && !eq && nw - p.f0 > 300) inc = 1;
       if (E.st === 2 && E.slot && SLOT[E.slot] === E && !E.o && p.gm && E.slot !== 'screen' && E.slot !== 'tome') { goMode(E, 'slot'); if (E.o) { E.mt = 1; E.sc = 1; } }
-      if (eq && !E.st) { if (boot) { E.st = 2; fillCell(E, 0); if (E.slot) { seat(E); E.mt = 1; E.sc = 1; } } else { E.st = 1; Qu.push(E); } }
+      if (eq && !E.st) { if (boot) { E.st = 2; fillCell(E, 0); if (E.slot) { seat(E); E.mt = 1; E.sc = 1; } } else if (p.qk) quick(E); else { E.st = 1; Qu.push(E); } }
       else if (!eq && E.st) { const i = Qu.indexOf(E); if (i >= 0) Qu.splice(i, 1); if (job && job.E === E) { job = null; reset(); SHOTS.forEach(n => { TW[n] = 0; }); }
         if (E.o) E.o.visible = false; unseat(E); E.st = 0; emptyCell(E); if (lastE === E) { lastE = null; showEn(null); } } });
     // 구역 단계: 그 구역 물건을 다 받았으면 색과 빛
     SECS.forEach((id, i) => { const es = LIST.filter(E => E.p.it.sec.id === id); const done = es.length && es.every(E => E.st === 2); const was = lvT[i]; lvT[i] = done ? 1 : 0;
-      if (done && !was && !boot) { lvAt = t; burst(vA.set(0, 1.2, 0).applyMatrix4(W.matrixWorld), 40, 1.6); flash.intensity = 3; } if (boot && done) lvl[i] = 1; }); };
+      if (done && !was && !boot) { lvAt = t; burst(vA.set(0, 1.2, 0).applyMatrix4(W.matrixWorld), 40, 1.6); flash.intensity = 3; wv(vA, SECC[i], 1.35); rays(vA, SECC[i]); } if (boot && done) lvl[i] = 1; }); };
 
   // ───── 크기와 카메라
   let w = 0, h = 0, last = 0, tick = 0, pr = '';
-  const size = () => { const a = cv.clientWidth, b = cv.clientHeight; if (!a || !b) return false; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b;
+  let fk = '';
+  const size = () => { const a = cs.clientWidth, b = cs.clientHeight, F = cv.getBoundingClientRect(), G = cs.getBoundingClientRect(); if (!a || !b || !F.width || !F.height) return false;
+    if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); fk = ''; }
+    const k = [F.left, F.top, F.width, F.height, G.left, G.top].map(Math.round).join(',') + ',' + HS; if (k === fk) return true; fk = k;
+    { cam.aspect = F.width / F.height; cam.setViewOffset(F.width, F.height, G.left - F.left, G.top - F.top, G.width, G.height);
       const tv = Math.tan(cam.fov * PI / 360), d = Math.max(3.55 * HS / 2 / tv, 2.5 / 2 / (tv * cam.aspect)); cam.position.set(0, 1.52 * HS, d); cam.lookAt(0, 1.42 * HS, 0); cam.updateProjectionMatrix();
       const dz = d + 1.6, vh = 2 * dz * tv, sh = Math.min(vh * .62, vh * cam.aspect * .82 / .8); SCR.forEach(m => { m.scale.set(sh * .8 / 1, sh / 1.25, 1); m.position.y = 1.58; }); const zz = d + 1.9; shade.scale.set(2 * zz * tv * cam.aspect * 1.25, 2 * zz * tv * .95, 1); } return true; };
   // 장비 창 자리: 캔버스 바로 아래(캐릭터 발 밑), 끝 장면에서는 커진 캐릭터 오른쪽
@@ -399,7 +423,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     if (mk && !job) { mk = 0; castT = t; only('catch', CATCH_AT); burst(entryW(), 20, 1.2); flash.intensity = 2.5; } if (castT >= 0 && !job) { const u = t - castT; ST.catch = Math.min(42 / FR, CATCH_AT + u * 1.3); TW.catch = u < .9 ? 1 : 0; if (u > 1.2) castT = -1; }
     // 끝 장면: 뛰어올라 완성, 한 바퀴. 7초마다 다시
     const endOn = root.classList.contains('end'); if (endOn && !endP) winAt = t + .6; if (!endOn) winAt = 0; endP = endOn;
-    if (endOn && winAt && !job && !Qu.length && !win && t >= winAt) { winAt = 0; win = 1; spinA = 0; only('victory', 0); burst(vA.set(0, 1.4, 0).applyMatrix4(W.matrixWorld), 48, 1.8); flash.intensity = 3; }
+    if (endOn && winAt && !job && !Qu.length && !win && t >= winAt) { winAt = 0; win = 1; spinA = 0; only('victory', 0); burst(vA.set(0, 1.4, 0).applyMatrix4(W.matrixWorld), 48, 1.8); flash.intensity = 3; wv(vA, 0xffe6a0, 1.6); rays(vA, 0xffe6a0); }
     if (win) { ST.victory += dt; spinA = Math.min(1, spinA + dt / 1.25); if (ST.victory > 2.6 || !endOn || job) { win = 0; TW.victory = 0; } }
     mixW(dt); mixer.update(dt);
     // 단계 색: 역량 = 얼굴과 머리, 이력 = 옷, 게임 = 신발과 윤곽 빛, 영화와 책 = 뒤 화면
@@ -423,8 +447,10 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
       TOME.scale.setScalar(Math.max(.001, tomeV * 1.25)); tomeGlow.rotation.z = t; tomeGlow.material.opacity = .35 + .2 * Math.sin(t * 2); }
     // 빛 알갱이(색은 남은 시간만큼 옅어짐), 퍼지는 고리, 프리즘 무지개
     let anyB = 0; for (let i = 0; i < NB; i++) { if (bL[i] <= 0) { bP[i * 3 + 1] = -99; continue; } anyB = 1; bL[i] -= dt; bV[i * 3 + 1] -= dt * bGr[i]; const f = Math.max(0, bL[i] / bR[i]);
-      for (let k = 0; k < 3; k++) { bP[i * 3 + k] += bV[i * 3 + k] * dt; bC[i * 3 + k] = bK[i * 3 + k] * f; } }
+      for (let k = 0; k < 3; k++) { bP[i * 3 + k] += bV[i * 3 + k] * dt; bC[i * 4 + k] = bK[i * 3 + k]; } bC[i * 4 + 3] = f; }
     bG.attributes.position.needsUpdate = true; bG.attributes.color.needsUpdate = true; BUR.visible = !!anyB;
+    if (RAYS.visible) { rayK += dt / 1.6; if (rayK >= 1) RAYS.visible = false; else { const e = 1 - Math.pow(1 - rayK, 3), o = Math.pow(1 - rayK, 1.5) * .55 * Math.min(1, rayK * 8); RAYS.quaternion.copy(cam.quaternion); RAYS.rotateZ(rayK * .35);
+      RAYS.children.forEach(m => { m.scale.set(m.userData.w * (1 + e * 1.5), (.6 + 9 * e) * m.userData.l * HS, 1); m.material.opacity = o; }); } }
     WV.forEach(w => { if (!w.m.visible) return; w.a += dt / w.d; if (w.a >= 1) { w.m.visible = false; return; } const k = w.a; w.m.scale.setScalar(.05 + w.r * (1 - (1 - k) * (1 - k))); w.m.material.opacity = (1 - k) * .85; });
     if (FAN) { FAN.visible = fanK > .01 && !!(fanE && fanE.o); if (FAN.visible) { FAN.position.copy(fanE.o.position); FAN.quaternion.copy(qWf); FAN.children.forEach(m => { m.material.opacity = fanK * (m.name === 'beam' ? .9 : .7); }); } }
     // 받은 물건 이름(머리 위로 든 동안)

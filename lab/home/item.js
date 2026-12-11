@@ -282,6 +282,13 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
     ship: e => ({rz: .32 * Wb(e, 1.5), y: .1 * Wb(e, 2)}),
     book: e => ({ry: O3(e) * PI * 2, y: .3 * J(e)})};
   const pop = new T.PointLight(0xffe2a8, 0, 8); scene.add(pop);
+  // 날아가는 물건 뒤 빛 꼬리(형락 님 12/11 21:40 "연출 강화"): 구역 색 점이 0.55초 동안 옅어짐
+  const NT = 140, tPo = new Float32Array(NT * 3), tCo = new Float32Array(NT * 4), tK = new Float32Array(NT * 3), tL = new Float32Array(NT); let tI = 0, tA = 0;
+  const tGe = new T.BufferGeometry(); tGe.setAttribute('position', new T.BufferAttribute(tPo, 3)); tGe.setAttribute('color', new T.BufferAttribute(tCo, 4));
+  const dotT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(.3, '#ffffffa0'); g.addColorStop(1, '#fff0'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); })();
+  const TRL = new T.Points(tGe, new T.PointsMaterial({size: 26, sizeAttenuation: false, map: dotT, vertexColors: true, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending})); TRL.frustumCulled = false; TRL.renderOrder = 5; scene.add(TRL);
+  const SCOL = {skills: 0xff9cc0, career: 0xffd27a, play: 0x72e6d2, media: 0x9ab8ff}, _tc = new T.Color();
+  const trail = (pos, id, n) => { _tc.setHex(SCOL[id] || 0xffe2a8); for (let k = 0; k < n; k++) { const i = tI++ % NT; tPo.set([pos.x + (Math.random() - .5) * .3, pos.y + (Math.random() - .5) * .3, pos.z], i * 3); tK.set([_tc.r, _tc.g, _tc.b], i * 3); tL[i] = .55; } tA = .6; };
   let w = 0, h = 0, upp = 1, last = 0, armed = false, ikL = ''; setTimeout(() => armed = true, 400);
   const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
@@ -289,23 +296,32 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   const ccr = () => { const cc = document.getElementById('cc'), r = cc && cc.getBoundingClientRect(); return r && r.width ? r : null; };
   // 덩어리가 화면 가운데를 지났는지(구역 머리줄의 읽음 표시 data-bu / data-bn 용)
   const blockOn = els => { let t = 1e9, b = -1e9; els.forEach(e => { const r = e.getBoundingClientRect(); if (r.height > 0) { t = Math.min(t, r.top); b = Math.max(b, r.bottom); } }); if (b <= t) return 0; return t + Math.min(b - t, innerHeight * .8) / 2 < innerHeight * .5 ? 1 : 0; };
-  window.pfItem = {has: s => s >= 0 && s < items.length, dbg: () => items, so: () => SO};
+  window.pfItem = {has: s => s >= 0 && s < items.length, dbg: () => items, so: () => SO, wait: () => SO.filter(p => p.rd && !p.eq && !p.f0 && !p.fq).length};
   items.forEach(it => { it.G.visible = false; it.gp = null; });
   const read = now => { items.forEach(it => { const gone = it.sec.classList.contains('gone'); if (!it.B || (it.Bn = (it.Bn || 0) + 1) < 90) it.B = it.ST.map(s => s.f(it.sec).filter(Boolean));
       let pv = 0; it.SU = it.B.map(els => pv = gone ? 1 : els.length ? blockOn(els) : pv); const u = it.SU.reduce((a, x) => a + x, 0);
       if (it.sec.dataset.bu !== String(u)) { it.sec.dataset.bu = u; it.sec.dataset.bn = it.B.length; }
       it.parts.forEach(p => { if (p.hid) { p.t = it.SU[p.s] ? 1 : 0; if (p.t && !p.at) p.at = now; if (!p.t) p.at = 0; } });
       const ps = it.parts.filter(p => p.so && p.ob);
-      if (it.gp !== gone) { const first = it.gp === null; it.gp = gone;
-        // 구역을 지나면 물건이 하나씩 캐릭터 손으로(받아서 이름을 보여 주고 자리에 끼울 시간만큼 간격, hero.js). 되돌아오면 장착을 풀고 제자리에서 다시 튀어나온다
-        if (gone) { let at = now; ps.forEach(p => { if (first || !armed) { p.eq = 1; p.fq = 0; p.f0 = 0; } else if (!p.eq) { p.fq = at; p.f0 = 0; at += p.cv === 1 ? 1300 : it.sec.id === 'media' ? 2500 : it.sec.id === 'play' ? 2300 : 2000; /* hero.js 물건별 연출 길이에 맞춘 간격 */ } }); }
-        else ps.forEach(p => { p.eq = 0; p.fq = 0; p.f0 = 0; p.a0 = 0; }); }
-      const pend = ps.some(p => p.fq || p.f0); if (pend && !it.sec.dataset.ih) it.sec.dataset.ih = '1'; else if (!pend && it.sec.dataset.ih) delete it.sec.dataset.ih;
+      // 형락 님 12/11 21:40 "싱크가 못 따라와": 구역이 다 지나간 뒤 한꺼번에 2초 간격으로 날리던 것을 바꿈. 물건 자리가 읽는 줄(화면 위에서 42%)을 지나면 받을 차례(p.rd),
+      // 다시 화면 60% 아래로 내려오면(위로 되돌림) 장착을 풀고 제자리에서 다시 튀어나온다. 처음 열 때 이미 지난 것은 바로 장착. 보내는 순서와 빠르기는 loop 의 send()
+      const first = it.gp === null || !armed; it.gp = gone;
+      ps.forEach(p => { const r = p.ob.getBoundingClientRect(), H = innerHeight, on = r.height > 0;
+        const pass = gone || on && r.top + r.height / 2 < H * .42, back = !gone && on && r.top > H * .6;
+        if (pass) { if (!p.rd) { p.rd = now; if (first) { p.eq = 1; p.fq = 0; p.f0 = 0; } } }
+        else if (back && (p.rd || p.eq || p.fq || p.f0)) { p.rd = 0; p.eq = 0; p.fq = 0; p.f0 = 0; p.a0 = 0; p.qk = 0; }
+        p.lag = gone || on && r.bottom < 56; });
+      const pend = ps.some(p => p.fq || p.f0 || p.rd && !p.eq); if (pend && !it.sec.dataset.ih) it.sec.dataset.ih = '1'; else if (!pend && it.sec.dataset.ih) delete it.sec.dataset.ih;
       // 자리가 화면 아래 90% 선을 넘으면 그 줄의 물건이 앞에서부터 하나씩 튀어나온다
       ps.forEach(p => { if (p.a0 || gone) return; const r = p.ob.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) p.a0 = now + (armed ? p.card * 110 : 0); }); }); };
+  // 보내기: 이미 화면 위로 지나간 줄이나 지나간 구역의 밀린 물건은 0.12초 간격으로 빨리(p.qk, 캐릭터는 받기 연출 없이 바로 자리로),
+  // 지금 읽는 줄의 물건은 캐릭터가 앞 연출을 거의 끝냈을 때(pfChar.idle) 하나씩 제 연출로
+  const send = now => { let k = 0; SO.forEach(p => { if (p.rd && p.lag && !p.eq && !p.fq && !p.f0) { p.fq = now + k++ * 120; p.qk = 1; p.fd = 560; } });
+    const ch = window.pfChar; if (ch && ch.idle && !ch.idle(.9)) return; if (SO.some(p => (p.fq || p.f0) && !p.qk)) return;
+    const n = SO.find(p => p.rd && !p.eq && !p.fq && !p.f0); if (n) { n.fq = now; n.qk = 0; n.fd = 1050; } };
   const gaC = new T.Color(0x4fd2ff), vT = new T.Vector3(); let blank = false;
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size(); const now = now0();
-    read(now); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga);
+    read(now); send(now); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga);
     // 오른쪽 캐릭터 자리와 크기(home.css :root.mt #cc 가 --ix, --iy, --is 를 씀). 왼쪽 물건은 없어졌지만 캐릭터 크기와 높이는 그대로 둔다
     const colL = (mainCol && mainCol.getBoundingClientRect().left) || 230, A = [Math.max(100, colL / 2), h * .5 + 6], BS = Math.min(250, colL * .62);
     const ik = Math.round(A[0]) + ',' + Math.round(A[1]) + ',' + Math.round(BS); if (ik !== ikL) { ikL = ik; root.style.setProperty('--ix', Math.round(A[0]) + 'px'); root.style.setProperty('--iy', Math.round(A[1]) + 'px'); root.style.setProperty('--is', Math.round(BS) + 'px'); }
@@ -318,8 +334,8 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       const r = p.ob.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, side = Math.min(r.width, r.height) * (p.cv === 1 ? .9 : .84);
       p.hv += (p.ht - p.hv) * Math.min(1, dt * 7);
       if (p.fq && now >= p.fq) { p.fq = 0; p.f0 = now; p.fp = [cx, Math.max(clipTop + side * .55, Math.min(h - side * .55, cy))]; p.fsd = side; }
-      if (p.f0) { const u = cl((now - p.f0) / 1050), e = ease(u), px = p.fp[0] + (EP[0] - p.fp[0]) * e, py = p.fp[1] + (EP[1] - p.fp[1]) * e - Math.sin(u * PI) * 90;
-        S.visible = true; any = true; S.position.copy(W2(px, py)); S.scale.setScalar(p.fsd * upp * (1 + .25 * Math.sin(u * PI) - .62 * e)); Rt.rotation.set(.15, u * PI * 3, p.sr || 0);
+      if (p.f0) { const u = cl((now - p.f0) / (p.fd || 1050)), e = ease(u), px = p.fp[0] + (EP[0] - p.fp[0]) * e, py = p.fp[1] + (EP[1] - p.fp[1]) * e - Math.sin(u * PI) * 90;
+        S.visible = true; any = true; S.position.copy(W2(px, py)); S.scale.setScalar(p.fsd * upp * (1 + .25 * Math.sin(u * PI) - .62 * e)); Rt.rotation.set(.15, u * PI * 3, p.sr || 0); trail(S.position, p.it.sec.id, p.qk ? 1 : 3);
         if (u >= 1) { p.f0 = 0; p.eq = 1; S.visible = false; } return; }
       if (p.eq || !p.a0 || now < p.a0 || r.bottom < clipTop - side || r.top > h + side) { S.visible = false; return; }
       const ap = cl((now - p.a0) / 520), ae = back(ap), k = p.k0 ? (now - p.k0) / 1300 : 1, A2 = k < 1 ? (ACT[p.gk] || ACT.book)(k) : {};
@@ -329,6 +345,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       S.scale.setScalar(Math.max(1e-4, sz * ae * (A2.s || 1) * (1 + p.hv * .06)));
       Rt.rotation.set(.14 + (A2.rx || 0) + (1 - ap) * .6, Math.sin(t * .7 + p.card) * .38 + (A2.ry || 0) + (1 - ap) * PI * 1.4 + p.hv * .35, (p.sr || 0) + (A2.rz || 0));
       if (A2.fl && A2.fl > flash) { flash = A2.fl; fpos = S.position.clone(); fpos.z += sz * .9; } });
+    if (tA > 0) { tA -= dt; for (let i = 0; i < NT; i++) { const f = Math.max(0, tL[i]) / .55; tL[i] -= dt; tCo[i * 4] = tK[i * 3]; tCo[i * 4 + 1] = tK[i * 3 + 1]; tCo[i * 4 + 2] = tK[i * 3 + 2]; tCo[i * 4 + 3] = f * f; } tGe.attributes.position.needsUpdate = true; tGe.attributes.color.needsUpdate = true; any = true; }
     if (!any) { if (!blank) { R.setScissorTest(false); R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }
     pop.intensity = flash * 60; if (fpos) pop.position.copy(fpos);
     glow.color.lerp(gaC, .1); glow.position.set(-6, 6, 10); glow.intensity = 40; fill.position.set(6, -4, 12); fill.intensity = 34; LB.emissive.lerp(gaC, .1); LB.emissiveIntensity = 1.2 + Math.sin(t * 3) * .2;

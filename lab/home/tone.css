@@ -95,3 +95,18 @@
 :root.lt:is([data-tone=sheet],[data-tone=frost],[data-tone=halo],[data-tone=plum],:not([data-tone])) .ob{--obc:#3a2c5c40}
 .ob:hover,.sk:hover>.ob{filter:brightness(1.35)}
 :root[data-tone=glass]{--t3:#bdb6cd;--t4:#a9a1bc}
+
+/* J. 빛 배경(aura.js, 형락 님 12/11 21:40 참고 그림): 바탕은 남색 셰이더 한 장(#au), 그 위 떠다니는 물체(#bg). 보랏빛이던 판과 머리줄을 남색 유리로 바꿔 빛과 어울리게 */
+#au{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+:root.au[data-tone] body{background:#081128}
+:root.au[data-tone] body::after{display:none}
+:root.au[data-tone] #bg{filter:blur(1.6px) saturate(.95) brightness(.92);opacity:.72}
+:root.au[data-tone] .top{background:color-mix(in srgb,#0a1226 80%,transparent);border-bottom-color:#ffffff14;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:root.au[data-tone] .main .sec::before{background:linear-gradient(180deg,#0d15309c,#0a122896);border-color:#ffffff1a;box-shadow:inset 0 1px 0 #ffffff14,0 46px 100px 20px #02061280}
+:root.au[data-tone] .sh{background:#0e1630e0!important}
+:root.au[data-tone] .hero::before{background:radial-gradient(closest-side,#0a112682 38%,#0a112642 68%,transparent)}
+:root.au[data-tone] .hero :is(h1,p){text-shadow:0 1px 18px #0a112699}
+:root.au[data-tone] .fw::before{background:radial-gradient(closest-side,#0a1126b3 52%,#0a112666 78%,transparent)}
+:root.au[data-tone]{--t3:#b9c0d6;--t4:#a2aac3}
+:root.au[data-tone] #eqw{background:linear-gradient(180deg,#0f1833e6,#0b1229e0)}
+:root.au[data-tone] #eqcap{background:#0b1229e8}

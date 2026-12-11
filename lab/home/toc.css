@@ -1,23 +1,28 @@
-/* 왼쪽 목차(toc.js). 어두운 바깥(plum, sheet, halo, night, glass, frost) 기준 밝은 글자, 바깥이 밝은 판(base, amb, dusk, desk)은 아래에서 먹색 글자 */
-.toc{position:fixed;left:clamp(20px,2.6vw,48px);top:50%;transform:translateY(-50%);z-index:5;font:500 13.5px/1.25 'Pretendard Variable',Pretendard,system-ui,sans-serif;letter-spacing:-.01em;opacity:0;transition:opacity .8s;--tk:#f4f1fa;--tm:#a8a1bb;--tl:#ffffff2e;--td:#ffffff5c;--tb:#17131f}
+/* 왼쪽 목차(toc.js). 형락 님 12/11 21:40 "목차라는 걸 알 수 있게, 잘 보이게": 제목 있는 판, 번호, 지금 구역 띠, 받은 물건 수.
+   어두운 바깥(glass, plum, sheet, halo, night, frost) 기준. 바깥이 밝은 판(base, amb, dusk, desk)은 아래에서 흰 판 */
+.toc{position:fixed;left:clamp(16px,2vw,36px);top:50%;transform:translateY(-50%);z-index:5;width:206px;box-sizing:border-box;padding:16px 12px 14px;
+  font:500 14px/1.3 'Pretendard Variable',Pretendard,system-ui,sans-serif;letter-spacing:-.01em;color:var(--tk);
+  background:linear-gradient(180deg,#111a38eb,#0c132ce6);border:1px solid #ffffff1f;border-radius:10px;box-shadow:0 26px 60px -20px #020512b3,inset 0 1px 0 #ffffff14;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .8s;--tk:#f3f5fb;--tm:#b4bdd4;--tn:#8590ae;--ln:#ffffff1c}
 .toc.in{opacity:1}
-.toc::before{content:'';position:absolute;inset:-70px -80px -70px -60px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#110d17d9,#110d1770 62%,transparent)}
-.toc ol{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:20px}
-.toc ol::before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--tl)}
+.toc .tt{margin:0 6px 8px;padding:0 0 10px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;color:var(--tk)}
+.toc .tt::before{content:'';flex:none;width:14px;height:11px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px,linear-gradient(currentColor 0 0) 0 50%/70% 2px,linear-gradient(currentColor 0 0) 0 100%/85% 2px;background-repeat:no-repeat;opacity:.8}
+.toc ol{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:1px}
 .toc li{position:relative}
-.toc a{display:flex;align-items:center;gap:15px;color:var(--tm);text-decoration:none;white-space:nowrap;padding:2px 6px 2px 0;transition:color .25s}
-.toc a i{flex:none;width:9px;height:9px;border-radius:50%;border:1px solid var(--td);background:var(--tb);transition:background .5s,border-color .5s,box-shadow .5s}
-.toc a:hover{color:var(--tk)}
-.toc a:focus-visible{outline:2px solid var(--ga,#b7a8ff);outline-offset:4px;border-radius:2px}
-.toc li.got a i{background:var(--ga,#a593ff);border-color:transparent;box-shadow:0 0 8px color-mix(in srgb,var(--ga,#a593ff) 70%,transparent)}
+.toc a{position:relative;z-index:1;display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:7px;padding:8px 8px 8px 6px;border-radius:6px;color:var(--tm);text-decoration:none;white-space:nowrap;transition:color .25s,background .25s}
+.toc a em{font-style:normal;font-size:12px;font-weight:700;color:var(--tn);text-align:center;font-variant-numeric:tabular-nums;transition:color .4s}
+.toc a small{font-size:11.5px;font-weight:600;color:var(--tn);font-variant-numeric:tabular-nums;transition:color .4s}
+.toc a:hover{color:var(--tk);background:#ffffff0f}
+.toc a:focus-visible{outline:2px solid var(--ga,#9ab8ff);outline-offset:2px}
 .toc li.on a{color:var(--tk);font-weight:700}
-.toc .mk{position:absolute;left:-3px;top:0;width:15px;height:15px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--ga,#b7a8ff);box-shadow:0 0 14px color-mix(in srgb,var(--ga,#b7a8ff) 60%,transparent);transition:transform .55s cubic-bezier(.2,.75,.2,1),border-color .6s;pointer-events:none}
-/* 여백이 좁으면(1360 미만) 점만, 이름은 올렸을 때 */
-@media (max-width:1359px){
-  .toc a span{position:absolute;left:22px;padding:4px 9px;background:#17131ff2;color:var(--tk);border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s}
-  .toc a:hover span,.toc a:focus-visible span{opacity:1}
-  .toc li.on a span{font-weight:700}
-}
+.toc li.on a em,.toc li.full a small{color:var(--ga,#d2c88a)}
+.toc .mk{position:absolute;left:0;right:0;top:0;height:35px;border-radius:6px;background:color-mix(in srgb,var(--ga,#9ab8ff) 22%,#ffffff08);box-shadow:inset 3px 0 0 var(--ga,#9ab8ff);transition:transform .5s cubic-bezier(.2,.75,.2,1),height .3s,background .6s;pointer-events:none}
+.toc .sum{display:none;margin:10px 6px 0;padding-top:11px;border-top:1px solid var(--ln);grid-template-columns:1fr auto;gap:8px 6px;font-size:12px;color:var(--tm)}
+.toc.has .sum{display:grid}
+.toc .sum b{color:var(--tk);font-weight:700;font-variant-numeric:tabular-nums}
+.toc .sum i{grid-column:1/-1;height:4px;border-radius:2px;background:#ffffff17;overflow:hidden}
+.toc .sum u{display:block;height:100%;width:0;background:var(--ga,#d2c88a);transition:width .6s}
+/* 여백이 좁으면(1320 미만) 판을 줄이고 받은 수는 숨김 */
+@media (max-width:1319px){.toc{width:auto;padding:12px 8px 10px;font-size:13px}.toc a{grid-template-columns:18px auto;padding:7px 10px 7px 4px}.toc a small,.toc .sum{display:none!important}.toc .tt{font-size:14px;margin:0 4px 6px;padding-bottom:8px}}
 @media (max-width:1099px){.toc{display:none}}
-:root.lt:is(:not([data-tone]),[data-tone=amb],[data-tone=dusk],[data-tone=desk]) .toc{--tk:#14161c;--tm:#5f6470;--tl:#14161c2e;--td:#14161c59;--tb:#fff}
-:root.lt:is(:not([data-tone]),[data-tone=amb],[data-tone=dusk],[data-tone=desk]) .toc::before{display:none}
+:root.lt:is(:not([data-tone]),[data-tone=amb],[data-tone=dusk],[data-tone=desk]) .toc{--tk:#14161c;--tm:#4b515e;--tn:#767c89;--ln:#14161c1a;background:#fffffff2;border-color:#14161c17;box-shadow:0 20px 50px -24px #14161c59}

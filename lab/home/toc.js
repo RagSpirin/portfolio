@@ -1,29 +1,36 @@
-// 왼쪽 목차(12/11 18시 형락 님 "왼쪽에 목차 넣고"). 화면 왼쪽 가장자리의 구역 이동 표시라 본문 안 빠른 이동 링크 금지의 예외(rail-nav 와 같은 자리).
-// 구역 이름이 늘 보이고 지금 구역은 굵게, 고리 표시는 구역이 바뀔 때만 옆 이름으로 미끄러짐. 구역을 지나 물건이 캐릭터에게 모이면(.sec.gone) 그 점이 채워짐. 누르면 그 구역 머리로 부드럽게 이동.
+// 왼쪽 목차(형락 님 12/11 18시 "왼쪽에 목차", 21:40 "저런 목차 말고 잘 보이고 목차라는 걸 알 수 있게").
+// 제목이 있는 판에 번호와 구역 이름, 지금 구역은 채운 띠가 미끄러져 옴, 물건이 있는 구역은 받은 수/전체, 아래에 받은 물건 합계 막대.
+// 화면 왼쪽 가장자리의 구역 이동 표시라 본문 안 빠른 이동 링크 금지의 예외(rail-nav 와 같은 자리). 누르면 그 구역 머리로 부드럽게 이동.
 (() => {
-  const ST = [['소개', '.hero'], ['주요 역량', '#skills'], ['개인 이력', '#career'], ['플레이 스토리', '#play'], ['영화와 책', '#media'], ['프로젝트', '#projects'], ['목표와 연락', '.fw']]
-    .map(([n, s]) => [n, document.querySelector(s)]).filter(x => x[1]);
+  const ST = [['소개', '.hero'], ['주요 역량', '#skills', 'skills'], ['개인 이력', '#career', 'career'], ['플레이 스토리', '#play', 'play'], ['영화와 책', '#media', 'media'], ['프로젝트', '#projects'], ['목표와 연락', '.fw']]
+    .map(([n, s, k]) => [n, document.querySelector(s), k]).filter(x => x[1]);
   if (!ST.length) return;
-  const nav = document.createElement('nav'); nav.className = 'toc'; nav.setAttribute('aria-label', '목차');
-  const ol = document.createElement('ol'), mk = document.createElement('b'); mk.className = 'mk'; mk.setAttribute('aria-hidden', 'true');
-  const LI = ST.map(([n, el]) => {
+  const root = document.documentElement, nav = document.createElement('nav'); nav.className = 'toc'; nav.setAttribute('aria-label', '목차');
+  nav.innerHTML = '<p class="tt">목차</p><ol></ol><p class="sum"><span>받은 물건</span><b>0 / 0</b><i aria-hidden="true"><u></u></i></p>';
+  const ol = nav.querySelector('ol'), sumB = nav.querySelector('.sum b'), bar = nav.querySelector('.sum u'), mk = document.createElement('b'); mk.className = 'mk'; mk.setAttribute('aria-hidden', 'true');
+  const LI = ST.map(([n, el], i) => {
     const li = document.createElement('li'), a = document.createElement('a');
-    a.href = el.id ? '#' + el.id : '#top'; a.innerHTML = '<i></i><span></span>'; a.lastChild.textContent = n;
+    a.href = el.id ? '#' + el.id : '#top'; a.innerHTML = '<em></em><span></span><small></small>'; a.children[0].textContent = i + 1; a.children[1].textContent = n;
     a.addEventListener('click', e => { e.preventDefault(); const top = document.querySelector('.top'), off = (top ? top.offsetHeight : 0) + 10;
       scrollTo({top: el === ST[0][1] ? 0 : el.getBoundingClientRect().top + scrollY - off, behavior: 'smooth'}); a.blur(); });
     li.append(a); ol.append(li); return li;
   });
-  ol.append(mk); nav.append(ol); document.body.append(nav);
-  let cur = -1;
-  const dn = () => ST.forEach(([, el], i) => LI[i].classList.toggle('got', el.classList.contains('gone')));
-  const mo = new MutationObserver(dn); ST.forEach(([, el]) => mo.observe(el, {attributes: true, attributeFilter: ['class']}));
-  const place = () => { const li = LI[cur]; if (li) mk.style.transform = `translateY(${li.offsetTop + li.offsetHeight / 2 - 7.5}px)`; };
+  ol.prepend(mk); document.body.append(nav);
+  let cur = -1, seen = 0;
+  const place = () => { const li = LI[cur]; if (!li) return; mk.style.height = li.offsetHeight + 'px'; mk.style.transform = `translateY(${li.offsetTop}px)`; };
+  // 지금 구역이 바뀌면 목차 띠 자리에서 뒤 배경(aura.js)으로 파동
+  const ping = () => { const li = LI[cur]; if (!li || !seen) return; const r = li.getBoundingClientRect();
+    dispatchEvent(new CustomEvent('pf:wave', {detail: {x: r.left + 18, y: r.top + r.height / 2, c: getComputedStyle(root).getPropertyValue('--ga').trim() || '#d2c88a', s: .55}})); };
   const on = () => {
     let k = 0; ST.forEach(([, el], i) => { if (el.getBoundingClientRect().top < innerHeight * .4) k = i; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = ST.length - 1;
-    dn();
-    if (k !== cur) { cur = k; LI.forEach((li, i) => { li.classList.toggle('on', i === k); const a = li.firstChild; if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); place(); }
+    ST.forEach(([, el], i) => LI[i].classList.toggle('got', el.classList.contains('gone')));
+    if (k !== cur) { cur = k; LI.forEach((li, i) => { li.classList.toggle('on', i === k); const a = li.firstChild; if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); place(); ping(); seen = 1; }
   };
-  addEventListener('scroll', on, {passive: true}); addEventListener('resize', () => { place(); on(); }); addEventListener('load', on); on();
-  requestAnimationFrame(() => nav.classList.add('in'));
+  // 받은 수: hero.js(pfChar.got)가 구역별 [받은 수, 전체]를 준다
+  const cnt = () => { const g = window.pfChar && window.pfChar.got && window.pfChar.got(); if (!g) return; let a = 0, b = 0;
+    ST.forEach(([, , k], i) => { const x = k && g[k], sm = LI[i].querySelector('small'); if (!x) return; const s = x[0] + '/' + x[1]; if (sm.textContent !== s) sm.textContent = s; LI[i].classList.toggle('full', x[0] >= x[1]); a += x[0]; b += x[1]; });
+    const s = a + ' / ' + b; if (sumB.textContent !== s) { sumB.textContent = s; bar.style.width = (b ? a / b * 100 : 0) + '%'; } nav.classList.toggle('has', b > 0); };
+  addEventListener('scroll', on, {passive: true}); addEventListener('resize', () => { place(); on(); }); addEventListener('load', () => { on(); place(); }); on(); setInterval(cnt, 350);
+  requestAnimationFrame(() => { nav.classList.add('in'); place(); });
 })();

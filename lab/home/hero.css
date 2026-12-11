@@ -44,3 +44,12 @@
 #eqpop.on{animation:eqpop 1.15s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes eqpop{0%{opacity:0;transform:translate(-50%,-20%) scale(.3)}16%{opacity:1;transform:translate(-50%,-60%) scale(1.3)}32%{transform:translate(-50%,-62%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-95%) scale(1)}}
 @media (max-width:1099px){#eqpop{display:none}}
+
+/* 무대(hero.js #cs): 화면 전체 투명 캔버스. #cc 는 보이지 않는 틀(캐릭터 자리와 크기)만 맡는다. 틀은 예전보다 작게(오른쪽 크기 줄이기, 형락 님 12/11 21:40) */
+#cc{visibility:hidden}
+#cs{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s,filter .6s}
+:root.in #cs{opacity:1}
+#cs.fl{animation:evofl 1.8s cubic-bezier(.2,.7,.2,1)}
+#cs.got{animation:cgot .9s ease-out}
+:root.mt:not(.end) #cc,:root.mt.mk #cc{--ch:calc(var(--is,220px) * 1.9)}
+@media (max-width:1100px){#cs{display:none}}
