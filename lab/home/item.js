@@ -7,7 +7,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const root = document.documentElement, q = new URLSearchParams(location.search);
-if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 1100) {
+if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 1100 || root.classList.contains('orbit'))) {
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const cv = document.createElement('canvas'); cv.id = 'ci'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
   root.classList.add('itm');
@@ -246,6 +246,8 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
   // 자리가 화면에 들어오면 물건이 하나씩 튀어나와 떠 있다. 누르면 물건마다 다른 동작(ACT), 올리면 살짝 들썩. 구역을 지나면(gone) 하나씩 캐릭터에게 날아가 장착(p.eq, char.js)
   const SO = [], now0 = () => performance.now();
   const ob0 = () => { const e = document.createElement('i'); e.className = 'ob'; e.setAttribute('aria-hidden', 'true'); return e; };
+  const orbit = root.classList.contains('orbit');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   items.forEach(it => { const id = it.sec.id, cvs = [...it.sec.querySelectorAll('.cv')];
     const rows = cvs.map(c => { const r = document.createElement('div'); r.className = 'obr'; r.style.setProperty('--n', c.children.length); for (let i = 0; i < c.children.length; i++) r.append(ob0()); c.before(r); return r; });
     it.parts.forEach(p => { if (!p.so) return; let host = null, ob = null;
@@ -254,7 +256,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       else { const c = cvs[p.cv]; host = c && c.children[p.card]; ob = rows[p.cv] && rows[p.cv].children[p.card]; if (ob && host) ob.addEventListener('click', () => host.click()); }
       if (!host || !ob) return; host.classList.add('hob'); Object.assign(p, {host, ob, it, a0: 0, hv: 0, ht: 0, k0: 0, f0: 0, fq: 0});
       // 누르면 동작. 한 번이라도 누르면 줄마다 첫 물건의 누르기 표시(home.css .ob::after)가 모두 사라진다(root.obk)
-      const go = () => { p.k0 = now0(); root.classList.add('obk'); ob.classList.add('tried'); }; host.addEventListener('click', go); host.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(); });
+      const go = () => { p.k0 = now0(); if (orbit) dispatchEvent(new CustomEvent('orbit:pick', {detail:p})); root.classList.add('obk'); ob.classList.add('tried'); }; host.addEventListener('click', go); host.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(); });
       [host, ob].forEach(el => { el.addEventListener('pointerenter', () => { p.ht = 1; ob.classList.add('hv'); }); el.addEventListener('pointerleave', () => { p.ht = 0; ob.classList.remove('hv'); }); });
       SO.push(p); }); });
   // 보이는 물건: 장착용 묶음(gm)을 복제해 크기 1로 맞춘다(gm 은 glb 가 늦게 오면 그때 생김)
@@ -312,20 +314,22 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       // 다시 화면 60% 아래로 내려오면(위로 되돌림) 장착을 풀고 제자리에서 다시 튀어나온다. 처음 열 때 이미 지난 것은 바로 장착. 보내는 순서와 빠르기는 loop 의 send()
       const first = it.gp === null || !armed; it.gp = gone;
       ps.forEach(p => { const r = p.ob.getBoundingClientRect(), H = innerHeight, on = r.height > 0;
-        const pass = gone || on && r.top + r.height / 2 < H * .42, back = !gone && on && r.top > H * .6;
-        if (pass) { if (!p.rd) { p.rd = now; if (first) { p.eq = 1; p.fq = 0; p.f0 = 0; } } }
+        const card = orbit ? p.host.getBoundingClientRect() : r;
+        const pass = gone || on && card.top + card.height / 2 < H * .42;
+        const back = !gone && on && (orbit ? card.top + card.height / 2 > H * .53 : r.top > H * .6);
+        if (pass) { if (!p.rd) { p.rd = now; if (first || orbit && calm.matches) { p.eq = 1; p.fq = 0; p.f0 = 0; } } }
         else if (back && (p.rd || p.eq || p.fq || p.f0)) { p.rd = 0; p.eq = 0; p.fq = 0; p.f0 = 0; p.a0 = 0; p.qk = 0; }
         p.lag = gone || on && r.bottom < 56; });
       const pend = ps.some(p => p.fq || p.f0 || p.rd && !p.eq); if (pend && !it.sec.dataset.ih) it.sec.dataset.ih = '1'; else if (!pend && it.sec.dataset.ih) delete it.sec.dataset.ih;
       // 자리가 화면 아래 90% 선을 넘으면 그 줄의 물건이 앞에서부터 하나씩 튀어나온다
       ps.forEach(p => { if (p.a0 || gone) return; const r = p.ob.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) p.a0 = now + (armed ? p.card * 110 : 0); });
       // 자리 표시: up = 물건이 떠 있음(누를 수 있음), eqd = 캐릭터에게 감(빈 자리 점선과 화살)
-      ps.forEach(p => { const c = p.eq || p.f0 ? 'eqd' : p.a0 && now >= p.a0 ? 'up' : ''; if (p.cs !== c) { p.cs = c; p.ob.classList.toggle('eqd', c === 'eqd'); p.ob.classList.toggle('up', c === 'up'); } }); }); };
+      ps.forEach(p => { const c = (!orbit && p.eq) || p.f0 ? 'eqd' : p.a0 && now >= p.a0 ? 'up' : ''; if (p.cs !== c) { p.cs = c; p.ob.classList.toggle('eqd', c === 'eqd'); p.ob.classList.toggle('up', c === 'up'); } }); }); };
   // 보내기: 이미 화면 위로 지나간 줄이나 지나간 구역의 밀린 물건은 0.12초 간격으로 빨리(p.qk, 캐릭터는 받기 연출 없이 바로 자리로),
   // 지금 읽는 줄의 물건은 캐릭터가 앞 연출을 거의 끝냈을 때(pfChar.idle) 하나씩 제 연출로
-  const send = now => { let k = 0; SO.forEach(p => { if (p.rd && p.lag && !p.eq && !p.fq && !p.f0) { p.fq = now + k++ * 120; p.qk = 1; p.fd = 560; } });
-    const ch = window.pfChar; if (ch && ch.idle && !ch.idle(.9)) return; if (SO.some(p => (p.fq || p.f0) && !p.qk)) return;
-    const n = SO.find(p => p.rd && !p.eq && !p.fq && !p.f0); if (n) { n.fq = now; n.qk = 0; n.fd = 1050; } };
+  const send = now => { let k = 0; SO.forEach(p => { if (p.rd && p.lag && !p.eq && !p.fq && !p.f0) { if (orbit) { p.eq = 1; return; } p.fq = now + k++ * 120; p.qk = 1; p.fd = 560; } });
+    const ch = window.pfChar; if (ch && ch.idle && !ch.idle(.9)) return; if (SO.some(p => (p.fq || p.f0 && (!orbit || now - p.f0 < 145)) && !p.qk)) return;
+    const n = SO.find(p => p.rd && !p.eq && !p.fq && !p.f0); if (n) { n.fq = now; n.qk = 0; n.fd = orbit ? 640 : 1050; } };
   const gaC = new T.Color(0x4fd2ff), vT = new T.Vector3(); let blank = false;
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size(); const now = now0();
     read(now); send(now); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga);
@@ -344,13 +348,13 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && innerWidth > 110
       if (p.f0) { const u = cl((now - p.f0) / (p.fd || 1050)), e = ease(u), px = p.fp[0] + (EP[0] - p.fp[0]) * e, py = p.fp[1] + (EP[1] - p.fp[1]) * e - Math.sin(u * PI) * 90;
         S.visible = true; any = true; S.position.copy(W2(px, py)); S.scale.setScalar(p.fsd * upp * (1 + .25 * Math.sin(u * PI) - .62 * e)); Rt.rotation.set(.15, u * PI * 3, p.sr || 0); trail(S.position, p.it.sec.id, p.qk ? 1 : 3);
         if (u >= 1) { p.f0 = 0; p.eq = 1; S.visible = false; } return; }
-      if (p.eq || !p.a0 || now < p.a0 || r.bottom < clipTop - side || r.top > h + side) { S.visible = false; return; }
-      const ap = cl((now - p.a0) / 520), ae = back(ap), k = p.k0 ? (now - p.k0) / 1300 : 1, A2 = k < 1 ? (ACT[p.gk] || ACT.book)(k) : {};
+      if ((!orbit && p.eq) || !p.a0 || now < p.a0 || r.bottom < clipTop - side || r.top > h + side) { S.visible = false; return; }
+      const ap = orbit && calm.matches ? 1 : cl((now - p.a0) / 520), ae = back(ap), k = p.k0 ? (now - p.k0) / 1300 : 1, A2 = k < 1 ? (ACT[p.gk] || ACT.book)(k) : {};
       if (k >= 1) p.k0 = 0;
-      const sz = side * upp, bob = Math.sin(t * 1.4 + p.card * .9) * .035;
+      const sz = side * upp, bob = orbit && calm.matches ? 0 : Math.sin(t * 1.4 + p.card * .9) * .035;
       S.visible = true; any = true; S.position.copy(W2(cx, cy)); S.position.x += (A2.x || 0) * sz; S.position.y += ((A2.y || 0) + bob + p.hv * .08) * sz;
       S.scale.setScalar(Math.max(1e-4, sz * ae * (A2.s || 1) * (1 + p.hv * .06)));
-      Rt.rotation.set(.14 + (A2.rx || 0) + (1 - ap) * .6, Math.sin(t * .7 + p.card) * .38 + (A2.ry || 0) + (1 - ap) * PI * 1.4 + p.hv * .35, (p.sr || 0) + (A2.rz || 0));
+      Rt.rotation.set(.14 + (A2.rx || 0) + (1 - ap) * .6, (orbit && calm.matches ? 0 : Math.sin(t * .7 + p.card) * .38) + (A2.ry || 0) + (1 - ap) * PI * 1.4 + p.hv * .35, (p.sr || 0) + (A2.rz || 0));
       if (A2.fl && A2.fl > flash) { flash = A2.fl; fpos = S.position.clone(); fpos.z += sz * .9; } });
     if (tA > 0) { tA -= dt; for (let i = 0; i < NT; i++) { const f = Math.max(0, tL[i]) / .55; tL[i] -= dt; tCo[i * 4] = tK[i * 3]; tCo[i * 4 + 1] = tK[i * 3 + 1]; tCo[i * 4 + 2] = tK[i * 3 + 2]; tCo[i * 4 + 3] = f * f; } tGe.attributes.position.needsUpdate = true; tGe.attributes.color.needsUpdate = true; any = true; }
     if (!any) { if (!blank) { R.setScissorTest(false); R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }

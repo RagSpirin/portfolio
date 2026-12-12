@@ -82,7 +82,7 @@
     const pr = document.getElementById('projects').getBoundingClientRect().top; root.classList.toggle('mk', pr < innerHeight * .92); };
   // 프로젝트: 다 진화한 캐릭터가 하나씩 만들어 낸다. 캐릭터에서 빛이 날아가 그 프로젝트의 화면을 연다
   // 완성된 캐릭터가 프로젝트를 만들어 낸다: 캐릭터에서 블록 하나가 나와 자리에 놓이고 그 자리에서 프로젝트가 펼쳐진다
-  const cast = (el, D = 1050) => { dispatchEvent(new CustomEvent('pf:make', {detail: {i: PJ.indexOf(el)}})); const sh = el.querySelector('.shot'); if (!cc || !sh) return; const a = cc.getBoundingClientRect(), b = sh.getBoundingClientRect(); if (!a.width) return;
+  const cast = (el, D = 1050) => { dispatchEvent(new CustomEvent('pf:make', {detail: {i: PJ.indexOf(el)}})); if (root.classList.contains('orbit')) return; const sh = el.querySelector('.shot'); if (!cc || !sh) return; const a = cc.getBoundingClientRect(), b = sh.getBoundingClientRect(); if (!a.width) return;
     const im = sh.querySelector('img'), src = im ? im.getAttribute('src') : '', col = getComputedStyle(root).getPropertyValue('--ga').trim() || '#ff9a3d';
     const s = document.createElement('i'); s.className = 'pc pj'; s.style.setProperty('--c', col); s.style.setProperty('--c2', col);
     s.innerHTML = '<span class="cb">' + ['f', 'r', 'b', 'l', 't', 'd'].map(k => `<b class="${k}">${src ? `<img src="${src}" alt="">` : ''}</b>`).join('') + '</span>'; document.body.append(s);

@@ -80,7 +80,7 @@ function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.
   rvS += (rv - rvS) * Math.min(1, dt * 1.6); const done = rv && PS[3] >= .999;
   let cur = -1; PS.forEach((p, i) => { if (P[i] > 0) cur = i; }); if (done) cur = 4; hud.forEach((li, i) => { li.classList.toggle('on', i === cur); li.classList.toggle('was', i < cur); const n = i < 4 && i === cur ? CNT[i] + '/' + TOT[i] : ''; if (li.dataset.n !== n) li.dataset.n = n; });
   root.classList.toggle('dk', PS[3] > .35); root.classList.toggle('end', !!rv); fin.classList.toggle('done', !!done);
-  if (document.hidden) return;
+  if (document.hidden || root.classList.contains('orbit')) return;
   // 왼쪽
   head.getWorldPosition(hp); for (let i = orbs.length - 1; i >= 0; i--) { const o = orbs[i]; o.t += dt / .9; const k = ease(cl(o.t)), q = 1 - k; o.m.position.set(q * q * o.a.x + 2 * q * k * o.c.x + k * k * hp.x, q * q * o.a.y + 2 * q * k * o.c.y + k * k * hp.y, q * q * o.a.z + 2 * q * k * o.c.z + k * k * hp.z); o.m.scale.setScalar(1 - k * .6);
     if (o.t >= 1) { L.scene.remove(o.m); orbs.splice(i, 1); addThink(o.s); flash = 1; } }
@@ -109,7 +109,7 @@ function frame() { const vh = innerHeight, ln = vh * .5, c = [0, 0, 0, 0];
   // 한 줄에 나란한 항목(역량 카드 다섯, 표지 여섯, 책 여덟)은 줄 가운데가 화면 정중앙을 지날 때 한꺼번에(형락 님 12/10 02:19).
   // 왼쪽 아이템은 이 줄을 덩어리 하나로 보고 부품을 차례로 저절로 모은다(item.js).
   items.forEach(it => { const r = it.el.getBoundingClientRect(), on = r.height > 0 && r.top + r.height / 2 < vh * .5; if (on) c[it.s]++; it.el.classList.toggle('used', on); });
-  c.forEach((n, s) => { let k = 0; while (CNT[s] < n) { CNT[s]++; setTimeout(orb, 95 * k++, s); }
+  c.forEach((n, s) => { let k = 0; while (CNT[s] < n) { CNT[s]++; if (!root.classList.contains('orbit')) setTimeout(orb, 95 * k++, s); }
     while (CNT[s] > n) { CNT[s]--; for (let i = think.length - 1; i >= 0; i--) if (think[i].s === s) { head.remove(think[i].m); think.splice(i, 1); break; } } });
   gates.forEach((g, s) => { const gt = g.getBoundingClientRect().top, gone = gt < vh * .62 ? 1 : 0; g.classList.toggle('done', gt < vh * .74); if (gone !== GONE[s]) { GONE[s] = gone; secEl[s].classList.toggle('gone', !!gone); ball(s, gone); }
     P[s] = GONE[s] ? 1 : CNT[s] / TOT[s] * .7; });

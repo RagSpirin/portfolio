@@ -146,10 +146,21 @@ if (cv) {
   })();
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: LT && !DKO ? .5 : .75, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
-  const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (PH) PH.walls(); }; addEventListener('resize', size); size();
+  const size = () => { const w = innerWidth, h = innerHeight;
+    if (!PH && document.documentElement.classList.contains('orbit')) {
+      const ratio=Math.min(1,w/h/1.32);
+      objs.forEach((b,i)=>{
+        b.initialScale??=b.o.scale.x;
+        b.initialX??=b.x;
+        b.x=b.initialX*ratio;
+        b.o.scale.setScalar(b.initialScale*Math.pow(ratio,.72));
+        b.o.visible=ratio>.72 || i%3!==1;
+      });
+    }
+    R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (PH) PH.walls(); }; addEventListener('resize', size); size();
   let mx = 0, my = 0, sx = 0, sy = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
   const cur = PAL[0].map(c => c.clone()); let last = 0, st = 0, kick = 0, pst = 0, dst = -1;
-  const root = document.documentElement;
+  const root = document.documentElement, quiet=matchMedia("(prefers-reduced-motion: reduce)");
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
     st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length); if (st !== pst) { kick = 1; pst = st; root.dataset.st = st; }
     kick = Math.max(0, kick - dt * .9);
@@ -157,7 +168,9 @@ if (cv) {
     la.intensity = (LT ? DKO ? 230 : 150 : 260) + kick * 500; lb.intensity = (LT ? DKO ? 200 : 130 : 220) + kick * 400; pm.size = .07 + kick * .08;
     root.style.setProperty('--ga', '#' + cur[0].getHexString()); root.style.setProperty('--gb', '#' + cur[1].getHexString());
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
-    const sc = scrollY / innerHeight; cam.position.set(sx * .5, -sy * .3, 9); cam.lookAt(sx * .15, -sy * .1, 0);
+    const sc = scrollY / innerHeight; const active=root.classList.contains('orbit') && !quiet.matches;
+    cam.position.set(sx * (active?1.55:.5), -sy * (active?.98:.3), 9);
+    cam.lookAt(sx * (active?.78:.15), -sy * (active?.49:.1), 0);
     if (PH) PH.step(t, dt, st); else FL(t, dt, sc, kick);
     if (TONE === 'dusk') { const H = document.documentElement.scrollHeight, f = Math.min(1, Math.max(0, (scrollY + innerHeight * .75) / H)); let k = 1; while (k < DUSK.length - 1 && DUSK[k][0] < f) k++; const [a, ca] = DUSK[k - 1], [b, cb] = DUSK[k]; scene.fog.color.copy(ca).lerp(cb, (f - a) / Math.max(1e-3, b - a)); }
     pts.rotation.y = t * .006 + sx * .1; pts.position.y = (sc * .6) % 3;

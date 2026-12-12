@@ -5,6 +5,7 @@
 // 구역 물건을 다 받으면 그 구역 몫의 색이 입혀진다(회색 → 제 색). 표지나 역량 카드, 장비 칸을 누르면 그 물건으로 바꿔 든다. 끝(:root.end)에서는 뛰어올라 완성.
 // 옛 캐릭터는 ?char=old. 만드는 법: src/hero_tpl.js 를 고치고 `python3 src/mk_hero.py`(char.js 의 영화 장면 그림 paint 를 끼워 hero.js 를 만듦).
 import * as T from 'three';
+import { createWorld } from './world.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -404,8 +405,21 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
     const hh = eqw.offsetHeight * es * (root.classList.contains('mk') ? .84 : 1); eqw.style.left = x + 'px'; eqw.style.top = Math.min(+y, innerHeight - hh - 10) + 'px'; eqw.classList.toggle('eqside', end); };
   const rimTo = new T.Color(0xc9b8ff), rimBase = new T.Color(LT ? 0xb7a8ff : 0xc9b8ff), ga = new T.Color();
   let win = 0, winAt = 0, spinA = 0, endP = 0, castT = -1, T_ = 0;
+  const world = root.classList.contains('orbit') && createWorld(scene, W, cv, radTex);
+  if (world) {
+    ring.visible = ring2.visible = shade.visible = false;
+    Object.assign(window.pfChar, world.controls);
+  }
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; T_ = t;
-    if (!size()) return; placeWin(); if (!(tick++ % 2) || !LIST) read(t);
+    if (!size()) return;
+    if (world) {
+      if (!LIST) build();
+      if (ready) { world.pose(t,A,only); mixW(dt); mixer.update(dt); }
+      world.frame(t, dt, LIST, HS, model);
+      R.render(scene,cam);
+      return;
+    }
+    placeWin(); if (!(tick++ % 2) || !LIST) read(t);
     if (!ready) { R.render(scene, cam); return; }
     // 다음 물건
     if (!job && Qu.length) start(Qu.shift(), t);
