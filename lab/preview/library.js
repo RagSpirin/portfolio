@@ -219,7 +219,7 @@
   const hashIndex = () => groups.findIndex(group => '#' + group.key === location.hash);
   function changeTab(i) {
     selectGroup(i);
-    if (hashIndex() !== -1) history.replaceState(history.state, '', '#' + groups[i].key);
+    if (location.hash === '#library' || hashIndex() !== -1) history.replaceState(history.state, '', '#' + groups[i].key);
   }
   groups.forEach((group, i) => {
     const tab = button('tab', group.name + ' ' + group.works.length + (i === 2 ? '권' : '편'), () => changeTab(i));

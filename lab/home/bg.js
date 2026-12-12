@@ -7,7 +7,10 @@ const cv = document.getElementById('bg');
 const PILE = new URLSearchParams(location.search).get('bg') === 'pile';
 if (cv) {
   const C = PILE ? await import('https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/+esm') : null;
-  const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  const ambient = window.pfAmbient;
+  const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  // glass.css already softens this layer, so subpixel supersampling is unnecessary.
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, 1));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(46, 1, .1, 80); cam.position.set(0, 0, 9);
   // 밝은 테마(:root.lt): 안개는 바탕색으로, 빛은 고르게, 파티클은 진한 색으로(옅은 색은 밝은 바탕에 묻힌다)
   const LT = document.documentElement.classList.contains('lt');
@@ -65,7 +68,7 @@ if (cv) {
   const objs = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const TL = new T.TextureLoader(), pics = [...document.querySelectorAll(document.body.dataset.pics || '#play .cv img, #media .cv img, .goty img')].slice(0, document.body.dataset.pics ? 10 : 14).map(im => [im.getAttribute('src') || im.getAttribute('poster'), !!im.closest('.goty, .sequence, .reel-grid, .doc-thumb' + (document.body.dataset.wide ? ', ' + document.body.dataset.wide : ''))]).filter(p => p[0]);
   const edge = new T.MeshStandardMaterial({color: 0x20222c, roughness: .8});
-  pics.forEach(([src, wide], i) => { const w = wide ? 2.4 : 1.5, h = wide ? 1.35 : 2.25, tex = TL.load(src); tex.colorSpace = T.SRGBColorSpace;
+  pics.forEach(([src, wide], i) => { const w = wide ? 2.4 : 1.5, h = wide ? 1.35 : 2.25, tex = TL.load(src, ambient.request); tex.colorSpace = T.SRGBColorSpace;
     const face = new T.MeshStandardMaterial({map: tex, roughness: .6, metalness: 0, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .32});
     const o = new T.Mesh(new T.BoxGeometry(w, h, .06), [edge, edge, edge, edge, face, edge]);
     const side = i % 2 ? 1 : -1, x = side * (4.4 + rnd() * 7.5), y = (rnd() - .5) * 15, z = -2.5 - rnd() * 14; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .5, (rnd() - .5) * 1.1 - side * .35, (rnd() - .5) * .35); o.scale.setScalar(.62 + rnd() * .28);
@@ -84,7 +87,17 @@ if (cv) {
   // 같은 물체를 한 벌 더(형락 님 12/11 "양옆에서 계속 쌓이게": 계속 떨어뜨릴 몫). 표지는 복제, 게임기와 물체는 같은 번호로 새로 만든다(glb 가 오면 함께 바뀜)
   if (PILE) objs.slice().forEach(b => { const o = b.k === undefined ? b.o.clone() : mk[b.k](); o.rotation.set((rnd() - .5) * 1.2, (rnd() - .5) * 1.2, (rnd() - .5) * .8); o.scale.copy(b.o.scale).multiplyScalar(.9 + rnd() * .2); scene.add(o); objs.push(Object.assign({}, b, {o})); });
   // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
-  const swap = (url, pre, off) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(url, g => {
+  const swap = async (url, pre, off) => {
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    const asset = await (KIT ? ambient.kit(loader, url) : loader.loadAsync(url));
+    // The assembly retains its original materials. Only the background needs extra emission.
+    const g = {scene:asset.scene.clone()};
+    const materials = new Map();
+    g.scene.traverse(m => {
+      if (!m.isMesh || !m.material?.emissive) return;
+      if (!materials.has(m.material)) materials.set(m.material, m.material.clone());
+      m.material = materials.get(m.material);
+    });
     // White emission washes out vertex colors. Keep only the screen glow.
     const tuned = new Set();
     g.scene.traverse(m => {
@@ -100,8 +113,11 @@ if (cv) {
     });
     const HIDE = new T.MeshBasicMaterial({visible: false});
     objs.forEach(b => { if (b.k === undefined || (b.k >= 100) !== !!off) return; const n = g.scene.getObjectByName(pre + (b.k - off)); if (!n) return; const c = n.clone(); c.position.set(0, 0, 0);
-      if (b.o.isMesh) b.o.material = HIDE; else [...b.o.children].forEach(x => b.o.remove(x)); b.o.add(c); }); });
-  if (KIT) swap(new URL('../sub/kits/' + KIT + '.glb', import.meta.url).href, 'b', 200);
+      if (b.o.isMesh) b.o.material = HIDE; else [...b.o.children].forEach(x => b.o.remove(x)); b.o.add(c); });
+    ambient.request();
+  };
+  if (KIT) swap(new URL('../sub/kits/' + KIT + '.glb', import.meta.url).href, 'b', 200)
+    .catch(error => console.warn('배경 소품을 불러오지 못했습니다.', error));
   else if (FIG) { swap(new URL('items/bgkit.glb', import.meta.url).href, 'k', 0); swap(new URL('items/consoles.glb', import.meta.url).href, 'c', 100); }
   // 쌓기 판(주소 ?bg=pile): 12/11 13시 "양옆에서 계속 쌓이게" 판. 기본은 아래의 떠다니기(형락 님 12/11 14:09 "뒤에 조금씩 떠다니는게 낫겠다")
   const PH = PILE ? (() => { let dst = -1;
@@ -228,7 +244,7 @@ if (cv) {
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: LT && !DKO ? .5 : .75, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
   const size = () => { const w = innerWidth, h = innerHeight;
-    if (!PH && !lanes && document.documentElement.classList.contains('orbit')) {
+    if (!PH && !lanes && (KIT || document.documentElement.classList.contains('orbit'))) {
       const ratio=Math.min(1,w/h/1.32);
       objs.forEach((b,i)=>{
         b.initialScale??=b.o.scale.x;
@@ -240,27 +256,18 @@ if (cv) {
     }
     R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (PH) PH.walls(); }; addEventListener('resize', size); size();
   let mx = 0, my = 0, sx = 0, sy = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
-  const cur = PAL[0].map(c => c.clone()); let last = 0, st = 0, kick = 0, pst = 0, dst = -1;
+  const cur = PAL[0].map(c => c.clone()); let st = 0, kick = 0, pst = 0;
   const root = document.documentElement, quiet=matchMedia("(prefers-reduced-motion: reduce)");
   // Integrate time instead of deriving it from the absolute frame timestamp.
   // Dragging, scrolling or changing motion preferences while paused must not
   // move the props or cause them to jump on the first frame after resume.
-  let playing = root.dataset.motion !== 'off';
   let t = 0, amount = quiet.matches ? .44 : 1;
   let oldScroll = scrollY, sc = oldScroll / innerHeight;
-  addEventListener('folio:motion', ({detail})=>{
-    if (typeof detail !== 'boolean') return;
-    playing = detail;
-    oldScroll = scrollY;
-  });
-  function loop(ms) {
-    requestAnimationFrame(loop);
-    if (document.hidden) return;
-    const dt = playing ? Math.min(.05, (ms-last)*.001) : 0;
-    last = ms;
+  let prevA, prevB;
+  ambient.add((ms, dt, playing) => {
     amount += ((quiet.matches ? .44 : 1)-amount)*Math.min(1,dt*3);
     t += dt*amount;
-    if (playing) sc += (scrollY-oldScroll)/innerHeight*amount;
+    if (playing && dt) sc += (scrollY-oldScroll)/innerHeight*amount;
     oldScroll = scrollY;
     st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length);
     if (st !== pst) {
@@ -269,9 +276,11 @@ if (cv) {
       root.dataset.st = st;
     }
     kick = Math.max(0, kick - dt * .9);
-    cur.forEach((c, i) => c.lerp(PAL[st][i], Math.min(1, dt * 1.4))); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(LT && !DKO ? cur[0] : cur[2]);
+    cur.forEach((c, i) => c.lerp(PAL[st][i], playing ? Math.min(1, dt * 1.4) : 1)); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(LT && !DKO ? cur[0] : cur[2]);
     la.intensity = (LT ? DKO ? 230 : 150 : 260) + kick * 500; lb.intensity = (LT ? DKO ? 200 : 130 : 220) + kick * 400; pm.size = .07 + kick * .08;
-    root.style.setProperty('--ga', '#' + cur[0].getHexString()); root.style.setProperty('--gb', '#' + cur[1].getHexString());
+    const a = cur[0].getHexString(), b = cur[1].getHexString();
+    if (prevA !== a) root.style.setProperty('--ga', '#' + (prevA = a));
+    if (prevB !== b) root.style.setProperty('--gb', '#' + (prevB = b));
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
     const active=root.classList.contains('orbit');
     cam.position.set(sx * (active?1.55:.5)*amount, -sy * (active?.98:.3)*amount, 9);
@@ -281,6 +290,6 @@ if (cv) {
     else FL(t, dt, sc, kick);
     if (TONE === 'dusk') { const H = document.documentElement.scrollHeight, f = Math.min(1, Math.max(0, (scrollY + innerHeight * .75) / H)); let k = 1; while (k < DUSK.length - 1 && DUSK[k][0] < f) k++; const [a, ca] = DUSK[k - 1], [b, cb] = DUSK[k]; scene.fog.color.copy(ca).lerp(cb, (f - a) / Math.max(1e-3, b - a)); }
     pts.rotation.y = t * .006 + sx * .1; pts.position.y = (sc * .6) % 3;
-    R.render(scene, cam); }
-  requestAnimationFrame(loop);
+    R.render(scene, cam);
+  });
 }

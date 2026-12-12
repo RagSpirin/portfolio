@@ -6,6 +6,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const root = document.documentElement; root.classList.add('ccx');
+const ambient = window.pfAmbient;
 const KIT = document.body.dataset.kit || '';
 // 페이지마다 아이템 이름과 부품 이름(부품 순서 = kits_build.py 의 p0, p1, …)
 const CFG = {
@@ -31,12 +32,15 @@ window.pfStage = () => cur < 0 ? 0 : Math.min(4, Math.floor(used / CH.length * 4
 const say = s => { lE.textContent = s; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); };
 // 장을 읽었는지: 장 머리(h2 또는 장 덩어리 윗부분)가 화면 55% 선 위로 올라가면
 const chOn = el => { const h = el.matches('h2') ? el : el.querySelector('h2') || el, r = h.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight * .55; };
-const readCh = () => { let k = -1, u = 0; CH.forEach(([el], i) => { if (chOn(el)) { k = i; u = i + 1; } });
+const readCh = () => {
+  const wasIn = root.classList.contains('in'), wasEnd = endOn;
+  let k = -1, u = 0; CH.forEach(([el], i) => { if (chOn(el)) { k = i; u = i + 1; } });
   const top = document.querySelector(document.body.dataset.top || '.cover'); root.classList.toggle('in', !!top && top.getBoundingClientRect().bottom < innerHeight * .5);
   // 끝: 마지막 장의 끝이 화면 65% 위로 올라오거나, 페이지 맨 아래에 닿으면(마지막 장이 짧아 가운데까지 못 올라와도 다 읽은 것으로)
   const last = CH[CH.length - 1], lr = last && (last[0].closest('section, article') || last[0]).getBoundingClientRect(), bot = innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
   if (bot && last && u > 0) { u = CH.length; k = CH.length - 1; } used = u;
   endOn = !!last && u === CH.length && (lr.bottom < innerHeight * .65 || bot);
+  if (k !== cur || wasEnd !== endOn || wasIn !== root.classList.contains('in')) ambient.request();
   if (k !== cur) { const was = cur; cur = k; if (k >= 0) { lB.textContent = CH[k][1]; lS.textContent = (k + 1) + ' / ' + CH.length; lU.style.width = ((k + 1) / CH.length * 100) + '%'; lab.classList.remove('nw'); void lab.offsetWidth; lab.classList.add('nw'); if (was >= -1) hop = 1; } } };
 // 원본 CSS 가 밝은 바탕을 직접 칠한 판(정리 글 상자 등)은 어둡게 덮는다. 그림과 영상은 그대로.
 const lum = c => { const m = c.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) return 0; return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; };
@@ -47,12 +51,17 @@ if (!root.classList.contains('lt')) document.querySelectorAll('main *:not(img):n
 if (root.classList.contains('lt')) document.querySelectorAll('main *:not(img):not(video):not(canvas):not(svg *)').forEach(e => { if (e.closest('figure, .shot, button')) return; const cs = getComputedStyle(e);
   let c = cs.backgroundColor.match(/[\d.]+/g); const g = /gradient\(/.test(cs.backgroundImage) && cs.backgroundImage.match(/rgba?\(([^)]*)\)/); if (g) c = g[1].match(/[\d.]+/g);
   if (c && (c[3] === undefined || +c[3] > .5) && (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255 < .35) e.classList.add('ondk'); });
-addEventListener('scroll', readCh, {passive: true}); readCh();
+addEventListener('scroll', readCh, {passive: true}); addEventListener('resize', readCh); readCh();
 
 const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const gaC = new T.Color(0x4fd2ff), readGa = () => { const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga); };
 const GL = new GLTFLoader(), kitUrl = new URL('kits/' + KIT + '.glb', import.meta.url).href; GL.setMeshoptDecoder(MeshoptDecoder);
-let kitScene = null; const kitWait = []; if (cfg) GL.load(kitUrl, g => { kitScene = g.scene; kitWait.forEach(f => f(g.scene)); });
+let kitScene = null; const kitWait = [];
+if (cfg && innerWidth > 1100) ambient.kit(GL, kitUrl).then(g => {
+  kitScene = g.scene;
+  kitWait.forEach(f => f(kitScene));
+  ambient.request();
+}).catch(error => console.warn('챕터 소품을 불러오지 못했습니다.', error));
 const onKit = f => kitScene ? f(kitScene) : kitWait.push(f);
 // 밝은 부품(이름 light, exit 등 빛나는 재질)은 배경 빛 색을 따라 함께 밝아진다
 const glowMats = new Set();
@@ -75,7 +84,7 @@ if (cvR && innerWidth > 1100) {
   GL.load(new URL('../home/char/hero.glb', import.meta.url).href, g => { const m = g.scene; m.traverse(o => { if (o.isMesh) o.frustumCulled = false; }); W.add(m);
     const AL = /^(upperarm|forearm|hand)_L\./, AR = /^(upperarm|forearm|hand)_R\./, KEEP = {idle: tr => !AL.test(tr.name) && !AR.test(tr.name), armL_rest: tr => AL.test(tr.name), armR_rest: tr => AR.test(tr.name)};
     mixer = new T.AnimationMixer(m); g.animations.forEach(a => { const k = KEEP[a.name]; if (!k) return; const c = a.clone(); c.tracks = c.tracks.filter(k); mixer.clipAction(c).play(); });
-    mixer.update(0); m.updateMatrixWorld(true); heroM = m; heroWait.splice(0).forEach(f => f(m)); });
+    mixer.update(0); m.updateMatrixWorld(true); heroM = m; heroWait.splice(0).forEach(f => f(m)); ambient.request(); });
   // 페이지마다 캐릭터가 걸치는 것 하나(배경 물체에서): 커튼콜 실크해트, 핀볼 단추 배지, G'olem 머리 옆 말풍선, 학생회장 명찰, QA 왼손 돋보기, 분석서 왼손 둥근 방패
   // [부품 이름, 자리, 크기, 'bot'(바닥을 자리에), 붙일 뼈]. 뼈가 있으면 자리는 그 뼈에서 떨어진 거리이고 뼈를 따라 움직인다(새 캐릭터는 숨쉬며 움직여서)
   const ACC = {cc: ['b3', [0, -.01, -.02], .82, 'bot', 'sock_head'], pinball: ['b1', [.2, .1, .3], .22, null, 'chest'], golem: ['b7', [-.8, 2.45, .05], .5], council: ['b4', [.21, .07, .3], .3, null, 'chest'], qa: ['b0', [-.02, .14, .14], .52, null, 'sock_hand_L'], axe: ['b4', [-.06, .1, .18], .58, null, 'sock_hand_L']}[KIT];
@@ -89,10 +98,13 @@ if (cvR && innerWidth > 1100) {
   const H = new T.Group(); H.position.set(.78, 2.05, .25); H.visible = false; W.add(H); let hv = 0, ht = 0;
   onKit(s => { const c = new T.Group(); s.children.filter(n => /^p\d+$/.test(n.name)).forEach(n => c.add(n.clone(true))); const bb = new T.Box3().setFromObject(c), sz = bb.getSize(new T.Vector3()), ctr = bb.getCenter(new T.Vector3());
     c.position.sub(ctr); const w = new T.Group(); w.add(c); w.scale.setScalar(.95 / Math.max(sz.x, sz.y, sz.z)); H.add(w); });
-  fgEv.addEventListener('got', e => { ht = e.detail ? 1 : 0; if (e.detail) hop = 1; });
-  let w = 0, h = 0, last = 0;
+  fgEv.addEventListener('got', e => { ht = e.detail ? 1 : 0; if (e.detail) hop = 1; ambient.request(); });
+  let w = 0, h = 0;
   const size = () => { const a = cvR.clientWidth, b = cvR.clientHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(2.6 / 2 / (tv * cam.aspect), 3.4 / 2 / tv); cam.position.set(0, 1.7, d); cam.lookAt(0, 1.4, 0); } };
-  function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size(); readGa();
+  ambient.add((ms, dt, moving) => {
+    if (innerWidth <= 1100 || !root.classList.contains('in')) return;
+    if (!moving) { hop = 0; hv = ht; }
+    const t = ms / 1000; size(); readGa();
     rim.color.copy(gaC); ring.material.color.lerp(gaC, .05);
     if (mixer) mixer.update(dt);
     hop = Math.max(0, hop - dt * 1.4); const up = Math.sin(hop * Math.PI);
@@ -100,14 +112,14 @@ if (cvR && innerWidth > 1100) {
     if (KIT === 'golem' && acc.userData.y) acc.position.y = acc.userData.y + Math.sin(t * 1.8) * .05;
     hv += (ht - hv) * Math.min(1, dt * 3.2); H.visible = hv > .01; H.scale.setScalar(Math.max(.001, back(cl(hv)))); H.rotation.y = t * .7; H.position.y = 2.05 + Math.sin(t * 1.6) * .06;
     gift.color.copy(gaC); gift.position.set(.78, 2.3, 1); gift.intensity = hv * 14;
-    rim.intensity = 30 + up * 160 + hv * 40; R.render(scene, cam); }
-  requestAnimationFrame(loop);
+    rim.intensity = 30 + up * 160 + hv * 40; R.render(scene, cam);
+  });
 }
 
 // 왼쪽 아이템(전체 화면 캔버스 #ci, 왼쪽 여백 가운데에 그린다)
 if (cfg && innerWidth > 1100) {
   const cv = document.createElement('canvas'); cv.id = 'ci'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv); root.classList.add('itm');
-  const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.25));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), D = 40; cam.position.set(0, 0, D);
   const hemi = new T.HemisphereLight(0xffffff, 0x262a3c, 1.05), key = new T.DirectionalLight(0xffffff, 2.0); key.position.set(-4, 7, 9);
   const glow = new T.PointLight(0x4fd2ff, 0, 30), fill = new T.PointLight(0xffffff, 0, 30); scene.add(hemi, key, glow, fill);
@@ -145,7 +157,7 @@ if (cfg && innerWidth > 1100) {
     G.add(bp, st); stand = {g: st, ring: ringM, t: 0, v: 0, fl: 0, bp, grid: gridM, pan: panM, scan, scanM, brM, brs, ph}; ready = true; });
 
   const it = {sh: 0, fly: 0, dir: 0, ft: 0, gp: null, done: 0, sn: 0};
-  let w = 0, h = 0, upp = 1, last = 0, armed = false, lastU = -1; setTimeout(() => armed = true, 500);
+  let w = 0, h = 0, upp = 1, clipped = false, armed = false, lastU = -1; setTimeout(() => armed = true, 500);
   const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
   // 왼쪽 여백(가운데 단 바깥)의 가운데. 단 폭은 cc.css, sub.css 와 같은 규칙: min(1040, 화면 - 460)
@@ -159,7 +171,7 @@ if (cfg && innerWidth > 1100) {
     const ik = [ax, ay, px].map(Math.round).join(','); if (ik !== place.k) { place.k = ik; const RS = document.documentElement.style; RS.setProperty('--ix', Math.round(ax) + 'px'); RS.setProperty('--iy', Math.round(ay) + 'px'); RS.setProperty('--is', Math.round(px) + 'px'); }
     return [ax, ay, px]; };
   addEventListener('resize', () => { w = 0; });
-  function step(now) { const vis = root.classList.contains('in');
+  function step(now, moving) { const vis = root.classList.contains('in');
     // 끝: 완성품이 캐릭터에게 건너간다(되돌리면 돌아온다)
     const gone = endOn;
     if (it.gp === null) { it.gp = gone; it.ft = gone ? 1 : 0; if (gone) fgEv.dispatchEvent(new CustomEvent('got', {detail: true})); }
@@ -167,15 +179,25 @@ if (cfg && innerWidth > 1100) {
     const hd = vis && used > 0 || gone; if (hd && !stand.t && armed) stand.fl = 1; stand.t = hd ? 1 : 0;
     // 부품은 장 순서대로 하나씩. 앞 부품이 자리 잡기 시작해야 다음 부품
     let u = 0; parts.forEach((p, k) => { const su = gone || (p.ch >= 0 && p.ch < used);
-      if (gone || !armed) { p.t = su ? 1 : 0; if (p.t && !p.at) p.at = now - 9e3; if (!p.t) p.at = 0; }
+      if (gone || !armed || !moving) { p.t = su ? 1 : 0; if (p.t && !p.at) p.at = now; if (!p.t) p.at = 0; }
       else if (!su) { p.at = 0; p.t = 0; }
       else if (!p.at) { const pq = parts[k - 1], rd = !k ? stand.v > .85 && stand.fl < .45 : !!pq.at && pq.v > .32;
         if (rd) { p.at = now; say(p.nm); } }
       if (p.at) p.t = 1; if (p.t) u++; });
     if (u !== lastU) { lastU = u; lab.classList.toggle('full', u >= parts.length); }
     it.want = vis ? 1 : 0; }
-  function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size(); readGa();
-    if (!ready) return; step(performance.now());
+  ambient.add((ms, dt, moving) => {
+    if (!ready || innerWidth <= 1100) return;
+    if (!root.classList.contains('in') && it.sh <= .01 && !it.fly) return;
+    const t = ms / 1000; size(); readGa();
+    step(ms + 1, moving);
+    // Chapter changes still show their completed parts when motion is disabled.
+    if (!moving) {
+      if (endOn && it.fly) fgEv.dispatchEvent(new CustomEvent('got', {detail:true}));
+      it.sh = it.want; it.ft = Number(endOn); it.fly = 0;
+      stand.v = stand.t; stand.fl = 0;
+      for (const p of parts) { p.v = p.t; p.snap = 0; }
+    }
     const [ax, ay, px] = place();
     it.sh += (it.want - it.sh) * Math.min(1, dt * 4);
     if (it.fly) { it.ft += it.dir * dt / (it.dir > 0 ? 1.3 : .9); if (it.ft >= 1 || it.ft <= 0) { it.ft = cl(it.ft); it.fly = 0; if (it.ft >= 1) fgEv.dispatchEvent(new CustomEvent('got', {detail: true})); } }
@@ -202,6 +224,12 @@ if (cfg && innerWidth > 1100) {
     G.scale.setScalar(Math.max(.0001, sc)); G.rotation.set(-.1 + Math.sin(t * .8) * .04 + k * .4, -.22 + Math.sin(t * .55) * .24 + k * Math.PI * 2, Math.sin(t * .7) * .03); G.position.y += Math.sin(t * 1.3) * .1 * (1 - k);
     glow.color.lerp(gaC, .1); LB.emissive.lerp(gaC, .1); glow.position.set(G.position.x - 3, G.position.y + 2, 6); glow.intensity = 30 + it.done * 140 + it.sn * 160; fill.position.set(G.position.x + 4, G.position.y - 3, 8); fill.intensity = 26;
     LB.emissiveIntensity = .5 + it.done * 2.2 + Math.sin(t * 3) * .25 * it.done; glowMats.forEach(M => { if (M.userData.e0 === undefined) M.userData.e0 = M.emissiveIntensity; M.emissiveIntensity = M.userData.e0 * (.6 + it.done * .8 + Math.sin(t * 3) * .15 * it.done); });
-    R.render(scene, cam); }
-  requestAnimationFrame(loop);
+    // Use the full buffer only during assembly and the final hand-off.
+    const narrow = it.ft === 0 && !it.fly && !parts.some(p => p.t !== p.v);
+    if (narrow && !clipped) R.clear();
+    if (narrow) R.setScissor(0, 0, Math.ceil(ax + px * 1.25), h);
+    R.setScissorTest(narrow);
+    clipped = narrow;
+    R.render(scene, cam);
+  });
 }

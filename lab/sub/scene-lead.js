@@ -23,13 +23,87 @@
   footerBack.textContent = workLabel;
   address.hash = 'work-' + key;
   back.href = footerBack.href = address.href;
-  try {
-    if (localStorage.getItem('jhr-motion') === 'off') document.documentElement.dataset.motion = 'off';
-  } catch {}
+  // A single clock for the background, aura, assembly and character. A paused
+  // scene only repaints when its layout, chapter or loaded assets change.
+  const html = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = document.createElement('button');
+  motion.type = 'button';
+  motion.className = 'sl-motion';
+  header.querySelector('.tbx').prepend(motion);
+  const layers = new Set();
+  let playing, blocked = false, frame = 0, previous = 0, elapsed = 0, sharedKit;
+  function request() {
+    if (!frame && !document.hidden && !blocked) frame = requestAnimationFrame(paint);
+  }
+  function paint(now) {
+    frame = 0;
+    if (document.hidden || blocked) return;
+    if (playing) request();
+    if (playing && previous && now - previous < 32) return;
+    const delta = playing && previous ? Math.min(60, now - previous) : 0;
+    previous = playing ? now : 0;
+    elapsed += delta;
+    for (const draw of layers) {
+      try { draw(elapsed, delta / 1000, playing); }
+      catch (error) { layers.delete(draw); console.warn('배경 효과를 중단했습니다.', error); }
+    }
+  }
+  window.pfAmbient = {
+    add(draw) { layers.add(draw); request(); },
+    request,
+    kit(loader, url) { return sharedKit ??= loader.loadAsync(url); }
+  };
+  function setMotion(on) {
+    playing = on;
+    html.dataset.motion = on ? 'on' : 'off';
+    motion.title = on ? '배경 움직임 멈추기' : '배경 움직임 켜기';
+    motion.setAttribute('aria-label', motion.title);
+    previous = 0;
+    request();
+  }
+  function restoreMotion() {
+    let option;
+    try { option = localStorage.getItem('jhr-motion'); } catch {}
+    setMotion(option ? option === 'on' : !reduced.matches);
+  }
+  motion.onclick = () => {
+    setMotion(!playing);
+    try { localStorage.setItem('jhr-motion', html.dataset.motion); } catch {}
+  };
+  function visibility() {
+    blocked = Boolean(document.querySelector('dialog[open]'));
+    previous = 0;
+    request();
+  }
+  restoreMotion();
+  reduced.addEventListener('change', restoreMotion);
+  window.addEventListener('storage', e => { if (e.key === 'jhr-motion') restoreMotion(); });
+  window.addEventListener('folio:motion', e => { if (typeof e.detail === 'boolean') setMotion(e.detail); });
+  window.addEventListener('pageshow', restoreMotion);
+  document.addEventListener('visibilitychange', visibility);
+  new MutationObserver(visibility).observe(document.body, {subtree:true, attributeFilter:['open']});
+  window.addEventListener('resize', request);
+
+  // Start the article's fixed frosted backing below the lead, not behind it.
+  const main = document.querySelector('main');
+  function updateBacking() {
+    const top = Math.round(Math.max(0, main.getBoundingClientRect().top)) + 'px';
+    if (main.style.getPropertyValue('--sl-start') !== top) main.style.setProperty('--sl-start', top);
+  }
+  updateBacking();
+  new ResizeObserver(updateBacking).observe(root);
+  window.addEventListener('scroll', updateBacking, {passive:true});
 
   const tabs = [...root.querySelectorAll('.sl-steps button')];
   const figures = [...root.querySelectorAll('.sl-stack figure')];
   const articles = [...root.querySelectorAll('.sl-stack article')];
+  // Link the placement example to the board walkthrough and the retest to the dated journal.
+  const related = {pinball: {parts:'overview'}, qa: {'index-title':'lessons-title'}}[kit];
+  for (const article of articles) {
+    const target = related?.[article.dataset.target];
+    if (target && document.getElementById(target)) article.dataset.target = target;
+  }
   const jump = root.querySelector('.sl-jump');
   const view = root.querySelector('#sl-view');
   const screen = view.querySelector('.sl-screen');
@@ -56,6 +130,12 @@
 
   function select(i) {
     if (!tabs[i]) return;
+    if (playing && tabs[i].getAttribute('aria-pressed') !== 'true') {
+      const r = tabs[i].getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) {
+        window.pfAura?.wave(r.left + r.width / 2, r.top + r.height / 2, '#90e8ff', 1.15);
+      }
+    }
     tabs.forEach((tab, k) => {
       tab.setAttribute('aria-pressed', k === i);
       for (const node of [figures[k], articles[k]]) {

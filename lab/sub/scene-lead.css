@@ -56,6 +56,17 @@ html:has(#sl-view[open]){overflow:hidden}
 }
 #scene-header .sl-pages a:is(:hover,.near){color:white!important}
 #scene-header .tbx{margin:0}
+#scene-header .sl-motion {
+  display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #c5d9ff45;
+  background:#101b3f5e;color:var(--sl-ice);border-radius:50%;padding:0
+}
+#scene-header .sl-motion:is(:hover,:focus-visible){border-color:currentColor}
+#scene-header .sl-motion:before{content:"";box-sizing:content-box;width:4px;height:12px;border:solid currentColor;border-width:0 3px}
+:root[data-motion=off] #scene-header .sl-motion:before{
+  width:0;height:0;margin-left:3px;border:6px solid transparent;border-left:10px solid currentColor;border-right:0
+}
+:root[data-motion=off] :is(#fg,#ci,.chp,.chp *,#scene-lead .sl-dark:before){transition:none!important;animation:none!important}
+@media(max-width:1100px){#ci{display:none}}
 #scene-header .tbk{
   cursor:pointer;background:var(--sl-glass)!important;font-size:13px;border:1px solid #baceff70!important;
   border-radius:9px;padding:7px 13px;min-height:34px;line-height:1.4;color:#fff!important
@@ -66,6 +77,21 @@ html:has(#sl-view[open]){overflow:hidden}
 /* The stacks keep the tallest copy in the layout. Changing scenes never pushes the document down. */
 #scene-lead{background:linear-gradient(130deg,#f3f7ff,#f2f1ff 85%,#ebf4ff)!important;color:var(--sl-ink)!important;scroll-margin-top:0}
 #scene-lead .sl-dark{color:#fff}
+/* Let the existing subject-specific 3D layers show through the lead. The
+   opaque reading strip and non-WebGL fallback keep their original contrast. */
+:root[data-tone=glass] main::before{top:min(100vh,var(--sl-start,0px))}
+:root[data-tone=glass] #scene-lead{background:transparent!important}
+:root[data-tone=glass] #scene-lead>.sl-box{
+  background:#f2f3ff;box-shadow:0 0 0 100vmax #f2f3ff;clip-path:inset(0 -100vmax)
+}
+:root.au #scene-lead .sl-dark{
+  background:linear-gradient(95deg,#171b5240,#0c14375c 47%,#0b1234bc 74%,#12163d66);
+}
+:root.au #scene-lead .sl-dark::before{opacity:.58}
+:root.au #scene-lead .sl-dark::after{opacity:.33}
+@media(max-width:760px){
+  :root.au #scene-lead .sl-dark{background:linear-gradient(#14184655,#0e153ab8 68%,#0a1231c9)}
+}
 #scene-lead .sl-line,#scene-lead figcaption,#sl-view>div:first-child{
   display:flex;justify-content:space-between;align-items:center;gap:12px
 }
@@ -261,6 +287,8 @@ html:has(#sl-view[open]){overflow:hidden}
   #scene-header .sl-pages a,#scene-header a.resume-back{font-size:13px!important}
   #scene-header .sl-pages{gap:9px}
   #scene-header .tbk{padding:7px 9px}
+  #scene-header .tbx{gap:5px}
+  #scene-header .sl-motion{width:32px;height:32px}
   #scene-lead .sl-right p,#scene-lead .sl-result{font-size:14px}
   #scene-lead .sl-actions{gap:8px 11px}
   #scene-lead .sl-actions .sl-jump{padding-inline:10px}

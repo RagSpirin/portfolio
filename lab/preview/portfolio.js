@@ -27,11 +27,16 @@
     try{localStorage.setItem('jhr-motion',next);}catch{}
     indicateMotion();
   };
-  indicateMotion();
-  prefersStatic.addEventListener('change',()=>{
-    document.documentElement.dataset.motion=prefersStatic.matches?'off':'on';
+  function restoreMotion(){
+    let option;
+    try{option=localStorage.getItem('jhr-motion');}catch{}
+    document.documentElement.dataset.motion=option||(prefersStatic.matches?'off':'on');
     indicateMotion();
-  });
+  }
+  restoreMotion();
+  prefersStatic.addEventListener('change',restoreMotion);
+  window.addEventListener('pageshow',restoreMotion);
+  window.addEventListener('storage',e=>{if(e.key==='jhr-motion')restoreMotion();});
 
   const stage=one('#reader'),title=one('#reader-title'),sheets=one('#sheets');
   function display(name,type,...children){
@@ -135,6 +140,20 @@
       const copy=all('.project-spec,.project-work,.analysis-body,.project-still',entries[i]).map(n=>n.cloneNode(true));
       detail.replaceChildren(...copy);
       one('.spec-link,.analysis-link',detail).href=links[i].href;
+      const analysis=one('.analysis-body',detail);
+      if(analysis){
+        one('.analysis-question',analysis).textContent='공식 전투 영상에서 도끼를 던지고, 적을 맞히고, 다시 받는 장면을 나눠 봤습니다. 화면에서 확인한 동작과 제가 추정한 게임 규칙을 구분해 정리했습니다.';
+        const observations=[
+          '도끼를 던진 직후 크레토스의 팔과 화면 중앙의 조준점이 가리키는 방향',
+          '도끼가 적에게 박힐 때 뒤로 젖혀지는 적의 몸과 크레토스의 빈손',
+          '크레토스가 손을 내민 뒤 도끼가 곡선을 그리며 돌아오는 경로'
+        ];
+        const list=one('.work-points',analysis);
+        one('dt',list.closest('dd').parentElement).textContent='영상에서 확인한 점';
+        list.replaceChildren(...observations.map(s=>create('li',s)));
+        one('dl>div:last-child dt',analysis).textContent='구현 제안';
+        one('dl>div:last-child dd',analysis).textContent='도끼의 기능을 여덟 부분으로 나누고, 필요한 데이터와 구현 순서를 아홉 단계로 정리했습니다.';
+      }
       const still=one('.project-still',detail);
       if(still)detail.append(still);
       stage.scrollTop=0;
@@ -166,7 +185,7 @@
       source:['웹에서 플레이 ↗','https://mohodu.github.io/godot-pinball-pjt/']
     },{
       credit:'갓 오브 워  ·  갓 오브 워 라그나로크  ·  개인 분석',
-      blurb:'도끼를 던지고 다시 손에 쥘 때까지 플레이어는 언제 다음 행동을 결정할까요? 두 작품의 전투 장면에서 적의 반응과 카메라 움직임을 비교했습니다.',
+      blurb:'〈갓 오브 워〉 두 작품에서 도끼를 던지고 회수할 때 적의 반응과 카메라 움직임을 비교했습니다. 영상만으로 입력 시점을 판단하기 어려운 구간은 따로 표시했습니다.',
       action:'전투 분석서 보기',caption:'갓 오브 워',glow:'#75caff',
       jump:['회수 장면 분석','#recall']
     },{
@@ -181,7 +200,7 @@
       jump:['업무에서 배운 점','#lessons-title']
     },{
       credit:'한양대학교 ERICA  ·  소프트웨어융합대학 학생회장',
-      blurb:'두 단과대학 신입생 1,800명이 참여한 2박 3일 행사를 총괄했습니다. 65개 항목의 진행표에 학과별 이동 시간과 담당자에게 연락할 시점을 정리했습니다.',
+      blurb:'두 단과대학의 1,800명 규모 새내기 배움터를 2박 3일간 총괄했습니다. 65개 항목의 진행표에 학과별 이동 시간과 담당자에게 연락할 시점을 정리했습니다.',
       action:'학생회 활동 보기',caption:'신입생 환영 행사',glow:'#ffa279',
       jump:['행사 준비 과정','#prep-title']
     }
@@ -229,7 +248,9 @@
     source.textContent=(item.source||item.jump)[0];
     source.href=item.source ? item.source[1] : detail.href+item.jump[1];
     source.target=item.source?'_blank':'_self';
-    one('#caption').textContent=item.caption;
+    image.alt=item.caption;
+    one('#caption').title=item.caption;
+    one('#caption').setAttribute('aria-label',item.caption+' 이미지 보기');
     one('.counter b').textContent=String(i+1).padStart(2,'0');
     if(remember){
       flash(one('.copy',feature),'change');
@@ -306,12 +327,7 @@
     if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(end.clientY-start.clientY))select(current+(dx<0?1:-1));
     start=null;
   },{passive:true});
-  const pan=one('.pan');
-  work.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||!moving()||stage.open)return;
-    pan.style.setProperty('--x',((.5-e.clientX/innerWidth)*16)+'px');
-    pan.style.setProperty('--y',((.5-e.clientY/innerHeight)*12)+'px');
-  },{passive:true});
+  one('#caption').onclick=()=>photo(one('img',art[current]));
 
   const evidence=one('#evidence'),skills=all('.skill-cards .skill-card',original);
   const cases=[
@@ -320,26 +336,39 @@
       '공연에서 익힌 외줄타기, 공중그네, 인간 대포를 탈출로 곳곳에 배치했습니다.',
       '핀볼 게임에서도 첫 판은 단추, 다음 판은 용수철로 연습한 뒤 여러 장치를 함께 쓰도록 순서를 정했습니다.'
     ]],
-    ['인간 대포에서 기다리는 사람에게도 역할을 줬습니다',0,'인간 대포 설계 보기','#scene-2',[
-      '커튼콜 개발 초기에 기본 도형으로 외줄타기를 구현해 팀원들과 함께 해 봤습니다.',
-      '인간 대포를 시험할 때 한 명이 날아가는 동안 동료는 할 일이 없었습니다. 동료가 트램펄린을 밀어 착지 지점을 맞추게 바꿨습니다.',
-      '게임을 다시 하고 싶다고 답한 사람은 1차 11명 중 3명, 2차 12명 중 11명, 3차 8명 중 8명이었습니다.'
+    ['인간 대포에서 동료가 착지를 돕도록 바꾼 이유',0,'인간 대포 설계 보기','#scene-2',[
+      '첫 테스트에서 한 명이 대포를 타고 날아가는 동안 지상에 남은 동료는 기다리기만 했습니다. 두 번의 공연은 모두 실패했습니다.',
+      '날아간 단원이 봉을 잡고 있는 동안만 지상의 톱이 멈추도록 바꿨습니다. 그사이 동료가 트램펄린을 밀고 지나가 착지할 자리에 맞춰야 합니다.',
+      '두 번째 테스트에서는 세 번 중 두 번 성공했습니다. 설문에 답한 10명 모두 자신이 맡은 역할을 이해했다고 답했습니다.'
     ]],
     ['커튼콜에 외줄타기 연습 구간을 제안한 이유',0,'테스트 기록 보기','#scene-1',[
       '첫 테스트에서 외줄타기를 여섯 번 시도했지만 한 번도 끝까지 건너지 못했습니다. 왜 떨어졌는지 모르겠다는 의견도 있었습니다.',
       '공연 전에 짧은 줄에서 함께 연습할 수 있는 리허설을 제안했고, 담당 팀원이 구현했습니다. 연습 중에 떨어지면 바로 다시 시도할 수 있습니다.',
       '두 번째 테스트에서는 12회 중 4회 완주했습니다. 여전히 두 번째 구간의 회전 톱 앞에서 많이 떨어졌습니다.'
     ]],
-    ['4인 개발팀과 1,800명 행사에서 역할을 나눈 방법',5,'행사 운영 기록 보기','',[
+    ['개발팀과 학생회에서 역할을 나눈 방법',5,'행사 운영 기록 보기','',[
       '커튼콜 팀장으로 게임 원안과 개발 순서를 정하고 팀원 세 명과 최종 빌드를 완성했습니다.',
       '외줄타기 개발이 늦어지면서 대기실 작업도 멈췄습니다. 각자 맡은 장면을 동시에 만들 수 있도록 일을 다시 나누고, 나중에 장면마다 달랐던 조작 기준을 통일했습니다.',
-      '단과대학 학생회장으로 1,800명이 참여한 2박 3일 새내기 배움터를 총괄했습니다. 65개 항목의 진행표에 학과별 이동 시각과 담당자의 연락 시점을 적었습니다.'
+      '단과대학 학생회장으로 1,800명 규모의 새내기 배움터를 2박 3일간 운영했습니다. 65개 항목의 진행표에 학과별 이동 시각과 담당자의 연락 시점을 적었습니다.'
     ]],
     ['영화 〈브루탈리스트〉를 보고 설계한 탈출로',0,'공장 내부와 동선 보기','#scene-3',[
       '즐겨 보던 웹툰에서 서커스단이 갇힌다는 설정을 가져왔습니다. 친구끼리 서로의 실수에 웃을 수 있는 협동 게임을 만들고 싶었습니다.',
       '탈출 무대는 거대한 콘크리트 공장입니다. 영화 〈브루탈리스트〉의 건축물과 튀르키예 아야 소피아에서 느낀 공간의 크기를 떠올리며 설계했습니다.'
     ]]
   ];
+  function playtestFigure(caption,...shots){
+    const figure=create('figure'),pair=create('span');
+    figure.className='skill-figure skill-figure-pair';
+    for(const [file,description] of shots){
+      const img=create('img');
+      img.alt=description;
+      img.style.aspectRatio='16 / 9';
+      img.src='../../curtaincall/assets/'+file+'.webp';
+      pair.append(img);
+    }
+    figure.append(pair,create('figcaption',caption));
+    return figure;
+  }
   choices(one('#abilities'),skills.map(s=>one('h4',s).textContent),2,i=>{
     const skill=skills[i],[heading,index,label,hash,points]=cases[i];
     const text=create('div'),link=create('a',label+' →');
@@ -348,14 +377,30 @@
     list.className='skill-cases';
     for(const line of points)list.append(create('li',line));
     text.append(create('h3',heading),list,link);
-    const figure=one('figure',skill).cloneNode(true);
-    if(i===2){
-      one('figcaption',figure).textContent='두 설문은 질문과 선택지가 다릅니다. 이미지를 누르면 원문을 볼 수 있습니다.';
-      one('.skill-survey-q',figure).textContent='다음에 할 일을 알 수 있었다고 답한 인원';
-      const totals=all('.skill-survey-num',figure);
+    let figure=one('figure',skill).cloneNode(true);
+    if(i===1){
+      figure=playtestFigure('공중에서 봉을 잡는 순간(왼쪽)과 지상에서 동료를 받아 주는 순간(오른쪽)',
+        ['m3-cannon-bar-play','한 명이 봉에 매달린 동안 동료가 트램펄린 손잡이를 잡고 있습니다.'],
+        ['m3-cannon-catch','날아오는 동료를 트램펄린으로 받아 주는 장면입니다.']);
+    }else if(i===2){
+      const survey=figure,more=create('details'),summary=create('summary','게임 전체 설문과 플레이어 의견 보기');
+      summary.className='skill-survey-q';
+      summary.style.cursor='pointer';
+      one('figcaption',survey).textContent='두 설문은 질문과 선택지가 달라 응답 비율을 직접 비교하기 어렵습니다. 이미지를 누르면 원문을 볼 수 있습니다.';
+      one('.skill-survey-q',survey).textContent='플레이 중 다음에 할 일을 알 수 있었다고 답한 인원';
+      const totals=all('.skill-survey-num',survey);
       totals[0].textContent='첫 테스트 12명 중 1명';
       totals[1].textContent='마지막 테스트 10명 중 7명';
+      const replay=create('a','세 차례의 테스트에서 다시 플레이하고 싶다고 답한 인원 보기 →');
+      replay.href=links[0].href+'#overview';
+      replay.className='skill-survey-num';
+      more.append(summary,survey,replay);
+      figure=create('div');
+      figure.append(playtestFigure('첫 테스트의 본 공연(왼쪽)과 두 번째 테스트에 추가한 연습용 외줄(오른쪽)',
+        ['played-m1-rope','첫 테스트에서는 공연을 시작하자마자 건널 줄을 고릅니다.'],
+        ['played-m2-practice','두 번째 테스트에서는 공연 전에 짧은 줄에서 점프와 균형 잡기를 연습합니다.']),more);
     }
+    figure.style.minWidth='0';
     for(const img of all('img',figure)){
       const anchor=img.closest('a');
       let trigger=anchor;
@@ -363,6 +408,7 @@
         trigger=create('button');
         img.replaceWith(trigger);trigger.append(img);
       }
+      trigger.style.minWidth='0';
       trigger.onclick=e=>{e.preventDefault();photo(img,anchor?.getAttribute('href'));};
     }
     evidence.replaceChildren(text,figure);
