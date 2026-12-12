@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head><base href="../../../pinball/">
+<head><script>if(location.pathname.endsWith('/lab/sub/pinball'))history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash)</script><base href="../../../pinball/">
   <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NHN Game x AI 해커톤 공모전 (DOLL EYE PINBALL), 주형락</title>
@@ -12,10 +12,80 @@
   <link rel="stylesheet" href="pinball.css">
   <script defer src="brooch.js"></script>
 <link rel="stylesheet" href="../resume-navigation.css"><link rel="stylesheet" href="../claude-polish.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/sub/sub.css"><link rel="stylesheet" href="../lab/cc/light.css"><link rel="stylesheet" href="../lab/home/topbar.css"><link rel="stylesheet" href="../lab/sub/glass.css"></head>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/sub/sub.css"><link rel="stylesheet" href="../lab/cc/light.css"><link rel="stylesheet" href="../lab/home/topbar.css"><link rel="stylesheet" href="../lab/sub/glass.css">
+<link rel="stylesheet" href="../lab/preview/sky.css">
+<link rel="stylesheet" href="../lab/sub/scene-lead.css">
+<script defer src="../lab/sub/scene-lead.js"></script>
+<script defer src="../lab/preview/proximity.js"></script>
+</head>
 <body class="pin-page" data-page="pinball" data-kit="pinball" data-top=".pin-cover" data-pics=".pin-gallery img, .pin-chapter img" data-wide=".pin-gallery, .pin-chapter"><canvas id="bg" aria-hidden="true"></canvas><canvas id="fg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>핀볼</em><b></b><span></span><i><u></u></i></p>
 
-<header class="resume-navigation"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../lab/home/index.html#projects"><span aria-hidden="true">←</span> 이력서로 돌아가기</a><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
+<header class="resume-navigation" id="scene-header"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../lab/preview/index.html#work"><span aria-hidden="true">←</span> 작업과 경험</a><nav class="sl-pages" aria-label="작업과 경험 목록"><a href="../lab/cc/index.html">커튼콜</a><a href="../lab/sub/pinball/index.html" aria-current="page">핀볼</a><a href="../lab/sub/axe/index.html">전투 분석</a><a href="../lab/sub/golem/index.html">G’olem</a><a href="../lab/sub/qa/index.html">QA 일지</a><a href="../lab/sub/council/index.html">학생회</a></nav><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
+<section id="scene-lead" aria-label="DOLL EYE PINBALL 주요 장면">
+  <div class="sl-dark"><div class="sl-box">
+    <div class="sl-line"><span class="sl-label">02 / 06　핀볼 로그라이트</span><span>3인 팀 PM · 수리부품 규칙과 보드 설계</span></div>
+    <div class="sl-stage">
+      <div class="sl-left">
+        <div class="sl-steps" role="group" aria-label="장면 선택"><button type="button" data-step="0" aria-pressed="true" aria-controls="sl-still-0 sl-copy-0">첫 보드</button><button type="button" data-step="1" aria-pressed="false" aria-controls="sl-still-1 sl-copy-1">부품 배치</button><button type="button" data-step="2" aria-pressed="false" aria-controls="sl-still-2 sl-copy-2">세 번째 판</button><button type="button" data-step="3" aria-pressed="false" aria-controls="sl-still-3 sl-copy-3">보스전</button></div>
+        <div class="sl-stack">
+      <figure id="sl-still-0" aria-hidden="false">
+        <button class="sl-media" type="button" aria-label="웹 제출 버전 · 첫 번째 보드의 단추 범퍼 확대" aria-haspopup="dialog"><img src="../pinball/wave-one.webp" alt="웹 제출 버전 · 첫 번째 보드의 단추 범퍼" fetchpriority="high"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>웹 제출 버전 · 첫 번째 보드의 단추 범퍼</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-1" aria-hidden="true" inert>
+        <button class="sl-media" type="button" aria-label="첫 판 준비 · 브로치 위치 선택 확대" aria-haspopup="dialog"><img src="../pinball/place-brooch.webp" alt="첫 판 준비 · 브로치 위치 선택" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>첫 판 준비 · 브로치 위치 선택</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-2" aria-hidden="true" inert>
+        <button class="sl-media" type="button" aria-label="세 번째 보드 · 장난감 북과 태엽 대포 확대" aria-haspopup="dialog"><img src="../pinball/wave-three.webp" alt="세 번째 보드 · 장난감 북과 태엽 대포" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>세 번째 보드 · 장난감 북과 태엽 대포</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-3" aria-hidden="true" inert>
+        <button class="sl-media" type="button" aria-label="일반 보드 세 판을 마친 뒤 만나는 곰 인형 확대" aria-haspopup="dialog"><img src="../pinball/teddy-boss.webp" alt="일반 보드 세 판을 마친 뒤 만나는 곰 인형" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>일반 보드 세 판을 마친 뒤 만나는 곰 인형</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="sl-right">
+        <div class="sl-kicker">DOLL EYE PINBALL</div>
+        <div class="sl-stack" aria-live="polite">
+      <article id="sl-copy-0" data-target="brooch" aria-hidden="false">
+        <h2>첫 판에 맞춰 브로치 수리 조건을 바꿨습니다</h2>
+        <p>처음에는 공이 브로치에서 출발해 서로 다른 두 종류의 수리부품을 거쳐야 보상을 받게 했습니다. 그런데 첫 보드에는 단추밖에 없어 이 조건을 채울 수 없었습니다.</p>
+        <div class="sl-result"><b>단추 두 개를 맞히고 돌아오면 수리 완료</b>부품의 종류 대신 범퍼의 위치를 기준으로 바꿨습니다. 서로 다른 단추 두 개를 맞히고 브로치로 돌아오면 됩니다. 같은 단추를 두 번 맞히면 한 칸만 채워집니다.</div>
+      </article>
+      <article id="sl-copy-1" data-target="parts" aria-hidden="true" inert>
+        <h2>플레이어가 브로치를 끼울 자리를 고릅니다</h2>
+        <p>단추 가까이에 놓을지, 플리퍼에서 바로 맞히기 쉬운 자리에 놓을지 정할 수 있습니다. 저는 직접 플레이하며 부품을 끼울 수 있는 위치를 조정했습니다.</p>
+        <div class="sl-result"><b>브로치 → 단추 A → 단추 B → 브로치</b>모서리의 반원 벽은 범퍼에서 제외했습니다. 공이 벽에 튀어도 수리 진행도는 그대로입니다.</div>
+      </article>
+      <article id="sl-copy-2" data-target="boards" aria-hidden="true" inert>
+        <h2>세 번째 판에 북과 태엽 대포를 넣었습니다</h2>
+        <p>첫 판에서는 단추에 부딪힌 공의 반사각을 익히고, 두 번째 판에서는 용수철이 공을 얼마나 멀리 밀어내는지 배웁니다.</p>
+        <div class="sl-result"><b>같은 플리퍼로 다른 경로를 노리는 방법</b>익숙한 단추 사이에 두 장치를 놓았습니다. 북에 맞은 공은 곧바로 튕겨 돌아오고, 대포에 들어간 공은 다시 발사됩니다.</div>
+      </article>
+      <article id="sl-copy-3" data-target="boards" aria-hidden="true" inert>
+        <h2>곰 인형의 팔에 맞으면 공의 방향이 바뀝니다</h2>
+        <p>마지막 판의 목표는 곰 인형 수리입니다. 인형을 노리면서도 팔에 맞고 튀어나온 공을 어느 쪽 플리퍼로 받을지 살펴야 합니다.</p>
+        <div class="sl-result"><b>제출일 플레이테스트에서 나온 의견</b>세 명의 의견을 들었습니다. 점수를 쌓아야 할지 보스를 잡아야 할지 헷갈렸다는 사람도 있었고, 화면 위쪽의 UI가 보스를 가린다는 지적도 있었습니다.</div>
+      </article>
+        </div>
+        <div class="sl-actions"><a class="sl-jump" href="../lab/sub/pinball/index.html#brooch">보드와 규칙 보기 ↓</a><button type="button" data-film="../pinball/gameplay.mp4" aria-haspopup="dialog">▶ 플레이 영상</button><a href="https://mohodu.github.io/godot-pinball-pjt/" target="_blank" rel="noopener noreferrer">웹 빌드 실행 ↗</a></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="sl-box">
+    <div class="sl-dip">
+      <div><h3>인형의 유리눈을 공으로 쓰는 핀볼</h3><p>저주받은 장난감을 수리하는 게임입니다. 목표 점수를 넘기면 상점이 열립니다. 모은 코인으로 공이나 수리부품을 사거나 다음 판을 위해 아껴 둘 수 있습니다.</p></div>
+      <div><h3>수리부품마다 다른 타격 조건</h3><p>팀원이 제안한 수리 도구 네 가지에 각각 발동 조건을 붙였습니다. 황금 톱니바퀴는 짧은 시간에 세 번 맞히면 공이 빨라집니다. 웹 빌드에는 네 가지 중 세 가지를 넣었습니다.</p></div>
+    </div>
+    <nav class="sl-index" aria-label="상세 문서 목차"><a href="../lab/sub/pinball/index.html#main">본문 처음부터 보기 ↓</a><a href="../lab/sub/pinball/index.html#overview">한 판의 흐름</a><a href="../lab/sub/pinball/index.html#boards">보드 설계</a><a href="../lab/sub/pinball/index.html#parts">수리부품</a><a href="../lab/sub/pinball/index.html#brooch">브로치 수리 체험</a><a href="../lab/sub/pinball/index.html#production">제작 과정</a><a href="../lab/sub/pinball/index.html#play">플레이 자료</a></nav>
+  </div>
+  <dialog id="sl-view" aria-labelledby="sl-caption">
+    <div><span id="sl-caption"></span><button type="button" data-close autofocus>닫기 ×</button></div>
+    <div class="sl-screen"></div>
+  </dialog>
+</section>
 <main id="main">
   <section class="pin-cover"><div class="frame pin-cover-layout"><div class="pin-cover-copy">
     <p class="label">NHN Game x AI 해커톤 공모전</p>
@@ -56,7 +126,7 @@
 
   <section class="pin-gallery frame" id="boards" aria-labelledby="boards-title">
     <div class="pin-gallery-heading">
-      <h2 id="boards-title">단추에서 대포로, 마지막에는 보스로</h2>
+      <h2 id="boards-title">핀볼판마다 새로 등장하는 장치와 보스</h2>
       <p>첫 보드에서는 단추의 반사각을 익히고, 다음 보드에서는 용수철이 공을 얼마나 밀어내는지 배웁니다. 뒤로 갈수록 때릴 표적과 공을 보낼 방향을 함께 고르게 했습니다.</p>
     </div>
     <div class="pin-board-photos">
@@ -72,7 +142,7 @@
   </section>
 
   <section class="pin-chapter frame" id="parts">
-    <div><p class="eyebrow">SYSTEM DESIGN</p><h2>공이 닿으면 깨어나는 수리부품</h2></div>
+    <div><p class="eyebrow">SYSTEM DESIGN</p><h2>공이 부품에 닿을 때 수리 진행도가 오르는 조건</h2></div>
     <div>
       <p>팀원이 제안한 네 가지 수리 도구를 플레이어의 행동으로 풀었습니다. 톱니는 같은 곳에 여러 번, 방울은 여러 곳에 잇달아 공을 맞히도록 유도합니다. 플레이어는 웨이브를 시작하기 전에 자기가 노리기 좋은 위치에 부품을 놓습니다.</p>
       <h3>웹 빌드에 담긴 세 가지 부품</h3>
@@ -87,7 +157,7 @@
   </section>
 
   <section class="pin-chapter frame" id="brooch">
-    <div><p class="eyebrow">LEVEL DESIGN</p><h2>첫 웨이브에서도 완성할 수 있도록</h2></div>
+    <div><p class="eyebrow">LEVEL DESIGN</p><h2>첫 판에서 단추만으로 브로치를 수리하는 방법</h2></div>
     <div>
       <p>별빛 브로치의 초안은 서로 다른 수리부품 두 종류를 거쳐 돌아오는 규칙이었습니다. 그런데 첫 웨이브에는 단추 범퍼만 있어 브로치를 골라도 보상을 받을 길이 없었습니다.</p>
       <p>제출 버전에서는 같은 종류라도 위치가 다른 범퍼 두 개를 맞히면 되도록 조건을 바꿨습니다. 모서리의 반원 벽은 횟수에서 뺐습니다. 이제 첫 웨이브에서도 두 단추 사이의 경로를 노릴 수 있고, 같은 단추를 두 번 맞히면 진행도는 한 칸만 찹니다.</p>
@@ -104,7 +174,7 @@
   <section class="pin-chapter frame" id="production">
     <div><p class="eyebrow">PRODUCTION</p><h2>프로토타입에서 웹 제출까지</h2></div>
     <div>
-      <h3>팀의 결정을 어디서 찾을까</h3>
+      <h3>팀 위키에 결정 사항과 마감 기준을 모은 이유</h3>
       <p>PM으로 일정과 Jira 이슈를 관리했습니다. 흩어진 기획과 제작 기준을 다시 찾기 쉽도록 팀 위키의 구조를 제안했습니다. 기존 기록을 살리면서 기획, 아트와 사운드, 회의록을 나누고, 합의한 결정과 마감 기준을 따로 모으는 방식에 팀원들이 동의했습니다.</p>
       <h3>남은 열흘의 작업 순서</h3>
       <p>회의에서 팀은 기능 하나마다 코드와 아트, 시각 효과를 함께 작업하기로 했습니다. 제가 남긴 회의록의 첫 순서는 플리퍼와 공이었습니다. 조작과 공의 움직임을 먼저 확인하고, 그다음에 보드와 범퍼, 보상을 붙이는 순서였습니다.</p>
@@ -119,7 +189,11 @@
     <a href="https://youtu.be/BcirzU4BLig" target="_blank" rel="noopener">플레이 영상 ↗</a>
   </div></section>
 </main>
-<footer class="resume-end"><div class="resume-navigation-inner"><a class="resume-back" href="../lab/home/index.html#projects"><span aria-hidden="true">←</span> 이력서로 돌아가기</a></div></footer>
+<footer class="resume-end" id="scene-end"><nav class="sl-box" aria-label="다른 작업">
+    <a href="../lab/cc/index.html">← 이전　커튼콜</a>
+    <div><a href="../lab/sub/pinball/index.html#scene-lead">처음으로 ↑</a><a href="../lab/preview/index.html#work">작업과 경험</a></div>
+    <a href="../lab/sub/axe/index.html">다음　전투 분석 →</a>
+  </nav></footer>
 
 <script type="module" src="../lab/home/bg.js"></script><script type="module" src="../lab/sub/theme.js"></script><script src="../lab/home/aura.js" defer></script><script src="../lab/home/topbar.js" defer></script></body>
 </html>

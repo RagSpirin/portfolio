@@ -250,6 +250,11 @@ if(document.documentElement.classList.contains('orbit')){
     return [...groups,work].find(g=>'#'+g.id===hash);
   };
   function route(){
+    if(location.hash==='#books'){
+      $('#media .switcher .pick:last-child')?.click();
+      jump($('#media'),true);
+      return;
+    }
     const match=/^#work-([0-3])$/.exec(location.hash);
     if(match){showWork(+match[1]);jump(work,true);return;}
     const sec=target(location.hash);

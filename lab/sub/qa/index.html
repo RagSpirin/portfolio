@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head><base href="../../../qa-journal/">
+<head><script>if(location.pathname.endsWith('/lab/sub/qa'))history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash)</script><base href="../../../qa-journal/">
   <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="주형락의 펄어비스 붉은사막 QA 근무 기록. 수첩에 적은 검수 과정과 날짜별 근무일지.">
@@ -8,10 +8,71 @@
   <link rel="stylesheet" href="../typography.css"><link rel="stylesheet" href="journal.css">
   <script defer src="journal.js"></script>
 <link rel="stylesheet" href="../resume-navigation.css"><link rel="stylesheet" href="../claude-polish.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/sub/sub.css"><link rel="stylesheet" href="../lab/cc/light.css"><link rel="stylesheet" href="../lab/home/topbar.css"><link rel="stylesheet" href="../lab/sub/glass.css"></head>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/sub/sub.css"><link rel="stylesheet" href="../lab/cc/light.css"><link rel="stylesheet" href="../lab/home/topbar.css"><link rel="stylesheet" href="../lab/sub/glass.css">
+<link rel="stylesheet" href="../lab/preview/sky.css">
+<link rel="stylesheet" href="../lab/sub/scene-lead.css">
+<script defer src="../lab/sub/scene-lead.js"></script>
+<script defer src="../lab/preview/proximity.js"></script>
+</head>
 <body data-page="qa" data-kit="qa" data-top=".intro" data-pics="main img" data-wide="main"><canvas id="bg" aria-hidden="true"></canvas><canvas id="fg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>QA 근무일지</em><b></b><span></span><i><u></u></i></p>
-  <header class="resume-navigation"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../lab/home/index.html#career"><span aria-hidden="true">←</span> 이력서로 돌아가기</a><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
-  <main id="main" class="wrap">
+  <header class="resume-navigation" id="scene-header"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../lab/preview/index.html#work"><span aria-hidden="true">←</span> 작업과 경험</a><nav class="sl-pages" aria-label="작업과 경험 목록"><a href="../lab/cc/index.html">커튼콜</a><a href="../lab/sub/pinball/index.html">핀볼</a><a href="../lab/sub/axe/index.html">전투 분석</a><a href="../lab/sub/golem/index.html">G’olem</a><a href="../lab/sub/qa/index.html" aria-current="page">QA 일지</a><a href="../lab/sub/council/index.html">학생회</a></nav><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
+  <section id="scene-lead" aria-label="펄어비스 QA 주요 장면">
+  <div class="sl-dark"><div class="sl-box">
+    <div class="sl-line"><span class="sl-label">05 / 06　붉은사막 검수 기록</span><span>QA 아르바이트 · 2025.10.28 – 2026.01.26</span></div>
+    <div class="sl-stage">
+      <div class="sl-left">
+        <div class="sl-steps" role="group" aria-label="장면 선택"><button type="button" data-step="0" aria-pressed="true" aria-controls="sl-still-0 sl-copy-0">오류 재현</button><button type="button" data-step="1" aria-pressed="false" aria-controls="sl-still-1 sl-copy-1">Jira 보고</button><button type="button" data-step="2" aria-pressed="false" aria-controls="sl-still-2 sl-copy-2">재검수</button></div>
+        <div class="sl-stack">
+      <figure id="sl-still-0" aria-hidden="false">
+        <button class="sl-media sl-paper" type="button" aria-label="수기 노트 · 퀘스트 오류 재현과 재검증 확대" aria-haspopup="dialog"><img src="../qa-journal/notes/02.webp?v=privacy-7" alt="수기 노트 · 퀘스트 오류 재현과 재검증" fetchpriority="high"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>수기 노트 · 퀘스트 오류 재현과 재검증</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-1" aria-hidden="true" inert>
+        <button class="sl-media sl-paper" type="button" aria-label="수기 노트 · Jira 이슈 등록과 확인 절차 확대" aria-haspopup="dialog"><img src="../qa-journal/notes/04.webp?v=privacy-7" alt="수기 노트 · Jira 이슈 등록과 확인 절차" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>수기 노트 · Jira 이슈 등록과 확인 절차</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-2" aria-hidden="true" inert>
+        <button class="sl-media sl-paper" type="button" aria-label="수기 노트 · 챕터 검수와 녹화 과정 확대" aria-haspopup="dialog"><img src="../qa-journal/notes/06.webp?v=privacy-7" alt="수기 노트 · 챕터 검수와 녹화 과정" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>수기 노트 · 챕터 검수와 녹화 과정</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="sl-right">
+        <div class="sl-kicker">펄어비스 QA</div>
+        <div class="sl-stack" aria-live="polite">
+      <article id="sl-copy-0" data-target="lessons-title" aria-hidden="false">
+        <h2>퀘스트 오류를 재현한 순서를 Jira에 남겼습니다</h2>
+        <p>퀘스트를 진행하다 발견한 오류가 같은 조건에서 반복되는지 여러 번 확인했습니다. 담당자가 더 적은 조작으로 같은 오류를 재현해 보여 주셨습니다.</p>
+        <div class="sl-result"><b>2025년 12월 17~18일 근무일지</b>다른 사람이 따라 할 수 있도록 오류를 재현하는 데 꼭 필요한 단계만 골라 적는 법을 배웠습니다.</div>
+      </article>
+      <article id="sl-copy-1" data-target="notebook-title" aria-hidden="true" inert>
+        <h2>조작에 따라 진행이 달라진 장면을 기록했습니다</h2>
+        <p>같은 장면에서 진행이 멈췄을 때와 다음 장면이 열렸을 때, 각각 어떤 버튼을 눌렀는지 손노트에 나란히 적었습니다. 게임을 다시 시작해야 넘어갈 수 있었던 경우도 따로 표시했습니다.</p>
+        <div class="sl-result"><b>Jira 등록 전 중복 보고 확인</b>같은 오류를 보고한 사람이 있는지 먼저 검색하고, 새로 등록할 때는 어떤 조작에서 진행이 멈췄는지 순서대로 적었습니다.</div>
+      </article>
+      <article id="sl-copy-2" data-target="index-title" aria-hidden="true" inert>
+        <h2>재현되지 않은 오류도 다음 검수 목록에 남겼습니다</h2>
+        <p>11월 14일에는 이미 보고된 오류가 제 플레이에서 나타나지 않았습니다. 간헐적으로 발생할 수 있다는 설명을 듣고 다음 검수 때 다시 확인하기로 했습니다.</p>
+        <div class="sl-result"><b>챕터 검수 때 익힌 녹화 방법</b>처음에는 챕터를 플레이하며 진행 과정을 녹화했습니다. 이듬해 1월에는 더빙 검수를 위해 필요한 장면을 골라 녹화했습니다.</div>
+      </article>
+        </div>
+        <div class="sl-actions"><a class="sl-jump" href="../lab/sub/qa/index.html#lessons-title">관련 근무일지 보기 ↓</a></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="sl-box">
+    <div class="sl-dip">
+      <div><h3>세 달 동안 맡은 검수 업무</h3><p>챕터와 일일 콘텐츠를 플레이하며 진행 오류를 점검하고, 재현한 문제를 Jira에 등록했습니다. 이후에는 아이템 점검과 시퀀스 더빙 검수도 맡았습니다.</p></div>
+      <div><h3>노션 일지 53편과 손노트 100쪽 이상</h3><p>노션에 쓴 일지 중 첫 19편의 목록과 손노트 일부를 공개했습니다. 보안 서약에 따라 민감한 업무 정보는 사진에서 가렸습니다.</p></div>
+    </div>
+    <nav class="sl-index" aria-label="상세 문서 목차"><a href="../lab/sub/qa/index.html#main">본문 처음부터 보기 ↓</a><a href="../lab/sub/qa/index.html#index-title">근무일지</a><a href="../lab/sub/qa/index.html#lessons-title">업무 변화</a><a href="../lab/sub/qa/index.html#notebook-title">수기 노트</a></nav>
+  </div>
+  <dialog id="sl-view" aria-labelledby="sl-caption">
+    <div><span id="sl-caption"></span><button type="button" data-close autofocus>닫기 ×</button></div>
+    <div class="sl-screen"></div>
+  </dialog>
+</section>
+<main id="main" class="wrap">
     <header class="intro">
       <p><img src="pearlabyss.png" alt="">펄어비스, 붉은사막 QA</p>
       <h1>QA 근무일지</h1>
@@ -106,7 +167,11 @@
       </dialog>
     </section>
   </main>
-<footer class="resume-end"><div class="resume-navigation-inner"><a class="resume-back" href="../lab/home/index.html#career"><span aria-hidden="true">←</span> 이력서로 돌아가기</a></div></footer>
+<footer class="resume-end" id="scene-end"><nav class="sl-box" aria-label="다른 작업">
+    <a href="../lab/sub/golem/index.html">← 이전　G’olem</a>
+    <div><a href="../lab/sub/qa/index.html#scene-lead">처음으로 ↑</a><a href="../lab/preview/index.html#work">작업과 경험</a></div>
+    <a href="../lab/sub/council/index.html">다음　학생회 →</a>
+  </nav></footer>
 
 <script type="module" src="../lab/home/bg.js"></script><script type="module" src="../lab/sub/theme.js"></script><script src="../lab/home/aura.js" defer></script><script src="../lab/home/topbar.js" defer></script></body>
 </html>

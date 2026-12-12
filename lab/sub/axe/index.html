@@ -1,21 +1,91 @@
 <!doctype html>
 <html lang="ko">
-<head><base href="../../../analysis/leviathan-axe/">
+<head><script>if(location.pathname.endsWith('/lab/sub/axe'))history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash)</script><base href="../../../analysis/leviathan-axe/">
   <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="갓 오브 워(2018)와 갓 오브 워 라그나로크의 리바이어던 도끼의 구조, 규칙, 연출, 설계 의도 분석.">
   <title>리바이어던 도끼 분석서, 주형락 포트폴리오</title>
   <link rel="stylesheet" href="../../typography.css"><link rel="stylesheet" href="../../golem/project.css">
   <link rel="stylesheet" href="../../resume-navigation.css"><link rel="stylesheet" href="axe.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../../lab/cc/cc.css"><link rel="stylesheet" href="../../lab/sub/sub.css"><link rel="stylesheet" href="../../lab/cc/light.css"><link rel="stylesheet" href="../../lab/home/topbar.css"><link rel="stylesheet" href="../../lab/sub/glass.css"></head>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../../lab/cc/cc.css"><link rel="stylesheet" href="../../lab/sub/sub.css"><link rel="stylesheet" href="../../lab/cc/light.css"><link rel="stylesheet" href="../../lab/home/topbar.css"><link rel="stylesheet" href="../../lab/sub/glass.css">
+<link rel="stylesheet" href="../../lab/preview/sky.css">
+<link rel="stylesheet" href="../../lab/sub/scene-lead.css">
+<script defer src="../../lab/sub/scene-lead.js"></script>
+<script defer src="../../lab/preview/proximity.js"></script>
+</head>
 <body data-page="axe" data-kit="axe" data-top=".cover" data-pics="main img" data-wide="main"><canvas id="bg" aria-hidden="true"></canvas><canvas id="fg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>분석서</em><b></b><span></span><i><u></u></i></p>
-  <header class="resume-navigation"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../../lab/home/index.html#projects"><span aria-hidden="true">←</span> 이력서로 돌아가기</a><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
-  <main>
+  <header class="resume-navigation" id="scene-header"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../../lab/preview/index.html#work"><span aria-hidden="true">←</span> 작업과 경험</a><nav class="sl-pages" aria-label="작업과 경험 목록"><a href="../../lab/cc/index.html">커튼콜</a><a href="../../lab/sub/pinball/index.html">핀볼</a><a href="../../lab/sub/axe/index.html" aria-current="page">전투 분석</a><a href="../../lab/sub/golem/index.html">G’olem</a><a href="../../lab/sub/qa/index.html">QA 일지</a><a href="../../lab/sub/council/index.html">학생회</a></nav><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
+  <section id="scene-lead" aria-label="리바이어던 도끼 주요 장면">
+  <div class="sl-dark"><div class="sl-box">
+    <div class="sl-line"><span class="sl-label">03 / 06　갓 오브 워(2018) · 라그나로크 비교</span><span>개인 분석 · PlayStation 공식 영상과 개발자 강연</span></div>
+    <div class="sl-stage">
+      <div class="sl-left">
+        <div class="sl-steps" role="group" aria-label="장면 선택"><button type="button" data-step="0" aria-pressed="true" aria-controls="sl-still-0 sl-copy-0">투척</button><button type="button" data-step="1" aria-pressed="false" aria-controls="sl-still-1 sl-copy-1">명중</button><button type="button" data-step="2" aria-pressed="false" aria-controls="sl-still-2 sl-copy-2">회수</button><button type="button" data-step="3" aria-pressed="false" aria-controls="sl-still-3 sl-copy-3">잡기</button></div>
+        <div class="sl-stack">
+      <figure id="sl-still-0" aria-hidden="false">
+        <button class="sl-media" type="button" aria-label="공식 전투 가이드 1.4초 · 도끼가 손을 떠난 직후 확대" aria-haspopup="dialog"><img src="../../analysis/leviathan-axe/img/throw-release.webp" alt="공식 전투 가이드 1.4초 · 도끼가 손을 떠난 직후" fetchpriority="high"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>공식 전투 가이드 1.4초 · 도끼가 손을 떠난 직후</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-1" aria-hidden="true" inert>
+        <button class="sl-media" type="button" aria-label="공식 전투 가이드 1.9초 · 적중 직후의 반응 확대" aria-haspopup="dialog"><img src="../../analysis/leviathan-axe/img/throw-hit.webp" alt="공식 전투 가이드 1.9초 · 적중 직후의 반응" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>공식 전투 가이드 1.9초 · 적중 직후의 반응</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-2" aria-hidden="true" inert>
+        <button class="sl-media" type="button" aria-label="공식 전투 가이드 2.6초 · 되돌아오는 도끼 확대" aria-haspopup="dialog"><img src="../../analysis/leviathan-axe/img/recall-fly.webp" alt="공식 전투 가이드 2.6초 · 되돌아오는 도끼" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>공식 전투 가이드 2.6초 · 되돌아오는 도끼</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-3" aria-hidden="true" inert>
+        <button class="sl-media" type="button" aria-label="공식 전투 가이드 2.7초 · 도끼가 손에 닿는 순간 확대" aria-haspopup="dialog"><img src="../../analysis/leviathan-axe/img/recall-catch.webp" alt="공식 전투 가이드 2.7초 · 도끼가 손에 닿는 순간" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>공식 전투 가이드 2.7초 · 도끼가 손에 닿는 순간</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+      </figure>
+        </div>
+      </div>
+      <div class="sl-right">
+        <div class="sl-kicker">리바이어던 도끼</div>
+        <div class="sl-stack" aria-live="polite">
+      <article id="sl-copy-0" data-target="throw" aria-hidden="false">
+        <h2>도끼가 손을 떠나도 팔은 적을 향해 있습니다</h2>
+        <p>크레토스의 팔을 따라 시선을 옮기면 화면 가운데 조준점과 그 너머의 적이 보입니다. 도끼가 너무 빨라 눈으로 쫓기 힘들 때도 날아간 방향을 짐작할 수 있습니다.</p>
+        <div class="sl-result"><b>영상에 담기지 않은 오른쪽 스틱 입력</b>플레이어가 직접 시점을 돌린 정도를 알 수 없어, 자동 보정이 얼마나 작용했는지 판단하기 어렵습니다.</div>
+      </article>
+      <article id="sl-copy-1" data-target="throw" aria-hidden="true" inert>
+        <h2>도끼가 박히자 적의 몸이 뒤로 젖혀집니다</h2>
+        <p>화면 안쪽에서는 적이 크게 뒤로 젖혀지고 앞쪽에는 크레토스의 빈손이 보입니다. 공격이 맞았고 도끼가 아직 돌아오지 않았다는 걸 한눈에 알 수 있습니다.</p>
+        <div class="sl-result"><b>카메라가 적을 따라가는 조건</b>2018년작 개발 강연에 따르면 적을 맞혔을 때 카메라가 그쪽으로 돌아갑니다. 라그나로크에서도 같은 조건으로 작동하는지는 이 장면만으로 알 수 없습니다.</div>
+      </article>
+      <article id="sl-copy-2" data-target="recall" aria-hidden="true" inert>
+        <h2>도끼가 곡선을 그리며 손으로 돌아옵니다</h2>
+        <p>영상 2.5초에 크레토스가 손을 내밉니다. 2.6초에는 도끼와 내민 손이 함께 보입니다. 돌아오는 경로가 보여 손에 닿을 때를 미리 짐작할 수 있다고 봤습니다.</p>
+        <div class="sl-result"><b>회수 중 카메라가 향하는 곳</b>시점 보조 설정에 따라 카메라가 따라가는 적이 달라질 수 있습니다. 같은 위치에서 설정만 바꿔 비교하는 실험은 아직 하지 않았습니다.</div>
+      </article>
+      <article id="sl-copy-3" data-target="recall" aria-hidden="true" inert>
+        <h2>도끼를 받아 쥔 팔이 살짝 뒤로 밀립니다</h2>
+        <p>저는 도끼를 잡을 때 팔이 얼마나 밀리는지에 주목했습니다. 짧은 반동만으로 도끼의 무게가 느껴지고, 바로 다음 동작으로 넘어가도 어색하지 않았습니다.</p>
+        <div class="sl-result"><b>도끼를 잡기 직전의 입력</b>버튼을 누른 순간과 화면에서 동작이 시작되는 순간은 다를 수 있습니다. 게임이 잡기 직전의 입력도 받아 주는지는 확인하지 못했습니다.</div>
+      </article>
+        </div>
+        <div class="sl-actions"><a class="sl-jump" href="../../lab/sub/axe/index.html#throw">장면별 분석 보기 ↓</a><a href="https://www.playstation.com/ko-kr/games/god-of-war-ragnarok/god-of-war-combat-refresher-course/" target="_blank" rel="noopener noreferrer">공식 영상 출처 ↗</a></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="sl-box">
+    <div class="sl-dip">
+      <div><h3>공식 영상에서 고른 네 장면</h3><p>PlayStation 전투 가이드의 원거리 공격 영상에서 투척, 명중, 회수, 잡기 장면을 골랐습니다. 초 단위 숫자는 해당 영상의 재생 위치입니다.</p></div>
+      <div><h3>공격한 적을 계속 화면에 두는 효과</h3><p>2018년작 개발 강연에서 설명한 카메라 보조 방식에 주목했습니다. 맞힌 적을 카메라가 따라가면 다음 행동을 정하기는 쉽지만, 옆에서 다가오는 다른 적을 살피기는 어려워질 수 있습니다.</p></div>
+    </div>
+    <nav class="sl-index" aria-label="상세 문서 목차"><a href="../../lab/sub/axe/index.html#main">본문 처음부터 보기 ↓</a><a href="../../lab/sub/axe/index.html#spec">분석 범위</a><a href="../../lab/sub/axe/index.html#diff">두 작품 비교</a><a href="../../lab/sub/axe/index.html#input">조작</a><a href="../../lab/sub/axe/index.html#target">조준 보조</a><a href="../../lab/sub/axe/index.html#throw">투척</a><a href="../../lab/sub/axe/index.html#recall">회수</a><a href="../../lab/sub/axe/index.html#state">상태 변화</a><a href="../../lab/sub/axe/index.html#rune">룬</a><a href="../../lab/sub/axe/index.html#hud">화면 정보</a><a href="../../lab/sub/axe/index.html#build">구현 순서</a><a href="../../lab/sub/axe/index.html#src">출처</a></nav>
+  </div>
+  <dialog id="sl-view" aria-labelledby="sl-caption">
+    <div><span id="sl-caption"></span><button type="button" data-close autofocus>닫기 ×</button></div>
+    <div class="sl-screen"></div>
+  </dialog>
+</section>
+<main id="main">
     <section class="cover" aria-labelledby="title">
       <div class="wrap axe-hero">
         <p class="eyebrow">분석서, 갓 오브 워(2018)와 갓 오브 워 라그나로크</p>
         <h1 id="title">리바이어던 도끼</h1>
-        <p class="lead">던지고, 박히고, 돌아오는 도끼 하나가 전투의 손맛을 만드는 방식을 구조, 규칙, 연출, 설계 의도로 나눈 분석</p>
+        <p class="lead">도끼를 던진 뒤 다시 손에 쥐기까지, 적의 반응과 카메라 움직임이 플레이어의 다음 선택에 어떤 영향을 주는지 분석했습니다.</p>
         <dl class="byline">
           <div><dt>대상</dt><dd>갓 오브 워(2018)와 갓 오브 워 라그나로크의 무기 리바이어던 도끼</dd></div>
           <div><dt>범위</dt><dd>조작, 조준 보조, 근접, 투척, 회수, 서리, 룬 공격, 성장, 화면 정보</dd></div>
@@ -33,7 +103,7 @@
     <div class="wrap chapters">
       <p class="legendline">작품 표시: <b class="gw g18">2018</b> 갓 오브 워(2018) 자료 기준, 라그나로크 유지 여부 미확인 <b class="gw grk">라그나로크</b> 라그나로크 자료 기준 <b class="gw gboth">둘 다</b> 두 작품 자료 모두 확인.</p>
 <section class="chapter" id="spec">
-<h2>여덟 개로 나뉘는 리바이어던 도끼</h2>
+<h2>도끼 전투를 구성하는 여덟 가지 시스템</h2>
 <div class="chapter-body">
 <p>부품별 역할과 입출력, 각 규칙이 있는 장</p>
 <div class="scroll"><table class="stack">
@@ -62,7 +132,7 @@
 </section>
 
 <section class="chapter" id="diff">
-<h2>2018에서 라그나로크로 달라진 리바이어던 도끼</h2>
+<h2>2018년작과 라그나로크의 도끼 전투 비교</h2>
 <div class="chapter-body">
 <p>두 작품 자료를 함께 쓴 분석. 2018 자료만 있는 규칙은 라그나로크에서 그대로인지 확인 안 됨</p>
 <div class="scroll"><table class="stack">
@@ -96,7 +166,7 @@
 </section>
 
 <section class="chapter" id="input">
-<h2>버튼 아홉 개로 완성되는 도끼의 조작</h2>
+<h2>버튼 조합별 동작과 입력 조건</h2>
 <div class="chapter-body">
 <div class="scroll"><table class="stack">
 <thead><tr><th>입력</th><th>행동</th><th>작품</th></tr></thead>
@@ -151,7 +221,7 @@
 <tr><td data-l="규칙" class="k">후보 없음</td><td data-l="처리">카메라 정면으로 공격. 스틱으로 좌우나 뒤로 휘두를 수 없음</td><td data-l="작품"><b class="gw gboth">둘 다</b></td></tr>
 <tr><td data-l="규칙" class="k">몸 돌리기</td><td data-l="처리">대상이 있으면 모든 공격이 대상 쪽으로 자동 회전</td><td data-l="작품"><b class="gw g18">2018</b></td></tr>
 </tbody></table></div>
-<h3>빨려 들기: 맞을 것처럼 보이는 적은 실제로 맞는 보정</h3>
+<h3>근접 공격 시 캐릭터가 적 쪽으로 이동하는 거리 보정</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>규칙</th><th>처리</th><th>작품</th></tr></thead>
 <tbody>
@@ -270,7 +340,7 @@
 </section>
 
 <section class="chapter" id="recall">
-<h2>손맛의 절반을 만드는 돌아오는 1초, 회수</h2>
+<h2>도끼 회수 동작과 손에 닿는 순간의 반동</h2>
 <div class="chapter-body">
 <div class="grid4">
 <div>
@@ -328,7 +398,7 @@
 <div class="chapter-body">
 <div class="wide"><img src="img/fig-states.webp" alt="플레이어 상태와 도끼 상태 정리 그림"></div>
 <p class="cap">정리한 그림. 도끼 상태 넷(손에 듦, 비행, 박힘, 귀환), 플레이어는 "도끼 있음/없음"만 봄.</p>
-<h3>끊기 규칙: 무엇이든 끊는 회수, 회수도 끊는 회피</h3>
+<h3>공격 도중 회수하거나 회수 도중 회피할 때의 입력 우선순위</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>지금 하는 것</th><th>들어온 입력</th><th>처리</th><th>작품</th></tr></thead>
 <tbody>
@@ -341,7 +411,7 @@
 </section>
 
 <section class="chapter" id="enemy">
-<h2>도끼가 통하게 만드는 적의 규칙</h2>
+<h2>적이 공격할 차례와 위치를 정하는 규칙</h2>
 <div class="chapter-body">
 <p>적이 한꺼번에 덤비면 도끼를 쓸 틈이 없음. 도끼와 함께 설계된 적 쪽 규칙</p>
 <figure class="shot" data-fig><img src="img/enemy-group.webp" alt="여러 적에 둘러싸인 크레토스">
@@ -423,7 +493,7 @@
 </section>
 
 <section class="chapter" id="rune">
-<h2>두 칸에 끼우고 쿨다운으로 돌리는 룬 공격</h2>
+<h2>룬 공격의 장착 슬롯과 재사용 대기시간</h2>
 <div class="chapter-body">
 <p>약(L1 + R1)과 강(L1 + R2) 두 칸에 하나씩 장착. 약은 짧고 자주, 강은 크고 드물게 쓰는 구조</p>
 <div class="grid4">
@@ -486,7 +556,7 @@
 </section>
 
 <section class="chapter" id="hud">
-<h2>아래 띠 하나에 모인 전투 화면 정보</h2>
+<h2>전투 화면의 체력, 상태 효과, 동료 행동 표시</h2>
 <div class="chapter-body">
 <figure class="shot" data-fig><img src="img/hud.webp" alt="한국어판 전투 화면 HUD">
 <div class="tag U" style="left:9%;top:86%;--lift:74px"><i>1</i><span>룬 공격 아이콘 (R1 약, R2 강)</span></div>
@@ -559,7 +629,7 @@
 <li><div><b>조준과 투척</b>L2 조준, R1 가로 빠름, R2 세로 느림. 조준점 붙기와 느려짐 포함(조준과 대상). 머리는 돌려세우기, 다리는 넘어뜨리기, 강투척은 동결.<div class="ok">완료 기준: 같은 적의 머리, 몸, 다리를 맞혔을 때 세 가지 다른 반응</div></div></li>
 <li><div><b>박힘</b>적, 벽, 바닥, 장치에 꽂힘. 장치에 박히면 얼어 고정, 회수하면 풀림. 박힌 적이 죽으면 바닥에 떨어진 채 남음<div class="ok">완료 기준: 도끼를 적에게 둔 채 다른 적을 맨손으로 처리 가능</div></div></li>
 <li><div><b>회수와 캐치</b>△로만 귀환(자동 귀환 없음). 연출 일곱 가지(흔들림, 곡선, 속도 보정, 경로 보정, 소리, 진동 세 번, 캐치)<div class="ok">완료 기준: 적 뒤에 던져 두고 불러서 등 공격 가능, 눈을 감아도 소리와 진동으로 귀환 시점 인지</div></div></li>
-<li><div><b>끊기 규칙</b>무엇이든 끊는 회수, 회수를 끊는 회피, 공격 끝부분에서만 끊는 조준<div class="ok">완료 기준: 발차기 도중에도 회수 가능, 회수 중 공격 회피 가능</div></div></li>
+<li><div><b>끊기 규칙</b>공격 도중에도 회수할 수 있고 회수 중에도 회피할 수 있습니다. 조준으로 전환할 수 있는 시점은 공격 동작 끝부분입니다.<div class="ok">완료 기준: 발차기 도중에도 회수 가능, 회수 중 공격 회피 가능</div></div></li>
 <li><div><b>서리</b>맞을 때마다 쌓이고 느려지고, 가득 차면 동결. △ 길게로 깨어나는 서리, 다음 1회 강화.<div class="ok">완료 기준: 얼린 적을 차서 다른 적과 부딪혀 깨뜨리기 가능</div></div></li>
 <li><div><b>룬 공격과 성장</b>룬 두 칸(약, 강)과 쿨다운. 스킬 세 갈래, 도끼 레벨 잠금, 사용 횟수 등급, 황금 토큰.<div class="ok">완료 기준: 자주 쓴 투척 기술의 황금 등급과 토큰 장착</div></div></li>
 </ol>
@@ -594,6 +664,11 @@
 </section>
     </div>
   </main>
+<footer class="resume-end" id="scene-end"><nav class="sl-box" aria-label="다른 작업">
+    <a href="../../lab/sub/pinball/index.html">← 이전　핀볼</a>
+    <div><a href="../../lab/sub/axe/index.html#scene-lead">처음으로 ↑</a><a href="../../lab/preview/index.html#work">작업과 경험</a></div>
+    <a href="../../lab/sub/golem/index.html">다음　G’olem →</a>
+  </nav></footer>
 <script>
 {
 const figs=[...document.querySelectorAll('[data-fig]')];
