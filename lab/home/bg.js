@@ -70,22 +70,34 @@ if (cv) {
     const o = new T.Mesh(new T.BoxGeometry(w, h, .06), [edge, edge, edge, edge, face, edge]);
     const side = i % 2 ? 1 : -1, x = side * (4.4 + rnd() * 7.5), y = (rnd() - .5) * 15, z = -2.5 - rnd() * 14; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .5, (rnd() - .5) * 1.1 - side * .35, (rnd() - .5) * .35); o.scale.setScalar(.62 + rnd() * .28);
     scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .1 + rnd() * .16, rx: 0, ry: (rnd() - .5) * .12, r0: o.rotation.y}); });
-  // 표지 사이로 게임기와 물체가 날아다닌다: 게임기 다섯 종류는 두 번씩, 나머지는 한 번씩
-  // 실제 게임기와 패드 13종(items/consoles.glb 의 c0 ~ c12, src/consoles_build.py): 번호 100 + i. 오기 전에는 같은 크기의 보이지 않는 상자.
-  const CON = [[1.2, 2, .3], [2.5, 1.2, .3], [2.4, .8, 1.9], [1.9, .82, .2], [2.2, 1, .3], [2.6, .55, 1.9], [2.1, 1.2, .4], [2.4, .62, 1.9], [1.6, 2.7, 1.6], [2.8, 1.06, .22], [1.5, 2.1, .3], [2.2, 1.3, .45], [2.2, 1.1, .4]];
+  // 표지 사이로 게임기와 물체가 날아다닌다: 기기마다 한 번만 배치하고 표지는 양쪽으로 나눈다
+  // 직접 만든 게임기와 패드 13종(items/consoles.glb 의 c0 ~ c12, src/consoles_build.py): 번호 100 + i. 오기 전에는 같은 크기의 보이지 않는 상자.
+  const CON = [[1.2, 2, .3], [2.5, 1.2, .3], [2.41, 1.45, 1.9], [1.9, .82, .2], [2.2, 1, .3], [2.6, .55, 1.9], [2.1, 1.2, .4], [2.47, 1.62, 1.6], [1.6, 2.7, 1.6], [2.8, 1.06, .22], [1.5, 2.1, .3], [2.2, 1.3, .45], [2.2, 1.1, .4]];
   const FLAT = new Set([102, 105, 107]), HID = new T.MeshBasicMaterial({visible: false});
   CON.forEach(([w, h, d], i) => mk[100 + i] = () => new T.Mesh(new T.BoxGeometry(w, h, d), HID));
   const FIG = new URLSearchParams(location.search).get('fig') !== '0';
   // 하위 페이지: 그 페이지 주제의 물체 열둘(lab/sub/kits/<페이지>.glb 의 b0 ~ b11, 번호 200 + i)을 두 바퀴
   if (KIT) for (let i = 0; i < 12; i++) mk[200 + i] = () => new T.Mesh(new T.BoxGeometry(1.3, 1.3, 1.3), HID);
-  const ORD = KIT ? [200, 205, 201, 206, 202, 207, 203, 208, 204, 209, 210, 211, 205, 200, 207, 202, 209, 204, 211, 201, 203, 206] : FIG ? [100, 106, 102, 4, 109, 111, 104, 8, 105, 101, 112, 5, 103, 108, 107, 110, 12, 106, 100, 109, 4, 111] : [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
+  const ORD = KIT ? [200, 205, 201, 206, 202, 207, 203, 208, 204, 209, 210, 211, 205, 200, 207, 202, 209, 204, 211, 201, 203, 206] : FIG ? [109, 108, 4, 106, 111, 100, 102, 5, 110, 103, 104, 105, 107, 101, 12, 112] : [9, 1, 10, 4, 13, 2, 11, 5, 12, 0, 9, 3, 13, 6, 10, 8, 12, 1, 11, 4, 7, 2];
   ORD.forEach((k, i) => { const o = mk[k](), side = i % 2 ? 1 : -1, big = k >= 9, x = side * (3.6 + rnd() * 8), y = (rnd() - .5) * 17, z = -1 - rnd() * 9; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .9 + (k === 10 || FLAT.has(k) ? .7 : 0), (rnd() - .5) * 1.0 - side * .3, (rnd() - .5) * (k >= 100 ? .5 : .8)); o.scale.setScalar(k >= 100 ? .6 + rnd() * .3 : (big ? .72 : .45) + rnd() * .35);
     scene.add(o); objs.push({o, k, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
   // 같은 물체를 한 벌 더(형락 님 12/11 "양옆에서 계속 쌓이게": 계속 떨어뜨릴 몫). 표지는 복제, 게임기와 물체는 같은 번호로 새로 만든다(glb 가 오면 함께 바뀜)
   if (PILE) objs.slice().forEach(b => { const o = b.k === undefined ? b.o.clone() : mk[b.k](); o.rotation.set((rnd() - .5) * 1.2, (rnd() - .5) * 1.2, (rnd() - .5) * .8); o.scale.copy(b.o.scale).multiplyScalar(.9 + rnd() * .2); scene.add(o); objs.push(Object.assign({}, b, {o})); });
   // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
   const swap = (url, pre, off) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(url, g => {
-    g.scene.traverse(m => { if (m.isMesh && m.material && !m.material.__e) { const M_ = m.material; M_.__e = 1; if (M_.emissive && M_.emissive.getHex() === 0) { M_.emissive.copy(M_.color).multiplyScalar(.28); M_.emissiveIntensity = 1; } } });
+    // White emission washes out vertex colors. Keep only the screen glow.
+    const tuned = new Set();
+    g.scene.traverse(m => {
+      const mat = m.material;
+      if (!m.isMesh || !mat?.emissive || tuned.has(mat)) return;
+      tuned.add(mat);
+      if (pre === 'c') {
+        if (mat.name === 'Display') mat.emissive.setHex(0x172e50);
+      } else if (!mat.emissive.getHex()) {
+        mat.emissive.copy(mat.color).multiplyScalar(.28);
+        mat.emissiveIntensity = 1;
+      }
+    });
     const HIDE = new T.MeshBasicMaterial({visible: false});
     objs.forEach(b => { if (b.k === undefined || (b.k >= 100) !== !!off) return; const n = g.scene.getObjectByName(pre + (b.k - off)); if (!n) return; const c = n.clone(); c.position.set(0, 0, 0);
       if (b.o.isMesh) b.o.material = HIDE; else [...b.o.children].forEach(x => b.o.remove(x)); b.o.add(c); }); });
@@ -133,8 +145,67 @@ if (cv) {
       objs.forEach(b => { if (!b.in) return; const p = b.body.position; if (p.y < FY - 3 || Math.abs(p.x) > HW + 3) { p.set((rnd() * 2 - 1) * (HW - 1.3), TOP + 2, (Z0 + Z1) / 2); b.body.velocity.set(0, 0, 0); } b.o.position.copy(p); b.o.quaternion.copy(b.body.quaternion); });
     };
     return {walls, step}; })() : null;
+  // Screen-space lanes. Keep a common scroll rate so the gap between two
+  // objects survives long articles and reverse scrolling. Alternating inside
+  // and outside slots keeps the central text column clear.
+  const lanes = !PILE && !KIT && FIG ? (() => {
+    const slots = [];
+    const covers = objs.filter(b=>b.k===undefined);
+    const devices = objs.filter(b=>b.k!==undefined);
+    for (let i=0; i<devices.length; i++) {
+      const side = i%2 ? 1 : -1, row = 2*Math.floor(i/2);
+      slots.push({b:devices[i], side, row});
+      if (covers[i]) slots.push({b:covers[i], side, row:row+1});
+    }
+    // Leave the last cover slot empty rather than placing the last hardware
+    // back-to-back with the first when the ribbon wraps.
+    const period = devices.length;
+    const half = Math.tan(T.MathUtils.degToRad(cam.fov*.5));
+    const neutral = new T.DirectionalLight(0xfffbf2, 1.88);
+    neutral.position.set(0, 3, 7);
+    scene.add(neutral);
+    slots.forEach(({b,row,side})=>{
+      const isDevice = b.k>=100;
+      b.o.rotation.set(FLAT.has(b.k) ? .68 : .14, -side*.22, side*(row%4<2 ? -.25 : .22));
+      b.depth = isDevice ? 10.7+(row%3)*.89 : 14.8+(row%3)*.64;
+      b.span = isDevice ? Math.max(...CON[b.k-100]) :
+        new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() / b.o.scale.x;
+    });
+    // Keep the consoles inside the space on either side of the content column.
+    const column = document.getElementById('skills');
+    let space;
+    function measure() {
+      const width = column?.getBoundingClientRect().width || innerWidth*.7;
+      space = Math.max(0, (document.documentElement.clientWidth-width)/2 - Math.min(38, innerWidth*.0225));
+    }
+    measure();
+    if(column) new ResizeObserver(measure).observe(column);
+    addEventListener('resize', measure);
+    return (time,scroll,kick,still)=>{
+      const w = innerWidth, h = innerHeight;
+      const narrow = w < 750, pitch = h / (narrow ? 4.35 : 5.48);
+      const drift = still ? 2*Math.round(scroll) : time*.031 + scroll*1.8 + kick*kick*.062;
+      for (const {b,side,row} of slots) {
+        const model = b.o, phase = still ? 0 : Math.sin(time*.36+b.ph);
+        const y = ((row + (narrow ? .65 : .96) + (side>0 ? .09 : 0) - drift + 1) % period + period) % period - 1;
+        const top = (y + .036*phase)*pitch;
+        model.visible = top > -pitch*.81 && top < h+pitch*.81;
+        if (!model.visible) continue;
+        const unit = 2*b.depth*half/h;
+        const band = w>1100 ? space : Math.max(space, w*(narrow ? .17 : .125));
+        const size = Math.min(163, pitch*.77, band*.66);
+        const inset = band*(row%4<2 ? .56 : .43) + size*(phase*.06 + sx*.048*side);
+        const x = w*.5-inset;
+        model.scale.setScalar(unit*size*(b.k>=100 ? 1 : .78)/b.span);
+        model.position.set(side*x*unit, (h*.5-top)*unit, -b.depth);
+        model.position.applyQuaternion(cam.quaternion).add(cam.position);
+        model.rotation.y = -side*.224 + .207*phase;
+        model.rotation.z = side*(row%4<2 ? -.25 : .22) + phase*.066;
+      }
+    };
+  })() : null;
   // 떠다니기(기본): 양옆에서 천천히 오르내리고 살짝 흔들린다. 서로 가까워지면 옆과 앞뒤로 비켜 간다. 구역이 완성되면 한 번 살짝 떠오른다
-  const FL = PILE ? null : (() => {
+  const FL = (PILE || lanes) ? null : (() => {
     objs.forEach(b => { b.z = b.o.position.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
     return (t, dt, sc, kick) => {
       objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp * .36 + b.ph) * .3 + (b.fly ? t * b.sp * .05 : 0) + sc * (.18 + b.sp * .7) + kick * kick * .25; b.py = ((yy + 9) % 18 + 18) % 18 - 9; b.px = b.x + Math.cos(t * b.sp * .25 + b.ph) * (b.fly ? b.fly * .4 : .2);
@@ -147,7 +218,7 @@ if (cv) {
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: LT && !DKO ? .5 : .75, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
   const size = () => { const w = innerWidth, h = innerHeight;
-    if (!PH && document.documentElement.classList.contains('orbit')) {
+    if (!PH && !lanes && document.documentElement.classList.contains('orbit')) {
       const ratio=Math.min(1,w/h/1.32);
       objs.forEach((b,i)=>{
         b.initialScale??=b.o.scale.x;
@@ -171,7 +242,9 @@ if (cv) {
     const sc = scrollY / innerHeight; const active=root.classList.contains('orbit') && !quiet.matches;
     cam.position.set(sx * (active?1.55:.5), -sy * (active?.98:.3), 9);
     cam.lookAt(sx * (active?.78:.15), -sy * (active?.49:.1), 0);
-    if (PH) PH.step(t, dt, st); else FL(t, dt, sc, kick);
+    if (PH) PH.step(t, dt, st);
+    else if (lanes) lanes(t, sc, kick, quiet.matches);
+    else FL(t, dt, sc, kick);
     if (TONE === 'dusk') { const H = document.documentElement.scrollHeight, f = Math.min(1, Math.max(0, (scrollY + innerHeight * .75) / H)); let k = 1; while (k < DUSK.length - 1 && DUSK[k][0] < f) k++; const [a, ca] = DUSK[k - 1], [b, cb] = DUSK[k]; scene.fog.color.copy(ca).lerp(cb, (f - a) / Math.max(1e-3, b - a)); }
     pts.rotation.y = t * .006 + sx * .1; pts.position.y = (sc * .6) % 3;
     R.render(scene, cam); }

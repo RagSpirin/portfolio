@@ -301,3 +301,61 @@ html.reading-details{overflow:hidden}
   :root.orbit.folio .main .shelf .obr{height:min(11vw,6svh)}
   .folio .main .review-copy p{line-height:1.46}
 }
+
+
+/* Miniatures share the same live cards and notes as the overview. */
+.folio .hint{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#c1ceee}
+.folio .inspect-model{background:none;font:inherit;color:var(--ice);cursor:pointer;font-size:14px;font-weight:650;border:0;padding:5px 0;line-height:1.4;white-space:nowrap}
+:root.orbit.folio .main .shelf button.inspect-model{aspect-ratio:auto;width:auto;height:auto;min-height:0;opacity:1;transform:none;box-shadow:none;filter:none;overflow:visible;border-radius:0}
+.folio .shelf .inspect-model::after{display:none}
+.folio .inspect-model:hover{text-decoration:underline;text-underline-offset:4px}
+:root.orbit.folio .main .shelf .obr{height:clamp(62px,10svh,103px);margin:2px 0 10px}
+:root.orbit.folio .main .ob.model-ready{background:radial-gradient(ellipse at 50% 58%,#8fbaff24,transparent 70%)}
+:root.orbit.folio .main :is(.obr,.cr) .model-ready{cursor:zoom-in}
+.folio .ob.model-ready:after{display:none}
+.folio .object-view{position:fixed;inset:0;width:min(530px,93vw);max-height:92dvh;overscroll-behavior:contain;scrollbar-width:thin;color-scheme:dark;margin:auto;box-sizing:border-box;padding:0;border:1px solid #bcdcff59;border-radius:24px;background:#111d38;color:white;box-shadow:0 32px 92px #02031796;overflow:auto}
+.object-view::backdrop{background:#02081bd4;backdrop-filter:blur(12px)}
+.object-view header,.object-tools{display:flex;align-items:center;justify-content:space-between;padding:10px 22px;font-size:14px}
+.object-view header{font-weight:700;letter-spacing:.02em;background:#162443;position:sticky;top:0;z-index:3;border-bottom:1px solid #bcdcff29}
+.object-view button{background:none;cursor:pointer;border:0;border-radius:10px;padding:0;color:white;font:inherit}
+.object-view button:hover{color:var(--ice);background:#b8efff21}
+.object-view header button,.object-stage button{font-size:29px;font-weight:400;line-height:1;width:40px;height:40px}
+.object-stage{position:relative;background:radial-gradient(ellipse farthest-side at 50% 95%,#74fedc40,transparent 33%),radial-gradient(ellipse at 55% 50%,#4c6092,#1b2c53 67%,#152543);isolation:isolate}
+.object-stage:before{position:absolute;inset:86% 27% 5%;background:#020d24a6;filter:blur(9px);border-radius:50%;content:'';z-index:-1}
+.object-stage canvas{display:block;width:100%;height:clamp(180px,39svh,380px);touch-action:none;cursor:grab}
+.object-stage canvas:active{cursor:grabbing}
+.object-stage button{position:absolute;top:calc(50% - 22px);border-radius:50%;background:#0b183778;border:1px solid #9ab9f64a}
+.object-stage button:first-of-type{left:12px}
+.object-stage button:last-of-type{right:12px}
+.object-tools{background:#162443;color:#c6d5f7;padding-block:4px;font-size:13px}
+.object-tools button{border:1px solid #c6d5f744;padding:4px 14px}
+.object-copy{padding:18px 24px 14px;word-break:keep-all}
+.object-copy small{color:var(--ice);font-size:14px;font-weight:650}
+.object-copy h2{font-size:clamp(20px,3svh,26px);margin:5px 0 9px;line-height:1.3;letter-spacing:-.035em}
+.object-copy p{font-size:15px;line-height:1.6;margin:0;color:#deebff}
+.object-view footer{padding:0 24px 20px}
+.object-view footer button{background:var(--ice);color:#0c2035;font-size:15px;font-weight:bold;padding:11px 20px}
+.object-view footer button:hover{background:#cafef2;color:#111d38}
+@media(max-width:660px){
+  .folio .inspect-model,.folio .hint{font-size:12px}
+  :root.orbit.folio .main .shelf .obr{height:min(14vw,9svh);margin:0 0 6px}
+  :root.orbit.folio .main .shelf.bk .obr{height:min(11.5vw,8svh)}
+  .folio .object-copy{padding:12px 18px}
+  .object-view header{padding:5px 14px}
+  .object-stage canvas{height:min(64vw,37svh)}
+  .object-stage button{width:34px;height:38px}
+  .object-stage button:first-of-type{left:5px}
+  .object-stage button:last-of-type{right:5px}
+  .object-view footer{padding:0 18px 16px}
+}
+
+/* Keep the floating hardware clear of the island, navigation and mobile copy. */
+:root.orbit.folio.au[data-tone] #bg{filter:saturate(1.05) blur(.65px)}
+@media(min-width:1101px){
+  :root.orbit.folio #bg{mask-image:linear-gradient(to bottom,#000 24%,#0003 40%,#0003 66%,#000 83%)}
+}
+@media(max-width:750px){
+  :root.orbit.folio #bg{mask-image:linear-gradient(to bottom,#000 20%,#0004 34%,#0003 87%,#000 100%)}
+}
+:root.folio:has(.object-view[open]){overflow:hidden}
+.folio .inspect-model:focus-visible,.object-view :focus-visible{outline:2px solid var(--ice);outline-offset:2px}
