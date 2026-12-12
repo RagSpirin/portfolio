@@ -3,8 +3,9 @@ if (document.documentElement.classList.contains('orbit')) {
   const photo = find('.hero .pt');
   photo.insertAdjacentHTML('afterbegin',`<div class="orbit-portrait" aria-hidden="true"><i></i><i></i><i></i></div>`);
   const how = find('.hero .how');
-  how.innerHTML = `<button type="button" class="orbit-play"><span aria-hidden="true"></span>커튼콜 플레이 영상</button>
-    <a href="#projects" class="orbit-projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>`;
+  how.innerHTML = `<button type="button" class="orbit-play"><span aria-hidden="true"></span><b>커튼콜 플레이 영상<small>4인 팀장 · 기획 및 구현</small></b></button>
+    <div class="hero-path"><a href="../sub/axe/index.html">갓 오브 워 전투 분석 <span aria-hidden="true">↗</span></a><a href="#test">외줄 테스트 기록 <span aria-hidden="true">↓</span></a>
+    <a href="#projects" class="orbit-projects">전체 프로젝트 <span aria-hidden="true">↓</span></a></div>`;
   how.insertAdjacentHTML('afterend','<nav class="orbit-links" aria-label="구역 바로가기"></nav>');
   const links=find('.orbit-links');
   for(const section of document.querySelectorAll('.main:not(.pj) .sec[id]')){

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {createTour} from './journey.js';
 import {furnish,actor} from './island.js';
 
 // The same camera, rig, and item models as the original home.
@@ -80,7 +81,8 @@ export function createWorld(scene, hero, anchor, texture) {
     const g=group(land,x,y,z);layer(g,draw); stages.push({g,at,k:0});return g;
   }
   const grow=furnish({unlock,block,barrel,stone,gem,cone,glow,land});
-  const player=actor();
+  const player=actor(), tour=createTour(anchor);
+  let angle=0, displayed=-1;
   const rim=mesh(sky,new T.TorusGeometry(1.386,.008,6,120),basic(0x7fe7fe),0,0,0);
   const arc=mesh(sky,new T.TorusGeometry(1.465,.012,6,96,1.26),basic(gold),0,0,0);
   const arc2=arc.clone();sky.add(arc2);
@@ -124,29 +126,43 @@ export function createWorld(scene, hero, anchor, texture) {
       if(n!==prior){
         if(prior>=0 && n>prior)ping=t;
         prior=n;dispatchEvent(new Event('pf:got'));
-        nodes.forEach((m,i)=>{m.material=i<n?bright:dim;m.scale.set(i<n?.076:.035,i<n?.046:.026,.034);});
+      }
+      tour.update(n);
+      const shown=tour.preview??n;
+      if(shown!==displayed){
+        displayed=shown;
+        nodes.forEach((m,i)=>{m.material=i<shown?bright:dim;m.scale.set(i<shown?.076:.035,i<shown?.046:.026,.034);});
       }
       const still=reduced.matches, time=still?0:t, pulse=still?0:Math.max(0,1-(t-ping)*1.9);
       const age=t-pickAt;
-      prize.visible=age<2.6;
+      prize.visible=tour.preview===null && age<2.6;
       if(prize.visible){
         prize.scale.setScalar(still?1:Math.min(1,age*6,(2.6-age)*4));
         prize.rotation.y=still?0:Math.sin(age*3)*.59;shine.material.opacity=.4+.15*Math.sin(time*5);
       }
       for(const s of stages){
-        s.k+=((s.at<=n && !(s.g.position.y>2.7 && prize.visible)?1:0)-s.k)*(still?1:Math.min(1,dt*6));
+        s.k+=((s.at<=shown && !(s.g.position.y>2.7 && prize.visible)?1:0)-s.k)*(still?1:Math.min(1,dt*6));
         s.g.visible=s.k>.01;s.g.scale.setScalar(s.k);
       }
-      grow(time,n);
+      grow(time,shown);
       arc.rotation.z=time*.27;arc2.rotation.z=arc.rotation.z+Math.PI;
       haze.material.opacity=.55+pulse*.41;
       sparks.forEach((m,i)=>{let r=.022+.019*Math.sin(time*1.79+i*2); m.scale.set(r,.069*r/.04,r);});
       root.scale.setScalar(hs);root.position.y=hs*(.82+.045*Math.sin(time*1.66));
-      land.rotation.y=.09*Math.sin(time*.82);
+      const touring=tour.preview!==null;
+      angle+=Math.atan2(Math.sin(tour.yaw-angle),Math.cos(tour.yaw-angle))*(still||!touring?1:Math.min(1,dt*14));
+      if(!touring)angle=0;
+      land.rotation.y=touring?angle:.09*Math.sin(time*.82);
       hero.scale.setScalar(.75);
 
       hero.position.y=root.position.y+hs*.115*Math.sin(pulse*Math.PI);
-      player.move(time,dt,model,hero,hs,n,pulse);
+      player.move(time,dt,model,hero,hs,shown,pulse);
+      if(touring && model){
+        hero.rotation.y+=angle;
+        const {x,z}=hero.position;
+        hero.position.x=x*Math.cos(angle)+z*Math.sin(angle);
+        hero.position.z=z*Math.cos(angle)-x*Math.sin(angle);
+      }
     }
   };
 }
