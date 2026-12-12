@@ -50,10 +50,13 @@
     }
   }
   window.pfAmbient = {
+    // Slow only idle movement. Input feedback and chapter changes use real time.
+    rate: .32,
     add(draw) { layers.add(draw); request(); },
     request,
     kit(loader, url) { return sharedKit ??= loader.loadAsync(url); }
   };
+  html.style.setProperty('--sl-drift-rate', window.pfAmbient.rate);
   function setMotion(on) {
     playing = on;
     html.dataset.motion = on ? 'on' : 'off';

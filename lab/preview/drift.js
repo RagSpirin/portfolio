@@ -16,7 +16,7 @@ function startDrift(canvas){
   let inView=false,loading=false,stage,frame=0,last=0,time=0;
   let width=0,height=0,left=0,right=0,home=false,portrait=false,top=0,band=0;
   const allowed=()=>inView&&!blocked&&!document.hidden&&height>=220&&
-    (portrait?band>=166&&width>=355:!mobile.matches&&(!home||desktop.matches)&&Math.min(left,right)>=40);
+    (portrait?band>=166&&left>=29:!mobile.matches&&(!home||desktop.matches)&&Math.min(left,right)>=40);
 
   function measure(){
     home=root.dataset.zone==='work';
@@ -28,9 +28,12 @@ function startDrift(canvas){
     right=Math.floor(Math.min(limit,bounds.right-box.right-6));
     portrait=mobile.matches&&home;
     if(portrait){
-      top=work.querySelector('.works').getBoundingClientRect().bottom;
-      band=work.querySelector('#credit').getBoundingClientRect().top-top;
-      left=right=Math.min(width*.168,band*.23);
+      const media=work.querySelector('.screen').getBoundingClientRect();
+      top=media.top;
+      band=media.height;
+      // A landscape phone uses the side-by-side layout, so the left edge of
+      // the movie may be in the middle of the page. Only use real gutters.
+      left=right=Math.min(media.left-bounds.left,bounds.right-media.right)-2;
     }
     if(!allowed())stage?.clear();
     update();
@@ -52,13 +55,13 @@ function startDrift(canvas){
     if(!allowed()||stage.lost())return;
     const fixed=still();
     if(!fixed&&last&&now-last<(lite?62:32)){frame=requestAnimationFrame(draw);return;}
-    if(last&&!fixed)time+=Math.min(.09,(now-last)/1000);
+    if(last&&!fixed)time+=.32*Math.min(.09,(now-last)/1000);
     last=now;
     stage.render(width,height,left,right,time,home,work.dataset.selected,portrait,top,band);
     if(!fixed)frame=requestAnimationFrame(draw);
   }
   const resize=new ResizeObserver(measure);
-  for(const element of [canvas,deck,profile,work.querySelector("#feature"),work.querySelector(".works")])resize.observe(element);
+  for(const element of [canvas,deck,profile,work.querySelector('.screen'),work.querySelector(".works")])resize.observe(element);
   document.addEventListener('scroll',()=>{if(portrait)measure();},{passive:true});
   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;update();}).observe(canvas);
   new MutationObserver(measure).observe(root,{attributeFilter:['data-zone','data-motion']});

@@ -255,7 +255,12 @@ if (cv) {
       });
     }
     R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (PH) PH.walls(); }; addEventListener('resize', size); size();
-  let mx = 0, my = 0, sx = 0, sy = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
+  let mx = 0, my = 0, sx = 0, sy = 0;
+  const pointerGain = .5;
+  addEventListener('pointermove', e => {
+    mx = (e.clientX / innerWidth - .5) * pointerGain;
+    my = (e.clientY / innerHeight - .5) * pointerGain;
+  }, {passive: true});
   const cur = PAL[0].map(c => c.clone()); let st = 0, kick = 0, pst = 0;
   const root = document.documentElement, quiet=matchMedia("(prefers-reduced-motion: reduce)");
   // Integrate time instead of deriving it from the absolute frame timestamp.
@@ -266,7 +271,8 @@ if (cv) {
   let prevA, prevB;
   ambient.add((ms, dt, playing) => {
     amount += ((quiet.matches ? .44 : 1)-amount)*Math.min(1,dt*3);
-    t += dt*amount;
+    const driftDelta = dt * ambient.rate;
+    t += driftDelta * amount;
     if (playing && dt) sc += (scrollY-oldScroll)/innerHeight*amount;
     oldScroll = scrollY;
     st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length);
@@ -285,9 +291,9 @@ if (cv) {
     const active=root.classList.contains('orbit');
     cam.position.set(sx * (active?1.55:.5)*amount, -sy * (active?.98:.3)*amount, 9);
     cam.lookAt(sx * (active?.78:.15)*amount, -sy * (active?.49:.1)*amount, 0);
-    if (PH) PH.step(t, dt, st);
+    if (PH) PH.step(t, driftDelta, st);
     else if (lanes) lanes(t, sc, kick, amount);
-    else FL(t, dt, sc, kick);
+    else FL(t, driftDelta, sc, kick);
     if (TONE === 'dusk') { const H = document.documentElement.scrollHeight, f = Math.min(1, Math.max(0, (scrollY + innerHeight * .75) / H)); let k = 1; while (k < DUSK.length - 1 && DUSK[k][0] < f) k++; const [a, ca] = DUSK[k - 1], [b, cb] = DUSK[k]; scene.fog.color.copy(ca).lerp(cb, (f - a) / Math.max(1e-3, b - a)); }
     pts.rotation.y = t * .006 + sx * .1; pts.position.y = (sc * .6) % 3;
     R.render(scene, cam);

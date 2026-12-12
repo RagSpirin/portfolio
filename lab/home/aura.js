@@ -4,6 +4,7 @@
 // 주소 ?aura=0 이면 끈다(예전 보랏빛 판).
 (() => {
   const root = document.documentElement;
+  const ambient = window.pfAmbient;
   if (new URLSearchParams(location.search).get('aura') === '0' || root.dataset.tone !== 'glass') return;
   const cv = document.createElement('canvas'); cv.id = 'au'; cv.setAttribute('aria-hidden', 'true');
   const bg = document.getElementById('bg'); (bg ? bg.parentNode : document.body).insertBefore(cv, bg || document.body.firstChild);
@@ -28,7 +29,7 @@ void main(){
     add+=WC[i]*(ring*.42+trail*.12)+WC[i]*exp(-d*d/(.004+age*.02))*exp(-age*3.)*.5*W[i].w;
     lift+=ring*.9+trail*.4;
   }
-  float t=T*.045,s=SC;
+  float t=T*.045*${ambient.rate},s=SC;
   vec2 cP=vec2(as*(.26+.07*sin(t*1.3+s*.9)),.42+.09*cos(t*1.1)-.04*sin(s*.7));
   vec2 cY=vec2(as*(.52+.06*cos(t*1.0+s*.6)),.46+.08*sin(t*.9+1.3));
   vec2 cT=vec2(as*(.56+.10*sin(t*.7+2.)+.05*sin(s*.5)),.86+.06*cos(t*1.2));
@@ -70,16 +71,17 @@ void main(){
   addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('.ob, .cv > *, .sk, #eqw li.f'); if (el) wave(e.clientX, e.clientY, getComputedStyle(root).getPropertyValue('--ga').trim() || 0xd2c88a, .7); }, {passive: true});
   let w = 0, h = 0; const SCL = .5;
   const size = () => { const a = Math.max(2, Math.round(innerWidth * SCL)), b = Math.max(2, Math.round(innerHeight * SCL)); if (a !== w || b !== h) { w = a; h = b; cv.width = a; cv.height = b; gl.viewport(0, 0, a, b); } };
-  // 저절로 이는 은은한 파동: 빛 덩어리 자리에서 7~10초마다
+  // 배경 파동의 발생 간격만 늘리고 장면 전환 때 물결이 퍼지는 시간은 유지한다.
   let nextAmb = 2.5, stP = null;
   const SRC = [[.30, .58, 0], [.52, .54, 1], [.56, .14, 2], [.12, .82, 3]];
-  window.pfAmbient.add((ms, dt, moving) => {
+  ambient.add((ms, dt, moving) => {
     if (!root.classList.contains('au')) root.classList.add('au');
     size(); t = ms / 1000;
     const st = Math.max(0, Math.min(4, +(root.dataset.st || 0))); if (stP !== null && st > stP) wave(innerWidth * .5, innerHeight * .52, PAL[st][1], 1.5); stP = st;
     const mix = moving ? 1 - Math.exp(-1.2 * dt) : 1;
     cur.forEach((c, i) => { for (let j = 0; j < 3; j++) c[j] += (PAL[st][i][j] - c[j]) * mix; });
-    if (t > nextAmb) { nextAmb = t + 7 + Math.random() * 3; const s = SRC[Math.floor(Math.random() * SRC.length)]; wave(innerWidth * s[0], innerHeight * s[1], cur[s[2]], .45); }
+    const drift = t * ambient.rate;
+    if (drift > nextAmb) { nextAmb = drift + 7 + Math.random() * 3; const s = SRC[Math.floor(Math.random() * SRC.length)]; wave(innerWidth * s[0], innerHeight * s[1], cur[s[2]], .45); }
     K = Math.max(0, K - dt * .72);
     gl.uniform2f(uR, w, h); gl.uniform1f(uT, t); gl.uniform1f(uS, scrollY / Math.max(1, innerHeight)); gl.uniform1f(uK, K);
     uC.forEach((u, i) => gl.uniform3fv(u, cur[i])); gl.uniform4fv(uW, WV); gl.uniform3fv(uWC, WCv);

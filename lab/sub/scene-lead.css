@@ -295,6 +295,7 @@ html:has(#sl-view[open]){overflow:hidden}
   #sl-view>div:first-child{font-size:13px;gap:10px;padding:9px 12px}
 }
 @media(prefers-reduced-motion:no-preference){
+  :root:not([data-motion=off]) #scene-lead .sl-dark:before{animation-duration:calc(17s / var(--sl-drift-rate,1))}
   :root:not([data-motion=off]) #scene-lead .sl-steps:before{transition:transform .32s cubic-bezier(.22,.9,.32,1)}
   :root:not([data-motion=off]) #scene-lead .sl-steps button{transition:color .17s ease,background-color .17s ease}
   :root:not([data-motion=off]) #scene-lead .sl-stack>figure{transition:opacity .25s ease}

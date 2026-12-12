@@ -10,7 +10,7 @@
 if(location.pathname.endsWith('/lab/preview')) history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash);
 try { document.documentElement.dataset.motion=localStorage.getItem('jhr-motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'); } catch {}
 </script>
-<link rel="modulepreload" href="showpiece.js">
+<link rel="preload" as="image" href="../../curtaincall/assets/m3-tightrope-duet.webp">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="sky.css">
@@ -58,20 +58,12 @@ try { document.documentElement.dataset.motion=localStorage.getItem('jhr-motion')
 <main>
   <section id="work" aria-label="프로젝트와 경험" tabindex="-1">
     <div class="wall" aria-hidden="true">
-      <div class="pan">
-        <div class="art current" data-art="cc"><img fetchpriority="low" src="../../curtaincall/assets/zone-entry-concept.webp" alt=""></div>
-        <div class="art" data-art="pin"><img data-src="../../pinball/teddy-boss.webp" alt=""></div>
-        <div class="art" data-art="axe"><img data-src="../../analysis/leviathan-axe/img/axe-hero.webp" alt=""></div>
-        <div class="art" data-art="go"><img data-src="../../golem/portal-concept.webp" alt=""></div>
-        <div class="art" data-art="qa"><img data-src="../../qa-journal/notes/welcome-kit.webp" alt=""></div>
-        <div class="art" data-art="co"><img data-src="../../student-council/orientation-stage.webp" alt=""></div>
-      </div>
       <div class="haze"></div>
       <div class="dust"></div>
       <canvas id="aurora"></canvas>
     </div>
     <div class="deck wrap">
-      <div class="works" role="group" aria-label="작업 선택" aria-controls="feature">
+      <div class="works" role="group" aria-label="작업 선택" aria-controls="feature media-open">
         <button data-doc="cc" data-url="../cc/index.html" aria-label="커튼콜" aria-pressed="true"><span><img src="../../curtaincall/assets/m3-cannon-catch.webp" alt=""></span><strong>커튼콜</strong></button>
         <button data-doc="pin" data-url="../sub/pinball/index.html" aria-label="DOLL EYE PINBALL" aria-pressed="false"><span><img src="../../pinball/teddy-boss.webp" alt=""></span><strong>핀볼</strong></button>
         <button data-doc="axe" data-url="../sub/axe/index.html" aria-label="리바이어던 도끼" aria-pressed="false"><span><img src="../../analysis/leviathan-axe/img/axe-hero.webp" alt=""></span><strong>전투 분석</strong></button>
@@ -79,34 +71,38 @@ try { document.documentElement.dataset.motion=localStorage.getItem('jhr-motion')
         <button data-doc="qa" data-url="../sub/qa/index.html" aria-label="펄어비스 QA" aria-pressed="false"><span><img src="../../qa-journal/notes/welcome-kit.webp" alt=""></span><strong>펄어비스 QA</strong></button>
         <button data-doc="co" data-url="../sub/council/index.html" aria-label="새내기 배움터" aria-pressed="false"><span><img src="../../student-council/orientation-stage.webp" alt=""></span><strong>학생회</strong></button>
       </div>
-      <div id="feature">
-        <div class="copy" aria-live="polite" aria-atomic="true">
-          <p id="credit"></p>
-          <h1>커튼콜</h1>
-          <p id="blurb"></p>
-        </div>
-        <div class="actions">
-          <button id="play" class="primary" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3q0-2 2-1l12 7q1 1 0 2L6 18q-2 1-2-1Z"/></svg>플레이 영상</button>
-          <a id="detail" href="../cc/index.html">기획 과정 보기</a>
-          <button data-open="specs" aria-label="담당 업무와 도구" title="담당 업무와 도구" aria-haspopup="dialog"><svg width="24" height="18" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><circle cx="4" cy="9" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="20" cy="9" r="2"/></svg></button>
-        </div>
-        <a id="source-link" href="https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG" target="_blank" rel="noopener">기획서 원본 ↗</a>
+      <div class="controls" role="group" aria-label="다른 작업 선택">
+        <div class="counter"><button aria-label="이전 작업" aria-keyshortcuts="ArrowLeft">‹</button><span><b>01</b> / 06</span><button aria-label="다음 작업" aria-keyshortcuts="ArrowRight">›</button></div>
       </div>
-      <div class="controls">
-        <span class="keys"><kbd>←</kbd><kbd>→</kbd> 작업 선택</span>
-        <div class="counter"><button aria-label="이전 작업">‹</button><span><b>01</b> / 06</span><button aria-label="다음 작업">›</button></div>
+      <div class="spotlight">
+        <div id="feature">
+          <div class="copy" aria-live="polite" aria-atomic="true">
+            <p id="credit"></p>
+            <h1>커튼콜</h1>
+            <p id="blurb"></p>
+          </div>
+          <div class="actions">
+            <a class="primary" id="detail" href="../cc/index.html">기획 과정 보기</a>
+            <a id="source-link" href="https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG" target="_blank" rel="noopener">기획서 원본 ↗</a>
+          </div>
+          <button class="work-notes" data-open="specs" aria-haspopup="dialog">담당 업무와 도구 <span aria-hidden="true">＋</span></button>
+        </div>
+        <div class="reel">
+          <div class="screen">
+            <button type="button" id="media-open" aria-haspopup="dialog" aria-label="크게 보기">
+              <span class="footage"></span>
+              <span class="enlarge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M3 12v5h5M12 3h5v5M12 17h5v-5"/></svg><span>크게 보기</span></span>
+            </button>
+            <div class="transport" hidden>
+              <button id="media-toggle" type="button" aria-label="영상 재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7z"/></svg></button>
+              <time>0:00</time>
+              <input type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치">
+              <time>0:00</time>
+            </div>
+          </div>
+          <div class="takes" role="group" aria-label="작업 장면 선택"></div>
+        </div>
       </div>
-    </div>
-    <div class="exhibit">
-      <button type="button" id="showpiece" aria-haspopup="dialog" aria-controls="model-room" aria-label="3D 모형 확대" disabled>
-        <span class="orbit-light" aria-hidden="true"></span>
-        <span class="miniature"><canvas role="img" aria-label="드래그하거나 방향키로 회전"></canvas></span>
-        <span class="expand-model">3D 확대 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7V2h5M2 2l5 5m7 2v5H9m5 0L9 9"/></svg></span>
-      </button>
-      <button type="button" id="caption" aria-haspopup="dialog">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><circle cx="7" cy="8" r="1.6"/><path d="m3 15 4-4 3 3 4-5 4 4"/></svg>
-        <span>이미지 보기</span>
-      </button>
     </div>
   </section>
   <div id="profile" class="theatre" hidden>
@@ -130,19 +126,6 @@ try { document.documentElement.dataset.motion=localStorage.getItem('jhr-motion')
     <a href="https://github.com/RagSpirin" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </div>
-<dialog id="model-room" aria-labelledby="model-title">
-  <div class="model-body">
-    <div class="model-header">
-      <div><p class="model-project"></p><h2 id="model-title"></h2></div>
-      <button type="button" class="model-close" aria-label="3D 모형 닫기">×</button>
-    </div>
-    <div class="model-stage"></div>
-    <div class="model-foot">
-      <span>드래그 또는 방향키로 회전</span>
-      <button type="button" class="model-reset">처음 각도로</button>
-    </div>
-  </div>
-</dialog>
 <dialog id="reader" aria-labelledby="reader-title">
   <div class="reader-head"><h2 id="reader-title"></h2><button aria-label="닫기" id="close" autofocus>×</button></div>
   <div id="sheets"></div>

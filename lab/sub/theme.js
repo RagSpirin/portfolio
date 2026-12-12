@@ -104,9 +104,9 @@ if (cvR && innerWidth > 1100) {
   ambient.add((ms, dt, moving) => {
     if (innerWidth <= 1100 || !root.classList.contains('in')) return;
     if (!moving) { hop = 0; hv = ht; }
-    const t = ms / 1000; size(); readGa();
+    const t = ms * ambient.rate / 1000; size(); readGa();
     rim.color.copy(gaC); ring.material.color.lerp(gaC, .05);
-    if (mixer) mixer.update(dt);
+    if (mixer) mixer.update(dt * ambient.rate);
     hop = Math.max(0, hop - dt * 1.4); const up = Math.sin(hop * Math.PI);
     W.position.y = Math.sin(t * 1.3) * .03 + up * .35; W.rotation.y = Math.sin(t * .45) * .5 + hop * Math.PI * 2 * (1 - hop) * .5 - .25;
     if (KIT === 'golem' && acc.userData.y) acc.position.y = acc.userData.y + Math.sin(t * 1.8) * .05;
@@ -189,7 +189,7 @@ if (cfg && innerWidth > 1100) {
   ambient.add((ms, dt, moving) => {
     if (!ready || innerWidth <= 1100) return;
     if (!root.classList.contains('in') && it.sh <= .01 && !it.fly) return;
-    const t = ms / 1000; size(); readGa();
+    const t = ms * ambient.rate / 1000; size(); readGa();
     step(ms + 1, moving);
     // Chapter changes still show their completed parts when motion is disabled.
     if (!moving) {
