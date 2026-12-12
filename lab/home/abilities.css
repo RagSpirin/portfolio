@@ -1,0 +1,52 @@
+/* Original case notes alongside the selected 3D skill. */
+.folio #skills .ability-panel{
+  grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);
+  grid-template-rows:auto auto;
+  align-content:center;
+  row-gap:14px
+}
+.folio #skills .ability-intro{word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+.folio #skills .ability-intro h3{
+  font-size:clamp(19px,1.47vw,24px);font-weight:720;letter-spacing:-.04em;
+  line-height:1.36;text-wrap:pretty;color:white;margin:5px 0 0
+}
+.folio #skills .ability-panel .case-art{height:auto;aspect-ratio:16/9;border-radius:12px}
+.folio #skills .ability-panel .case-art span{padding:30px 12px 10px;font-size:13px}
+.folio #skills .ability-panel .case-text{grid-area:1/2/3/3;gap:10px}
+.folio #skills .skill-cases{
+  list-style:none;margin:0;padding:0;display:grid;gap:clamp(7px,1.3svh,14px);
+  counter-reset:ability;color:#e8edfc;font-size:clamp(15px,1.08vw,17px)
+}
+.folio #skills .skill-cases li{
+  display:grid;grid-template-columns:1.5em 1fr;gap:6px;margin:0;padding:0;
+  line-height:1.55;letter-spacing:-.02em;counter-increment:ability
+}
+.folio #skills .skill-cases li::before{
+  content:counter(ability,decimal-leading-zero);color:var(--ice);
+  font:600 .88em/1.75 ui-monospace,monospace
+}
+.folio #skills .case-text .ability-survey{
+  margin-top:4px;padding:10px 0 0;border-top:1px solid var(--line);
+  color:#ffdfac;font-size:clamp(14px,1.02vw,16px);line-height:1.55
+}
+.folio .reader-page.ability-page .co-op{margin-top:20px}
+.folio .reader-page.ability-page .skp>.pts li{padding-inline-start:26px}
+.folio .reader-page.ability-page .forms summary{word-break:keep-all;line-height:1.55}
+@media(min-width:661px) and (max-width:850px),(min-width:1101px) and (max-width:1210px){
+  :root.orbit.folio #skills .skc .sk>h3{white-space:normal;word-break:keep-all;text-wrap:balance;min-height:2.7em;display:grid;place-items:center}
+}
+@media(max-height:755px),(max-width:850px){
+  .folio #skills .skill-cases{font-size:14px;gap:7px}
+  .folio #skills .skill-cases li{line-height:1.48}
+  .folio #skills .ability-panel .case-text{gap:6px}
+}
+@media(max-width:660px){
+  :root.orbit.folio #skills .skc .sk>h3{overflow-wrap:anywhere;font-size:clamp(12px,3.2vw,13px);min-height:3.6em}
+  .folio #skills .ability-panel{grid-template-columns:1fr 34%;gap:12px;min-height:0}
+  .folio #skills .ability-intro h3{font-size:16px;line-height:1.35;margin-top:3px}
+  .folio #skills .ability-panel .case-art{aspect-ratio:1.38}
+  .folio #skills .ability-panel .case-art span{display:none}
+  .folio #skills .ability-panel .case-text{grid-area:2/1/3/3}
+  .folio #skills .case-text .ability-survey{padding-top:7px}
+  .folio #skills .skill-cases li{gap:2px}
+}

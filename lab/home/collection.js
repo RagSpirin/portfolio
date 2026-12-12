@@ -10,17 +10,6 @@ const collections={
   read:['reading','독서 노트',['맞물리는 블록','아케이드 게임기','디지털 생명체','범고래와 달','아이디어 수첩','주의와 기억','판단의 저울','밧줄과 닻']]
 };
 
-const readingCaptions=[
-  '마지막 블록을 어디에 놓을지 보이는 순간이 있습니다. 패턴을 익혀 가는 과정이 재미라는 말이 떠올랐습니다.',
-  '오락기 앞에 선 사람은 완성된 게임을 만납니다. 책에서는 그 뒤에 있던 개발팀의 시행착오를 읽었습니다.',
-  '「소프트웨어 객체의 생애 주기」에서 만난 디지털 생명체입니다. 서비스가 끝나면 이 친구를 누가 돌봐야 할까요?',
-  '범고래와 달이 번갈아 자기 이야기를 들려줍니다. 같은 바다도 화자가 바뀔 때마다 다르게 보였습니다.',
-  '열네 살부터 적어 온 노트가 책이 됐다는 이야기가 반가웠습니다. 저도 게임에 쓸 아이디어가 떠오르면 그 자리에서 적습니다.',
-  '플레이어가 멈춘 순간을 떠올리며 읽었습니다. 단서를 못 봤을까요? 앞에서 배운 조작을 잊었을까요?',
-  '서로 다른 의견을 저울에 올려 봅니다. 지금 겪는 문제에 어떤 조언이 더 잘 맞을지 생각합니다.',
-  '닻을 올려야 배가 움직입니다. 일이 막힐 때 핑계를 찾기 전에 지금 할 수 있는 행동 하나를 고릅니다.'
-];
-
 export function attachCollection(entries,loader,scene) {
   const sets=new Map(),inventory=[];
   const register=p=>{
@@ -84,7 +73,7 @@ export function attachCollection(entries,loader,scene) {
     const row=inventory.filter(it=>it.key===key);
     const title=p.host.getAttribute('aria-label')||p.host.querySelector('.bio-body strong,h3')?.textContent||section;
     const note=p.host.closest('.shelf')?.querySelectorAll('.note')[p.card];
-    const caption=(key==='read'&&readingCaptions[p.card])||note?.querySelector('.take')?.textContent||p.host.querySelector('.bio-body span')?.textContent||
+    const caption=note?.querySelector('.take')?.textContent||p.host.querySelector('.bio-body span')?.textContent||
       ['벽 사이에 틈을 내고 빛을 비춰 다음 발판을 알려 줍니다.','한 사람이 공중에서 봉을 잡는 동안 동료는 지상에서 착지를 준비합니다.','여섯 번 모두 실패한 외줄에 연습 구간을 넣었습니다.','공연과 탈출로에서 같은 조작이 같은 결과를 내도록 규칙을 모았습니다.','좁은 공장을 지나 새벽 하늘이 보이는 장면을 설계했습니다.'][key==='skills'?p.card:-1]||'';
     find('header span').textContent=section+'　'+(row.indexOf(info)+1)+' / '+row.length;
     find('small').textContent=name;

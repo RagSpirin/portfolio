@@ -1,0 +1,111 @@
+/* The shelf grows with the published text. The controls and the models share each cover's column. */
+:root.orbit.folio .main.col>:is(#play,#media){gap:clamp(8px,1.4svh,16px);padding-block:clamp(12px,1.8svh,22px)}
+:root.orbit.folio .main.col>:is(#play,#media)>.sh{padding-bottom:clamp(7px,1svh,12px)}
+:root.orbit.folio .main .shelf{grid-template-columns:minmax(0,1fr)}
+.folio .record-intro{display:grid;gap:3px;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.folio .record-intro .hint{margin:0;text-align:left;flex-wrap:wrap;color:#f3f5ff}
+.folio .record-intro .hint strong{font-size:clamp(16px,1.27vw,21px);font-weight:700;letter-spacing:-.035em}
+.folio .record-opening{font-size:clamp(14px,1.05vw,16px);line-height:1.5;margin:0;color:#cedaf0;letter-spacing:-.02em}
+:root.orbit.folio .main .shelf .record-more{display:inline;width:auto;height:auto;min-height:0;aspect-ratio:auto;margin-left:4px;padding:0;opacity:1;overflow:visible;transform:none;box-shadow:none;filter:none;background:none;color:var(--ice);font:inherit;font-size:.92em;font-weight:650;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.folio .shelf .record-more:after{display:none}
+.folio .record-stats{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;font-variant-numeric:tabular-nums}
+.folio .record-stats a,:root.orbit.folio .main .record-stats .library-launch:not([hidden]){
+  display:inline-flex;gap:.26em;align-items:baseline;min-height:0;height:auto;width:auto;
+  margin:0;padding:4px 0;border:0;aspect-ratio:auto;background:transparent;transform:none;box-shadow:none;filter:none;
+  overflow:visible;opacity:1;cursor:pointer;font-family:inherit;
+  font-size:clamp(13px,1vw,15px);font-weight:650;line-height:1.5;letter-spacing:-.02em;color:var(--ice);text-decoration:none}
+.folio .record-stats small{font-size:inherit}
+.folio .record-stats .library-launch:after{display:none}
+.folio .record-stats :is(a,button):hover,.folio .record-history a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+:root.orbit.folio .main .shelf .obr{height:clamp(56px,9svh,100px);margin:0 0 6px}
+:root.orbit.folio .main .shelf .cv button{height:clamp(92px,15.5svh,168px)}
+.folio .shelf .review{margin-top:clamp(12px,1.8svh,22px);padding-top:clamp(10px,1.55svh,19px)}
+.folio .main .shelf .review-copy{gap:clamp(5px,.9svh,10px);grid-template-columns:minmax(0,1fr)}
+.folio .review-title{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.folio .main .review-copy .review-title h3{margin:0;font-size:clamp(21px,1.65vw,28px)}
+.folio .review-author{color:#c8d4f0;font-size:14px}
+.folio .main .review-copy p.pick-note{font-size:clamp(15px,1.1vw,18px);line-height:1.6;letter-spacing:-.019em;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.folio .review-copy .inline-actions{gap:0 16px}
+.folio .main .shelf .review-copy .read-more{background:transparent;overflow:visible}
+.folio .main .shelf .review-copy .read-more:after{display:none}
+.folio .main .record-stats [hidden],.folio .record-archive[hidden],.folio .full-note .note[hidden]{display:none!important}
+
+/* Full reviews, comparison evidence and the original photo. */
+.folio .full-note .note{max-width:none;margin:0;padding:0;border:0}
+.folio .full-note .note .kd,.folio .full-note .record-source,.folio .record-history a{color:var(--ice)}
+.folio .full-note .note .ky{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0;color:#c1d5fa;font-size:14px}
+.folio .full-note .note .nt{padding-top:16px;color:#e9eeff;margin:0 0 14px}
+html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;border:0;color:inherit;font:inherit}
+.folio .full-note .pick-by{margin:0;color:#cbd8f4;font-size:15px}
+.folio .full-note .pick-to{display:flex;align-items:center;gap:14px;color:#b6cae7;margin:18px 0 6px}
+.folio .full-note .pick-to b{color:var(--ice)}
+.folio .full-note .pick-to img{display:inline-block;vertical-align:middle;margin-right:7px;filter:brightness(0) invert(1)}
+.folio .full-note .pick-case{margin:0 0 12px}
+.folio .record-shot{display:grid;gap:8px;margin:16px 0 22px;color:var(--ice)}
+.folio .record-shot span{display:block;overflow:hidden;border-radius:12px}
+.folio .record-shot img{display:block;width:100%;height:auto}
+.folio .record-shot small{font-size:14px}
+
+/* Personal records use the same native detail reader as the rest of the portfolio. */
+.record-history{display:grid;gap:22px}
+.record-history h4{font-size:clamp(18px,1.6vw,23px);line-height:1.35;letter-spacing:-.035em;margin:0;color:white}
+.record-history .medium-lead{font-size:16px;line-height:1.75;margin:10px 0 0;color:#dfebff}
+.record-history .record-spread{display:grid;gap:12px}
+.record-history :is(.steam-record,.cinema-record-body){display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:20px}
+.record-history :is(.steam-scene,.cinema-capture){margin:0;padding:0;color:#c5d4ee;font-size:13px;line-height:1.5;background:none;border:0;text-align:left;cursor:zoom-in}
+.record-history :is(.steam-scene,.cinema-capture) img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:6px}
+.record-history :is(.steam-heading,.cinema-record-head){display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.record-history :is(.steam-heading,.cinema-record-head) a{font-size:14px}
+.record-history :is(.steam-heading,.cinema-record-head,.device-summary) h3{font-size:19px;margin:0}
+.record-history .steam-heading img{width:24px;height:24px;filter:brightness(0) invert(1)}
+.record-history :is(.record-total,.cinema-stats dd){font-size:27px;font-weight:750;letter-spacing:-.04em;margin:0;color:#fff}
+.record-history :is(.record-total,.cinema-stats dd) small,.record-history .approx{font-size:15px;margin-inline:4px;color:#cee1fa}
+.record-history :is(.record-basis,.library-generations,.metric-label,.steam-games,.cinema-stats dt){font-size:14px;color:#c1d5f5;margin:6px 0;line-height:1.5}
+.record-history .metric-label{margin-top:16px}
+.record-history .cinema-stats{display:flex;gap:22px}
+.record-history .cinema-distribution{display:grid;height:5px;border-radius:5px;overflow:hidden;background:#8a9ce0}
+.record-history .cinema-distribution span:first-child{background:var(--ice)}
+.record-history .device-records{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;margin:0;list-style:none}
+.record-history .device-records li{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:18px;background:#0c1530;border-radius:12px}
+.record-history .device-art{width:20%;flex:none;display:grid;gap:8px}
+.record-history .device-art img{display:block;width:100%;height:auto}
+.record-history .ps-family img{filter:brightness(0) invert(1);padding:8px}
+.record-history .device-summary .library-launch{background:#1f394c;color:var(--ice);border-color:#94ead647;font-size:14px;margin-top:6px}
+.record-history .device-summary .library-launch:hover{border-color:var(--ice)}
+.record-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+.record-index .index-entry{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:3px 14px;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;text-align:left;color:#fff;cursor:pointer}
+.record-index .index-entry:hover{color:var(--ice)}
+.record-index img{grid-row:span 2;width:42px;height:58px;object-fit:cover;border-radius:4px}
+.record-index span{align-self:end;font-weight:650;line-height:1.4}
+.record-index small{align-self:start;color:#c1d5f5}
+#watcha-profile-view{position:fixed;inset:0;margin:auto;padding:18px;border-radius:14px;border:1px solid var(--line);max-height:90dvh;width:min(90vw,820px);background:#141d36;color:#fff}
+#watcha-profile-view header{display:flex;align-items:center;justify-content:space-between;gap:15px}
+#watcha-profile-view h3{font-size:18px;margin:0}
+#watcha-profile-view button{background:transparent;border:0;color:var(--ice);cursor:pointer;padding:10px;white-space:nowrap}
+#watcha-profile-view img{display:block;width:100%;height:auto;margin-top:12px}
+#watcha-profile-view::backdrop{background:#050921d9}
+.folio #play-library{color-scheme:light}
+.folio #play-library h2{color:inherit}
+@media(min-width:661px) and (max-height:800px){
+  :root.orbit.folio .main .shelf .cv button{height:clamp(84px,14svh,112px)}
+  :root.orbit.folio .main .shelf .obr{height:clamp(54px,8.5svh,68px)}
+  .folio .main .review-copy p.pick-note{font-size:15px;line-height:1.5}
+}
+@media(max-width:660px){
+  .folio .record-stats{gap:0 12px}
+  .folio .record-intro .hint{gap:2px 8px}
+  .folio .record-intro .hint strong{font-size:15px}
+  .folio .record-opening{font-size:14px}
+  :root.orbit.folio .main .shelf .cv button{height:min(20vw,11svh)}
+  :root.orbit.folio .main .shelf.bk .cv button{height:min(16vw,10svh)}
+  :root.orbit.folio .main .shelf .obr{height:min(14vw,9svh)}
+  :root.orbit.folio .main .shelf.bk .obr{height:min(11.5vw,8svh)}
+  .folio .main .review-copy p.pick-note{line-height:1.55;word-break:normal}
+  .folio .review-title{gap:3px 9px}
+  .folio .review-title .overline,.folio .review-author{font-size:13px}
+  .folio .main .shelf .review-copy .inline-actions>*{font-size:14px}
+  .record-history :is(.steam-record,.cinema-record-body,.device-records,.record-index){grid-template-columns:minmax(0,1fr);gap:10px}
+  .record-history .device-records li{padding:12px}
+  .record-history .medium-lead{font-size:15px}
+  .record-history .index-entry{font-size:15px}
+}

@@ -181,26 +181,36 @@ if (cv) {
     measure();
     if(column) new ResizeObserver(measure).observe(column);
     addEventListener('resize', measure);
-    return (time,scroll,kick,still)=>{
+    return (time,scroll,kick,amount)=>{
       const w = innerWidth, h = innerHeight;
       const narrow = w < 750, pitch = h / (narrow ? 4.35 : 5.48);
-      const drift = still ? 2*Math.round(scroll) : time*.031 + scroll*1.8 + kick*kick*.062;
+      const band = w>1100 ? space : Math.max(space, w*(narrow ? .17 : .125));
+      const size = Math.min(163, pitch*.77, band*.66);
+      // Each side has its own current. All rows on the same side travel
+      // together, leaving room for a small independent bob in each slot.
+      const left = time*.114 + scroll*1.8;
+      const right = time*.093 + scroll*1.8;
+      const rise = amount*Math.sin(kick*Math.PI)*.09;
       for (const {b,side,row} of slots) {
-        const model = b.o, phase = still ? 0 : Math.sin(time*.36+b.ph);
+        const model = b.o, drift = (side<0 ? left : right) + rise;
+        const phase = time*(.68 + b.sp*.63) + b.ph;
+        const bob = Math.sin(phase)*amount;
+        const sway = Math.cos(phase*.79 + row)*amount;
+        const near = b.k>=100;
+        const parallax = amount*(near ? 1 : .48);
         const y = ((row + (narrow ? .65 : .96) + (side>0 ? .09 : 0) - drift + 1) % period + period) % period - 1;
-        const top = (y + .036*phase)*pitch;
+        const top = (y + .067*bob + sy*.094*parallax)*pitch;
         model.visible = top > -pitch*.81 && top < h+pitch*.81;
         if (!model.visible) continue;
         const unit = 2*b.depth*half/h;
-        const band = w>1100 ? space : Math.max(space, w*(narrow ? .17 : .125));
-        const size = Math.min(163, pitch*.77, band*.66);
-        const inset = band*(row%4<2 ? .56 : .43) + size*(phase*.06 + sx*.048*side);
+        const inset = band*(row%4<2 ? .55 : .45) + size*(sway*.143 + sx*.139*side*parallax);
         const x = w*.5-inset;
-        model.scale.setScalar(unit*size*(b.k>=100 ? 1 : .78)/b.span);
+        model.scale.setScalar(unit*size*(near ? 1 : .78)/b.span);
         model.position.set(side*x*unit, (h*.5-top)*unit, -b.depth);
         model.position.applyQuaternion(cam.quaternion).add(cam.position);
-        model.rotation.y = -side*.224 + .207*phase;
-        model.rotation.z = side*(row%4<2 ? -.25 : .22) + phase*.066;
+        model.rotation.x = (FLAT.has(b.k) ? .68 : .14) + .108*bob;
+        model.rotation.y = -side*.224 + .286*sway;
+        model.rotation.z = side*(row%4<2 ? -.25 : .22) + bob*.116;
       }
     };
   })() : null;
@@ -232,18 +242,42 @@ if (cv) {
   let mx = 0, my = 0, sx = 0, sy = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
   const cur = PAL[0].map(c => c.clone()); let last = 0, st = 0, kick = 0, pst = 0, dst = -1;
   const root = document.documentElement, quiet=matchMedia("(prefers-reduced-motion: reduce)");
-  function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
-    st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length); if (st !== pst) { kick = 1; pst = st; root.dataset.st = st; }
+  // Integrate time instead of deriving it from the absolute frame timestamp.
+  // Dragging, scrolling or changing motion preferences while paused must not
+  // move the props or cause them to jump on the first frame after resume.
+  let playing = root.dataset.motion !== 'off';
+  let t = 0, amount = quiet.matches ? .44 : 1;
+  let oldScroll = scrollY, sc = oldScroll / innerHeight;
+  addEventListener('folio:motion', ({detail})=>{
+    if (typeof detail !== 'boolean') return;
+    playing = detail;
+    oldScroll = scrollY;
+  });
+  function loop(ms) {
+    requestAnimationFrame(loop);
+    if (document.hidden) return;
+    const dt = playing ? Math.min(.05, (ms-last)*.001) : 0;
+    last = ms;
+    amount += ((quiet.matches ? .44 : 1)-amount)*Math.min(1,dt*3);
+    t += dt*amount;
+    if (playing) sc += (scrollY-oldScroll)/innerHeight*amount;
+    oldScroll = scrollY;
+    st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length);
+    if (st !== pst) {
+      if (playing && kick === 0) kick = 1;
+      pst = st;
+      root.dataset.st = st;
+    }
     kick = Math.max(0, kick - dt * .9);
     cur.forEach((c, i) => c.lerp(PAL[st][i], Math.min(1, dt * 1.4))); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(LT && !DKO ? cur[0] : cur[2]);
     la.intensity = (LT ? DKO ? 230 : 150 : 260) + kick * 500; lb.intensity = (LT ? DKO ? 200 : 130 : 220) + kick * 400; pm.size = .07 + kick * .08;
     root.style.setProperty('--ga', '#' + cur[0].getHexString()); root.style.setProperty('--gb', '#' + cur[1].getHexString());
     sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
-    const sc = scrollY / innerHeight; const active=root.classList.contains('orbit') && !quiet.matches;
-    cam.position.set(sx * (active?1.55:.5), -sy * (active?.98:.3), 9);
-    cam.lookAt(sx * (active?.78:.15), -sy * (active?.49:.1), 0);
+    const active=root.classList.contains('orbit');
+    cam.position.set(sx * (active?1.55:.5)*amount, -sy * (active?.98:.3)*amount, 9);
+    cam.lookAt(sx * (active?.78:.15)*amount, -sy * (active?.49:.1)*amount, 0);
     if (PH) PH.step(t, dt, st);
-    else if (lanes) lanes(t, sc, kick, quiet.matches);
+    else if (lanes) lanes(t, sc, kick, amount);
     else FL(t, dt, sc, kick);
     if (TONE === 'dusk') { const H = document.documentElement.scrollHeight, f = Math.min(1, Math.max(0, (scrollY + innerHeight * .75) / H)); let k = 1; while (k < DUSK.length - 1 && DUSK[k][0] < f) k++; const [a, ca] = DUSK[k - 1], [b, cb] = DUSK[k]; scene.fog.color.copy(ca).lerp(cb, (f - a) / Math.max(1e-3, b - a)); }
     pts.rotation.y = t * .006 + sx * .1; pts.position.y = (sc * .6) % 3;

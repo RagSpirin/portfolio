@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<script>
+  // Some local preview servers strip /index.html together with its slash.
+  if(location.pathname.endsWith('/lab/preview')){
+    history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash);
+  }
+</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>주형락의 게임 기획 포트폴리오 · 개편 시안</title>
+<style>
+:root{--ink:#142123;--ink2:#233436;--mint:#bafaa4;--light:#f8f8f1;--soft:#596563;--line:#cdd3ca;--pad:clamp(20px,4vw,75px);--gap:clamp(22px,3.5vw,64px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;font:16px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink);background:var(--light)}
+button,a{font:inherit;color:inherit;letter-spacing:inherit;text-underline-offset:5px;cursor:pointer}
+button{border:0;padding:0;background:none}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #e76b3c;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}
+img{display:block}
+.box{max-width:1580px;padding-inline:var(--pad);margin:auto}
+header,.theatre{background:var(--ink);color:#fff}
+header .box,.row,.brand,nav,.btns,.note,.links,.byline,.label{display:flex;align-items:center}
+.row{justify-content:space-between;gap:12px}
+header .box{justify-content:space-between;gap:20px;padding-block:17px;border-bottom:1px solid #ffffff26}
+.brand{gap:9px;font-weight:900;font-size:21px;white-space:nowrap;letter-spacing:-.065em}
+.brand small{color:#bdc7c2;font-size:13px;font-weight:500;letter-spacing:-.03em}
+nav{gap:clamp(15px,2.15vw,32px);font-size:14px;font-weight:700}
+nav a{white-space:nowrap;color:#c0ccc6;padding-block:5px}
+nav a[aria-current]{color:var(--mint);box-shadow:inset 0 -2px}
+nav a:hover{text-decoration:none;color:#fff}
+.note{border-radius:6px;font-size:13px;border:1px solid #ffffff4d;padding:7px 12px;gap:10px;white-space:nowrap}
+.note:hover,.ghost:hover{border-color:#fff}
+.theatre{position:relative;isolation:isolate}
+.theatre:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 85% at 32% 100%,#39534966,transparent),linear-gradient(145deg,#22363855,transparent)}
+.label{font:bold 11px/1.45 Consolas,monospace;letter-spacing:.09em;gap:10px;text-transform:uppercase}
+.label:before{content:"";width:21px;height:2px;background:currentColor}
+.theatre .label{color:var(--mint)}
+.topline{padding:clamp(16px,3vh,32px) 0 17px}
+.topline .byline{font-size:14px;color:#d0dbd5;gap:10px}
+.byline img{width:32px;height:32px;border-radius:50%;background:#d8e5e2;object-fit:cover;object-position:center 10%}
+.stage{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(315px,1fr);align-items:center;gap:var(--gap);padding:0 0 clamp(23px,4vh,48px)}
+.media{position:relative;display:block;aspect-ratio:16/9;width:100%;max-height:58svh;overflow:hidden;background:#091010;border-radius:9px;box-shadow:0 14px 45px #0003;cursor:zoom-in}
+.media img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.media.film{cursor:pointer}
+.media.paper{background:#dde1da}
+.media:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff30}
+.media.film:after{background:linear-gradient(transparent 55%,#08161591)}
+.play{position:absolute;bottom:6%;left:4%;z-index:1;display:flex;align-items:center;gap:13px;color:white;font-size:15px;font-weight:bold;text-shadow:0 1px 6px #000}
+.play svg,.zoom{background:var(--mint);border-radius:50%;width:54px;height:54px;padding:18px;box-shadow:0 2px 14px #0002;transition:transform .2s}
+.media:hover svg,.media:hover .zoom{transform:scale(1.08)}
+.zoom{position:absolute;right:14px;bottom:14px;color:var(--ink);font:20px/38px Arial;width:38px;height:38px;padding:0}
+figcaption{margin-top:12px;font-size:13px;color:#c4d0c9;gap:20px}
+figcaption button{white-space:nowrap;border-bottom:1px solid #829088}
+.over{font-size:15px;font-weight:700;color:var(--mint);margin-bottom:14px}
+h1{font-size:clamp(31px,3.18vw,54px);letter-spacing:-.075em;line-height:1.24;text-wrap:balance}
+.home h1{font-size:clamp(32px,3.42vw,52px);letter-spacing:-.068em}
+h1 i{color:var(--mint);font-style:normal}
+.copy{padding-bottom:12px}
+.desc{color:#d2ddd8;font-size:clamp(15px,1.16vw,18px);line-height:1.76;margin-top:19px;max-width:31em}
+.btns,.links{margin-top:25px;gap:9px;flex-wrap:wrap}
+.cta,.ghost{display:inline-flex;align-items:center;justify-content:center;gap:15px;border-radius:6px;padding:11px 18px;font-size:14px;font-weight:800}
+.cta{background:var(--mint);color:var(--ink);border:1px solid var(--mint)}
+.cta:hover{background:#d5ffcb;text-decoration:none}
+.ghost{color:#fff;border:1px solid #ffffff52}
+.ghost:hover{text-decoration:none}
+.steps{display:flex;gap:8px;padding:0 0 16px}
+.steps button{color:#c5d2ca;border:1px solid #ffffff42;padding:7px 14px;border-radius:5px;font-weight:700;font-size:14px}
+.steps button[aria-pressed=true]{color:#152223;background:var(--mint);border-color:var(--mint)}
+.steps button:hover{border-color:white}
+.pair{border-top:1px solid #ffffff30;margin-top:17px;padding-top:14px;font-size:15px;color:#f2f4ee;line-height:1.68}
+.pair b{display:block;color:var(--mint);margin-bottom:4px;font-size:13px}
+.links{margin-top:20px;gap:12px 21px;font-size:14px;font-weight:bold}
+.links a,.links button{text-decoration:underline;text-decoration-color:#829088;text-underline-offset:5px}
+.links a:hover,.links button:hover{color:var(--mint)}
+.head{padding-top:28px;margin-bottom:18px}
+h2{font-size:24px;letter-spacing:-.07em;line-height:1.25}
+.muted{color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.4vw,23px)}
+.tile{display:block;min-width:0}
+.tile figure{border-radius:6px;overflow:hidden;aspect-ratio:1.77;background:#d6dfd9}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .32s}
+.tile:hover img{transform:scale(1.05)}
+.tile b,.tile small{display:block}
+.tile b{font-size:16px;letter-spacing:-.06em;line-height:1.4;padding-top:11px}
+.tile small{font-size:13px;color:var(--soft);margin-top:3px}
+.tile:hover{text-decoration:none}
+.tile:hover b{text-decoration:underline}
+.band{margin-top:38px;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.band .half{padding:22px 0;display:flex;gap:21px;align-items:center}
+.half:first-child{margin-right:25px;border-right:1px solid var(--line);padding-right:24px}
+.books{display:flex;padding-left:9px}
+.books img{width:58px;height:83px;object-fit:cover;border-radius:2px;box-shadow:0 3px 9px #1421233a;margin-left:-10px;transform:rotate(-7deg)}
+.books img:nth-child(2){transform:rotate(5deg)}
+.half h3{font-size:18px;letter-spacing:-.045em}
+.half p,.half a{font-size:14px}
+.half p{color:var(--soft)}
+.half a{display:inline-block;font-weight:bold;margin:5px 17px 0 0;text-decoration:underline;text-decoration-color:#95aba4}
+.dip{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding:23px 0 10px}
+.dip h3{font-size:19px;line-height:1.45;letter-spacing:-.055em;margin:10px 0}
+.dip p{color:#394846;max-width:40em;font-size:15px}
+.dip article+article{border-left:1px solid var(--line);padding-left:var(--gap)}
+.dip .label{color:#457353}
+.end{margin-top:20px;border-top:1px solid var(--line);padding-block:22px 28px;font-weight:bold;font-size:14px}
+dialog{background:#111918;border:0;color:white;margin:auto;padding:0;max-width:min(94vw,1400px);border-radius:9px;box-shadow:0 30px 100px #0008}
+dialog::backdrop{background:#05130fe0}
+dialog img,dialog video{width:100%;max-width:92vw;max-height:77svh;object-fit:contain}
+dialog .row{padding:12px 17px;font-size:14px}
+dialog .row button{white-space:nowrap}
+dialog a{white-space:nowrap;text-decoration:underline}
+@media(min-width:1001px) and (max-height:800px){
+header .box{padding-block:12px}.topline{padding:14px 0}.stage{padding-bottom:20px}.head{padding-top:20px}.media{max-height:52svh}.copy h1{font-size:clamp(30px,3.1vw,48px)}.desc{margin-top:12px}.btns{margin-top:17px}.pair{margin-top:10px;padding-top:10px}.over{margin-bottom:10px}
+}
+@media(max-width:1000px){
+header .box{flex-wrap:wrap;gap:8px;padding-block:10px 0}nav{width:100%;order:3;justify-content:space-between;padding-bottom:5px}
+.stage{grid-template-columns:minmax(0,1.32fr) minmax(300px,1fr);gap:24px}.grid{grid-template-columns:repeat(3,1fr);row-gap:22px}.steps button{padding:7px 10px}.home h1{font-size:33px}.band .half{gap:12px}.books img{width:45px;height:68px}
+}
+@media(max-width:760px){
+nav{overflow:auto;scrollbar-width:thin;gap:20px}.stage{display:flex;flex-direction:column;align-items:stretch;gap:19px}.topline{padding:16px 0}.topline .byline{font-size:12px}.byline img{height:25px;width:25px}.label{font-size:10px}.topline .label:before{display:none}.media{max-height:none}.over{margin-bottom:6px;font-size:14px}.copy{padding:0}.copy h1,.home h1{font-size:clamp(28px,7.5vw,39px);text-wrap:pretty}.desc{margin-top:11px;font-size:15px;line-height:1.64}.btns{margin-top:15px}.pair{margin-top:12px;padding-top:10px}.dip,.band{grid-template-columns:1fr;gap:17px}.band{gap:0}.half:first-child{margin-right:0;padding-right:0;border-right:0;border-bottom:1px solid var(--line)}.dip article+article{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:17px}.links{margin-top:16px}.play svg{height:42px;width:42px;padding:14px}.head{padding-top:23px}.head h2{font-size:21px}.head .muted{font-size:12px}.steps{padding-bottom:12px;gap:6px}.steps button{flex-grow:1;padding-inline:4px;font-size:13px}
+}
+@media(max-width:540px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 14px}.brand small{font-size:12px}.topline .label{letter-spacing:.01em}.topline .byline{gap:5px}.tile b{font-size:15px}.cta,.ghost{padding:10px 14px;gap:9px}.note{padding:6px 9px}.books img:nth-child(3){display:none}.play{font-size:13px;gap:9px}.end span{font-size:12px}.end{flex-wrap:wrap}.dip h3{font-size:17px}.dip p{font-size:14px}}
+@media(max-width:760px){.topline .byline{max-width:65%;text-align:right;line-height:1.5}.home .copy h1{font-size:clamp(26px,8.8vw,39px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+nav {scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.topline .label{white-space:nowrap}
+@media(max-width:760px){
+  .topline{padding:10px 0}
+  .topline .byline{text-align:right;font-size:12px;line-height:1.4}
+  .stage{gap:13px;padding-bottom:20px}
+  .steps{padding-bottom:8px}
+  .stage figcaption{margin-top:7px;line-height:1.45;gap:9px;font-size:12px}
+  .stage h1,.home h1{font-size:clamp(24px,6.9vw,32px);line-height:1.2}
+  .stage .desc,.stage .pair{line-height:1.55;margin-top:9px}
+  .stage .btns{margin-top:12px}
+  .stage .links{margin-top:12px}
+  .steps{flex-wrap:wrap}
+  nav{gap:16px}
+}
+@media(max-width:405px){
+  .topline .label{font-size:0;gap:0}
+  .topline .label:before{display:block;content:'개편 시안';height:auto;background:none;font-size:11px;width:auto}
+  .topline .byline{font-size:11px}
+  .btns .cta,.btns .ghost{font-size:13px;padding:9px 10px}
+  .head.row{flex-wrap:wrap;gap:4px}
+  .stage .desc{font-size:14px}
+  .brand{font-size:19px;gap:6px}
+  .stage .pair{font-size:14px}
+  nav{font-size:13px;gap:14px}
+}
+@media(min-width:1001px){
+  .home .topline{padding:clamp(7px,1svh,16px) 0}
+  .home .stage{padding-bottom:clamp(14px,1.7svh,22px)}
+  .home .media{max-height:min(53svh,calc(100svh - 376px))}
+  .home figcaption{margin-top:7px}
+  .head{padding-top:clamp(12px,1.7svh,24px);margin-bottom:clamp(10px,1.4svh,20px)}
+  .tile figure{max-height:13svh}
+  .tile b{padding-top:7px}
+  .tile small{margin-top:1px}
+}
+@media(min-width:1001px) and (max-height:710px){
+  .home .media{max-height:46svh}
+}
+@media(min-width:1001px) and (max-height:900px){
+  .home .stage{grid-template-columns:minmax(0,1.56fr) minmax(310px,1fr)}
+  .home .media{max-width:calc((100svh - 376px) * 1.7778);min-width:min(440px,100%)}
+  .home .stage>figure{max-width:calc((100svh - 376px) * 1.7778);min-width:min(440px,100%);margin-inline:auto;width:100%}
+  .home .stage{max-width:calc((100svh - 376px) * 1.7778 + 510px);margin:auto}
+}
+@media(min-width:1001px) and (max-height:660px){
+  .home .stage{max-width:100%}
+  .home .stage>figure,.home .media{max-width:80svh}
+}
+@media(max-width:360px){
+  header .brand small{display:none}
+  nav{gap:14px}
+}
+
+.quick{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+.quick .note{background:#ffffff08}
+.quick .note:hover{background:#ffffff18;text-decoration:none}
+.quick>a:focus-visible,.quick>a:hover{color:var(--mint)}
+@media(max-width:1100px){.quick{font-size:13px;gap:10px}header .box{column-gap:8px}}
+@media(max-width:500px){.quick .note{padding:6px 8px;gap:5px}.brand small{display:none}.quick{gap:12px}.quick>a{font-size:12px}}
+@media(max-width:360px){.quick{gap:8px}.quick .note{padding:5px}.brand svg{display:none}}
+</style>
+<body>
+<header><div class="box">
+<a class="brand" href="#home"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="#bafaa4" d="M1 1h11v7H8v13H1zM15 1h16v7H21v4h7v7h-7V29H7v-6h8z"/></svg>주형락 <small>게임 기획자</small></a>
+<nav aria-label="페이지 선택"></nav>
+<div class="quick">
+<a href="../../pdf/joo-hyungrak-portfolio-landscape.pdf" target="_blank" rel="noopener">PDF ↗</a>
+<a href="../home/index.html#goal">연락처</a>
+<a class="note" href="../home/index.html">섬 둘러보기 <span>↗</span></a>
+</div>
+</div></header>
+<main id="main"></main>
+<dialog aria-labelledby="caption"><div class="row"><span id="caption"></span><button id="close">닫기　✕</button></div><div id="large"></div></dialog>
+<script>
+const root='../../',el=s=>document.querySelector(s);
+const cc='curtaincall/assets/',axe='analysis/leviathan-axe/img/',pin='pinball/',go='golem/',qa='qa-journal/notes/',co='student-council/';
+const sheets=[
+{id:'home',name:'홈',src:'lab/home',title:'주형락의 포트폴리오',
+},
+{id:'cc',name:'커튼콜',type:'협동 · 레벨 설계',title:'커튼콜',src:'curtaincall',path:cc,role:'4인 팀장 · 게임 원안, 협동 규칙과 탈출로 설계',pic:'m3-tightrope-duet',
+scenes:[
+['외줄타기','m3-tightrope-duet','M3 플레이테스트 · 외줄타기','첫 테스트에서 아무도 외줄을 건너지 못했습니다','여섯 번의 시도가 모두 실패했습니다. 줄 위 조작을 처음 배우는 곳이 실전 무대였어요. 저는 공연 전에 동료와 점프와 균형 잡기를 연습할 리허설을 제안했습니다.','두 번째 테스트에서 12회 중 4회 성공','담당 팀원이 리허설을 구현했습니다. 완주 기록만으로 효과를 단정하기는 어렵습니다. 남은 추락은 주로 두 번째 구간의 회전 톱 앞에서 일어났습니다.','m3-tightrope'],
+['인간 대포','m3-cannon-catch','M3 플레이테스트 · 트램펄린으로 받기','공중에 있는 동안 친구는 뭘 할까?','날아가는 동료를 지켜보기만 하던 지상 담당에게 착지를 맡겼습니다. 비행자가 봉을 잡아 통로를 열면 동료가 트램펄린을 밀고 지나갑니다.','첫 테스트 0/2회 · 두 번째 2/3회 성공','두 번째 테스트에서 응답자 10명 모두 자신이 맡은 역할을 이해했다고 답했습니다.','m3-cannon-catch'],
+['탈출로','m3-golem-fork','M3 플레이테스트 · 갈림길과 추격자','먼저 건넌 친구에게도 할 일을 줍니다','한 길에 몰린 동료들은 이동봉 앞에서 차례를 기다렸습니다. 탈출로를 여러 갈래로 나누고, 끝에서 다시 만나 함께 출구를 열게 했습니다.','단독 설계와 Unity 구현','8분 제한을 추격자로 바꾸고, 쫓기면서도 다음 발판을 읽을 수 있도록 조명과 동선을 조정했습니다.','m3-golem-fork']],
+extra:['기획서 원본','https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG'],
+body:['팀 안에서 맡은 일','저는 묘기의 규칙과 개발 순서를 정했습니다. 리허설 씬은 담당 팀원이 제작했고, 탈출로는 제가 처음부터 끝까지 설계하고 구현했습니다.','무대에서 배운 기술을 탈출에 쓰기','첫 발판에서 대포로 날아가 외줄에 착지합니다. 줄 끝에서 봉을 잡고 다음 발판으로 내려갑니다. 공연에서 배운 조작이 길을 읽는 단서가 됩니다.'],
+},
+{id:'pin',name:'핀볼',title:'DOLL EYE PINBALL',type:'시스템 · 레벨 설계',src:'pinball',path:pin,pic:'teddy-boss',role:'3인 팀 PM · 시스템과 레벨 기획',
+scenes:[
+['첫 보드','wave-one','웹 제출 버전 · 첫 번째 웨이브','첫 판부터 받을 수 없는 보상이 있었습니다','처음에는 서로 다른 종류의 수리부품 두 개를 맞혀야 했습니다. 그런데 첫 보드에는 단추밖에 없어 별빛 브로치의 보상을 받을 수 없었습니다.','부품의 종류에서 범퍼의 위치로','다른 자리에 있는 단추 두 개를 맞히고 브로치로 돌아오면 수리가 끝납니다. 같은 단추 두 번은 한 칸만 채웁니다.'],
+['브로치','place-brooch','웨이브 준비 · 브로치 소켓 선택','어디에 놓아야 돌아오기 쉬울까?','단추 사이로 보낼지, 플리퍼에서 바로 맞히기 쉬운 자리에 놓을지 직접 정합니다. 같은 부품을 골라도 노리는 경로가 달라집니다.','별빛 브로치의 타격 순서','브로치 → 단추 A → 단추 B → 브로치. 모서리의 반원 벽은 타격 횟수에서 제외했습니다.'],
+['세 번째','wave-three','세 번째 웨이브 · 장난감 북과 태엽 대포','공을 받을 곳까지 생각하게 했습니다','첫 보드에서 단추의 반사각을 익히고 두 번째에는 용수철을 만납니다. 세 번째에는 익숙한 단추 사이로 두 장치를 더했습니다.','두 가지 경로','북은 공을 빠르게 돌려보냅니다. 태엽 대포는 공을 받았다가 다시 쏩니다.'],
+['보스전','teddy-boss','일반 웨이브 세 번 뒤 · 곰 인형 보스전','곰의 팔이 움직이면 돌아올 곳도 달라집니다','범퍼에 공을 맞히던 보드에 곰 인형이 들어섭니다. 곰의 팔에 공이 닿으면 궤적이 달라집니다.','마지막 선택','곰 인형을 노리면서도 돌아올 공을 어느 플리퍼로 받을지 살펴야 합니다.']],
+movie:pin+'gameplay.mp4',extra:['웹 빌드 실행','https://mohodu.github.io/godot-pinball-pjt/'],
+body:['보드를 읽는 순서','빈 소켓에 수리부품을 끼우고 공의 무게와 탄성을 고릅니다. 목표 점수를 넘기면 코인을 새 부품에 쓸지, 다음 보드까지 아낄지 고릅니다.','팀의 아이디어를 규칙으로','팀원이 제안한 수리 도구를 타격 조건으로 풀었습니다. 톱니바퀴는 같은 곳을 세 번, 브로치는 서로 다른 두 곳을 노리게 합니다.'],
+},
+{id:'axe',name:'전투 분석',title:'리바이어던 도끼',type:'갓 오브 워 · 동작 분석',src:'analysis/leviathan-axe',path:axe,pic:'recall-fly',role:'갓 오브 워 라그나로크 · 공식 영상 관찰',
+scenes:[
+['투척','throw-release','공식 전투 가이드 · 투척 직후','손을 떠난 순간부터 무엇을 봐야 할까?','도끼가 적을 향해 날아갑니다. 캐릭터가 바라보는 방향과 화면 가운데에 있는 대상을 나누어 기록할 장면입니다.','직접 확인할 질문','두 적이 나란히 있을 때 조준점을 조금만 옮겨도 화면이 따라가는 상대가 바뀔까요?'],
+['박힘','throw-hit','공식 전투 가이드 · 원거리 적중','적이 맞는 순간, 화면도 움직였을까?','먼 적에게 도끼가 박히고 손이 비어 있습니다. 적의 반응과 카메라의 움직임을 따로 봐야 하는 순간입니다.','확인되지 않은 조건','영상에는 오른쪽 스틱 입력이 보이지 않습니다. 자동 보정 여부는 이 장면만으로 판단하기 어렵습니다.'],
+['회수','recall-fly','공식 전투 가이드 · 귀환 중','도끼가 돌아올 때 시선은 어디에 남을까?','도끼가 회전하며 돌아옵니다. 먼저 맞힌 적과 화면 가운데의 적이 다른 상황이라면 두 대상을 구별해 볼 수 있습니다.','비교 실험 제안 · 미실시','같은 장면에서 시점 관련 설정 하나만 바꾸고, 입력과 적의 위치가 함께 보이도록 두 번 녹화합니다.'],
+['잡기','recall-catch','공식 전투 가이드 · 다시 손에 잡힌 순간','손에 닿는 순간이 다음 입력의 기준일까?','도끼가 손으로 돌아온 뒤 이어지는 행동을 살펴봅니다. 화면에 보이는 동작과 버튼을 누른 순간 사이에는 차이가 있을 수 있습니다.','관찰할 예외','잡기 직전과 직후에 같은 입력을 했을 때 다음 동작이 언제 시작되는지 비교할 수 있습니다.']],
+extra:['공식 영상 출처','https://www.playstation.com/ko-kr/games/god-of-war-ragnarok/god-of-war-combat-refresher-course/'],
+body:['설계 의도에 대한 가설','카메라가 먼저 맞힌 상대에게 남으면 다음 행동을 정하기 쉬울 수 있습니다. 반대로 옆에서 다가오는 적을 보려는 순간에는 불편할 수 있습니다.','근거가 더 필요한 부분','장면은 공식 가이드에서 가져왔습니다. 직접 조작한 결과나 내부 판정값으로 해석하지 않습니다. 2018년작 개발 강연은 작품을 구분해 원문에서 봅니다.'],
+},
+{id:'go',name:'G’olem',title:'G’olem',type:'AI 게임 어시스턴트',src:'golem',path:go,pic:'village-concept',role:'KeyMix 팀장 · 서비스 기획 총괄',paper:true,
+scenes:[
+['직접 질문','flow-answer','기획 시안 · 직접 물어본 다음 행동','질문에는 이유까지, 알림에는 짧은 한 줄','다음에 뭘 해야 할지 물으면 왼쪽에서 추천 행동과 이유를 읽도록 구상했습니다. 공략을 보다가 플레이 중인 화면을 놓치는 불편에서 출발했습니다.','대학생 53명 중 49명','공략을 찾으려고 창을 전환할 때 가끔 또는 매우 자주 불편하다고 답했습니다.'],
+['자동 알림','flow-alert','기획 시안 · 화살과 가방 상태','싸우는 도중엔 얼마나 읽을 수 있을까?','화살이 부족하거나 가방이 가득 찬 상황은 오른쪽에 짧게 알리도록 설계했습니다. 안내 위치도 플레이어가 옮기도록 구상했습니다.','남은 질문','스스로 탐험하고 싶은 사람에게 먼저 주는 힌트가 언제 방해가 될지 확인할 필요가 있습니다.'],
+['설문','survey-priorities','게임 특화 AI 선택 기준 · 복수 응답','공략을 믿을 수 있고, 화면도 보여야 합니다','대학생 53명 가운데 50명이 믿을 만한 공략을, 34명이 게임 화면을 가리지 않는 UI를 골랐습니다.','기획에 반영한 점','답변을 펼쳐 읽는 경우와 짧은 상태 알림을 구분했습니다. 설문은 기능을 설계하기 전의 요구를 보여 줍니다.']],
+body:['직접 기획한 범위','플레이어가 질문할 때의 답변 방식과 먼저 보여 줄 알림을 나눴습니다. 팀과 함께 서비스 콘셉트를 만들고 시제품의 기본 동작을 확인했습니다.','시안이 설명하는 것','답변과 알림의 위치는 화면 설계안입니다. 이용자의 플레이 성과나 제품 출시 뒤의 효과를 측정한 자료는 없습니다.'],
+},
+{id:'qa',name:'QA 일지',title:'펄어비스 QA',type:'붉은사막 · 재현 절차',src:'qa-journal',path:qa,pic:'welcome-kit',role:'붉은사막 QA · 2025.10.28 – 2026.01.26',paper:true,
+scenes:[
+['재현 조건','02','공개용 수기 노트 · 퀘스트 재현과 재검증','같은 오류를 다시 보려면 어떤 입력이 필요할까?','발견한 퀘스트 이슈가 같은 조건에서 반복되는지 여러 번 확인했습니다. 담당자와 함께 불필요한 조작을 하나씩 빼 보았습니다.','2025.12.17 – 12.18 근무일지','같은 현상이 반복되는 짧은 절차를 정리해 Jira에 올렸습니다.'],
+['보고 절차','04','공개용 수기 노트 · Jira 보고 관련 메모','동료가 같은 장면을 찾을 수 있게','중복 검색, 요약 작성, 재현 단계와 수정 후 확인 절차를 메모했습니다. 실제 이슈를 등록할 때는 반복해서 확인한 조건을 적었습니다.','공개 범위','내부 화면과 식별 정보는 가리고 업무 순서만 소개합니다.'],
+['검수 기록','06','공개용 수기 노트 · 챕터 녹화 과정','다음 검수에서 다시 볼 장면을 남겼습니다','이미 보고된 오류가 제 플레이에서는 나타나지 않은 날이 있었습니다. 간헐적으로 나타날 수 있어 다음 검수에서 다시 확인할 항목에 적어 두었습니다.','2025.11.14 근무일지','재현되지 않은 경우도 다음 확인에 필요한 정보로 남겼습니다.']],
+body:['일지로 확인할 수 있는 일','검수 중 발견한 이슈를 직접 등록하고 담당자와 재현 단계를 다듬었습니다. 구체적인 퀘스트명과 사내 화면은 공개하지 않습니다.','기록을 남긴 방법','노션 일지 53편 가운데 첫 19편의 목록과 업무 중 손으로 적은 노트 일부를 공개했습니다. 사진은 민감한 정보를 가린 공개본입니다.'],
+},
+{id:'co',name:'학생회',title:'새내기 배움터',type:'1,800명 행사 · 운영 총괄',src:'student-council',path:co,pic:'retreat-hall',role:'한양대 ERICA 소프트웨어융합대학 학생회장',paper:true,
+scenes:[
+['집결','retreat-assembly-map','첫날 참가자에게 보여 준 학과별 배치도','처음 온 강당에서 내 자리를 찾는 법','처음 온 신입생도 자기 학과 이름은 바로 알아봅니다. 입구와 무대를 기준으로 자리를 색으로 나누고 모일 곳에 학과 이름을 적었습니다.','1,800명 규모 · 2박 3일','공학대학과 함께 연 신입생 행사에서 기획과 운영을 총괄했습니다.'],
+['이동','retreat-cue-sheet','공동 진행표 · 첫날 집합과 숙소 준비','학생을 보낸 다음에는 누가 맞을까?','발표를 함께 시작할 시각에서 거꾸로 계산해 학과별 이동 시간을 정했습니다. 한 입구로 몰리는 학과들은 출발 시각을 나눴습니다.','공동 진행표 65개 일정 항목','집결 배치도와 탑승 때 필요한 버스 번호를 분리하고, 보내는 사람과 맞는 사람이 언제 연락할지 정했습니다.'],
+['무대','retreat-hall','새내기 배움터 마지막 날 · 무대에서 본 강당','마이크를 잡기 전에 확인한 것','아직 이동 중인 학과와 입구에서 기다리는 담당자를 운영진과 무전으로 확인했습니다. 참가자를 강당까지 안내하고 나서 무대에 올랐습니다.','현장에서 맡은 일','행사 진행과 안전 확인을 나눠 맡았고 마지막 날에는 맡은 구역에 남은 학생이 없는지 확인했습니다.']],
+body:['학생이 필요한 정보','집결할 때는 어느 자리에 설지, 출발할 때는 어느 버스에 탈지가 중요합니다. 같은 참가자에게도 시점에 따라 안내 화면을 바꿨습니다.','운영진이 필요한 정보','일정이 늦어졌을 때 어디로 안내할지까지 적었습니다. 학생회 회의, 행사 진행과 봉사활동 사진은 기존 활동 기록에 함께 남겼습니다.'],
+}
+];
+const target='target="_blank" rel="noopener noreferrer"';
+const ext=(l,p,c='')=>'<a '+target+' href="'+(p.startsWith('https')?p:root+p)+'" class="'+c+'">'+l+' ↗</a>';
+const nav=el('nav'),main=el('main'),dlg=el('dialog');
+const still=(p,fn)=>root+p.path+fn+'.webp';
+const order=s=>String(s).padStart(2,'0');
+function media(pic,cap,movie,paper){
+return '<figure><button class="media '+(movie?'film':paper?'paper':'')+'" data-img="'+pic+'" '+(movie?'data-movie="'+movie+'"':'')+' aria-label="'+cap+(movie?' 영상 재생':' 확대')+'"><img src="'+pic+'" alt="'+cap+'">'+(movie?'<span class="play"><svg viewBox="0 0 16 18"><path fill="#142123" d="M1 0L16 9 1 18Z"/></svg>플레이 영상 보기</span>':'<span class="zoom">⤢</span>')+'</button><figcaption class="row"><span>'+cap+'</span><button data-img="'+pic+'">사진 확대 ⤢</button></figcaption></figure>';
+}
+const dip=(a,b,c,d,e,f)=>'<div class="dip"><article><span class="label">'+a+'</span><h3>'+b+'</h3><p>'+c+'</p></article><article><span class="label">'+d+'</span><h3>'+e+'</h3><p>'+f+'</p></article></div>';
+const cover=()=>media(still(sheets[1],sheets[1].pic),'커튼콜　/　외줄타기 · 세 번째 플레이테스트',root+cc+'m3-tightrope.mp4')+
+'<div class="copy"><div class="over">대표작　커튼콜 · 4인 팀장</div><h1>친구가 기울면<br>나도 흔들리도록<br>외줄을 설계했습니다<i>.</i></h1><p class="desc">동료와 함께 서커스를 탈출하는 2~4인 협동 게임입니다. 저는 공연의 규칙을 만들고, 무대에서 배운 묘기로 빠져나가는 탈출로 전체를 설계하고 구현했습니다.</p><div class="btns"><a class="cta" href="#cc">설계 과정 보기　→</a>'+ext('기획서 원본',sheets[1].extra[1],'ghost')+'</div></div>';
+function page(p,i){
+const [tab,pic,cap,title,desc,label,fact,clip]=p.scenes[i];
+return '<div><div class="steps" role="group" aria-label="장면 선택">'+p.scenes.map((x,n)=>'<button data-step="'+n+'" aria-pressed="'+(n===i)+'">'+x[0]+'</button>').join('')+'</div>'+media(still(p,pic),cap,clip?root+p.path+clip+'.mp4':'',p.paper)+'</div><div class="copy" aria-live="polite"><div class="over">'+p.title+'</div><h1>'+title+'</h1><p class="desc">'+desc+'</p><div class="pair"><b>'+label+'</b>'+fact+'</div><div class="links">'+(p.movie?'<button data-movie="'+root+p.movie+'">▶ 플레이 영상</button>':'')+ext('상세 원문',p.src+'/index.html')+ext('연락처','lab/home/index.html#goal')+(p.extra?ext(...p.extra):'')+'</div></div>';
+}
+const contents=()=>'<div class="head row"><h2>작업과 경험</h2><span class="muted">제작 3편　/　분석 1편　/　경험 2편</span></div><div class="grid">'+sheets.slice(1).map(p=>'<a class="tile" href="#'+p.id+'"><figure><img src="'+still(p,p.pic)+'" alt=""></figure><b>'+p.title+' ↗</b><small>'+p.type+'</small></a>').join('')+'</div><div class="band"><div class="half"><div class="books">'+['cover-zelda-botw','the-brutalist','book-fun'].map(x=>'<img alt="" src="'+root+'assets/play-records/'+x+'.webp">').join('')+'</div><div><h3>내가 만든 게임의 출발점</h3><p>영화 속 콘크리트 건물이 커튼콜의 탈출로가 되기까지.</p>'+ext('플레이 기록','lab/home/index.html#play')+ext('영화와 책','lab/home/index.html#media')+'</div></div><div class="half"><div><h3>주형락 · 게임 기획자</h3><p>팀으로 만들고, 함께 플레이하며 규칙을 다듬습니다.</p>'+ext('가로 PDF','pdf/joo-hyungrak-portfolio-landscape.pdf')+ext('세로 PDF','pdf/joo-hyungrak-portfolio-portrait.pdf')+ext('역량','lab/home/index.html#skills')+ext('이력','lab/home/index.html#career')+ext('목표와 연락','lab/home/index.html#goal')+'</div></div></div>';
+let current=0,step=0;
+function render(){
+const n=current=Math.max(0,sheets.findIndex(p=>p.id===location.hash.slice(1))),p=sheets[n],next=sheets[(n+1)%sheets.length];
+step=0;
+document.title=(n?p.title+' · ':'')+'주형락 게임 기획 포트폴리오 · 개편 시안';
+nav.innerHTML=sheets.map((s,i)=>'<a href="#'+s.id+'" '+(i===n?'aria-current="page"':'')+'>'+s.name+'</a>').join('');
+main.innerHTML='<section class="theatre '+(n?'':'home')+'"><div class="box"><div class="row topline"><span class="label">개편 시안　/　'+order(n+1)+' — 07</span><div class="byline">'+(n?p.role:'<img src="'+root+'assets/joo-portrait.webp" alt=""> 주형락 · 게임 기획')+'</div></div><div class="stage">'+(n?page(p,0):cover())+'</div></div></section><div class="box">'+(n?dip('01 / 역할과 배경',p.body[0],p.body[1],'02 / 더 읽기',p.body[2],p.body[3]):contents())+'<div class="row end"><button data-up>↑ 처음으로</button><a href="#'+next.id+'">다음　'+next.name+'　→</a></div></div>';
+window.scrollTo(0,0);
+const active=nav.querySelector('[aria-current]');nav.scrollLeft=active.offsetLeft-nav.offsetLeft-nav.clientWidth/2+active.offsetWidth/2;
+}
+main.onclick=e=>{
+const b=e.target.closest('button');if(!b)return;
+const d=b.dataset;
+if('up' in d){window.scrollTo(0,0);return}
+if('step' in d){step=+d.step;el('.stage').innerHTML=page(sheets[current],step);el('.steps [aria-pressed=true]').focus({preventScroll:true});return}
+if(!d.img&&!d.movie)return;
+el('#caption').textContent=d.movie&&!d.img?'DOLL EYE PINBALL · 게임플레이':el('.media img').alt;
+el('#large').innerHTML=d.movie?'<video src="'+d.movie+'" controls autoplay playsinline></video>':'<img src="'+d.img+'" alt="'+el('#caption').textContent+'">';
+dlg.showModal();
+};
+el('#close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>el('#large').replaceChildren());
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+window.addEventListener('hashchange',()=>{if(dlg.open)dlg.close();render()});
+render();
+</script></body></html>
