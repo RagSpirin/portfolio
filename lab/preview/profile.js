@@ -92,7 +92,14 @@
     return trigger;
   }
 
-  section(career, '경력과 경험');
+  const careerHead=section(career, '경력과 경험');
+  const inspect=document.createElement('button');
+  inspect.type='button';
+  inspect.className='inspect';
+  inspect.textContent='3D 소품 보기 ⤢';
+  inspect.dataset.objects='career';
+  inspect.setAttribute('aria-haspopup','dialog');
+  careerHead.append(inspect);
   const columns = make('div', 'career');
   const timeline = make('div', 'timeline');
   const entries = all('#career .career-entry');
@@ -223,7 +230,7 @@
   select(0);
   story.append(tabs, reader);
   const goal = make('div', 'goal');
-  goal.append(make('h3', 'subtitle', text('#closing-title')), make('p', 'closing', '친구와 함께한 한 판을 몇 년 뒤에도 꺼내 이야기할 수 있는 게임을 만들고 싶습니다. 언젠가는 그 게임으로 더 게임 어워드의 올해의 게임상에 도전하고 싶습니다.'));
+  goal.append(make('h3', 'subtitle', text('#closing-title')), make('p', 'closing', '친구들이 몇 년 뒤에도 같이 플레이한 장면을 떠올리며 웃을 수 있는 협동 게임을 만들고 싶습니다.'));
   const original = document.createElement('details');
   original.className = 'pr-original';
   original.append(make('summary','more','자기소개 전문 읽기'), ...paragraphs.map(p=>p.cloneNode(true)), one('.closing-copy').cloneNode(true));

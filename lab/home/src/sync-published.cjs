@@ -13,12 +13,10 @@ if (!body || /<(script|template)\b/i.test(body)) throw Error('Inspect the publis
 const source = body.replace(/<!--[\s\S]*?-->/g,'')
   .replace(/(\s(?:src|poster|href|data-shot)=")(?!(?:[a-z]+:|[\/#]))/gi,'$1../../')
   .split('\n').map(line=>line.trimEnd()).filter(Boolean).join('\n');
-for (const target of ['lab/home/index.html', 'lab/preview/index.html']) {
-  const file = path.join(root, target);
-  const page = fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n')
-    .replace(/<template id="published"[^>]*>[\s\S]*?<\/template>\n?/,'');
-  if(!page.includes('</body>'))throw Error('Cannot find the portfolio body');
-  const template = '<template id="published" data-source="'+commit+'">\n'+source+'\n</template>\n';
-  fs.writeFileSync(file,page.replace('</body>',()=>template+'</body>'));
-}
+const file = path.join(root, 'lab/preview/index.html');
+const page = fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n')
+  .replace(/<template id="published"[^>]*>[\s\S]*?<\/template>\n?/,'');
+if(!page.includes('</body>'))throw Error('Cannot find the portfolio body');
+const template = '<template id="published" data-source="'+commit+'">\n'+source+'\n</template>\n';
+fs.writeFileSync(file,page.replace('</body>',()=>template+'</body>'));
 console.log('Copied published home from',commit);

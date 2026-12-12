@@ -10,20 +10,21 @@
 if(location.pathname.endsWith('/lab/preview')) history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash);
 try { document.documentElement.dataset.motion=localStorage.getItem('jhr-motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'); } catch {}
 </script>
-<link rel="preload" href="../../curtaincall/assets/m3-tightrope-duet.webp" as="image">
+<link rel="preload" href="../../curtaincall/assets/zone-entry-concept.webp" as="image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="sky.css">
 <link rel="stylesheet" href="portfolio.css">
-<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="objects.css">
 <link rel="stylesheet" href="profile.css">
 <link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="console.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script defer src="portfolio.js"></script>
-  <script defer src="proximity.js"></script>
+<script defer src="proximity.js"></script>
 <script defer src="profile.js"></script>
 <script defer src="library.js"></script>
-<script type="module" src="guide.js"></script>
+<script type="module" src="objects.js"></script>
 <script type="module" src="drift.js"></script>
 </head>
 <body id="top">
@@ -41,78 +42,81 @@ try { document.documentElement.dataset.motion=localStorage.getItem('jhr-motion')
     <g fill="#d4fffd"><circle cx="1362" cy="270" r="2.8"/><circle cx="36" cy="381" r="2"/></g>
   </svg>
 </div>
-<a href="#work" class="skip">프로젝트 목록으로 건너뛰기</a>
+<a href="#work" class="skip">본문으로 건너뛰기</a>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="#top"><svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true"><path fill="#98ffee" d="M12 2h4v18h-4v5H4v-4H0v-6h5v5h6V7H7V2z"/><path d="M19 7h5v7h6V7h5v22h-5V19h-6v10h-5z" fill="#d7ceff"/><path d="M28 0v6M25 3h6" stroke="#ffda89" stroke-width="2"/></svg><b>주형락</b><small>게임 기획자</small></a>
-  <nav id="sections" aria-label="본문 목차"><a href="#work">프로젝트</a><a href="#skills">주요 역량</a><a href="#career">경력과 경험</a><a href="#library">게임·영화·책</a><a href="#about">자기소개</a></nav>
+  <a class="brand" href="#top"><svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true"><path fill="#c6e9ff" d="M12 2h4v18h-4v5H4v-4H0v-6h5v5h6V7H7V2z"/><path d="M19 7h5v7h6V7h5v22h-5V19h-6v10h-5z" fill="#d7ceff"/><path d="M28 0v6M25 3h6" stroke="#ffda89" stroke-width="2"/></svg><b>주형락</b><small>게임 기획자</small></a>
+  <nav id="sections" aria-label="포트폴리오"><a href="#work" aria-current="page">작업</a><a href="#profile">프로필</a></nav>
   <div class="utilities">
     <button id="motion" title="배경 움직임 멈추기" aria-label="배경 움직임 멈추기"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg></button>
-    <button data-open="pdf" aria-label="포트폴리오 PDF 다운로드">PDF ↓</button><button data-open="contact">연락처</button>
-    <button id="menu" aria-expanded="false" aria-controls="sections" aria-label="목차 열기"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18"/></svg></button>
+    <button data-open="pdf" aria-label="포트폴리오 PDF 다운로드">PDF <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></button>
+    <button data-open="contact">연락처</button>
   </div>
 </div></header>
 <main>
-<section class="theatre" aria-label="대표작 커튼콜">
-<canvas id="drift" aria-hidden="true"></canvas>
-<div class="wrap">
-  <div class="screen">
-    <button id="play" aria-label="커튼콜 외줄타기 영상 재생">
-      <img src="../../curtaincall/assets/m3-tightrope-duet.webp" fetchpriority="high" width="1280" height="720" alt="두 단원이 함께 무대의 외줄을 건너는 장면">
-      <span class="play-label"><i aria-hidden="true"></i>플레이 영상 보기</span>
-    </button>
-    <div class="reel" role="group" aria-label="커튼콜 장면 선택">
-      <button aria-pressed="true"><small>01</small>외줄타기</button>
-      <button aria-pressed="false"><small>02</small>인간 대포</button>
-      <button aria-pressed="false"><small>03</small>탈출로</button>
-      <button data-open="full">전체 영상 ↗</button>
+  <section id="work" aria-label="프로젝트와 경험" tabindex="-1">
+    <div class="wall" aria-hidden="true">
+      <div class="pan">
+        <div class="art current" data-art="cc"><img fetchpriority="high" src="../../curtaincall/assets/zone-entry-concept.webp" alt=""></div>
+        <div class="art" data-art="pin"><img data-src="../../pinball/teddy-boss.webp" alt=""></div>
+        <div class="art" data-art="axe"><img data-src="../../analysis/leviathan-axe/img/axe-hero.webp" alt=""></div>
+        <div class="art" data-art="go"><img data-src="../../golem/portal-concept.webp" alt=""></div>
+        <div class="art" data-art="qa"><img data-src="../../qa-journal/notes/welcome-kit.webp" alt=""></div>
+        <div class="art" data-art="co"><img data-src="../../student-council/orientation-stage.webp" alt=""></div>
+      </div>
+      <div class="haze"></div>
+      <div class="dust"></div>
     </div>
+    <div class="deck wrap">
+      <div class="works" role="group" aria-label="작업 선택" aria-controls="feature">
+        <button data-doc="cc" data-url="../cc/index.html" aria-label="커튼콜" aria-pressed="true"><span><img src="../../curtaincall/assets/m3-cannon-catch.webp" alt=""></span><strong>커튼콜</strong></button>
+        <button data-doc="pin" data-url="../sub/pinball/index.html" aria-label="DOLL EYE PINBALL" aria-pressed="false"><span><img src="../../pinball/teddy-boss.webp" alt=""></span><strong>핀볼</strong></button>
+        <button data-doc="axe" data-url="../sub/axe/index.html" aria-label="리바이어던 도끼" aria-pressed="false"><span><img src="../../analysis/leviathan-axe/img/axe-hero.webp" alt=""></span><strong>전투 분석</strong></button>
+        <button data-doc="go" data-url="../sub/golem/index.html" aria-label="G’olem" aria-pressed="false"><span><img src="../../golem/village-concept.webp" alt=""></span><strong>G’olem</strong></button>
+        <button data-doc="qa" data-url="../sub/qa/index.html" aria-label="펄어비스 QA" aria-pressed="false"><span><img src="../../qa-journal/notes/welcome-kit.webp" alt=""></span><strong>펄어비스 QA</strong></button>
+        <button data-doc="co" data-url="../sub/council/index.html" aria-label="새내기 배움터" aria-pressed="false"><span><img src="../../student-council/orientation-stage.webp" alt=""></span><strong>학생회</strong></button>
+      </div>
+      <div id="feature">
+        <div class="copy" aria-live="polite" aria-atomic="true">
+          <p id="credit"></p>
+          <h1>커튼콜</h1>
+          <p id="blurb"></p>
+        </div>
+        <div class="actions">
+          <button id="play" class="primary" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3q0-2 2-1l12 7q1 1 0 2L6 18q-2 1-2-1Z"/></svg>플레이 영상</button>
+          <a id="detail" href="../cc/index.html">기획 과정 보기</a>
+          <button data-open="specs" aria-label="담당 업무와 도구" title="담당 업무와 도구" aria-haspopup="dialog"><svg width="24" height="18" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><circle cx="4" cy="9" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="20" cy="9" r="2"/></svg></button>
+        </div>
+        <a id="source-link" href="https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG" target="_blank" rel="noopener">기획서 원본 ↗</a>
+      </div>
+      <div class="controls">
+        <span class="keys"><kbd>←</kbd><kbd>→</kbd> 작업 선택</span>
+        <span id="caption"></span>
+        <div class="counter"><button aria-label="이전 작업">‹</button><span><b>01</b> / 06</span><button aria-label="다음 작업">›</button></div>
+      </div>
+    </div>
+  </section>
+  <div id="profile" class="theatre" hidden>
+    <canvas id="drift" aria-hidden="true"></canvas>
+    <nav class="profile-tabs wrap" aria-label="프로필 항목">
+      <a href="#career">경력과 경험</a><a href="#skills">주요 역량</a><a href="#library">게임·영화·책</a><a href="#about">자기소개</a>
+    </nav>
+    <section id="career" class="wrap"></section>
+    <section id="skills" class="wrap" hidden>
+      <div class="skill-top"><h2>주요 역량</h2><button type="button" class="inspect" data-objects="skills" aria-haspopup="dialog">3D 소품 보기 ⤢</button></div>
+      <div id="abilities" class="choices" role="group" aria-label="기획 역량 선택"></div>
+      <article id="evidence" aria-live="polite"></article>
+    </section>
+    <section id="library" class="wrap" hidden></section>
+    <section id="about" class="wrap" hidden></section>
   </div>
-  <div class="pitch">
-    <div class="intro"><p class="credit"><strong>대표작</strong><span>4인 팀장 · Unity</span></p>
-      <h1>커튼콜</h1>
-      <p class="genre">2~4인 협동 서커스 탈출 게임</p>
-    </div>
-    <a class="guide" href="../home/index.html" aria-label="주형락의 3D 섬 둘러보기">
-      <svg viewBox="0 0 180 180" class="halo" aria-hidden="true" fill="none"><g>
-        <circle cx="90" cy="90" r="78" stroke="#a9e9ff" stroke-opacity=".45" stroke-width=".8"/>
-        <circle cx="90" cy="90" r="84" stroke="#e7ffff" stroke-width=".7" stroke-dasharray="1 5"/>
-        <circle cx="90" cy="90" r="84" stroke="#90fff2" stroke-width="2" stroke-dasharray="104 38 11 375"/>
-        <path d="M34 37A77 77 0 0 1 91 12" stroke="#ffe393" stroke-width="2"/><circle cx="34" cy="37" r="3.5" fill="#fff3b0"/>
-      </g></svg><canvas id="guide" aria-hidden="true"></canvas><span>3D 섬 열기 ↗</span></a>
-    <p id="blurb" aria-live="polite">플레이어는 공연에서 익힌 묘기로 서커스장을 탈출합니다. 저는 외줄타기와 인간 대포의 협동 규칙을 만들고, 마지막 탈출 구간을 단독으로 설계하고 구현했습니다.</p>
-    <p id="result"><b>외줄타기 완주</b> 1차 테스트 6회 중 0회 → 2차 12회 중 4회</p>
-    <div class="actions"><a id="design" href="../cc/index.html#scene-1">외줄타기 설계 보기 <span>→</span></a><a href="https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG" target="_blank" rel="noopener">기획서 원본 ↗</a></div>
+</main>
+<div hidden>
+  <div class="channels">
+    <a href="mailto:robot1227@naver.com">robot1227@naver.com</a>
+    <a href="tel:+821022964283">010-2296-4283</a>
+    <a href="https://github.com/RagSpirin" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </div>
-</section>
-<section id="work" class="wrap">
-  <div class="work-head"><h2>프로젝트와 경험</h2><button data-open="specs">담당 업무와 도구 <span>＋</span></button></div>
-  <div class="works">
-    <a data-doc="cc" href="../cc/index.html" style="--tint:#ff996e; --order:0"><div><img src="../../curtaincall/assets/m3-cannon-catch.webp" width="360" height="204" alt=""><i aria-hidden="true">↗</i></div><strong>커튼콜</strong><span>4인 팀장 · 협동 규칙과 레벨</span></a>
-    <a data-doc="pin" href="../sub/pinball/index.html" style="--tint:#b899ff; --order:1"><div><img src="../../pinball/teddy-boss.webp" width="360" height="204" alt=""><i aria-hidden="true">↗</i></div><strong>DOLL EYE PINBALL</strong><span>PM · 시스템과 레벨</span></a>
-    <a data-doc="axe" href="../sub/axe/index.html" style="--tint:#96d9ff; --order:2"><div><img src="../../analysis/leviathan-axe/img/recall-fly.webp" width="360" height="204" alt=""><i aria-hidden="true">↗</i></div><strong>리바이어던 도끼</strong><span>갓 오브 워 · 전투 분석</span></a>
-    <a data-doc="go" href="../sub/golem/index.html" style="--tint:#72efb3; --order:3"><div><img src="../../golem/village-concept.webp" width="360" height="204" alt=""><i aria-hidden="true">↗</i></div><strong>G’olem</strong><span>팀장 · AI 서비스 기획</span></a>
-    <a data-doc="qa" href="../sub/qa/index.html" style="--tint:#a1aeff; --order:4"><div><img src="../../qa-journal/notes/welcome-kit.webp" width="360" height="204" alt=""><i aria-hidden="true">↗</i></div><strong>펄어비스 QA</strong><span>붉은사막 · 오류 재현</span></a>
-    <a data-doc="co" href="../sub/council/index.html" style="--tint:#ffca7c; --order:5"><div><img src="../../student-council/retreat-hall.webp" width="360" height="204" alt=""><i aria-hidden="true">↗</i></div><strong>새내기 배움터</strong><span>학생회장 · 1,800명 행사 총괄</span></a>
-  </div>
-</section>
-<section id="skills"><div class="wrap">
-  <h2>주요 역량</h2>
-  <div id="abilities" class="choices" role="group" aria-label="기획 역량 선택"></div>
-  <article id="evidence" aria-live="polite"></article>
-</div></section>
-<section id="career" class="wrap"></section>
-<section id="library" class="wrap"></section>
-<section id="about" class="wrap"></section>
-</main>
-<footer id="contact">
-  <div class="wrap">
-    <div><h2>주형락 <small>게임 기획자</small></h2>
-      <div class="channels"><a href="mailto:robot1227@naver.com">robot1227@naver.com</a><a href="tel:+821022964283">010-2296-4283</a></div>
-    </div>
-    <nav aria-label="연락 및 자료"><button data-open="pdf">포트폴리오 PDF ↓</button><button data-open="full">커튼콜 전체 영상 ↗</button><a href="https://github.com/RagSpirin" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">맨 위로 ↑</a></nav>
-  </div>
-</footer>
 <dialog id="reader" aria-labelledby="reader-title">
   <div class="reader-head"><h2 id="reader-title"></h2><button aria-label="닫기" id="close" autofocus>×</button></div>
   <div id="sheets"></div>

@@ -41,9 +41,9 @@
     ['베르나르 베르베르의 상상력 사전', ['QA 때 쓴 손노트', '../sub/qa/index.html']]
   ]);
   const groups = [
-    {key:'games', name:'게임', anchor:'play', start:0, title:'플레이 기록'},
-    {key:'films', name:'영화·시리즈', anchor:'media', start:3, title:'감상 기록'},
-    {key:'books', name:'책', anchor:'books', start:0, title:'독서 노트'}
+    {key:'games', name:'게임', start:0},
+    {key:'films', name:'영화·시리즈', start:3},
+    {key:'books', name:'책', start:0}
   ];
   for (const group of groups) {
     const section = one(source, '.medium-' + group.key);
@@ -139,8 +139,9 @@
   const panel = item('div', 'panel');
   panel.id = 'lib-panel';
   panel.setAttribute('role', 'tabpanel');
-  const archive = link('', '');
-  archive.className = 'lib-archive';
+  const archive = item('button','archive','3D 소품 보기 ⤢');
+  archive.type = 'button';
+  archive.setAttribute('aria-haspopup','dialog');
   heading.append(name, tabs, archive);
   shelf.append(heading, panel);
 
@@ -153,8 +154,7 @@
       tab.setAttribute('aria-selected', String(n === index));
     });
     panel.setAttribute('aria-labelledby', tabs.children[index].id);
-    archive.href = '../home/index.html#' + group.anchor;
-    archive.textContent = '3D ' + group.title + ' ↗';
+    archive.dataset.objects = group.key;
 
     const spread = item('div', 'spread');
     const picture = item('div', 'picture');
@@ -236,7 +236,7 @@
     const index = hashIndex();
     if (index >= 0) {
       selectGroup(index);
-      section.scrollIntoView({block:'start'});
+      window.scrollTo(0,0);
     } else if (location.hash === '#library' || !panel.hasChildNodes()) selectGroup(0);
   }
   followHash();

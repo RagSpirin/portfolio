@@ -64,12 +64,12 @@
 /* Keep the chosen cover in view across a same-origin navigation when supported. */
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:no-preference){
-:root:not([data-motion=off]) :is(.works a[data-doc="cc"]>div,body:has(#scene-header a[aria-current][href*="/cc/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-cc}
-:root:not([data-motion=off]) :is(.works a[data-doc="pin"]>div,body:has(#scene-header a[aria-current][href*="/pinball/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-pin}
-:root:not([data-motion=off]) :is(.works a[data-doc="go"]>div,body:has(#scene-header a[aria-current][href*="/golem/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-go}
-:root:not([data-motion=off]) :is(.works a[data-doc="axe"]>div,body:has(#scene-header a[aria-current][href*="/axe/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-axe}
-:root:not([data-motion=off]) :is(.works a[data-doc="qa"]>div,body:has(#scene-header a[aria-current][href*="/qa/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-qa}
-:root:not([data-motion=off]) :is(.works a[data-doc="co"]>div,body:has(#scene-header a[aria-current][href*="/council/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-co}
+:root:not([data-motion=off]) :is(.works button[data-doc="cc"]>span,body:has(#scene-header a[aria-current][href*="/cc/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-cc}
+:root:not([data-motion=off]) :is(.works button[data-doc="pin"]>span,body:has(#scene-header a[aria-current][href*="/pinball/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-pin}
+:root:not([data-motion=off]) :is(.works button[data-doc="go"]>span,body:has(#scene-header a[aria-current][href*="/golem/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-go}
+:root:not([data-motion=off]) :is(.works button[data-doc="axe"]>span,body:has(#scene-header a[aria-current][href*="/axe/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-axe}
+:root:not([data-motion=off]) :is(.works button[data-doc="qa"]>span,body:has(#scene-header a[aria-current][href*="/qa/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-qa}
+:root:not([data-motion=off]) :is(.works button[data-doc="co"]>span,body:has(#scene-header a[aria-current][href*="/council/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-co}
   ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.25,.77,.25,1)}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.26s}
 }

@@ -8,23 +8,11 @@
     if(content)node.textContent=content;
     return node;
   };
-  const links=all('[data-doc]');
-  const old=links.find(link=>location.hash==='#'+link.dataset.doc);
-  if(old){ location.replace(old.href);return; }
+  const tiles=all('.works button');
+  const links=tiles.map(b=>new URL(b.dataset.url,document.baseURI));
+  const legacy=tiles.findIndex(b=>location.hash==='#'+b.dataset.doc);
+  if(legacy>=0){location.replace(links[legacy].href);return;}
 
-  const menu=one('#menu'),nav=one('#sections');
-  function toggleNav(open) {
-    nav.classList.toggle('open',open);
-    menu.setAttribute('aria-expanded',open);
-    menu.setAttribute('aria-label',open?'목차 닫기':'목차 열기');
-  }
-  document.addEventListener('click',event=>toggleNav(menu.contains(event.target)&&!nav.classList.contains('open')));
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&nav.classList.contains('open')){toggleNav(false);menu.focus();}
-  });
-  document.addEventListener('focusin',e=>{
-    if(!nav.contains(e.target)&&!menu.contains(e.target))toggleNav(false);
-  });
   const motion=one('#motion'),prefersStatic=matchMedia('(prefers-reduced-motion: reduce)');
   const moving=()=>document.documentElement.dataset.motion!=='off';
   function indicateMotion(){
@@ -87,51 +75,40 @@
     display('주형락 · 게임 기획자','compact',channels,copy);
   }
 
-  const root='../../curtaincall/assets/';
-  const clips=all('#project-curtaincall .clip-choice button[data-film]',original);
-  const frames=all('.reel [aria-pressed]');
-  const sceneNames=['외줄타기','인간 대포','탈출로'];
-  const pitches=[
-    [one('#blurb').textContent,'외줄타기 완주','1차 테스트 6회 중 0회 → 2차 12회 중 4회','외줄타기 설계 보기'],
-    ['한 명이 대포를 타고 날아가는 동안 다른 단원은 기다리기만 했습니다. 지상에 남은 단원이 트램펄린을 옮겨 동료를 받아 주도록 규칙을 바꿨습니다.',
-      '인간 대포 성공','1차 테스트 2회 중 0회 → 2차 3회 중 2회','인간 대포 설계 보기'],
-    ['테스트 중에 플레이어들이 이동봉 하나 앞에 줄을 섰습니다. 여러 명이 동시에 건널 수 있도록 컨베이어 구간을 세 갈래로 나누고, 다음 구간에서 다시 만나게 했습니다.',
-      '담당 업무','탈출로 설계 · 발판과 추격자 구현','탈출로 설계 보기']
+  const clips=[
+    ['외줄타기','m3-tightrope','두 명이 같은 줄 위에서 균형을 맞추며 불붙은 고리를 피합니다.'],
+    ['인간 대포','m3-cannon-catch','한 명이 대포를 타고 날아오면 동료가 트램펄린을 옮겨 받아 줍니다.'],
+    ['탈출로','m3-escape-cannon-conveyor-chase','추격자를 피해 세 갈래로 흩어진 단원들이 다음 구간에서 다시 만납니다.'],
+    ['전체 영상','curtaincall-play','커튼콜 전체 플레이 영상']
   ];
-  const captions=[
-    '두 단원이 불이 붙은 고리를 피해 외줄 위에서 균형을 잡는 장면',
-    '지상에 남은 단원이 트램펄린을 옮겨 대포에서 날아온 동료를 받는 장면',
-    '공장에서 추격자를 피해 각자 다른 길을 고르고 다시 모이는 장면'
-  ];
-  let current=0;
-  frames.forEach((btn,i)=>btn.onclick=()=>{
-    current=i;
-    frames.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-    const image=one('#play img');
-    one('.theatre').dataset.scene=i;
-    flash(one('.screen'),'change');
-    flash(one('.pitch'),'change');
-    image.src=root+(clips[i].dataset.poster||clips[i].dataset.film)+'.webp';
-    image.alt=captions[i];
-    one('#play').setAttribute('aria-label','커튼콜 '+sceneNames[i]+' 영상 재생');
-    one('#blurb').textContent=pitches[i][0];
-    one('#result').replaceChildren(create('b',pitches[i][1]),' '+pitches[i][2]);
-    one('#design').firstChild.textContent=pitches[i][3]+' ';
-    one('#design').href=links[0].href+'#scene-'+(i+1);
-  });
-  function play(full=false){
-    const file=full?'curtaincall-play':clips[current].dataset.film;
+  function play(){
     const video=create('video');
-    video.controls=true;video.playsInline=true;
-    video.src=root+file+'.mp4';
-    const info=create('div');
-    if(!full)info.append(create('p',captions[current]));
-    const a=create('a','영상 파일 열기 ↗');
-    a.href=video.src;a.target='_blank';a.rel='noopener';info.append(a);
-    display('커튼콜 · '+(full?'전체 플레이 영상':sceneNames[current]),'movie',video,info);
-    video.play().catch(()=>{ /* Native controls remain available. */ });
+    video.controls=true;
+    video.playsInline=true;
+    const info=create('div'),note=create('p'),file=create('a','영상 파일 열기 ↗');
+    file.target='_blank';
+    file.rel='noopener';
+    info.append(note,file);
+    function loadVideo(path,description){
+      video.src=path+'.mp4';
+      file.href=video.src;
+      note.textContent=description;
+      video.play().catch(()=>{ /* Native playback controls are available. */ });
+    }
+    if(current===1){
+      display('DOLL EYE PINBALL · 플레이 영상','movie',video,info);
+      loadVideo('../../pinball/gameplay','첫 웨이브부터 곰 인형 보스전까지의 플레이입니다.');
+      return;
+    }
+    const menu=create('nav');
+    menu.className='choices';
+    menu.setAttribute('aria-label','장면 선택');
+    display('커튼콜 · 플레이 영상','movie',video,menu,info);
+    choices(menu,clips.map(c=>c[0]),0,i=>{
+      loadVideo('../../curtaincall/assets/'+clips[i][1],clips[i][2]);
+    });
   }
-  one('#play').onclick=()=>play();
+  one('#play').onclick=play;
   function choices(holder,names,initial,onChange){
     const buttons=names.map((label,i)=>{
       const b=create('button',label);
@@ -154,7 +131,7 @@
     const entries=['#project-curtaincall','#project-pinball','#analysis .analysis-entry','#project-golem'].map(from);
     const selector=create('div'),detail=create('article');
     selector.className='choices';selector.setAttribute('role','group');selector.setAttribute('aria-label','프로젝트 선택');
-    choices(selector,links.slice(0,entries.length).map(a=>one('strong',a).textContent),0,i=>{
+    choices(selector,tiles.slice(0,entries.length).map(b=>b.getAttribute('aria-label')),current,i=>{
       const copy=all('.project-spec,.project-work,.analysis-body,.project-still',entries[i]).map(n=>n.cloneNode(true));
       detail.replaceChildren(...copy);
       one('.spec-link,.analysis-link',detail).href=links[i].href;
@@ -165,7 +142,7 @@
     display('담당 업무와 도구','specs',selector,detail);
   }
   const commands={pdf:()=>display('포트폴리오 PDF','compact',one('#downloads').content.cloneNode(true)),
-    full:()=>play(true),contact,specs};
+    contact,specs};
   all('[data-open]').forEach(b=>b.onclick=commands[b.dataset.open]);
 
 
@@ -175,68 +152,166 @@
     void node.offsetWidth;
     node.classList.add(name);
   }
-  const spill=one('#sky .spill'), zone=all('main>section');
-  const html=document.documentElement;
-  const navigation=all('#sections a');
-  let queued=false;
-  function position(){
-    queued=false;
-    const y=window.innerHeight*.35;
-    const active=zone.filter(s=>s.getBoundingClientRect().top<=y).at(-1);
-    const key=active?.id||'top';
-    if(html.dataset.zone===key)return;
-    html.dataset.zone=key;
-    navigation.forEach(a=>{
-      if(a.hash==='#'+key)a.setAttribute('aria-current','location');
+  // Each tile controls one scene. Only the chosen detail link leaves this screen.
+  const works=[
+    {
+      credit:'2~4인 협동 게임  ·  4인 팀장  ·  Unity',
+      blurb:'서커스 단원들이 공연에서 익힌 묘기로 함께 탈출하는 게임입니다. 외줄타기와 인간 대포의 협동 규칙을 만들고, 마지막 탈출 구간을 혼자 설계하고 구현했습니다.',
+      action:'기획 과정 보기',caption:'탈출로 콘셉트 아트',glow:'#859bff',
+      source:['기획서 원본 ↗','https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG']
+    },{
+      credit:'핀볼 로그라이트  ·  3인 팀 PM  ·  Godot',
+      blurb:'인형의 유리눈을 공처럼 튕겨 장난감을 수리하는 게임입니다. 플레이어가 공의 궤적을 바꿀 수 있도록 수리 부품의 기능과 웨이브별 배치를 설계했습니다.',
+      action:'시스템 설계 보기',caption:'곰 인형 보스전',glow:'#d598ff',
+      source:['웹에서 플레이 ↗','https://mohodu.github.io/godot-pinball-pjt/']
+    },{
+      credit:'갓 오브 워  ·  갓 오브 워 라그나로크  ·  개인 분석',
+      blurb:'도끼를 던지고 다시 손에 쥘 때까지 플레이어는 언제 다음 행동을 결정할까요? 두 작품의 전투 장면에서 적의 반응과 카메라 움직임을 비교했습니다.',
+      action:'전투 분석서 보기',caption:'갓 오브 워',glow:'#75caff',
+      jump:['회수 장면 분석','#recall']
+    },{
+      credit:'AI 게임 어시스턴트  ·  팀장  ·  서비스 기획',
+      blurb:'마인크래프트에서 건물을 짓다가 다음 단계를 보려고 매번 영상으로 돌아갔습니다. 게임 안에서 바로 질문하고, 필요한 순간에 알림을 받는 서비스를 기획했습니다.',
+      action:'서비스 기획 보기',caption:'서비스 콘셉트',glow:'#a9b0ff',
+      jump:['사용 흐름 보기','#flow']
+    },{
+      credit:'붉은사막  ·  QA 아르바이트  ·  2025.10 – 2026.01',
+      blurb:'같은 장면에서 어떤 조작을 하면 진행이 막히는지, 다시 시작하면 달라지는지 비교했습니다. 챕터 검수부터 Jira 이슈 등록까지 세 달간의 경험을 일지 53편에 남겼습니다.',
+      action:'QA 근무일지 보기',caption:'펄어비스 웰컴 키트',glow:'#cbb8a0',
+      jump:['업무에서 배운 점','#lessons-title']
+    },{
+      credit:'한양대학교 ERICA  ·  소프트웨어융합대학 학생회장',
+      blurb:'두 단과대학 신입생 1,800명이 참여한 2박 3일 행사를 총괄했습니다. 65개 항목의 진행표에 학과별 이동 시간과 담당자에게 연락할 시점을 정리했습니다.',
+      action:'학생회 활동 보기',caption:'신입생 환영 행사',glow:'#ffa279',
+      jump:['행사 준비 과정','#prep-title']
+    }
+  ];
+  const work=one('#work'),profile=one('#profile'),rail=one('.works');
+  const art=all('.art'),feature=one('#feature'),detail=one('#detail'),source=one('#source-link');
+  let current=-1,hoverTimer;
+  const indexOf=key=>tiles.findIndex(b=>b.dataset.doc===key);
+  const cacheKey='jhr-selected-work';
+  function reveal(btn){
+    // Scroll the strip only. Moving the page would hide the top navigation.
+    const b=btn.getBoundingClientRect(),r=rail.getBoundingClientRect();
+    const distance=b.right>r.right-14 ? b.right-r.right+14 : Math.min(0,b.left-r.left-14);
+    if(distance)rail.scrollBy({left:distance,behavior:moving()?'smooth':'instant'});
+  }
+  function select(index,remember=true){
+    clearTimeout(hoverTimer);hoverTimer=0;
+    const i=(index+tiles.length)%tiles.length;
+    if(current===i){reveal(tiles[i]);return;}
+    const btn=tiles[i],item=works[i];
+    current=i;
+    const image=one('img',art[i]);
+    if(!image.src)image.src=image.dataset.src;
+    const show=()=>{if(current===i)art.forEach((el,k)=>el.classList.toggle('current',k===i))};
+    image.onerror=()=>{
+      image.onerror=null;
+      image.src=one('img',btn).src;
+    };
+    if(image.complete&&image.naturalWidth)show();
+    else{
+      if(!remember)art.forEach(el=>el.classList.remove('current'));
+      image.onload=show;
+    }
+    tiles.forEach((b,k)=>{b.setAttribute('aria-pressed',i===k);b.tabIndex=i===k?0:-1;});
+    work.dataset.selected=btn.dataset.doc;
+    work.style.setProperty('--glow',item.glow);
+    one('h1',feature).textContent=btn.getAttribute('aria-label');
+    one('#credit').textContent=item.credit;
+    one('#blurb').textContent=item.blurb;
+    one('#play').hidden=i>1;
+    one('[data-open="specs"]').hidden=i>3;
+    detail.classList.toggle('primary',i>1);
+    detail.textContent=item.action;
+    detail.href=links[i].href;
+    source.textContent=(item.source||item.jump)[0];
+    source.href=item.source ? item.source[1] : detail.href+item.jump[1];
+    source.target=item.source?'_blank':'_self';
+    one('#caption').textContent=item.caption;
+    one('.counter b').textContent=String(i+1).padStart(2,'0');
+    if(remember){
+      flash(one('.copy',feature),'change');
+      history.replaceState(history.state,'','#work-'+btn.dataset.doc);
+    }
+    try{sessionStorage.setItem(cacheKey,btn.dataset.doc);}catch{}
+    reveal(btn);
+  }
+  function route(){
+    const hash=location.hash.slice(1);
+    const pane=['games','films','books'].includes(hash)?'library':hash==='profile'?'career':hash;
+    const panes=all('#profile>section');
+    const isProfile=panes.some(p=>p.id===pane);
+    work.hidden=isProfile;
+    profile.hidden=!isProfile;
+    document.documentElement.dataset.zone=isProfile?pane:'work';
+    one('.skip').href=isProfile?'#'+pane:'#work';
+    for(const a of all('#sections a,.profile-tabs a')){
+      if(a.hash==='#'+(a.closest('#sections')?(isProfile?'profile':'work'):pane))a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
-    });
+    }
+    for(const p of panes)p.hidden=p.id!==pane;
+    if(!isProfile){
+      let i=hash.startsWith('work-')?indexOf(hash.slice(5)):-1;
+      if(i<0&&hash==='work'){
+        i=current;
+        if(i<0)try{i=indexOf(sessionStorage.getItem(cacheKey));}catch{}
+      }
+      select(Math.max(0,i),false);
+    }
+    window.scrollTo(0,0);
   }
-  function followScroll(){
-    if(queued)return;
-    queued=true;requestAnimationFrame(position);
-  }
-  addEventListener('scroll',followScroll,{passive:true});
-  addEventListener('resize',followScroll);
-  addEventListener('load',followScroll);
-  followScroll();
-
-  const color=link=>link.style.getPropertyValue('--tint');
-  let point=0,x=0,y=0;
-  function lightAt(left,top){
-    x=left;y=top;
-    if(point||!moving())return;
-    point=requestAnimationFrame(()=>{
-      point=0;
-      spill.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
-    });
-  }
-  document.addEventListener('pointermove',event=>{
-    if(event.pointerType==='mouse'&&!stage.open)lightAt(event.clientX,event.clientY);
+  route();
+  window.addEventListener('hashchange',route);
+  window.addEventListener('resize',()=>{if(!work.hidden)reveal(tiles[current]);});
+  tiles.forEach((btn,i)=>{
+    btn.onclick=()=>select(i);
+    // A stationary cursor may land on a new tile after resize or navigation.
+    // Only intentional mouse movement should start a preview.
+    btn.onpointermove=e=>{
+      if(e.pointerType!=='mouse'||e.buttons||!matchMedia('(hover:hover)').matches||i===current)return;
+      if(!e.movementX&&!e.movementY)return;
+      if(hoverTimer)return;
+      hoverTimer=setTimeout(()=>{
+        hoverTimer=0;
+        if(!work.hidden&&!stage.open&&btn.matches(':hover')){
+          select(i);
+          if(rail.contains(document.activeElement))btn.focus({preventScroll:true});
+        }
+      },120);
+    };
+    btn.onpointerleave=()=>{clearTimeout(hoverTimer);hoverTimer=0;};
+    btn.onkeydown=e=>{
+      if(e.key==='Enter'&&i===current){e.preventDefault();detail.click();}
+    };
+    btn.onfocus=()=>{if(btn.matches(':focus-visible'))select(i);};
+  });
+  document.addEventListener('keydown',e=>{
+    if(work.hidden||one('dialog[open]')||e.metaKey||e.altKey||e.ctrlKey)return;
+    const next={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:tiles.length-1}[e.key];
+    if(next===undefined)return;
+    e.preventDefault();
+    select(next);
+    tiles[current].focus({preventScroll:true});
+  });
+  all('.counter button').forEach((b,i)=>b.onclick=()=>select(current+(i?1:-1)));
+  let start;
+  work.addEventListener('touchstart',e=>{
+    start=!e.target.closest('button,a,.works')&&e.touches.length===1?e.touches[0]:null;
   },{passive:true});
-  for(const card of links){
-    function activate(){
-      const r=card.getBoundingClientRect();
-      spill.style.setProperty('--spill',color(card));
-      spill.classList.add('lit');
-      lightAt(r.x+r.width/2,r.y+r.height/2);
-    }
-    function leave(){
-      spill.classList.remove('lit');
-      spill.style.removeProperty('--spill');
-      card.style.removeProperty('--pitch');
-      card.style.removeProperty('--turn');
-    }
-    card.addEventListener('pointerenter',activate);
-    card.addEventListener('focus',activate);
-    card.addEventListener('blur',leave);
-    card.addEventListener('pointerleave',leave);
-    card.addEventListener('pointermove',e=>{
-      if(e.pointerType!=='mouse'||!moving())return;
-      const box=card.getBoundingClientRect();
-      card.style.setProperty('--turn',((e.clientX-box.x)/box.width-.5)*10+'deg');
-      card.style.setProperty('--pitch',(.5-(e.clientY-box.y)/box.height)*9+'deg');
-    });
-  }
+  work.addEventListener('touchend',e=>{
+    if(!start)return;
+    const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+    if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(end.clientY-start.clientY))select(current+(dx<0?1:-1));
+    start=null;
+  },{passive:true});
+  const pan=one('.pan');
+  work.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||!moving()||stage.open)return;
+    pan.style.setProperty('--x',((.5-e.clientX/innerWidth)*16)+'px');
+    pan.style.setProperty('--y',((.5-e.clientY/innerHeight)*12)+'px');
+  },{passive:true});
 
   const evidence=one('#evidence'),skills=all('.skill-cards .skill-card',original);
   const cases=[

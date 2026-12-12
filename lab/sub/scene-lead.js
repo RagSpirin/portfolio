@@ -14,10 +14,15 @@
   home.textContent = brand.textContent;
   home.setAttribute('aria-label', brand.textContent + ' 포트폴리오 홈');
   brand.replaceChildren(home);
-  const workLabel = '프로젝트와 경험';
+  const workLabel = '작업 선택';
+  const kit = document.body.dataset.kit;
+  const key = {pinball:'pin', golem:'go', council:'co'}[kit] || kit;
+  const footerBack = document.querySelector('#scene-end a[href$="#work"]');
   back.lastChild.textContent = ' ' + workLabel;
-  header.querySelector('.sl-pages').setAttribute('aria-label', workLabel + ' 목록');
-  document.querySelector('#scene-end a[href$="#work"]').textContent = workLabel;
+  header.querySelector('.sl-pages').setAttribute('aria-label', '작업 목록');
+  footerBack.textContent = workLabel;
+  address.hash = 'work-' + key;
+  back.href = footerBack.href = address.href;
   try {
     if (localStorage.getItem('jhr-motion') === 'off') document.documentElement.dataset.motion = 'off';
   } catch {}
