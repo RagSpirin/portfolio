@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createTour} from './journey.js';
 import {furnish,actor} from './island.js';
 
@@ -50,7 +51,8 @@ export function createWorld(scene, hero, anchor, texture) {
       add(cone,c,x,(.38+.213*i)*s,z,r,.52*s,r,0,i*.5);
     });
   }
-  layer(land,a=>{
+  // Keep the small procedural island visible during the first download or offline.
+  const fallback=layer(land,a=>{
     a(stone,rock[0],0,-.39,0,1.25,.57,1.02);
     for(let i=0;i<15;i++){
       let u=i*tau/15,s=.25+rand()*.27;
@@ -76,6 +78,14 @@ export function createWorld(scene, hero, anchor, texture) {
     a(block,0xf94d56,1.036,1.16,-.37,.403,.247,.036,-.09);
     a(gem,0xffefb1,1.02,1.16,-.34,.069,.097,.025);
   });
+  new GLTFLoader().load(new URL('./char/land.glb',import.meta.url).href,({scene:meadow})=>{
+    meadow.traverse(o=>{if(o.isMesh)o.material.envMapIntensity=.48;});
+    land.add(meadow);
+    glow(land,0,-.95,.29,.94,0x29caff,.5);
+    land.remove(fallback);
+    fallback.geometry.dispose();
+    fallback.material.dispose();
+  },undefined,()=>console.warn('Using the built-in island while the landscape is unavailable.'));
   const stages=[];
   function unlock(at,x,y,z,draw){
     const g=group(land,x,y,z);layer(g,draw); stages.push({g,at,k:0});return g;

@@ -315,11 +315,13 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
       const first = it.gp === null || !armed; it.gp = gone;
       ps.forEach(p => { const r = p.ob.getBoundingClientRect(), H = innerHeight, on = r.height > 0;
         const card = orbit ? p.host.getBoundingClientRect() : r;
-        const pass = gone || on && card.top + card.height / 2 < H * .42;
-        const back = !gone && on && (orbit ? card.top + card.height / 2 > H * .53 : r.top > H * .6);
+        const compact = orbit && root.classList.contains('folio');
+        const passed = compact ? it.sec.getBoundingClientRect().bottom < H * .82 : on && card.top + card.height / 2 < H * .42;
+        const pass = gone || passed;
+        const back = !gone && (compact ? it.sec.getBoundingClientRect().bottom > H * .91 : on && (orbit ? card.top + card.height / 2 > H * .53 : r.top > H * .6));
         if (pass) { if (!p.rd) { p.rd = now; if (first || orbit && calm.matches) { p.eq = 1; p.fq = 0; p.f0 = 0; } } }
         else if (back && (p.rd || p.eq || p.fq || p.f0)) { p.rd = 0; p.eq = 0; p.fq = 0; p.f0 = 0; p.a0 = 0; p.qk = 0; }
-        p.lag = gone || on && r.bottom < 56; });
+        p.lag = gone || compact && !on || on && r.bottom < 56; });
       const pend = ps.some(p => p.fq || p.f0 || p.rd && !p.eq); if (pend && !it.sec.dataset.ih) it.sec.dataset.ih = '1'; else if (!pend && it.sec.dataset.ih) delete it.sec.dataset.ih;
       // 자리가 화면 아래 90% 선을 넘으면 그 줄의 물건이 앞에서부터 하나씩 튀어나온다
       ps.forEach(p => { if (p.a0 || gone) return; const r = p.ob.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) p.a0 = now + (armed ? p.card * 110 : 0); });

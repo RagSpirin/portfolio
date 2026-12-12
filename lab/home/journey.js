@@ -6,7 +6,7 @@ export function createTour(anchor) {
   const shelves=all('.shelf');
   const chapters=[
     ['작업대','기획과 구현','첫 테스트에서 여섯 번 모두 외줄에서 떨어졌습니다. 조작을 바꿀까, 먼저 연습할 기회를 줄까? 설문을 다시 읽어 봤습니다.',all('.skc .sk')],
-    ['집과 길','함께 일한 경험','게임 기획 수업에서 세 번의 팀 프로젝트를 이끌었습니다. 다섯 명이 함께 만든 방탈출 비주얼 노벨도 그중 하나입니다.',all('#career .cr')],
+    ['집과 길','함께 일한 경험','가슴에 멘 작은 노트는 QA를 하며 손으로 채운 노트에서 따왔습니다. 같은 장면에서 조작에 따라 진행이 달라지면 두 경우를 나란히 적어 뒀습니다.',all('#career .cr')],
     ['점프 발판','플레이 기록','작은 행성을 한 바퀴 돌면 어느새 거꾸로 걷고 있었습니다. 한 가지 장치가 손에 익을 때쯤 새 은하가 기다리고 있었죠.',all('.cv button',shelves[0])],
     ['야외극장','영화와 시리즈','〈브루탈리스트〉를 보고 남은 건 콘크리트 틈으로 쏟아지던 빛이었습니다. 커튼콜의 공장에도 그런 틈을 냈습니다.',all('.cv button',shelves[1])],
     ['작은 서재','독서 노트','“머리로 배우던 조작이 손에 익어 생각보다 먼저 움직일 때 몰입이 생긴다.” 재미이론 수업에서 노트에 적은 문장입니다.',all('.cv button',shelves[2])]
@@ -53,6 +53,15 @@ export function createTour(anchor) {
   function read(host){
     close();
     const career=host.matches('.cr');
+    if(root.classList.contains('folio')){
+      if(!career)host.click();
+      const section=host.closest('.sec');
+      section.scrollIntoView({block:'start',behavior:'instant'});
+      const target=career?host.querySelector('button'):host;
+      target?.focus({preventScroll:true});
+      if(career)target?.click();
+      return;
+    }
     if(!career)host.click();
     requestAnimationFrame(()=>{
       const dest=career?host:host.closest('.shelf')?.querySelector('.pk')||document.querySelector('.skd');

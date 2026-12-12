@@ -71,7 +71,9 @@
   let sy0 = scrollY, st0 = performance.now(), spd = 0; const seen = new Map();
   addEventListener('scroll', () => { const n = performance.now(), d = Math.abs(scrollY - sy0) / Math.max(8, n - st0); spd = Math.max(d, spd * Math.exp(-(n - st0) / 180) * .8); sy0 = scrollY; st0 = n; }, {passive: true});
   const fast = () => spd * Math.exp(-(performance.now() - st0) / 220) > .8;
-  const made = (el, was) => { const sh = el.querySelector('.shot, .ph') || el, r = sh.getBoundingClientRect(), vh = innerHeight, now = performance.now();
+  const made = (el, was) => {
+    if (root.classList.contains('folio')) return false;
+    const sh = el.querySelector('.shot, .ph') || el, r = sh.getBoundingClientRect(), vh = innerHeight, now = performance.now();
     if (r.bottom < vh * .2 || r.top + Math.min(r.height, vh * .8) / 2 < vh * .55 || was && r.top < vh * .9) return true;
     if (r.top > vh * .82) { seen.delete(el); return false; } if (!seen.has(el)) seen.set(el, now);
     return spd * Math.exp(-(now - st0) / 220) > .35 || now - seen.get(el) > 600; };

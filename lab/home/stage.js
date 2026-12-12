@@ -13,11 +13,11 @@ if (document.documentElement.classList.contains('orbit')) {
   };
   function jumpNote(group,index){
     const shelf=covers[group], b=many('.cv button',shelf)[index];
-    b.click();go(shelf);
+    b.click();go(shelf.closest('.sec'));
   }
   const targets=[
-    ()=>go(get('#play')),()=>go(get('#media')),()=>go(many('#media .mh')[1]),
-    ()=>jumpNote(2,4),()=>{many('.skc .sk')[3].click();go(get('#skills'));},()=>go(projects[2])
+    ()=>go(get('#play')),()=>jumpNote(1,0),()=>jumpNote(2,0),
+    ()=>jumpNote(2,4),()=>{many('.skc .sk')[3].click();go(get('#skills'));},()=>{get('[data-work="2"]')?.click();go(get('#projects'));}
   ];
   many('.bdg li').forEach((li,i)=>{
     const b=button('',targets[i]);b.append(...li.childNodes);li.append(b);
@@ -43,7 +43,7 @@ if (document.documentElement.classList.contains('orbit')) {
   many('.skc .sk').forEach((card,i)=>{
     const detail=skills[i], pts=get('.pts',detail);
     card.addEventListener('click',ev=>{
-      if(!ev.isTrusted)return;
+      if(root.classList.contains('folio')||!ev.isTrusted)return;
       if(innerWidth<=850) requestAnimationFrame(()=>{
         if(get('.skd').getBoundingClientRect().top>innerHeight*.72)
           scrollTo({top:scrollY+get('.skd').getBoundingClientRect().top-156,behavior:reduced.matches?'instant':'smooth'});
@@ -121,7 +121,7 @@ if (document.documentElement.classList.contains('orbit')) {
   const route=()=>{
     if(location.hash==='#test'){
       many('.skc .sk')[2].click();
-      requestAnimationFrame(()=>scrollTo({top:get('.skd').getBoundingClientRect().top+scrollY-148,behavior:'instant'}));
+      requestAnimationFrame(()=>scrollTo({top:get('#skills').getBoundingClientRect().top+scrollY-get('.top').offsetHeight-10,behavior:'instant'}));
     }else if(location.hash==='#curtain'){
       requestAnimationFrame(()=>scrollTo({top:stage.getBoundingClientRect().top+scrollY-72,behavior:'instant'}));
     }

@@ -1,7 +1,9 @@
 # lab/home 오른쪽 캐릭터(형락 님 12/11 18:44 "모델과 애니메이션 고도화, 덕지덕지 붙는 느낌"): 뼈대가 있는 한 벌 모델과 동작 클립.
-# char_build.py 의 찰흙 인형 모습(앞머리, 검은 후드, 흰 운동화)을 그대로 쓰되 팔다리가 관절에서 부드럽게 굽도록 뼈에 무게를 나눠 싣는다.
+# 기본형은 섬 탐험가로 조형했다. 팔다리가 관절에서 부드럽게 굽도록 뼈에 무게를 나눠 싣는다.
 # 물건은 몸에 덕지덕지 붙이지 않고 정해진 칸(오른손, 왼손, 머리, 등)의 소켓 뼈에만 단다.
-# 쓰는 법: python3 hero_build.py ../char/hero.glb [미리보기.png]
+# Blender 5.3, lab/home에서 실행. Three.js가 불러올 수 있도록 Meshopt로 압축.
+# blender -b --python-exit-code 1 --python src/hero_build.py -- /tmp/hero-raw.glb
+# npx --yes @gltf-transform/cli@4.5.1 meshopt /tmp/hero-raw.glb char/hero.glb
 import bpy, bmesh, math, sys, os
 from mathutils import Vector, Matrix, Quaternion
 
@@ -10,7 +12,7 @@ S = bpy.context.scene
 col = S.collection
 FPS = 30; S.render.fps = FPS
 # 모습 셋(형락 님 12/11 20:38 "모델 디자인을 달리"): 주소 ?hero=b|c 로 비교. 동작과 물건 연출은 셋이 같다
-#  a 다듬은 판(큰 머리 인형), b 비율을 바꾼 판(머리를 줄이고 팔다리를 늘임), c 피규어 판(무광 비닐, 코 없는 얼굴, 큼직한 앞머리, 색 포인트)
+#  a 탐험가 판(헤드폰, 스카프, 수첩), b 비율을 바꾼 판(머리를 줄이고 팔다리를 늘임), c 피규어 판(무광 비닐, 코 없는 얼굴, 큼직한 앞머리, 색 포인트)
 STYLE = os.environ.get('STYLE', 'a')
 HK = .75 if STYLE == 'b' else 1.0   # 머리 크기(목 아래 1.5 를 축으로 줄임)
 LK = 1.55 if STYLE == 'b' else 1.0  # 엉덩이(.74) 아래 다리 길이 배율. 발은 0 아래로 내려가고 three.js 가 땅에 맞춰 올린다
@@ -39,6 +41,15 @@ M = dict(skin=mat('skin', (.78, .5, .38), .52), hair=mat('hair', (.012, .012, .0
          pants=mat('pants', (.06, .066, .085), .74), shoe=mat('shoe', (.92, .92, .9), .42), sole=mat('sole', (1, .28, .1), .5),
          eye=mat('eye', (.008, .008, .01), .1), mouth=mat('mouth', (.42, .14, .12), .5), cord=mat('cord', (.86, .86, .84), .55),
          strap=mat('strap', (.08, .07, .06), .6), zip=mat('zip', (.75, .77, .8), .3, .8))
+if STYLE == 'a':
+    # 탐험가 재킷은 구형 WebGL 후드 팔레트 대신 고유 재질을 쓴다.
+    M['hood'].name = 'tide'
+    M['hair'].name = 'espresso'
+    M['hair'].node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value = .56
+    for key, rgb in dict(hood=(.008, .212, .242), cord=(1, .847, .408), shoe=(1, .245, .058),
+                         sole=(1, .912, .605), pants=(.018, .019, .064), hair=(.012, .008, .011),
+                         mouth=(.196, .042, .045), skin=(.9, .53, .373)).items():
+        M[key].node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*rgb, 1)
 M['acc'] = M['hood']
 if STYLE == 'c':  # 피규어 판: 무광 비닐(거칠기를 올려 번들거림을 없앰), 조금 밝은 살색, 주황 포인트(끈, 소매 끝, 밑창, 볼)
     OR = (1, .4, .09)
@@ -124,7 +135,22 @@ bpy.ops.mesh.bisect(plane_co=(0, -.2, HZ + .22), plane_no=(0, -.7, -.7), use_fil
 bpy.ops.mesh.bisect(plane_co=(0, 0, HZ - .27), plane_no=(0, .3, -1), use_fill=True, clear_outer=True); bpy.ops.object.mode_set(mode='OBJECT')
 bm = bmesh.new()
 FN = 3 if STYLE == 'c' else 5  # 피규어 판: 앞머리를 굵은 일곱 다발로 크게, 끝을 조금 더 내림
-for i in range(-FN, FN + 1):  # 앞머리: 정수리 앞에서 이마로 내려와 눈썹 위에서 끝남, 살짝 한쪽으로 쓸림
+if STYLE == 'a':
+    # 옆 가르마에서 이마 쪽으로 흐르는 굵기와 길이가 다른 앞머리
+    for root, tip, height, width, lift in (
+        # 오른쪽으로 부드럽게 흐르는 앞머리와 가운데의 짧은 가르마
+        (-.74, -.89, .053, .134, 1.098), (-.62, -.745, .135, .14, 1.114),
+        (-.545, -.535, .202, .148, 1.133), (-.50, -.411, .214, .144, 1.14),
+        (-.473, -.273, .245, .133, 1.146), (-.446, -.122, .231, .137, 1.151),
+        (-.392, .012, .223, .151, 1.147), (-.24, .113, .302, .102, 1.116),
+        (.544, .948, .063, .127, 1.085), (.438, .831, .182, .136, 1.116),
+        (.278, .745, .23, .139, 1.13), (.124, .608, .246, .147, 1.138),
+        (.045, .499, .217, .138, 1.144), (-.168, .365, .274, .13, 1.14),
+        (-.243, .284, .307, .108, 1.147)):
+        ribbon(bm, [hp(root, 1.3, 1.01), hp(root * .85 + tip * .15, 1.07, lift - .065),
+                    hp(root * .52 + tip * .48, .762, lift), hp(root * .28 + tip * .72, height + .14, lift),
+                    hp(tip, height, lift - .038)], width, .068, HC, tipw=.042, thin=.83)
+for i in (range(-FN, FN + 1) if STYLE != 'a' else []):  # 앞머리: 정수리 앞에서 이마로 내려와 눈썹 위에서 끝남, 살짝 한쪽으로 쓸림
     t = i / FN; tip = (.2 + (.05 if i % 2 else 0) if STYLE == 'c' else .26 + (.05 if i % 2 else 0)) - abs(t) * .03
     w0, th0, lift = (.17 - abs(t) * .02, .08, 1.15) if STYLE == 'c' else (.1 - abs(t) * .015, .05, 1.12)
     ribbon(bm, [hp(t * .3 - .05, 1.28, 1.02), hp(t * .48, .98, 1.09), hp(t * .64 + .02, .64, lift), hp(t * .72 + .05, tip + .1, lift), hp(t * .74 + .07, tip, lift - .02)], w0, th0, HC)
@@ -138,6 +164,12 @@ for s in (-1, 1):  # 뒷머리: 정수리에서 목덜미로
 ribbon(bm, [hp(math.pi, 1.2, 1.03), hp(math.pi, .7, 1.09), hp(math.pi, .05, 1.09), hp(math.pi, -.54, 1.02)], HW + .02, HT + .005, HC)
 for a in (-1.9, -1.1, -.35, .35, 1.1, 1.9):  # 정수리 가마: 뒤쪽 꼭대기에서 사방으로 퍼짐
     ribbon(bm, [hp(math.pi - .15, 1.42, 1.04), hp(math.pi - .15 + a * .45, 1.3, 1.1), hp(math.pi - .15 + a, 1.05, 1.1)], .11, .045, HC, tipw=.25)
+if STYLE == 'a':
+    # 헤드밴드 앞으로 휘어 올라오는 바람머리
+    ribbon(bm, [(-.285, -.128, 2.439), (-.153, -.16, 2.539), (.012, -.185, 2.644),
+                (.205, -.185, 2.637), (.344, -.118, 2.697)], .117, .074, (0, 1, 2.37), tipw=.025, thin=.87)
+    ribbon(bm, [(-.242, -.113, 2.457), (-.12, -.127, 2.559), (-.005, -.114, 2.711),
+                (.12, -.093, 2.712)], .074, .056, (0, 1, 2.37), tipw=.04, thin=.88)
 hs = bm_obj(bm, 'hairS'); sel([hs, cap]); bpy.ops.object.join(); hair_o = bpy.context.object; hair_o.name = 'hair'; bpy.ops.object.shade_smooth(); hair_o.data.materials.clear(); hair_o.data.materials.append(M['hair'])
 for sx, sd in ((-1, 'L'), (1, 'R')):  # 눈(조금 크게, 빛 두 점), 앞머리 아래 보이는 눈썹
     if STYLE == 'c':  # 피규어 판: 세로로 긴 알약 눈과 빛 한 점, 볼에 주황빛 동그라미
@@ -145,35 +177,40 @@ for sx, sd in ((-1, 'L'), (1, 'R')):  # 눈(조금 크게, 빛 두 점), 앞머�
         simple(sph((sx * .17 + .016, -.476, HZ - .002), (.014, .006, .02), 12), 'eyehl' + sd, mat('hl' + sd, (1, 1, 1), .4, 0, (1, 1, 1)))
         ck = sph((sx * .29, -.372, HZ - .175), (.068, .022, .042), 20); ck.rotation_euler = (0, 0, sx * .67); simple(ck, 'cheek' + sd, M['cheek'])
     else:
-        simple(sph((sx * .175, -.452, HZ - .03), (.056, .024, .074), 24), 'eye' + sd, M['eye'])
-        hl = sph((sx * .175 + .02, -.478, HZ + .006), (.016, .006, .02), 12); hl2 = sph((sx * .175 - .016, -.478, HZ - .058), (.008, .004, .009), 8); sel([hl, hl2]); bpy.ops.object.join(); simple(bpy.context.object, 'eyehl' + sd, mat('hl' + sd, (1, 1, 1), .2, 0, (1, 1, 1)))
+        simple(sph((sx * .175, -.452, HZ - .03), (.07, .031, .072) if STYLE == 'a' else (.056, .024, .074), 24), 'eye' + sd, M['eye'])
+        hl = sph((sx * .175 + .02, -.485 if STYLE == 'a' else -.478, HZ + .006), (.016, .006, .02), 12); hl2 = sph((sx * .175 - .016, -.486 if STYLE == 'a' else -.478, HZ - .058), (.008, .004, .009), 8); sel([hl, hl2]); bpy.ops.object.join(); simple(bpy.context.object, 'eyehl' + sd, mat('hl' + sd, (1, 1, 1), .2, 0, (1, 1, 1)))
+    if STYLE == 'a': continue
     b = sph((sx * .178, -.462, HZ + .1), (.072, .02, .018), 16); b.rotation_euler = (0, sx * .06, 0); simple(b, 'brow' + sd, M['hair'])
 cu = bpy.data.curves.new('m', 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('BEZIER'); sp.bezier_points.add(2)
 MW = .06 if STYLE == 'c' else .09  # 피규어 판은 입을 작게
 for p, co in zip(sp.bezier_points, [(-MW, -.43 - (.09 - MW) * .6, HZ - .245), (0, -.458, HZ - .27), (MW, -.43 - (.09 - MW) * .6, HZ - .245)]): p.co = co; p.handle_left_type = p.handle_right_type = 'AUTO'
-cu.bevel_depth = .013; cu.bevel_resolution = 4; cu.use_fill_caps = True; mo = bpy.data.objects.new('mouth', cu); col.objects.link(mo); sel([mo]); bpy.ops.object.convert(target='MESH'); simple(bpy.context.object, 'mouth', M['mouth'])
+if STYLE == 'a':
+    for p, co in zip(sp.bezier_points, [(-.095, -.444, HZ - .213), (0, -.456, HZ - .25), (.098, -.444, HZ - .206)]):
+        p.co = co
+cu.bevel_depth = .015 if STYLE == 'a' else .013; cu.bevel_resolution = 4; cu.use_fill_caps = True; mo = bpy.data.objects.new('mouth', cu); col.objects.link(mo); sel([mo]); bpy.ops.object.convert(target='MESH'); simple(bpy.context.object, 'mouth', M['mouth'])
 
 hood = [sph((0, 0, 1.2), (.41, .31, .4)), sph((0, -.01, .98), (.4, .3, .3)), sph((-.36, 0, 1.36), (.17, .17, .16)), sph((.36, 0, 1.36), (.17, .17, .16))]
 for sd in 'LR': hood += chain(SH[sd], EL[sd], .14, .128, 7) + chain(EL[sd], WR[sd], .128, .118, 6)
 bpy.ops.mesh.primitive_torus_add(major_radius=.27, minor_radius=.1, location=(0, .07, 1.5), rotation=(.3, 0, 0)); hood.append(bpy.context.object)
-hood.append(sph((0, .3, 1.42), (.26, .16, .2)))
+if STYLE != 'a': hood.append(sph((0, .3, 1.42), (.26, .16, .2)))
 bpy.ops.mesh.primitive_torus_add(major_radius=.37, minor_radius=.055, location=(0, -.005, .82)); bpy.context.object.scale = (1, .76, 1); hood.append(bpy.context.object)
 fuse(hood, 'hoodie', M['hood'], .017, 8, .27)
 for sd in 'LR':  # 소매 끝 시보리
     d = (WR[sd] - EL[sd]).normalized(); bpy.ops.mesh.primitive_torus_add(major_radius=.105, minor_radius=.03, location=WR[sd] + d * .01)
     o = bpy.context.object; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d); simple(o, 'cuff' + sd, M['acc'])
-for sx in (-1, 1):  # 후드 끈: 목 둘레에서 늘어진 둥근 끈 + 금속 끝
+for sx in (() if STYLE == 'a' else (-1, 1)):  # 후드 끈: 목 둘레에서 늘어진 둥근 끈 + 금속 끝
     sd = 'L' if sx < 0 else 'R'; bm = bmesh.new(); ends = [(sx * .072, -.3, 1.47), (sx * .078, -.33, 1.38), (sx * .084, -.338, 1.29), (sx * .09, -.334, 1.215)]
     ribbon(bm, ends, .011, .011, (sx * .08, .2, 1.3), n=14, k=8, tipw=1, thin=0); simple(bm_obj(bm, 'cord' + sd), 'cord' + sd, M['cord'])
     bpy.ops.mesh.primitive_cylinder_add(radius=.015, depth=.05, vertices=12, location=(sx * .09, -.333, 1.19), rotation=(.06, 0, 0)); simple(bpy.context.object, 'tip' + sd, M['zip'])
-# 앞주머니(캥거루 주머니): 후드 겉면을 따라 붙은 사다리꼴 천, 두께와 둥근 가장자리
-pk = sph((0, -.02, .99), (.43, .33, .33), 64); sel([pk]); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); bpy.ops.object.mode_set(mode='EDIT')
-for co, no in (((0, -.08, 0), (0, 1, 0)), ((.2, 0, .98), (.96, 0, .28)), ((-.2, 0, .98), (-.96, 0, .28)), ((0, 0, 1.1), (0, 0, 1)), ((0, 0, .87), (0, 0, -1))):
-    bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.bisect(plane_co=co, plane_no=no, use_fill=False, clear_outer=True)
-bpy.ops.object.mode_set(mode='OBJECT')
-sw = pk.modifiers.new('w', 'SHRINKWRAP'); sw.target = bpy.data.objects['hoodie']; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.offset = .004
-so = pk.modifiers.new('s', 'SOLIDIFY'); so.thickness = .016; so.offset = 1; bvl = pk.modifiers.new('b', 'BEVEL'); bvl.width = .006; bvl.segments = 2
-sel([pk]); [bpy.ops.object.modifier_apply(modifier=m) for m in ('w', 's', 'b')]; simple(pk, 'pocket', M['hood'])
+# b, c 전용 앞주머니(캥거루 주머니): 후드 겉면을 따라 붙은 사다리꼴 천, 두께와 둥근 가장자리
+if STYLE != 'a':
+    pk = sph((0, -.02, .99), (.43, .33, .33), 64); sel([pk]); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); bpy.ops.object.mode_set(mode='EDIT')
+    for co, no in (((0, -.08, 0), (0, 1, 0)), ((.2, 0, .98), (.96, 0, .28)), ((-.2, 0, .98), (-.96, 0, .28)), ((0, 0, 1.1), (0, 0, 1)), ((0, 0, .87), (0, 0, -1))):
+        bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.bisect(plane_co=co, plane_no=no, use_fill=False, clear_outer=True)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    sw = pk.modifiers.new('w', 'SHRINKWRAP'); sw.target = bpy.data.objects['hoodie']; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.offset = .004
+    so = pk.modifiers.new('s', 'SOLIDIFY'); so.thickness = .016; so.offset = 1; bvl = pk.modifiers.new('b', 'BEVEL'); bvl.width = .006; bvl.segments = 2
+    sel([pk]); [bpy.ops.object.modifier_apply(modifier=m) for m in ('w', 's', 'b')]; simple(pk, 'pocket', M['hood'])
 
 
 def osph(c, ax, r, seg=20):  # 축 셋(ax)을 따라 늘인 공
@@ -255,6 +292,188 @@ BIND = {'skin': ['head'], 'hair': ['head'], 'browL': ['head'], 'browR': ['head']
         'hoodie': ['spine', 'chest', 'upperarm_L', 'forearm_L', 'upperarm_R', 'forearm_R', 'hips'], 'cuffL': ['forearm_L'], 'cuffR': ['forearm_R'], 'handL': ['hand_L'], 'handR': ['hand_R'],
         'cordL': ['chest'], 'cordR': ['chest'], 'tipL': ['chest'], 'tipR': ['chest'], 'pocket': ['spine'], 'strapL': ['chest'], 'strapR': ['chest'],
         'pants': ['hips', 'thigh_L', 'shin_L', 'thigh_R', 'shin_R'], 'shoeL': ['foot_L'], 'shoeR': ['foot_R'], 'soleL': ['foot_L'], 'soleR': ['foot_R']}
+
+# 섬 캐릭터. 작은 축소 화면에서도 읽히도록 이마와 눈썹의 여백을 남기고
+# 헤드폰, 탐험 재킷과 스카프, 운동화 밑창의 실루엣과 명암을 분리한다.
+def dress_islander():
+    ink = mat('ink', (.014, .019, .052), .43)
+    blue = mat('ocean', (.013, .038, .087), .53)
+    edge = mat('rim', (.125, .23, .51), .39, .35)
+    aqua = mat('aqua', (.055, .735, .75), .33, .12, (.02, .24, .25))
+    brass = mat('amber', (1, .415, .045), .41, .27)
+    cream = M['sole']
+    blush = mat('blush', (.945, .391, .295), .82)
+    iris = mat('honey', (.265, .102, .028), .32)
+    pieces = {}
+
+    # 같은 재질·본 조합끼리 합쳐 드로 콜과 스키닝 노드를 절약한다.
+    def piece(o, m, bone='head'):
+        pieces.setdefault((bone, m), []).append(o)
+        return o
+
+    def ball(c, scale, m, bone='head', seg=16, rot=(0, 0, 0)):
+        o = sph(c, scale, seg)
+        o.rotation_euler = rot
+        return piece(o, m, bone)
+
+    def band(c, axis, radius, width, m, bone='head', scale=(1, 1, 1)):
+        bpy.ops.mesh.primitive_torus_add(major_segments=32, minor_segments=8, major_radius=radius, minor_radius=width, location=c)
+        o = bpy.context.object
+        o.scale = scale
+        o.rotation_mode = 'QUATERNION'
+        o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(axis))
+        return piece(o, m, bone)
+
+    def trim(pts, radius, m, bone='head', n=10, tip=1.0, aspect=1.0):
+        b = bmesh.new()
+        ribbon(b, pts, radius, radius * aspect, (0, .5, 1.7), n=n, k=8, tipw=tip, thin=1 - tip)
+        return piece(bm_obj(b, 'trim'), m, bone)
+
+    # 헤드 밴드가 머리 위를 따라 이어지되 소켓보다 크게 튀어나오지 않는다.
+    arch = [(math.sin(a * math.pi / 12) * .598, .075, 2.026 + math.cos(a * math.pi / 12) * .63)
+            for a in range(-6, 7)]
+    trim(arch, .047, ink, n=36, aspect=1.94)
+    trim([(x * 1.077, y, z + .045 * (z - 2.025) / .63) for x, y, z in arch],
+         .014, aqua, n=36, aspect=1.4)
+    for side, sd in ((-1, 'L'), (1, 'R')):
+        ball((side * .545, -.002, 1.986), (.109, .17, .197), ink, seg=26)
+        ball((side * .618, -.002, 1.989), (.093, .165, .185), edge, seg=26)
+        band((side * .667, -.004, 1.99), (side, 0, 0), .138, .017, aqua, scale=(1.07, .965, 1))
+        ball((side * .678, -.004, 1.99), (.055, .127, .144), ink, seg=24)
+        # 작은 음향 레벨 미터
+        for j in range(-1, 2):
+            ball((side * .734, j * .042, 1.986), (.01, .011, .062 if not j else .037), brass, seg=10)
+        # 볼은 얼굴의 곡률에 맞춰 붙인다.
+        ball((side * .28, -.379, 1.877), (.059, .012, .029), blush, seg=20, rot=(-.085, 0, side * .66))
+        ball((side * .175, -.479, HZ - .073), (.037, .006, .018), iris, 'eye_' + sd, 16)
+        trim([(side * .093, -.463, 2.112), (side * .177, -.449, 2.126 + (.005 if side == 1 else 0)),
+              (side * .259, -.413, 2.117)], .023, M['hair'], n=12, tip=.66)
+
+    # 앞이 트인 숏 재킷, 스카프, 수첩 가방. 어깨 너머로만 스카프 자락이 이어진다.
+    coral = mat('sunset', (.97, .079, .036), .55)
+    tangerine = mat('tangerine', (.98, .246, .045), .52)
+    leather = mat('leather', (.255, .072, .029), .68)
+    sea = mat('sea', (.016, .49, .48), .47)
+    trim([(.0, -.311, .83), (.0, -.317, 1.005), (.0, -.319, 1.2), (.0, -.289, 1.38)],
+         .095, cream, 'spine', n=20, aspect=.21)
+    for side in (-1, 1):
+        trim([(side * .098, -.297, .815), (side * .081, -.313, 1.003),
+              (side * .073, -.317, 1.19), (side * .119, -.291, 1.38)], .024, blue, 'spine')
+    band((0, -.005, .807), (0, 0, 1), .394, .036, blue, 'hips', (1, .76, 1))
+    band((0, -.005, .8), (0, 0, 1), .428, .01, sea, 'hips', (1, .765, 1))
+
+    # 등에서 올라와 앞을 가로지르는 황갈색 가죽띠
+    strap = [(-.254, .21, 1.388), (-.333, .089, 1.473), (-.327, -.116, 1.464),
+             (-.227, -.267, 1.33), (-.057, -.349, 1.186), (.125, -.344, 1.04), (.253, -.291, .94)]
+    trim(strap, .057, leather, 'chest', n=28, aspect=.33)
+    trim([(-.205, -.291, 1.333), (-.033, -.361, 1.202), (.126, -.362, 1.08), (.243, -.307, .97)],
+         .005, brass, 'chest', n=14)
+    trim([(-.246, -.277, 1.28), (-.084, -.36, 1.144), (.094, -.352, 1.006), (.22, -.295, .9)],
+         .005, brass, 'chest', n=14)
+    for z in (1.075, .917):
+        ball((-.13, -.309, z), (.023, .012, .023), brass, 'spine')
+
+    # 부드러운 삼각 스카프와 옆 매듭
+    band((0, .047, 1.479), (0, -.467, 1), .345, .089, coral, 'chest', (1.062, 1.05, 1))
+    band((0, .052, 1.539), (0, -.38, 1), .34, .059, tangerine, 'chest', (1.08, 1.072, 1))
+    def fold(pts, width, depth, m, tip=.1):
+        b = bmesh.new()
+        ribbon(b, pts, width, depth, (0, 1.7, 1.5), n=24, k=12, tipw=tip, thin=.65)
+        piece(bm_obj(b, 'fold'), m, 'chest')
+    fold([(0, -.294, 1.506), (.005, -.355, 1.408), (.019, -.372, 1.313),
+          (.037, -.38, 1.224)], .216, .058, coral, .055)
+    # 스카프에 박은 작은 황동 단추
+    ball((.014, -.424, 1.357), (.039, .017, .039), brass, 'chest', 18)
+    band((.014, -.432, 1.357), (0, -1, 0), .038, .006, cream, 'chest')
+    fold([(-.335, .137, 1.481), (-.49, .253, 1.536), (-.719, .337, 1.439),
+          (-.92, .353, 1.452), (-1.014, .371, 1.54)], .125, .061, coral, .16)
+    fold([(-.345, .14, 1.471), (-.518, .266, 1.455), (-.767, .342, 1.29),
+          (-.959, .36, 1.207)], .097, .048, tangerine, .08)
+    ball((-.383, .16, 1.479), (.114, .105, .1), coral, 'chest')
+    # 손과 소켓이 자유롭게 움직이도록 수첩을 재킷의 앞판에 밀착시킨다.
+    notebook = Vector((.218, -.299, .92))
+    rot = Matrix.Rotation(.451, 3, 'Z') @ Matrix.Rotation(-.144, 3, 'Y')
+    def diary(offset, size, color, bevel=.01):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=notebook + rot @ Vector(offset))
+        ob = bpy.context.object
+        ob.rotation_euler = rot.to_euler()
+        ob.scale = size
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+        b = ob.modifiers.new('Rounded', 'BEVEL')
+        b.width, b.segments = bevel, 3
+        bpy.ops.object.modifier_apply(modifier=b.name)
+        piece(ob, color, 'spine')
+
+    diary((0, .035, 0), (.257, .051, .293), leather, .02)
+    diary((.006, -.004, 0), (.229, .048, .264), cream)
+    diary((0, -.038, 0), (.257, .041, .293), tangerine, .017)
+    diary((-.11, 0, 0), (.049, .12, .29), leather, .022)
+    diary((.085, -.008, 0), (.018, .114, .3), leather, .008)
+    diary((.034, -.002, -.151), (.03, .012, .073), sea, .004)
+    # 고무 밴드에 고정한 육각 연필과 지우개
+    diary((.095, -.079, .035), (.034, .033, .318), brass, .009)
+    diary((.095, -.079, .189), (.039, .039, .035), coral, .008)
+    diary((.095, -.079, .166), (.041, .039, .021), cream, .006)
+    diary((.095, -.079, -.003), (.044, .043, .057), leather, .006)
+    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=.002, radius2=.018, depth=.048,
+                                    location=notebook + rot @ Vector((.095, -.079, -.14)))
+    tip = bpy.context.object
+    tip.rotation_euler = rot.to_euler()
+    piece(tip, cream, 'spine')
+    ball(notebook + rot @ Vector((.095, -.079, -.164)), .006, ink, 'spine', 8)
+    # 컴퍼스 표식
+    c = notebook + rot @ Vector((.005, -.063, 0))
+    face = rot @ Vector((0, -1, 0))
+    across = rot @ Vector((1, 0, 0))
+    ball(c, (.069, .012, .069), ink, 'spine', 24, rot.to_euler())
+    band(c + face * .008, face, .069, .008, brass, 'spine')
+    center = c + face * .021
+    b = bmesh.new()
+    points = []
+    for i in range(8):
+        a = i * math.pi / 4
+        points.append(b.verts.new(center + (across * math.cos(a) + Vector((0, 0, 1.14 * math.sin(a)))) * (.02 if i % 2 else .053)))
+    peak = b.verts.new(center + face * .018)
+    for i in range(8):
+        b.faces.new((peak, points[i], points[(i+1) % 8]))
+    piece(bm_obj(b, 'star'), cream, 'spine')
+
+    for side, sd in ((-1, 'L'), (1, 'R')):
+        d = (EL[sd] - SH[sd]).normalized()
+        sleeve = 'upperarm_' + sd
+        band(SH[sd] + d * .163, d, .12, .031, cream, sleeve)
+        band(SH[sd] + d * .211, d, .118, .018, sea, sleeve)
+        d = (WR[sd] - EL[sd]).normalized()
+        band(WR[sd] - d * .08, d, .105, .031, blue, 'forearm_' + sd)
+        band(WR[sd] - d * .038, d, .112, .019, cream, 'forearm_' + sd)
+        # 커프와 한 줄 스티치
+        d = (WR[sd] - EL[sd]).normalized()
+        band(WR[sd] + d * .054, d, .087, .027, blue, 'forearm_' + sd)
+        band(WR[sd] + d * .033, d, .108, .009, aqua, 'forearm_' + sd)
+        # 하이탑 운동화와 발목 덧댐, 가죽 패널, 신발 끈.
+        foot = 'foot_' + sd
+        x = side * .2
+        band((x, 0, .295), (0, 0, 1), .126, .023, cream, foot)
+        band((x, 0, .266), (0, 0, 1), .132, .016, sea, foot)
+        band((x, .006, .234), (0, 0, 1), .134, .021, M['shoe'], foot)
+        band((x, -.105, .056), (0, 0, 1), .15, .017, cream, foot, (1, 1.61, 1))
+        ball((x, -.255, .102), (.134, .106, .078), cream, foot, 24)
+        ball((x, -.157, .193), (.105, .107, .057), blue, foot, 18, (.33, 0, 0))
+        for j in range(3):
+            y, z = -.209 + j * .042, .225 + j * .016
+            trim([(x - .088, y, z - .016), (x, y - .004, z), (x + .088, y, z - .016)], .011, cream, foot, n=8)
+        ball((x + side * .152, -.041, .147), (.012, .052, .052), cream, foot)
+        ball((x + side * .165, -.041, .147), (.007, .033, .033), brass, foot)
+    for (bone, material), objs in pieces.items():
+        sel(objs)
+        if len(objs) > 1: bpy.ops.object.join()
+        name = 'detail_' + bone + '_' + material.name
+        o = simple(bpy.context.object, name, material)
+        BIND[o.name] = [bone]
+
+
+if STYLE == 'a': dress_islander()
+
 for o in list(bpy.data.objects):
     if o.type == 'MESH' and o.name != 'hoodie': skin_to(o, BIND.get(o.name, ['chest']), 22.0 if o.name == 'pants' else 18.0)
 
@@ -286,6 +505,18 @@ sk = bpy.data.objects['skin']; ng = sk.vertex_groups.new(name='neck'); hg = sk.v
 for v in sk.data.vertices:
     z = (sk.matrix_world @ v.co).z
     if z < NZ: k = max(0, min(1, (NZ - z) / .12)); ng.add([v.index], k, 'REPLACE'); hg.add([v.index], 1 - k, 'REPLACE')
+
+if STYLE == 'a':
+    # 뼈 가중치가 지정된 장식끼리는 같은 재질별로 다시 합친다.
+    batches = {}
+    for obj in bpy.data.objects:
+        if obj.name.startswith('detail_'):
+            batches.setdefault(obj.data.materials[0], []).append(obj)
+    for material, objs in batches.items():
+        if len(objs) > 1:
+            sel(objs)
+            bpy.ops.object.join()
+            bpy.context.object.name = 'detail_' + material.name
 
 # ───── 자세 도구: 뼈가 목표 점을 향하게(팔, 다리), 몸통과 머리는 세계 축 둘레로 돌림
 sel([ARM]); bpy.ops.object.mode_set(mode='POSE'); PB = ARM.pose.bones
@@ -627,13 +858,14 @@ for a in ACTS:
     try: st.action_slot = a.slots[0]
     except Exception: pass
 
-out = sys.argv[1] if len(sys.argv) > 1 else '../char/hero.glb'
+args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+out = args[0] if args else '../char/hero.glb'
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.export_scene.gltf(filepath=out, export_yup=True, export_animations=True, export_animation_mode='NLA_TRACKS', export_skins=True, export_def_bones=False, export_apply=False,
-                          export_force_sampling=True, export_frame_step=1, export_optimize_animation_size=True, export_texcoords=False, export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7)
+                          export_force_sampling=True, export_frame_step=1, export_optimize_animation_size=True, export_texcoords=False, export_draco_mesh_compression_enable=False)
 print('done', out, os.path.getsize(out))
-if len(sys.argv) > 2:
-    png = sys.argv[2]; w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.03, .03, .05, 1)
+if len(args) > 1:
+    png = args[1]; w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.03, .03, .05, 1)
     l = bpy.data.lights.new('l', 'SUN'); l.energy = 3; lo = bpy.data.objects.new('l', l); col.objects.link(lo); lo.rotation_euler = (.8, .2, -.6)
     cam = bpy.data.cameras.new('c'); cam.lens = 60; co = bpy.data.objects.new('c', cam); col.objects.link(co); co.location = (2.2, -6.4, 1.9)
     co.rotation_euler = (Vector((0, 0, 1.2)) - co.location).to_track_quat('-Z', 'Y').to_euler(); S.camera = co
