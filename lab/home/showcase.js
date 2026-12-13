@@ -121,8 +121,10 @@ function mountShowcase({intro,$,el,button,choose,link}){
     choose(tabs,i);
     intro.style.setProperty('--accent',w.color);
     document.dispatchEvent(new CustomEvent('folio:feature',{detail:w.color}));
-    movie.pause();movie.removeAttribute('src');movie.load();
-    movie.classList.remove('ready');progress.style.transform='scaleX(0)';lastBounce=-1;
+    movie.pause();movie.classList.remove('ready');
+    movie.poster=w.art;
+    movie.removeAttribute('src');movie.load();
+    progress.style.transform='scaleX(0)';lastBounce=-1;
     spill.classList.remove('lit');
     matte.style.setProperty('--still','url("'+w.art+'")');
     poster.src=w.art;title.textContent=w.name;subtitle.textContent=w.subtitle;
@@ -150,7 +152,10 @@ function mountShowcase({intro,$,el,button,choose,link}){
   document.addEventListener('play',e=>{
     if(e.target!==movie&&!e.target.muted)movie.pause();
   },true);
-  movie.addEventListener('playing',()=>{movie.classList.add('ready');previewLabel(true);});
+  movie.addEventListener('playing',()=>{
+    if(movie.paused||movie.readyState<2||!works[current]?.src)return;
+    movie.classList.add('ready');previewLabel(true);
+  });
   movie.addEventListener('ended',()=>{if(full)closePlayer(reel.contains(document.activeElement));});
   movie.addEventListener('error',()=>{
     if(!movie.hasAttribute('src'))return;
