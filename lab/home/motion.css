@@ -1,13 +1,6 @@
-/* The same transparent, non-interactive layer sits above the buttons on the home and detail pages. */
-canvas.gesture-light {
-  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;
-  z-index:100;mix-blend-mode:screen
-}
-canvas.gesture-light[hidden] {display:none!important}
 @media print {
-  canvas.gesture-light,.folio .pointer-light {display:none!important}
+  .folio .pointer-light {display:none!important}
 }
-
 /* Leave a quieter band under the index. Keep the rest of the hardware in view. */
 @media(min-width:1101px){
   :root.orbit.folio #bg{
@@ -42,12 +35,6 @@ canvas.gesture-light[hidden] {display:none!important}
     animation:drifting-glow 14s ease-in-out infinite alternate
   }
   @keyframes drifting-glow{from{background-position:0 85%,100% 0}to{background-position:95% 0,0 100%}}
-  :root[data-motion=on] dialog[open]{
-    animation:open-light .5s ease-out
-  }
-  @keyframes open-light{
-    from{box-shadow:0 0 0 1px #e8f7ffcc,0 0 58px color-mix(in srgb,var(--reflection,#8cdcff) 44%,transparent)}
-  }
   :root.orbit.folio[data-motion=on] .hero .pt:before{
     transform:translate(var(--pan,0),var(--lift-y,0));
     transition:transform .6s cubic-bezier(.22,.72,.25,1);
@@ -59,56 +46,99 @@ canvas.gesture-light[hidden] {display:none!important}
     from{scale:.93;opacity:.74;rotate:-7deg}
     to{scale:1.1;opacity:1;rotate:7deg}
   }
-  /* Light arriving along the rim comes to rest beneath the selected title. */
-  .folio[data-motion=on] .feature-option:before{
-    content:"";position:absolute;inset:-1px;pointer-events:none;
-    border-radius:inherit;padding:1.5px;opacity:0;transition:opacity .22s;
-    background:radial-gradient(85px circle at var(--px,50%) var(--py,100%),#fff,var(--accent) 37%,transparent);
+  /* Ambient colour belongs to each control. Keep titles and hit boxes still. */
+  :root[data-motion=on] .motion-visible :is(.feature-option,.clip-link,.action-link,.proof-link,
+    .topic,.work-pick,.switcher .pick,.skc .sk,.sl-steps button,.bio-link,.record-more){
+    position:relative;
+    --light:var(--accent,var(--project-hue,var(--scene-color,var(--work-light,var(--reflection,#acdfff)))));
+  }
+  :root[data-motion=on] .motion-visible :is(button,a,.sk):nth-child(2n){--phase:-2s}
+  :root[data-motion=on] .motion-visible :is(button,a,.sk):nth-child(3n){--phase:-3.3s}
+  :root[data-motion=on] .motion-visible :is(button,a,.sk):nth-child(4n){--phase:-.95s}
+
+  /* A narrow travelling reflection on card edges, a wider pool under text tabs. */
+  :root[data-motion=on] .motion-visible :where(.feature-option,.clip-link,.action-link,.proof-link,
+    .topic,.work-pick,.switcher .pick,.skc .sk,.sl-steps button,.bio-link,.record-more)::before{
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:radial-gradient(ellipse 25% 100% at 50% 100%,var(--light),transparent);
+    background-size:200% 100%;opacity:.1;
+    animation:control-drift 4s ease-in-out var(--phase,0s) infinite alternate;
+    transition:opacity .28s ease
+  }
+  :root[data-motion=on] .motion-visible :is(.topic,.work-pick,.switcher .pick,.skc .sk,.sl-steps button,.bio-link,.record-more):is([aria-pressed=true],.near-pointer,:focus-visible,.near)::before{opacity:.24}
+  :root[data-motion=on] .motion-visible :is(.feature-option,.clip-link,.action-link,.proof-link)::before{
+    inset:-1px;padding:1.5px;opacity:.49;
+    background-image:linear-gradient(115deg,transparent 29%,var(--light) 44%,#fff 50%,var(--light) 56%,transparent 71%);
     mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     mask-composite:exclude
   }
-  .folio[data-motion=on] .feature-option:is(.near-pointer,:focus-visible):before{opacity:1}
-  .folio[data-motion=on] .feature-option[aria-pressed=true]:after{
-    animation:focus-line .52s cubic-bezier(.2,.86,.25,1) both;
-    box-shadow:0 0 5px white,0 0 13px 2px var(--accent)
+  :root[data-motion=on] .motion-visible .proof-link::before{opacity:.25}
+  @keyframes control-drift{from{background-position:92% 50%}to{background-position:8% 50%}}
+  :root[data-motion=on] .motion-visible :is(.feature-option,.clip-link,.action-link,.proof-link):is([aria-pressed=true],.near-pointer,:focus-visible)::before{opacity:1}
+  :root[data-motion=on] .motion-visible .feature-option[aria-pressed=true]::after{
+    animation:seat-line .42s cubic-bezier(.19,.8,.25,1),hold-line 2.4s ease-in-out .42s infinite alternate;
+    box-shadow:0 0 6px #fffb,0 0 13px 2px var(--accent)
   }
-  @keyframes focus-line{
-    from{scale:.14 1;opacity:.3}
-    62%{scale:1.3 1.18}
-    to{scale:1;opacity:1}
+  @keyframes seat-line{from{scale:.1 1}65%{scale:1.12 1}to{scale:1}}
+  @keyframes hold-line{from{scale:1;opacity:1}to{scale:.76 1;opacity:.72}}
+  :root[data-motion=on] .motion-visible :is(.feature-option,.work-pick,.cv button)[aria-pressed=true] img{
+    animation:seat-image .48s cubic-bezier(.16,.78,.24,1)
   }
-  .folio[data-motion=on] .feature-option[aria-pressed=true] img{
-    animation:focus-still .49s cubic-bezier(.16,.76,.22,1)
+  @keyframes seat-image{from{scale:.92}53%{scale:1.045}to{scale:1}}
+  :root.orbit.folio[data-motion=on] .main :is(#media,#play).motion-visible .shelf .cv button[aria-pressed=true]{
+    animation:cover-light 3s ease-in-out infinite alternate
   }
-  @keyframes focus-still{from{transform:scale(.88)}55%{transform:scale(1.06)}}
-  .folio[data-motion=on] .hero .play-reel .watch i{position:relative}
-  .folio[data-motion=on] .hero .play-reel .watch i:before{
-    content:"";position:absolute;inset:-1px;border-radius:50%;pointer-events:none;
-    border:1px solid #ffffffda;box-shadow:0 0 12px var(--accent);
-    animation:play-ripple 3.6s cubic-bezier(.22,.75,.26,1) infinite
+  @keyframes cover-light{
+    from{filter:drop-shadow(0 2px 4px transparent)}
+    to{filter:drop-shadow(0 3px 10px color-mix(in srgb,var(--scene-color,#a8dcff) 52%,transparent))}
   }
-  @keyframes play-ripple{0%{scale:.96;opacity:0}10%{opacity:.8}61%,100%{scale:1.55;opacity:0}}
-  .folio[data-motion=on] .hero .feature-actions .feature-open,
-  .folio[data-motion=on] .main .project-link{
-    background-image:linear-gradient(110deg,transparent 32%,#ffffffdc 49%,transparent 66%),
-      linear-gradient(155deg,white,#d7e7ff);
-    background-size:245% 100%,100% 100%;background-position:122% 0,0 0
+  :root[data-motion=on] .motion-visible :is(.bio-link,.record-more):after,
+  :root[data-motion=on] .motion-visible .shelf .review-step:enabled:before,
+  :root[data-motion=on] .top .tbv svg,
+  :root[data-motion=on] :is(.top .tbk,.top .download-toggle,.toc a[aria-current=true]) .glyph,
+  :root[data-motion=on] .fw.motion-visible :is(.pdf-links,.ct) a .glyph{
+    animation:icon-breathe 2.6s ease-in-out var(--phase,0s) infinite alternate
   }
-  .folio[data-motion=on] .hero .feature-actions .feature-open:is(:hover,:focus-visible),
-  .folio[data-motion=on] .main .project-link:is(:hover,:focus-visible){
-    animation:catch-light .65s ease-out forwards
+  @keyframes icon-breathe{
+    from{filter:drop-shadow(0 0 1px transparent);scale:1}
+    to{filter:drop-shadow(0 0 4px #bfe8ffbb);scale:1.105}
   }
-  @keyframes catch-light{to{background-position:-23% 0,0 0}}
+  :root[data-motion=on] .motion-visible .feature-actions a .glyph:last-child,
+  :root[data-motion=on] .motion-visible :is(.action-link,.project-link):after{
+    animation:arrow-invite 4s ease-in-out var(--phase,0s) infinite
+  }
+  @keyframes arrow-invite{0%,42%,100%{translate:0}67%{translate:3px 0}}
+  :root[data-motion=on] .hero.motion-visible .play-reel :is(.watch i,.still-arrow),
+  :root[data-motion=on] #projects.motion-visible .has-film > span:before,
+  :root[data-motion=on] #scene-lead.motion-visible .sl-play i{
+    animation:play-breathe 2.3s ease-in-out infinite alternate
+  }
+  @keyframes play-breathe{
+    from{scale:1;box-shadow:0 0 0 3px #ffffff24,0 0 9px #ffffff3d}
+    to{scale:1.065;box-shadow:0 0 0 3px #ffffff60,0 0 23px var(--accent,var(--work-accent,var(--work-light,#c7e5ff)))}
+  }
+  :root.folio[data-motion=on] .hero.motion-visible .feature-actions .feature-open,
+  :root.folio[data-motion=on] .main .motion-visible .project-link,
+  :root[data-motion=on] #scene-lead.motion-visible .sl-actions .sl-jump{
+    background-image:linear-gradient(112deg,transparent 32%,white 50%,transparent 68%),
+      linear-gradient(135deg,#edf5ff,color-mix(in srgb,var(--accent,var(--project-hue,var(--work-light,#99ccff))) 34%,white));
+    background-size:245% 100%,100% 100%;
+    animation:control-drift 3.25s ease-in-out infinite alternate
+  }
+
+  /* The cursor wash stays diffuse. The crisp highlight is clipped to its target. */
   .folio[data-motion=on] .pointer-light{
-    width:clamp(310px,32vw,540px);
-    background:radial-gradient(ellipse at center,#deefff33,transparent 28%),
-        radial-gradient(ellipse at 49% 51%,color-mix(in srgb,var(--glow) 17%,transparent),transparent 70%)
+    width:clamp(245px,26vw,400px);
+    background:radial-gradient(ellipse at center,#dceeff22,transparent 24%),
+      radial-gradient(ellipse at center,color-mix(in srgb,var(--glow) 15%,transparent),transparent 70%)
   }
-  .folio[data-motion=on] .pointer-light.on.over-media{opacity:.18}
-  .folio[data-motion=on] .pointer-light.on.over-control{opacity:1}
-  :root.orbit.folio[data-motion=on] .near-pointer:not(.reel-hit,.feature-open,.project-link){
-    background-image:radial-gradient(ellipse 110px 76px at var(--px) var(--py),#ecf7ff2e,
-        color-mix(in srgb,var(--accent,var(--reflection,#b8ddff)) 13%,transparent) 46%,transparent)!important
+  .folio[data-motion=on] .pointer-light.on.over-media{opacity:.15}
+  :root.orbit.folio[data-motion=on] .near-pointer:not(.reel-hit,.feature-open,.project-link,.cv button){
+    background-image:radial-gradient(ellipse 100px 63px at var(--px) var(--py),#f1f8ff38,
+      color-mix(in srgb,var(--light,var(--reflection,#b8ddff)) 15%,transparent) 46%,transparent)!important
+  }
+  :root[data-motion=on] .motion-visible .cv button.near-pointer img{
+    outline:2px solid #d5ecff;outline-offset:2px
   }
   :root[data-motion=on] #scene-lead .sl-steps [aria-pressed=true]{
     transition:background-color .32s ease;

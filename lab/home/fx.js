@@ -1,5 +1,7 @@
 // lab/home: 빛 알갱이 흐름. 읽은 항목이나 사라지는 구역에서 빛이 흘러나와 곡선을 그리며 캐릭터로 들어간다(되돌릴 때는 반대로).
 (() => {
+  // Only the legacy character view needs the particle canvas.
+  if (document.documentElement.classList.contains('orbit')) return;
   const cv = document.createElement('canvas'); cv.className = 'pfxc'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
   const x = cv.getContext('2d'), P = []; let W = 0, H = 0, dpr = 1, run = false, idle = 0;
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; }; addEventListener('resize', size); size();

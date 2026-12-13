@@ -122,7 +122,6 @@ void main(){
     const k = col3(c); WCv.set(k.map(v => Math.min(1, v * .9 + .08)), i * 3); K = Math.min(1, K + .25 * s); };
   window.pfAura = {wave};
   addEventListener('pf:wave', e => { const d = e.detail || {}; if (d.x != null) wave(d.x, d.y, d.c, d.s); });
-  addEventListener('folio:pulse', ({detail})=>wave(detail.x,detail.y,detail.color,1.32));
   let w = 0, h = 0;
   // Spend a little more resolution on phones and cap the cost on ultrawide screens.
   const size = () => {

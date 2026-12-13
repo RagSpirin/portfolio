@@ -182,28 +182,7 @@ if (cv) {
       objs.forEach(b => { if (!b.in) return; const p = b.body.position; if (p.y < FY - 3 || Math.abs(p.x) > HW + 3) { p.set((rnd() * 2 - 1) * (HW - 1.3), TOP + 2, (Z0 + Z1) / 2); b.body.velocity.set(0, 0, 0); } b.o.position.copy(p); b.o.quaternion.copy(b.body.quaternion); });
     };
     return {walls, step}; })() : null;
-  // A selection reaches the nearest edge first. Use viewport coordinates so
-  // one wave can light the scene and rock each object as it passes.
   const root = document.documentElement;
-  const ripples = [], tint = new T.Color();
-  addEventListener('folio:pulse', ({detail}) => {
-    if (root.dataset.motion === 'off' || !Number.isFinite(detail?.x) || !Number.isFinite(detail?.y)) return;
-    if (/^#[0-9a-f]{6}$/i.test(detail.color)) tint.set(detail.color);
-    if (ripples.length >= 4) ripples.shift();
-    ripples.push({x:detail.x/innerWidth, y:detail.y/innerHeight, age:0});
-  });
-  function pulseAt(x,y) {
-    let sum = 0;
-    for (const p of ripples) {
-      const distance = Math.hypot(x-p.x,y-p.y);
-      const phase = (p.age - distance*.4)/1.18;
-      if (phase>0 && phase<1) {
-        const lift = Math.sin(Math.PI*phase);
-        sum += lift*lift*(1.48-phase)*(1-distance*.35);
-      }
-    }
-    return Math.min(1.2,sum);
-  }
   // Screen-space lanes. Keep a common scroll rate so the gap between two
   // objects survives long articles and reverse scrolling. Alternating inside
   // and outside slots keeps the central text column clear.
@@ -257,13 +236,13 @@ if (cv) {
       const outside = w*(narrow ? .17 : .125);
       // Each side has its own current. All rows on the same side travel
       // together, leaving room for a small independent bob in each slot.
-      const left = time*.35 + scroll*1.28;
-      const right = time*.306 + scroll*1.28;
+      const left = time*.35 + scroll;
+      const right = time*.306 + scroll;
       neutral.position.x=-4+Math.sin(time*.94)*1.2;
       edge.position.y=4+Math.sin(time*1.23)*1.1;
-      // The far field trails the consoles by at most 6% of one slot, even on a deep link.
-      const lag = Math.tanh(scrollLag*3.)*.06;
-      const rise = amount*Math.sin(kick*Math.PI)*.09;
+      // The far field trails the consoles by at most 5% of one slot, even on a deep link.
+      const lag = Math.tanh(scrollLag*3.)*.05;
+      const rise = amount*Math.sin(kick*Math.PI)*.065;
       for (const {b,side,row} of slots) {
         const model = b.o, drift = (side<0 ? left : right) + rise;
         const phase = time*(2.05 + b.sp*2.1) + b.ph;
@@ -279,20 +258,19 @@ if (cv) {
         const band=w>1100 ? space : Math.max(space,outside);
         const size=Math.min(154,pitch*.75,band*(w>1100 ? .83 : .64));
         const gutter=side>0?scrollbar:0;
-        const wave=pulseAt(.5+side*(.5-band/(2*w)), y*pitch/h);
-        const top=(y + (near ? .093 : .068)*bob + sy*.22*parallax + (near ? -lag : lag)*.5 - wave*.138)*pitch;
+        const top=(y + (near ? .078 : .056)*bob + sy*.22*parallax + (near ? -lag : lag)*.5)*pitch;
         // Keep the curved path in its gutter, including on small laptops.
         const room=Math.min(size*.24, Math.max(0,band-size*(near ? 1.09 : .77))*.5);
-        const inset=gutter+band*.5+room*(sway*.65+sx*.6*side*parallax-wave*.15);
+        const inset=gutter+band*.5+room*(sway*.55+sx*.6*side*parallax);
         const x = w*.5-inset;
-        const depth = b.depth + .55*Math.sin(phase*.76+row)*amount - .64*wave;
+        const depth = b.depth + .46*Math.sin(phase*.76+row)*amount;
         const unit = 2*depth*half/h;
         model.scale.setScalar(unit*size*(near ? 1 : .74)*(b.depth/depth)/b.span);
         model.position.set(side*x*unit, (h*.5-top)*unit, -depth);
         model.position.applyQuaternion(cam.quaternion).add(cam.position);
-        model.rotation.x = (FLAT.has(b.k) ? .68 : .14) + .17*bob - .13*wave;
-        model.rotation.y = -side*.224 + .34*sway + lag*side + .26*sx*parallax;
-        model.rotation.z = side*(row%4<2 ? -.25 : .22) + bob*.148 + side*wave*.21;
+        model.rotation.x = (FLAT.has(b.k) ? .68 : .14) + .14*bob;
+        model.rotation.y = -side*.224 + .28*sway + lag*side + .26*sx*parallax;
+        model.rotation.z = side*(row%4<2 ? -.25 : .22) + bob*.12;
       }
     };
   })() : null;
@@ -302,13 +280,11 @@ if (cv) {
     return (t, dt, sc, kick) => {
       objs.forEach(b => {
         const phase = t * (1.38 + b.sp*2.5) + b.ph;
-        const yy = b.y + Math.sin(phase)*.36 + (b.fly ? t*.15 : 0) + sc*(.18+b.sp*.7) + kick*kick*.25;
+        const yy = b.y + Math.sin(phase)*.30 + (b.fly ? t*.15 : 0) + sc*(.15+b.sp*.56) + kick*kick*.18;
         b.py = ((yy + 9) % 18 + 18) % 18 - 9;
-        const wave = pulseAt(b.x<0 ? .12 : .88, .5-b.py/18);
-        b.py += wave*.29;
-        b.px = b.x + Math.cos(phase*.73)*(b.fly ? b.fly*.4 : .2);
-        b.o.rotation.z = b.roll + Math.sin(phase*.8)*.13 + Math.sign(b.x)*wave*.16;
-        if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(phase)*(b.fly ? .38 : .22);
+        b.px = b.x + Math.cos(phase*.73)*(b.fly ? b.fly*.34 : .17);
+        b.o.rotation.z = b.roll + Math.sin(phase*.8)*.11;
+        if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(phase)*(b.fly ? .32 : .18);
         else { b.o.rotation.x += b.rx*dt*.45; b.o.rotation.y += b.ry*dt*.45; }
       });
       for (let i = 0; i < objs.length; i++) { const A = objs[i]; for (let j = i + 1; j < objs.length; j++) { const B = objs[j], dx = (A.px + A.ox) - (B.px + B.ox), dy = A.py - B.py, dz = (A.z + A.oz) - (B.z + B.oz), R_ = A.r + B.r, d2 = dx * dx + dy * dy + dz * dz;
@@ -351,7 +327,7 @@ if (cv) {
     }
     R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (PH) PH.walls(); }; addEventListener('resize', size); size();
   let mx = 0, my = 0, sx = 0, sy = 0;
-  const pointerGain = .5;
+  const pointerGain = .4;
   addEventListener('pointermove', e => {
     if (e.pointerType === 'touch' || root.dataset.motion === 'off') return;
     mx = (e.clientX / innerWidth - .5) * pointerGain;
@@ -369,11 +345,9 @@ if (cv) {
   ambient.add((ms, dt, playing) => {
     if (!playing) dt = 0;
     amount += (1-amount)*Math.min(1,dt*3);
-    const driftDelta = dt * ambient.rate;
+    // Props on the home and project pages share a slower clock than the light field.
+    const driftDelta = dt * ambient.rate * .78;
     t += driftDelta * amount;
-    for (const p of ripples) p.age += dt;
-    while (ripples.length && ripples[0].age>1.85) ripples.shift();
-    const left = pulseAt(.1,.5), right = pulseAt(.9,.5), flash = Math.max(left,right);
     if (playing && dt && oldHeight===innerHeight) {
       const change=(scrollY-oldScroll)/Math.max(innerHeight,1);
       scrollLag += change;
@@ -391,12 +365,9 @@ if (cv) {
     }
     kick = Math.max(0, kick - dt * .9);
     cur.forEach((c, i) => c.lerp(PAL[st][i], playing ? Math.min(1, dt * 1.4) : 1)); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(LT && !DKO ? cur[0] : cur[2]);
-    la.color.lerp(tint,left*.7);
-    lb.color.lerp(tint,right*.7);
-    pm.color.lerp(tint,flash*.48);
-    la.intensity = (lanes ? 123 : LT ? DKO ? 230 : 150 : 260) + kick*74 + left*146;
-    lb.intensity = (lanes ? 92 : LT ? DKO ? 200 : 130 : 220) + kick*65 + right*146;
-    pm.size = .1 + kick*.025 + flash*.041;
+    la.intensity = (lanes ? 123 : LT ? DKO ? 230 : 150 : 260) + kick*46;
+    lb.intensity = (lanes ? 92 : LT ? DKO ? 200 : 130 : 220) + kick*40;
+    pm.size = .09 + kick*.012;
     const a = cur[0].getHexString(), b = cur[1].getHexString();
     if (prevA !== a) root.style.setProperty('--ga', '#' + (prevA = a));
     if (prevB !== b) root.style.setProperty('--gb', '#' + (prevB = b));

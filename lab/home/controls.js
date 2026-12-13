@@ -104,21 +104,43 @@ if(document.documentElement.classList.contains('folio')){
   const root=document.documentElement;
   const glow=document.createElement('div');
   glow.className='pointer-light';glow.setAttribute('aria-hidden','true');document.body.append(glow);
-  const track='.toc a,.top :is(button,a),.skc .sk,.feature-option,.feature-actions a,.work-pick,.topic,.bio-link,.clip-link,.cv button,.reel-hit,.review-step,.action-link,.read-more,.project-link,.pick,.ct a,.pdf-links a,.record-more,.work-proof,.reel-toggle';
+  const track='.toc a,.top :is(button,a),.skc .sk,.feature-option,.feature-actions a,.work-pick,.topic,.bio-link,.clip-link,.cv button,.reel-hit,.review-step,.action-link,.read-more,.project-link,.switcher .pick,.ct a,.pdf-links a,.record-more,.work-proof,.reel-toggle,.role-action,.work-zoom,.story-more,.library-launch';
   let current=null,frame=0,x,y,fx,fy,dirty=false;
   const clear=()=>{
     current?.classList.remove('near-pointer');current=null;
-    glow.classList.remove('on','over-media','over-control');glow.style.removeProperty('--glow');
+    glow.classList.remove('on','over-media');glow.style.removeProperty('--glow');
     fx=fy=undefined;cancelAnimationFrame(frame);frame=0;
   };
-  function draw(){
-    frame=0;
-    if(dirty&&current?.isConnected){
+  // Sample the gap between buttons once per frame, without enlarging hit areas.
+  function locate(){
+    const under=document.elementFromPoint(x,y);
+    let target=under?.closest(track);
+    if(!target && !under?.closest('button,a,dialog,video')){
+      let closest=13;
+      for(const [dx,dy] of [[12,0],[-12,0],[0,12],[0,-12]]){
+        const candidate=document.elementFromPoint(x+dx,y+dy)?.closest(track);
+        if(!candidate || candidate.matches('.reel-hit,:disabled'))continue;
+        const b=candidate.getBoundingClientRect();
+        const gap=Math.max(0,b.left-x,x-b.right,b.top-y,y-b.bottom);
+        if(gap<closest){closest=gap;target=candidate;}
+      }
+    }
+    if(current!==target){
+      current?.classList.remove('near-pointer');current=target;
+      const accent=target?.style.getPropertyValue('--accent');
+      if(accent)glow.style.setProperty('--glow',accent);
+      else glow.style.removeProperty('--glow');
+    }
+    if(current){
       const box=current.getBoundingClientRect();
       current.style.setProperty('--px',Math.round(x-box.left)+'px');
       current.style.setProperty('--py',Math.round(y-box.top)+'px');
       current.classList.add('near-pointer');
     }
+  }
+  function draw(){
+    frame=0;
+    if(dirty)locate();
     dirty=false;
     const follow=.20;
     fx+=(x-fx)*follow;fy+=(y-fy)*follow;
@@ -128,14 +150,6 @@ if(document.documentElement.classList.contains('folio')){
   document.addEventListener('pointermove',e=>{
     if(!fine.matches||e.pointerType==='touch'||root.dataset.motion==='off')return;
     if(e.target.closest('video[controls],dialog')){clear();return;}
-    const target=e.target.closest(track);
-    if(current!==target){
-      current?.classList.remove('near-pointer');current=target;
-      glow.classList.toggle('over-control',!!target && !target.matches('.reel-hit'));
-      const accent=target?.style.getPropertyValue('--accent');
-      if(accent)glow.style.setProperty('--glow',accent);
-      else glow.style.removeProperty('--glow');
-    }
     glow.classList.toggle('over-media',!!e.target.closest('.play-reel,.project-screen'));
     x=e.clientX;y=e.clientY;fx??=x;fy??=y;dirty=true;
     glow.classList.add('on');
