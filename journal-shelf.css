@@ -1,0 +1,291 @@
+/* 취향과 기록. 작품 노트와 갤러리는 본문과 같은 자료에서 읽는다. */
+#interests {
+  --journal-ink: #171b2c;
+  --journal-blue: #4354e8;
+  --journal-line: #dce0f0;
+  width: min(1160px, 90%);
+  margin-inline: auto;
+  border-color: var(--journal-line);
+  color: var(--journal-ink);
+}
+#interests .journal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#interests .chapter-title {margin: 0}
+#interests .journal-tabs:not([hidden]) {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  background: #eceffe;
+  border-radius: 15px;
+}
+#interests .journal-tabs button {
+  border: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  color: #505a79;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 8px 22px;
+  border-radius: 11px;
+  background: transparent;
+}
+#interests .journal-tabs button:is(:hover,:focus-visible) {color: var(--journal-blue); filter: none}
+#interests .journal-tabs button[aria-selected="true"] {
+  color: var(--journal-blue);
+  background: white;
+  box-shadow: 0 2px 6px #2e388519;
+}
+#interests .medium {
+  --mp-accent: #4354e8;
+  --mp-mark: #e9edff;
+  --mp-ink: var(--journal-ink);
+  --mp-soft: #4d566e;
+  --mp-line: var(--journal-line);
+  scroll-margin-top: 86px;
+  margin: 0;
+  min-width: 0;
+}
+#interests .medium[hidden] {display: none}
+#interests .picks-block {padding: 0; border: none; background: none}
+#interests .picks-head {margin: 16px 0 0}
+#interests .journal-lead {
+  max-width: 60em;
+  margin: 16px 0 8px;
+  font-size: clamp(15px, 1.15vw, 17px);
+  color: var(--mp-soft);
+  letter-spacing: -.02em;
+  line-height: 1.7;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+#interests .journal-tabs[hidden] {display:none}
+#interests:has(.journal-tabs:not([hidden])) .picks-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
+/* 얕은 선반 위의 표지와 책등. 커서를 올릴 때 제목은 정지하고 표지만 움직인다. */
+#interests .deck-rail {
+  --case-height: clamp(150px, 16.4vw, 206px);
+  --case-depth: 13px;
+  --case-top: 29px;
+  margin: 0;
+  isolation: isolate;
+}
+#interests .medium-books .deck-rail {
+  --case-height: clamp(132px, 12.2vw, 165px);
+  --case-depth: 20px;
+}
+#interests .deck-rail::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--case-top) + var(--case-height) - 12px);
+  height: 26px;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  border-bottom: 3px solid #d5dbef;
+  background: linear-gradient(#e0e4f7bf, #f1f3ff 70%, #fff);
+  box-shadow: 0 8px 14px -7px #13194940;
+  border-radius: 5px;
+  transform: perspective(450px) rotateX(32deg);
+}
+#interests .deck-row {
+  gap: clamp(8px, 1.1vw, 16px);
+  padding: var(--case-top) 8px 8px;
+  margin: 0;
+}
+#interests .pick-card {
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: var(--journal-ink);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+#interests .pick-card-cover {
+  position: relative;
+  overflow: visible;
+  margin: 0 auto 30px;
+  width: auto;
+  height: var(--case-height);
+  aspect-ratio: var(--case-ratio, 2/3);
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: -10px 8px 14px -5px #171d4c53, 0 1px 2px #16193944;
+  background: white;
+  transform-style: preserve-3d;
+  transform: perspective(850px) rotateY(21deg);
+  transition: transform .4s cubic-bezier(.16,.76,.25,1), box-shadow .35s;
+}
+#interests .pick-card-cover img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: none;
+  border-radius: inherit;
+  object-fit: contain;
+}
+#interests .pick-card-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--case-depth);
+  transform-origin: left;
+  transform: rotateY(90deg);
+  background: linear-gradient(90deg,#0007,#0004,#fff1 88%,#0006),var(--case-src) left/auto 100%;
+  border-radius: 2px;
+}
+#interests .pick-card-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#fff5,transparent 2%,#0002 3%,transparent 5%,#fff2 42%,transparent 64%);
+  box-shadow: inset 0 0 0 1px #14234521;
+}
+#interests .pick-card:is(:hover,:focus-visible,:active) .pick-card-cover {
+  transform: perspective(850px) translateY(-10px) rotateX(var(--rx)) rotateY(calc(5deg + var(--ry))) scale(1.045);
+  box-shadow: -8px 17px 18px -6px #15184b59, 0 2px 3px #17203e33;
+}
+#interests .pick-card-name {
+  display: block;
+  margin: 0 0 6px;
+  min-height: 0;
+  font-size: clamp(14px, 1.2vw, 17px);
+  color: var(--journal-ink);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#interests .pick-card-skill {
+  margin: 0;
+  color: #505a79;
+  font-size: 13px;
+  font-weight: 550;
+  transition: color .2s;
+}
+#interests .pick-card-skill::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  color: var(--journal-blue);
+}
+#interests .pick-card:is(:hover,:focus-visible) :is(.pick-card-name,.pick-card-skill) {color: var(--journal-blue)}
+#interests .deck-plus, #interests .pick-card-transfer {display: none}
+#interests .deck-shift {
+  top: calc(var(--case-top) + var(--case-height)/2 - 21px);
+  background: white;
+  color: var(--journal-blue);
+  width: 42px;
+  height: 42px;
+  border-color: #d9ddf6;
+  border-radius: 50%;
+  box-shadow: 0 3px 12px #171d4c26;
+}
+#interests .deck-shift:hover {color: white; background: var(--journal-blue)}
+#interests :is(a, button):focus-visible {outline: 2px solid var(--journal-blue); outline-offset: 3px}
+
+/* 플랫폼별 기록 */
+#interests .journal-stats {
+  margin-top: 18px;
+  border-top: 1px solid var(--journal-line);
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: clamp(12px, 2.5vw, 36px);
+}
+#interests .medium-films .journal-stats {grid-template-columns: minmax(330px, 42%) auto}
+#interests .journal-record {
+  width: 100%;
+  display: flex;
+  gap: clamp(8px,1vw,14px);
+  padding: 8px 6px;
+  min-height: 44px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  font-size: 15px;
+  text-decoration: none;
+  letter-spacing: -.025em;
+  line-height: 1.45;
+  color: var(--journal-ink);
+  align-items: center;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+#interests .journal-record[hidden] {display:none}
+#interests .journal-record:hover {background: #eef0ff; filter: none}
+#interests .journal-record small {display: block; margin-top: 2px; font-size: 13px; color: var(--mp-soft); word-break: keep-all}
+#interests .journal-action, #interests .journal-link {
+  flex: none;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--journal-blue);
+  margin-left: auto;
+  white-space: nowrap;
+}
+#interests .journal-link {width: fit-content; padding-inline: 12px}
+#interests .journal-avatar {
+  width: 52px;
+  height: 46px;
+  object-fit: cover;
+  background: #edf0ff;
+  border-radius: 9px;
+}
+#interests [data-library] .journal-avatar {padding: 6px; object-fit: contain; mix-blend-mode: multiply}
+#interests .medium-films .journal-avatar {width: 72px}
+#interests :is(#watcha-profile-view,#play-library) {background: white; border-color: var(--journal-line); color: var(--journal-ink)}
+#interests #play-library button[aria-pressed="true"] {background: var(--journal-blue); border-color: var(--journal-blue)}
+#interests #play-library button:not([aria-pressed="true"]) {color: var(--journal-ink); border-color: var(--journal-line)}
+#interests #play-library #library-filters button {font-size: 14px; padding: 6px 10px}
+#interests #play-library button:not([aria-pressed="true"]):hover {background: var(--mp-mark)}
+#interests #play-library #library-titles small, #interests #play-library .library-footer {color: var(--mp-soft)}
+#interests #play-library .library-footer button {padding: 8px 10px; white-space: nowrap}
+
+@media (max-width: 1079px) {
+  #interests .journal-stats {gap: 10px}
+  #interests .medium-games .journal-record {display: grid; grid-template-columns: auto minmax(0,1fr); align-content: start; row-gap: 4px}
+  #interests .journal-action {grid-column: 2; margin-left: 0}
+}
+@media (max-width: 1000px) {
+  #interests .deck-row {grid-auto-columns: minmax(138px,1fr); padding-inline: 10px; scroll-padding-inline: 10px}
+  #interests .deck-rail, #interests .medium-books .deck-rail {--case-height: 160px}
+}
+@media (max-width: 780px) {
+  #interests .journal-stats, #interests .medium-films .journal-stats {grid-template-columns: minmax(0,1fr); gap: 0; margin-top: 12px; padding-top: 8px}
+  #interests .journal-record, #interests .medium-games .journal-record {display: flex; gap: 12px; padding: 8px 0}
+  #interests .journal-action {margin-left: auto; font-size: 13px}
+  #interests .journal-avatar {width: 42px; height: 42px}
+  #interests .journal-link {padding-inline: 0}
+  #interests .journal-tabs button {font-size: 14px; padding-inline: 16px}
+  #interests .journal-lead {font-size: 15px; margin-bottom: 0}
+  #interests .medium {scroll-margin-top: 136px}
+}
+@media (max-width: 570px) {
+  #interests .journal-tabs:not([hidden]) {width: 100%; display: grid; grid-template-columns: 1fr 1.6fr 1fr}
+  #interests .journal-tabs button {padding-inline: 6px}
+  #interests .deck-row {grid-auto-columns: min(41vw,145px)}
+}
+@media (prefers-reduced-motion: reduce) {
+  #interests .pick-card-cover, #interests .pick-card:is(:hover,:focus-visible,:active) .pick-card-cover {transform: none; transition: none}
+}
+html[data-cp-motion="off"] #interests .pick-card-cover {transform: none; transition: none}

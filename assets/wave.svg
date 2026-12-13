@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 720" preserveAspectRatio="none" fill="none">
+ <defs>
+  <linearGradient id="silk" x1=".14" y1=".2" x2=".7" y2=".8">
+   <stop stop-color="#78aeff" stop-opacity=".03"/><stop offset=".38" stop-color="#abb5ff" stop-opacity=".35"/>
+   <stop offset=".64" stop-color="#d6d1ff" stop-opacity=".63"/><stop offset="1" stop-color="white" stop-opacity=".2"/>
+  </linearGradient>
+  <linearGradient id="edge" x1=".05" y1=".3" x2=".94" y2=".48">
+   <stop stop-color="#93c5ff"/><stop offset=".22" stop-color="white"/><stop offset=".56" stop-color="#b1a5ff"/><stop offset=".88" stop-color="#ededff"/><stop offset="1" stop-color="#89beff"/>
+  </linearGradient>
+  <linearGradient id="sky" x1=".05" y1=".5" x2=".8" y2=".76">
+   <stop stop-color="#cfdbff"/><stop offset=".26" stop-color="white"/><stop offset=".7" stop-color="#dadeff" stop-opacity=".6"/><stop offset="1" stop-color="#f6edff" stop-opacity=".3"/>
+  </linearGradient>
+  <linearGradient id="reflection" x1=".67" y1=".1" x2=".9" y2=".74">
+   <stop stop-color="#8abaff" stop-opacity=".05"/><stop offset=".55" stop-color="white" stop-opacity=".86"/><stop offset="1" stop-color="#738eef" stop-opacity=".07"/>
+  </linearGradient>
+  <path id="curve" d="M-80 245C275 817 631 752 1012 426S1565 -4 1820 97"/>
+  <path id="streak" d="M-50 283C353 829 658 677 1052 414S1520 14 1830 178"/>
+ </defs>
+ <path fill="url(#silk)" d="M-80 245C275 817 631 752 1012 426S1565 -4 1820 97V780H-80Z"/>
+ <path fill="url(#sky)" opacity=".92" d="M-100 406C185 623 477 782 919 483S1420 45 1800 238C1484 56 1427 385 1130 496S420 835 -100 464Z"/>
+ <path fill="url(#reflection)" d="M-45 210C219 700 590 798 968 471S1486 -2 1764 97C1609 48 1500 113 1343 312S489 1041 -45 210"/>
+ <g stroke="url(#edge)">
+   <use href="#curve" stroke-width="2.5" opacity=".65"/>
+   <use href="#streak" stroke-width="1.6" opacity=".75"/>
+   <use href="#curve" y="-12" opacity=".56"/><use href="#curve" y="-16" opacity=".34"/>
+   <use href="#curve" y="24" opacity=".6"/><use href="#curve" y="28" opacity=".5"/>
+   <use href="#streak" y="-30" stroke-dasharray="2 5"/><use href="#streak" y="26" opacity=".5"/>
+ </g>
+ <path d="M-100 351C221 654 620 884 1030 399S1630 77 1820 108" stroke="white" stroke-width="3" opacity=".8"/>
+ <path d="M-100 364C200 629 620 905 1035 401S1619 88 1820 97" stroke="white" opacity=".9"/>
+</svg>
