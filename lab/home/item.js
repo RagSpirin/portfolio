@@ -359,7 +359,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
     // 오른쪽 캐릭터 자리와 크기(home.css :root.mt #cc 가 --ix, --iy, --is 를 씀). 왼쪽 물건은 없어졌지만 캐릭터 크기와 높이는 그대로 둔다
     const colL = (mainCol && mainCol.getBoundingClientRect().left) || 230, A = [Math.max(100, colL / 2), h * .5 + 6], BS = Math.min(250, colL * .62);
     const ik = Math.round(A[0]) + ',' + Math.round(A[1]) + ',' + Math.round(BS); if (ik !== ikL) { ikL = ik; root.style.setProperty('--ix', Math.round(A[0]) + 'px'); root.style.setProperty('--iy', Math.round(A[1]) + 'px'); root.style.setProperty('--is', Math.round(BS) + 'px'); }
-    const still = orbit && (calm.matches || root.dataset.motion === 'off');
+    const still = orbit && root.dataset.motion === 'off';
     if (!gallery) items.forEach(it => it.parts.forEach(p => { if (p.fx) p.fx(1, t); }));
     // 위쪽 가림: 머리줄과 지금 붙어 있는 구역 머리줄(.sh) 아래로만 그린다(물건이 글 머리 위로 올라오지 않게)
     let clipTop = 52; document.querySelectorAll('.main .sec > .sh').forEach(sh => { const r = sh.getBoundingClientRect(); if (r.top < 70 && r.bottom > 52) clipTop = Math.max(clipTop, r.bottom); });

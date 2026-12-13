@@ -70,7 +70,6 @@ function mountShowcase({intro,$,el,button,choose,link}){
   content.setAttribute('aria-live','polite');content.setAttribute('aria-atomic','true');
   content.append(role,actions);
   intro.append(front,reel,content,nav);
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let autoplay=root.dataset.motion==='on'&&!navigator.connection?.saveData,visible=false,teaser=false,full=false,current=-1;
   function previewLabel(playing){
     toggle.title=playing?'미리보기 멈추기':'미리보기 재생';
@@ -138,7 +137,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
     movie.setAttribute('aria-label',w.name+' 플레이 영상');
     hit.setAttribute('aria-label',w.name+' '+watchLabel.textContent+' 재생 '+clock.textContent);
     playerState(false);previewLabel(false);sync();
-    if(!reduce.matches&&root.dataset.motion!=='off'){
+    if(root.dataset.motion==='on'){
       for(const node of [view,content])node.animate([{opacity:.43,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:310,easing:'cubic-bezier(.2,.7,.25,1)'});
     }
   }

@@ -52,7 +52,7 @@ if (document.documentElement.classList.contains('orbit')) {
     const label=document.createElement('small');label.className='case-no';label.textContent='0'+(i+1)+'  /  '+milestones[i];
     get('.lg',detail).before(label);
     card.addEventListener('pointermove',ev=>{
-      if(reduced.matches)return;
+      if(root.dataset.motion==='off')return;
       const r=card.getBoundingClientRect();card.style.setProperty('--tip',((ev.clientX-r.x)/r.width-.5)*7+'deg');
     });
     card.addEventListener('pointerleave',()=>card.style.setProperty('--tip','0deg'));
@@ -127,7 +127,7 @@ if (document.documentElement.classList.contains('orbit')) {
   addEventListener('hashchange',route);
   const face=get('.hero .pt');
   addEventListener('pointermove',e=>{
-    if(reduced.matches||scrollY>innerHeight)return;
+    if(root.dataset.motion==='off'||scrollY>innerHeight)return;
     face.style.setProperty('--pan',((e.clientX/innerWidth)-.5)*22+'px');
     face.style.setProperty('--lift-y',((e.clientY/innerHeight)-.5)*14+'px');
   },{passive:true});

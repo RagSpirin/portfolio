@@ -137,12 +137,12 @@
   }
   function restoreMotion() {
     let option;
-    try { option = localStorage.getItem('jhr-motion'); } catch {}
+    try { option = localStorage.getItem('portfolio.motion') ?? localStorage.getItem('jhr-motion'); } catch {}
     setMotion(option ? option === 'on' : !reduced.matches);
   }
   motion.onclick = () => {
     setMotion(!playing);
-    try { localStorage.setItem('jhr-motion', html.dataset.motion); } catch {}
+    try { localStorage.setItem('portfolio.motion', html.dataset.motion); } catch {}
   };
   function visibility() {
     blocked = Boolean(document.querySelector('dialog[open]'));
@@ -151,7 +151,7 @@
   }
   restoreMotion();
   reduced.addEventListener('change', restoreMotion);
-  window.addEventListener('storage', e => { if (e.key === 'jhr-motion') restoreMotion(); });
+  window.addEventListener('storage', e => { if (e.key === 'portfolio.motion') restoreMotion(); });
   window.addEventListener('folio:motion', e => { if (typeof e.detail === 'boolean') setMotion(e.detail); });
   window.addEventListener('pageshow', restoreMotion);
   document.addEventListener('visibilitychange', visibility);
@@ -172,7 +172,6 @@
   const articles = [...root.querySelectorAll('.sl-stack article')];
   // Keep project, genre and contribution together, above the selected scene.
   root.querySelector('.sl-line').prepend(root.querySelector('.sl-kicker'));
-  const tint = getComputedStyle(root).getPropertyValue('--work-light').trim() || '#a6dfff';
   figures.forEach((figure, i) => {
     const img = figure.querySelector('img');
     // Reuse the actual colour frame for light spill. Documents keep a neutral surround.
@@ -265,12 +264,6 @@
 
   function select(i) {
     if (!tabs[i]) return;
-    if (playing && tabs[i].getAttribute('aria-pressed') !== 'true') {
-      const r = tabs[i].getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight) {
-        window.pfAura?.wave(r.left + r.width / 2, r.top + r.height / 2, tint, 1.15);
-      }
-    }
     tabs.forEach((tab, k) => {
       tab.setAttribute('aria-pressed', k === i);
       for (const node of [figures[k], articles[k]]) {

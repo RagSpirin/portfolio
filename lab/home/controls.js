@@ -101,15 +101,15 @@ if(document.documentElement.classList.contains('folio')){
 
   // Separate the diffuse light from the pointer's precise highlight on each control.
   const fine=matchMedia('(hover:hover) and (pointer:fine)');
-  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const root=document.documentElement;
   const glow=document.createElement('div');
   glow.className='pointer-light';glow.setAttribute('aria-hidden','true');document.body.append(glow);
-  const track='.toc a,.top :is(button,a),.skc .sk,.feature-option,.feature-actions a,.work-pick,.topic,.bio-link,.clip-link,.cv button,.reel-hit,.review-step,.action-link,.read-more,.project-link,.pick,.ct a,.pdf-links a';
+  const track='.toc a,.top :is(button,a),.skc .sk,.feature-option,.feature-actions a,.work-pick,.topic,.bio-link,.clip-link,.cv button,.reel-hit,.review-step,.action-link,.read-more,.project-link,.pick,.ct a,.pdf-links a,.record-more,.work-proof,.reel-toggle';
   let current=null,frame=0,x,y,fx,fy,dirty=false;
   const clear=()=>{
     current?.classList.remove('near-pointer');current=null;
-    glow.classList.remove('on');fx=fy=undefined;cancelAnimationFrame(frame);frame=0;
+    glow.classList.remove('on','over-media','over-control');glow.style.removeProperty('--glow');
+    fx=fy=undefined;cancelAnimationFrame(frame);frame=0;
   };
   function draw(){
     frame=0;
@@ -120,7 +120,7 @@ if(document.documentElement.classList.contains('folio')){
       current.classList.add('near-pointer');
     }
     dirty=false;
-    const follow=reduced.matches?1:.20;
+    const follow=.20;
     fx+=(x-fx)*follow;fy+=(y-fy)*follow;
     glow.style.transform='translate3d('+fx+'px,'+fy+'px,0) translate(-50%,-50%)';
     if(Math.abs(fx-x)+Math.abs(fy-y)>.6)frame=requestAnimationFrame(draw);
@@ -129,12 +129,19 @@ if(document.documentElement.classList.contains('folio')){
     if(!fine.matches||e.pointerType==='touch'||root.dataset.motion==='off')return;
     if(e.target.closest('video[controls],dialog')){clear();return;}
     const target=e.target.closest(track);
-    if(current!==target){current?.classList.remove('near-pointer');current=target;}
+    if(current!==target){
+      current?.classList.remove('near-pointer');current=target;
+      glow.classList.toggle('over-control',!!target && !target.matches('.reel-hit'));
+      const accent=target?.style.getPropertyValue('--accent');
+      if(accent)glow.style.setProperty('--glow',accent);
+      else glow.style.removeProperty('--glow');
+    }
+    glow.classList.toggle('over-media',!!e.target.closest('.play-reel,.project-screen'));
     x=e.clientX;y=e.clientY;fx??=x;fy??=y;dirty=true;
     glow.classList.add('on');
     if(!frame)frame=requestAnimationFrame(draw);
   },{passive:true});
-  window.addEventListener('folio:palette',e=>glow.style.setProperty('--glow',e.detail.color));
+  window.addEventListener('folio:palette',e=>root.style.setProperty('--reflection',e.detail.color));
   window.addEventListener('folio:motion',clear);
   fine.addEventListener('change',clear);
   root.addEventListener('pointerleave',clear);

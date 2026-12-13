@@ -47,20 +47,29 @@ if(document.documentElement.classList.contains('orbit')){
     if(/^\.\.\/(cc|sub\/[^/]+)\/index\.html(?:#|$)/.test(href))a.setAttribute('href',href.replace('index.html','index.html?from=island'));
   }
   const copyOf=(q,scope=src)=>$(q,scope).cloneNode(true);
-  const motion=button('',()=>setMotion(root.dataset.motion==='off'),'motion-toggle');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  const motion=button('',()=>{
+    setMotion(root.dataset.motion==='off');
+    try{localStorage.setItem('portfolio.motion',root.dataset.motion);}catch{}
+  },'motion-toggle');
   function setMotion(on){
     root.dataset.motion=on?'on':'off';
-    motion.title=on?'배경 멈추기':'배경 재생';
+    motion.title=on?'배경 멈추기':'배경 켜기';
     motion.setAttribute('aria-label',motion.title);
     motion.setAttribute('aria-pressed',String(on));
-    motion.textContent='배경';
+    motion.textContent=on?'배경':motion.title;
     dispatchEvent(new CustomEvent('folio:motion',{detail:on}));
-    try{localStorage.setItem('portfolio.motion',root.dataset.motion);}catch{}
   }
   $('.top .tbx').before(motion);
-  let play=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  try{play=(localStorage.getItem('portfolio.motion')??(play?'on':'off'))==='on';}catch{}
-  setMotion(play);
+  function restoreMotion(){
+    let option;
+    try{option=localStorage.getItem('portfolio.motion');}catch{}
+    setMotion(option ? option==='on' : !calm.matches);
+  }
+  restoreMotion();
+  calm.addEventListener('change',restoreMotion);
+  addEventListener('storage',e=>{if(e.key==='portfolio.motion')restoreMotion();});
+  addEventListener('pageshow',e=>{if(e.persisted)restoreMotion();});
 
   const groups=all('.main:not(.pj)>.sec');
   const brand=$('.top .me');
@@ -326,7 +335,6 @@ if(document.documentElement.classList.contains('orbit')){
   }
   showWork(0);
 
-  const calm=matchMedia('(prefers-reduced-motion: reduce)');
   function remember(hash){
     if(location.hash!==hash)history.pushState(null,'',hash);
   }

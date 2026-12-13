@@ -182,6 +182,28 @@ if (cv) {
       objs.forEach(b => { if (!b.in) return; const p = b.body.position; if (p.y < FY - 3 || Math.abs(p.x) > HW + 3) { p.set((rnd() * 2 - 1) * (HW - 1.3), TOP + 2, (Z0 + Z1) / 2); b.body.velocity.set(0, 0, 0); } b.o.position.copy(p); b.o.quaternion.copy(b.body.quaternion); });
     };
     return {walls, step}; })() : null;
+  // A selection reaches the nearest edge first. Use viewport coordinates so
+  // one wave can light the scene and rock each object as it passes.
+  const root = document.documentElement;
+  const ripples = [], tint = new T.Color();
+  addEventListener('folio:pulse', ({detail}) => {
+    if (root.dataset.motion === 'off' || !Number.isFinite(detail?.x) || !Number.isFinite(detail?.y)) return;
+    if (/^#[0-9a-f]{6}$/i.test(detail.color)) tint.set(detail.color);
+    if (ripples.length >= 4) ripples.shift();
+    ripples.push({x:detail.x/innerWidth, y:detail.y/innerHeight, age:0});
+  });
+  function pulseAt(x,y) {
+    let sum = 0;
+    for (const p of ripples) {
+      const distance = Math.hypot(x-p.x,y-p.y);
+      const phase = (p.age - distance*.4)/1.18;
+      if (phase>0 && phase<1) {
+        const lift = Math.sin(Math.PI*phase);
+        sum += lift*lift*(1.48-phase)*(1-distance*.35);
+      }
+    }
+    return Math.min(1.2,sum);
+  }
   // Screen-space lanes. Keep a common scroll rate so the gap between two
   // objects survives long articles and reverse scrolling. Alternating inside
   // and outside slots keeps the central text column clear.
@@ -235,48 +257,60 @@ if (cv) {
       const outside = w*(narrow ? .17 : .125);
       // Each side has its own current. All rows on the same side travel
       // together, leaving room for a small independent bob in each slot.
-      const left = time*.103 + scroll*1.28;
-      const right = time*.087 + scroll*1.28;
-      neutral.position.x=-4+Math.sin(time*.29)*.87;
-      edge.position.y=4+Math.sin(time*.32)*.7;
-      // The far field trails the consoles by at most 8% of one slot, even on a deep link.
-      const lag = Math.tanh(scrollLag*3.)*.08;
+      const left = time*.35 + scroll*1.28;
+      const right = time*.306 + scroll*1.28;
+      neutral.position.x=-4+Math.sin(time*.94)*1.2;
+      edge.position.y=4+Math.sin(time*1.23)*1.1;
+      // The far field trails the consoles by at most 6% of one slot, even on a deep link.
+      const lag = Math.tanh(scrollLag*3.)*.06;
       const rise = amount*Math.sin(kick*Math.PI)*.09;
       for (const {b,side,row} of slots) {
         const model = b.o, drift = (side<0 ? left : right) + rise;
-        const phase = time*(.68 + b.sp*.63) + b.ph;
+        const phase = time*(2.05 + b.sp*2.1) + b.ph;
         const bob = Math.sin(phase)*amount;
-        const sway = Math.cos(phase*.79 + row)*amount;
+        const sway = Math.cos(phase*.76 + row)*amount;
         const near = b.k>=100;
         const parallax = amount*(near ? 1 : .48);
         const y = ((row + (narrow ? .65 : .96) + (side>0 ? .09 : 0) - drift + 1) % period + period) % period - 1;
-        const top = (y + .056*bob + sy*.135*parallax + (near ? -lag : lag)*.5)*pitch;
-        model.visible = top > -pitch*.81 && top < h+pitch*.81;
+        model.visible = y > -.84 && y < h/pitch+.84;
         if (!model.visible) continue;
-        const depth = b.depth + .36*sway;
-        const unit = 2*depth*half/h;
         // Account for the left navigation rail when framing the two streams.
         const space=side<0 ? leftSpace : rightSpace;
         const band=w>1100 ? space : Math.max(space,outside);
         const size=Math.min(154,pitch*.75,band*(w>1100 ? .83 : .64));
         const gutter=side>0?scrollbar:0;
-        const inset=gutter+band*(row%4<2 ? .52 : .48)+size*(sway*.061+sx*.14*side*parallax);
+        const wave=pulseAt(.5+side*(.5-band/(2*w)), y*pitch/h);
+        const top=(y + (near ? .093 : .068)*bob + sy*.22*parallax + (near ? -lag : lag)*.5 - wave*.138)*pitch;
+        // Keep the curved path in its gutter, including on small laptops.
+        const room=Math.min(size*.24, Math.max(0,band-size*(near ? 1.09 : .77))*.5);
+        const inset=gutter+band*.5+room*(sway*.65+sx*.6*side*parallax-wave*.15);
         const x = w*.5-inset;
+        const depth = b.depth + .55*Math.sin(phase*.76+row)*amount - .64*wave;
+        const unit = 2*depth*half/h;
         model.scale.setScalar(unit*size*(near ? 1 : .74)*(b.depth/depth)/b.span);
         model.position.set(side*x*unit, (h*.5-top)*unit, -depth);
         model.position.applyQuaternion(cam.quaternion).add(cam.position);
-        model.rotation.x = (FLAT.has(b.k) ? .68 : .14) + .108*bob;
-        model.rotation.y = -side*.224 + .286*sway + lag*side;
-        model.rotation.z = side*(row%4<2 ? -.25 : .22) + bob*.116;
+        model.rotation.x = (FLAT.has(b.k) ? .68 : .14) + .17*bob - .13*wave;
+        model.rotation.y = -side*.224 + .34*sway + lag*side + .26*sx*parallax;
+        model.rotation.z = side*(row%4<2 ? -.25 : .22) + bob*.148 + side*wave*.21;
       }
     };
   })() : null;
   // 떠다니기(기본): 양옆에서 천천히 오르내리고 살짝 흔들린다. 서로 가까워지면 옆과 앞뒤로 비켜 간다. 구역이 완성되면 한 번 살짝 떠오른다
   const FL = (PILE || lanes) ? null : (() => {
-    objs.forEach(b => { b.z = b.o.position.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
+    objs.forEach(b => { b.z = b.o.position.z; b.roll = b.o.rotation.z; b.ox = 0; b.oz = 0; b.px = b.x; b.py = b.y; b.r = new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() * .5; });
     return (t, dt, sc, kick) => {
-      objs.forEach(b => { const yy = b.y + Math.sin(t * b.sp * .36 + b.ph) * .3 + (b.fly ? t * b.sp * .05 : 0) + sc * (.18 + b.sp * .7) + kick * kick * .25; b.py = ((yy + 9) % 18 + 18) % 18 - 9; b.px = b.x + Math.cos(t * b.sp * .25 + b.ph) * (b.fly ? b.fly * .4 : .2);
-        if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(t * b.sp * .36 + b.ph) * (b.fly ? .38 : .22); else { b.o.rotation.x += b.rx * dt * .45; b.o.rotation.y += b.ry * dt * .45; } });
+      objs.forEach(b => {
+        const phase = t * (1.38 + b.sp*2.5) + b.ph;
+        const yy = b.y + Math.sin(phase)*.36 + (b.fly ? t*.15 : 0) + sc*(.18+b.sp*.7) + kick*kick*.25;
+        b.py = ((yy + 9) % 18 + 18) % 18 - 9;
+        const wave = pulseAt(b.x<0 ? .12 : .88, .5-b.py/18);
+        b.py += wave*.29;
+        b.px = b.x + Math.cos(phase*.73)*(b.fly ? b.fly*.4 : .2);
+        b.o.rotation.z = b.roll + Math.sin(phase*.8)*.13 + Math.sign(b.x)*wave*.16;
+        if (b.r0 !== undefined) b.o.rotation.y = b.r0 + Math.sin(phase)*(b.fly ? .38 : .22);
+        else { b.o.rotation.x += b.rx*dt*.45; b.o.rotation.y += b.ry*dt*.45; }
+      });
       for (let i = 0; i < objs.length; i++) { const A = objs[i]; for (let j = i + 1; j < objs.length; j++) { const B = objs[j], dx = (A.px + A.ox) - (B.px + B.ox), dy = A.py - B.py, dz = (A.z + A.oz) - (B.z + B.oz), R_ = A.r + B.r, d2 = dx * dx + dy * dy + dz * dz;
           if (d2 < R_ * R_) { const d = Math.sqrt(d2) || .001, h = Math.hypot(dx, dz) || .001, k = (R_ - d) * Math.min(1, dt * 6) * .5, ux = h < .01 ? (i % 2 ? 1 : -1) : dx / h, uz = h < .01 ? 0 : dz / h; A.ox += ux * k; A.oz += uz * k; B.ox -= ux * k; B.oz -= uz * k; } } }
       objs.forEach(b => { const f = 1 - Math.min(1, dt * .25); b.ox *= f; b.oz *= f; b.o.position.set(b.px + b.ox, b.py, b.z + b.oz); });
@@ -284,12 +318,23 @@ if (cv) {
   })();
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: LT && !DKO ? .5 : .75, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
-  // Soft circular dust. Keep highlights muted on the reading surface.
+  // Drift particles at independent speeds on the GPU. Soft, irregular glints
+  // follow the same pausable clock, with no per-frame geometry upload.
+  const dustTime = {value:0};
   pm.depthWrite=false;
   pm.onBeforeCompile=shader=>{
-    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>', `
+    shader.uniforms.dustTime = dustTime;
+    shader.vertexShader='uniform float dustTime; varying float glint;\n'+shader.vertexShader.replace('#include <begin_vertex>', `
+      #include <begin_vertex>
+      float phase = position.x*1.36 + position.z;
+      float speed = .62 + .34*sin(phase);
+      transformed.y = mod(position.y+11.+dustTime*speed,22.)-11.;
+      transformed.x += .42*sin(phase+dustTime*.92);
+      glint = .67 + .33*cos(phase+dustTime*(2.+speed));
+    `);
+    shader.fragmentShader='varying float glint;\n'+shader.fragmentShader.replace('#include <opaque_fragment>', `
       float dust = max(0.,1.-2.*length(gl_PointCoord-.5));
-      diffuseColor.a *= smoothstep(.0,.86,dust);
+      diffuseColor.a *= smoothstep(.0,.86,dust)*glint;
       #include <opaque_fragment>
     `);
   };
@@ -308,23 +353,28 @@ if (cv) {
   let mx = 0, my = 0, sx = 0, sy = 0;
   const pointerGain = .5;
   addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || root.dataset.motion === 'off') return;
     mx = (e.clientX / innerWidth - .5) * pointerGain;
     my = (e.clientY / innerHeight - .5) * pointerGain;
   }, {passive: true});
+  document.addEventListener('pointerleave', () => { mx = my = 0; });
   const cur = PAL[0].map(c => c.clone()); let st = 0, kick = 0, pst = 0;
-  const root = document.documentElement, quiet=matchMedia("(prefers-reduced-motion: reduce)");
   // Integrate time instead of deriving it from the absolute frame timestamp.
   // Dragging, scrolling or changing motion preferences while paused must not
   // move the props or cause them to jump on the first frame after resume.
-  let t = 0, amount = quiet.matches ? .44 : 1;
+  let t = 0, amount = root.dataset.motion === 'off' ? 0 : 1;
   let oldScroll = scrollY, sc = oldScroll / innerHeight;
   let scrollLag = 0, oldHeight = innerHeight;
   let prevA, prevB;
   ambient.add((ms, dt, playing) => {
-    amount += ((quiet.matches ? .44 : 1)-amount)*Math.min(1,dt*3);
+    if (!playing) dt = 0;
+    amount += (1-amount)*Math.min(1,dt*3);
     const driftDelta = dt * ambient.rate;
     t += driftDelta * amount;
-    if (playing && dt && !quiet.matches && oldHeight===innerHeight) {
+    for (const p of ripples) p.age += dt;
+    while (ripples.length && ripples[0].age>1.85) ripples.shift();
+    const left = pulseAt(.1,.5), right = pulseAt(.9,.5), flash = Math.max(left,right);
+    if (playing && dt && oldHeight===innerHeight) {
       const change=(scrollY-oldScroll)/Math.max(innerHeight,1);
       scrollLag += change;
       const follow = scrollLag*(1-Math.exp(-dt*8));
@@ -335,19 +385,24 @@ if (cv) {
     oldHeight = innerHeight;
     st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length);
     if (st !== pst) {
-      if (playing && !quiet.matches && kick === 0) kick = 1;
+      if (playing && kick === 0) kick = 1;
       pst = st;
       root.dataset.st = st;
     }
     kick = Math.max(0, kick - dt * .9);
     cur.forEach((c, i) => c.lerp(PAL[st][i], playing ? Math.min(1, dt * 1.4) : 1)); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(LT && !DKO ? cur[0] : cur[2]);
-    la.intensity = (lanes ? 123 : LT ? DKO ? 230 : 150 : 260) + kick * 74;
-    lb.intensity = (lanes ? 92 : LT ? DKO ? 200 : 130 : 220) + kick * 65;
-    pm.size = .092 + kick * .025;
+    la.color.lerp(tint,left*.7);
+    lb.color.lerp(tint,right*.7);
+    pm.color.lerp(tint,flash*.48);
+    la.intensity = (lanes ? 123 : LT ? DKO ? 230 : 150 : 260) + kick*74 + left*146;
+    lb.intensity = (lanes ? 92 : LT ? DKO ? 200 : 130 : 220) + kick*65 + right*146;
+    pm.size = .1 + kick*.025 + flash*.041;
     const a = cur[0].getHexString(), b = cur[1].getHexString();
     if (prevA !== a) root.style.setProperty('--ga', '#' + (prevA = a));
     if (prevB !== b) root.style.setProperty('--gb', '#' + (prevB = b));
-    sx += (mx - sx) * Math.min(1, dt * 2); sy += (my - sy) * Math.min(1, dt * 2);
+    const followPointer = 1-Math.exp(-dt*4.8);
+    sx += (mx-sx)*followPointer;
+    sy += (my-sy)*followPointer;
     const active=root.classList.contains('orbit');
     cam.position.set(sx * (active?1.55:.5)*amount, -sy * (active?.98:.3)*amount, 9);
     cam.lookAt(sx * (active?.78:.15)*amount, -sy * (active?.49:.1)*amount, 0);
@@ -355,7 +410,8 @@ if (cv) {
     else if (lanes) lanes(t, sc, kick, amount);
     else FL(t, driftDelta, sc, kick);
     if (TONE === 'dusk') { const H = document.documentElement.scrollHeight, f = Math.min(1, Math.max(0, (scrollY + innerHeight * .75) / H)); let k = 1; while (k < DUSK.length - 1 && DUSK[k][0] < f) k++; const [a, ca] = DUSK[k - 1], [b, cb] = DUSK[k]; scene.fog.color.copy(ca).lerp(cb, (f - a) / Math.max(1e-3, b - a)); }
-    pts.rotation.y = t * .006 + sx * .1; pts.position.y = 1.35*Math.sin(sc*.41);
+    dustTime.value=t;
+    pts.rotation.y = Math.sin(t*.18)*.12 + sx*.1; pts.position.y = 1.35*Math.sin(sc*.41);
     R.render(scene, cam);
   });
 }

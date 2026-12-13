@@ -15,7 +15,10 @@
     const delta = playing && last ? Math.min(60,now-last) : 0;
     last = playing ? now : 0;
     elapsed += delta;
-    for (const layer of layers) layer(elapsed,delta/1000,playing);
+    for (const layer of layers) {
+      try { layer(elapsed,delta/1000,playing); }
+      catch (error) { layers.delete(layer); console.warn('배경 효과를 중단했습니다.', error); }
+    }
   }
   window.pfAmbient = {rate:.32, request, add(layer){layers.add(layer);request();}};
   // Leave the last frame in place under a full-screen video or a 3D close-up.

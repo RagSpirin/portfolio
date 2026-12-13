@@ -89,7 +89,7 @@
 .folio .story-tabs p.one>:is(strong,span){animation:enter-copy .32s var(--ease)}
 @keyframes enter-copy{from{opacity:.28;translate:0 5px}}
 .folio .pointer-light{
-  --glow:#ec9a82;position:fixed;left:0;top:0;width:clamp(400px,39vw,720px);aspect-ratio:1;
+  --glow:var(--reflection,#ec9a82);position:fixed;left:0;top:0;width:clamp(400px,39vw,720px);aspect-ratio:1;
   z-index:25;pointer-events:none;opacity:0;transition:opacity .45s;mix-blend-mode:screen;
   background:radial-gradient(ellipse at center,#bfdeff1a,transparent 42%),
              radial-gradient(ellipse at 52% 53%,color-mix(in srgb,var(--glow) 14%,transparent),transparent 68%)

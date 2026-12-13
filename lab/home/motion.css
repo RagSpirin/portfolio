@@ -1,0 +1,117 @@
+/* The same transparent, non-interactive layer sits above the buttons on the home and detail pages. */
+canvas.gesture-light {
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;
+  z-index:100;mix-blend-mode:screen
+}
+canvas.gesture-light[hidden] {display:none!important}
+@media print {
+  canvas.gesture-light,.folio .pointer-light {display:none!important}
+}
+
+/* Leave a quieter band under the index. Keep the rest of the hardware in view. */
+@media(min-width:1101px){
+  :root.orbit.folio #bg{
+    mask-image:linear-gradient(0deg,#000 13%,#0003 28% 72%,#000 89%),
+      linear-gradient(90deg,#0002,transparent 18%,#0004 67%,#000e 98%);
+    mask-composite:add
+  }
+}
+@media(min-width:761px) and (max-width:1100px){
+  :root.orbit.folio #bg{
+    mask-image:linear-gradient(to bottom,#000 12%,#0004 30%,#0003 78%,#000c),
+      linear-gradient(90deg,#0006,transparent 15% 85%,#0006);
+    mask-composite:add
+  }
+}
+@media(max-width:760px){
+  :root.orbit.folio #bg{
+    mask-image:linear-gradient(to bottom,#000 11%,#0002 28%,#0001 86%,#0007),
+      linear-gradient(90deg,#0006,transparent 9% 89%,#0007);
+    mask-composite:add
+  }
+}
+:root.orbit.folio[data-motion=off] .top .motion-toggle:before{
+  background:#b8e5ff;clip-path:polygon(26% 5%,93% 50%,26% 95%);transform:none;opacity:1
+}
+@media screen{
+  /* Keep a soft moving wash when WebGL isn't available. */
+  :root.orbit.folio:not(.au)[data-motion=on] #bg{
+    background:radial-gradient(ellipse at 24% 33%,#9866ac80,transparent 43%),
+      radial-gradient(ellipse at 78% 65%,#5086cb9c,transparent 48%);
+    background-size:150% 145%;
+    animation:drifting-glow 14s ease-in-out infinite alternate
+  }
+  @keyframes drifting-glow{from{background-position:0 85%,100% 0}to{background-position:95% 0,0 100%}}
+  :root[data-motion=on] dialog[open]{
+    animation:open-light .5s ease-out
+  }
+  @keyframes open-light{
+    from{box-shadow:0 0 0 1px #e8f7ffcc,0 0 58px color-mix(in srgb,var(--reflection,#8cdcff) 44%,transparent)}
+  }
+  :root.orbit.folio[data-motion=on] .hero .pt:before{
+    transform:translate(var(--pan,0),var(--lift-y,0));
+    transition:transform .6s cubic-bezier(.22,.72,.25,1);
+    animation:portrait-light 6.5s ease-in-out infinite alternate;
+    background:radial-gradient(ellipse at 48% 42%,#b7d9ff88 0,#718cfa44 37%,transparent 69%),
+      radial-gradient(ellipse at 36% 52%,color-mix(in srgb,var(--reflection,#ed927d) 42%,transparent),transparent 62%)
+  }
+  @keyframes portrait-light{
+    from{scale:.93;opacity:.74;rotate:-7deg}
+    to{scale:1.1;opacity:1;rotate:7deg}
+  }
+  /* Light arriving along the rim comes to rest beneath the selected title. */
+  .folio[data-motion=on] .feature-option:before{
+    content:"";position:absolute;inset:-1px;pointer-events:none;
+    border-radius:inherit;padding:1.5px;opacity:0;transition:opacity .22s;
+    background:radial-gradient(85px circle at var(--px,50%) var(--py,100%),#fff,var(--accent) 37%,transparent);
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude
+  }
+  .folio[data-motion=on] .feature-option:is(.near-pointer,:focus-visible):before{opacity:1}
+  .folio[data-motion=on] .feature-option[aria-pressed=true]:after{
+    animation:focus-line .52s cubic-bezier(.2,.86,.25,1) both;
+    box-shadow:0 0 5px white,0 0 13px 2px var(--accent)
+  }
+  @keyframes focus-line{
+    from{scale:.14 1;opacity:.3}
+    62%{scale:1.3 1.18}
+    to{scale:1;opacity:1}
+  }
+  .folio[data-motion=on] .feature-option[aria-pressed=true] img{
+    animation:focus-still .49s cubic-bezier(.16,.76,.22,1)
+  }
+  @keyframes focus-still{from{transform:scale(.88)}55%{transform:scale(1.06)}}
+  .folio[data-motion=on] .hero .play-reel .watch i{position:relative}
+  .folio[data-motion=on] .hero .play-reel .watch i:before{
+    content:"";position:absolute;inset:-1px;border-radius:50%;pointer-events:none;
+    border:1px solid #ffffffda;box-shadow:0 0 12px var(--accent);
+    animation:play-ripple 3.6s cubic-bezier(.22,.75,.26,1) infinite
+  }
+  @keyframes play-ripple{0%{scale:.96;opacity:0}10%{opacity:.8}61%,100%{scale:1.55;opacity:0}}
+  .folio[data-motion=on] .hero .feature-actions .feature-open,
+  .folio[data-motion=on] .main .project-link{
+    background-image:linear-gradient(110deg,transparent 32%,#ffffffdc 49%,transparent 66%),
+      linear-gradient(155deg,white,#d7e7ff);
+    background-size:245% 100%,100% 100%;background-position:122% 0,0 0
+  }
+  .folio[data-motion=on] .hero .feature-actions .feature-open:is(:hover,:focus-visible),
+  .folio[data-motion=on] .main .project-link:is(:hover,:focus-visible){
+    animation:catch-light .65s ease-out forwards
+  }
+  @keyframes catch-light{to{background-position:-23% 0,0 0}}
+  .folio[data-motion=on] .pointer-light{
+    width:clamp(310px,32vw,540px);
+    background:radial-gradient(ellipse at center,#deefff33,transparent 28%),
+        radial-gradient(ellipse at 49% 51%,color-mix(in srgb,var(--glow) 17%,transparent),transparent 70%)
+  }
+  .folio[data-motion=on] .pointer-light.on.over-media{opacity:.18}
+  .folio[data-motion=on] .pointer-light.on.over-control{opacity:1}
+  :root.orbit.folio[data-motion=on] .near-pointer:not(.reel-hit,.feature-open,.project-link){
+    background-image:radial-gradient(ellipse 110px 76px at var(--px) var(--py),#ecf7ff2e,
+        color-mix(in srgb,var(--accent,var(--reflection,#b8ddff)) 13%,transparent) 46%,transparent)!important
+  }
+  :root[data-motion=on] #scene-lead .sl-steps [aria-pressed=true]{
+    transition:background-color .32s ease;
+    background-color:color-mix(in srgb,var(--work-light) 12%,transparent)
+  }
+}

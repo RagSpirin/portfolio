@@ -596,6 +596,6 @@
   .folio .main .bio-link:active{background-color:#ddeaff15}
 }
 @media(prefers-reduced-motion:reduce){
-  .folio :is(.hero,.main,.top,.toc,.fw,dialog) *,.folio dialog[open]{animation:none!important;transition:none!important;transform-origin:center}
+  .folio:not([data-motion=on]) :is(.hero,.main,.top,.toc,.fw,dialog) *,.folio:not([data-motion=on]) dialog[open]{animation:none!important;transition:none!important;transform-origin:center}
   :root.orbit.folio :is(.top,.hero,.main,.fw,.toc,dialog) :is(a,button,[role="button"]):active{scale:1}
 }

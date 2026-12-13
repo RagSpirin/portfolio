@@ -129,7 +129,7 @@ html.orbit .work-head a.bt.pri:hover{background:#ffffff24}
   .orbit .work-head strong{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){
-  html.orbit *,html.orbit *:before,html.orbit *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.orbit:not([data-motion=on]) *,html.orbit:not([data-motion=on]) *:before,html.orbit:not([data-motion=on]) *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
 /* Let the selected case own the entire reading column. */
