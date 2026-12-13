@@ -1,33 +1,80 @@
-/* Original case notes alongside the selected 3D skill. */
+/* The selected object and its case share one pool of light. */
+:root.orbit.folio .main #skills .skc .sk[aria-pressed=true]{
+  background:radial-gradient(ellipse at 50% 100%,#85c7ff36,transparent 80%),#a5c8ff0d;
+  box-shadow:inset 0 0 0 1px #b1d7ff3b,inset 0 -12px 30px -18px #63bcff8f
+}
+:root.orbit.folio .main #skills .skc.moving-mark:before{
+  background:linear-gradient(90deg,#8bcaff66,#e6f7ff 45%,#8bcaff66);
+  box-shadow:0 2px 12px #6abaff96
+}
 .folio #skills .ability-panel{
-  grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);
+  --pane-pad:clamp(14px,1.38vw,24px);
+  position:relative;isolation:isolate;
+  box-sizing:border-box;align-self:stretch;
+  border:1px solid #b4d8ff40;border-radius:16px;
+  background:linear-gradient(115deg,#749ee017 0%,#0c152f70 58%,#121b36a6);
+  box-shadow:inset 0 1px #fff1,0 10px 32px #03082422;
+  padding:var(--pane-pad);
+  grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);
   grid-template-rows:auto auto;
   align-content:center;
-  row-gap:14px
+  gap:12px clamp(16px,1.8vw,28px)
+}
+.folio #skills .ability-panel:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:var(--origin-x);top:-1px;transform:translateX(-50%);width:18%;height:1px;
+  background:linear-gradient(90deg,transparent,#d3ecff,transparent);
+  box-shadow:0 6px 32px 8px #79baff2e
 }
 .folio #skills .ability-intro{word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+.folio #skills .ability-intro .overline{color:var(--ice);font-size:14px;font-weight:620}
 .folio #skills .ability-intro h3{
-  font-size:clamp(19px,1.47vw,24px);font-weight:720;letter-spacing:-.04em;
-  line-height:1.36;text-wrap:pretty;color:white;margin:5px 0 0
+  font-size:clamp(18px,1.41vw,23px);font-weight:690;letter-spacing:-.035em;
+  line-height:1.36;text-wrap:balance;color:white;margin:4px 0 0
 }
-.folio #skills .ability-panel .case-art{height:auto;aspect-ratio:16/9;border-radius:12px}
+.folio #skills .ability-panel .case-art{height:auto;aspect-ratio:16/9;border:1px solid #c5dcff24;cursor:zoom-in}
 .folio #skills .ability-panel .case-art span{padding:30px 12px 10px;font-size:13px}
 .folio #skills .ability-panel .case-text{grid-area:1/2/3/3;gap:10px}
 .folio #skills .skill-cases{
   list-style:none;margin:0;padding:0;display:grid;gap:clamp(7px,1.3svh,14px);
-  counter-reset:ability;color:#e8edfc;font-size:clamp(15px,1.08vw,17px)
+  color:#e8edfc;font-size:clamp(15px,1.08vw,17px)
 }
 .folio #skills .skill-cases li{
-  display:grid;grid-template-columns:1.5em 1fr;gap:6px;margin:0;padding:0;
-  line-height:1.55;letter-spacing:-.02em;counter-increment:ability
-}
-.folio #skills .skill-cases li::before{
-  content:counter(ability,decimal-leading-zero);color:var(--ice);
-  font:600 .88em/1.75 ui-monospace,monospace
+  display:grid;gap:4px;margin:0;padding:0;
+  line-height:1.55;letter-spacing:-.02em
 }
 .folio #skills .case-text .ability-survey{
-  margin-top:4px;padding:10px 0 0;border-top:1px solid var(--line);
-  color:#ffdfac;font-size:clamp(14px,1.02vw,16px);line-height:1.55
+  width:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;
+  padding:8px 0 0;border-top:1px solid var(--line);
+  font-size:clamp(14px,1.02vw,16px);line-height:1.5
+}
+.folio #skills .ability-survey strong{font-weight:630;color:var(--ice);font-variant-numeric:tabular-nums}
+.folio .main #skills .ability-panel .inline-actions{gap:6px 10px;margin-top:2px}
+.folio .main #skills .inline-actions .action-link{
+  padding:0 13px;min-height:39px;font-size:clamp(14px,1.05vw,16px)
+}
+@keyframes case-in{
+  from{opacity:.35;transform:translate(var(--enter-x),4px)}
+  to{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root.folio:not([data-motion=off]) #skills .ability-panel:before{
+    transition:left .38s var(--ease)
+  }
+  :root.folio:not([data-motion=off]) #skills .ability-panel>:is(.ability-intro,.case-art,.case-text){
+    animation:case-in .34s var(--ease)
+  }
+  :root.folio:not([data-motion=off]) #skills .ability-panel>.case-text{animation-duration:.42s}
+  :root.folio[data-motion=off] #skills .ability-panel .case-text{animation:none}
+}
+@media(min-width:661px){
+  .folio .main #skills .ability-panel{min-height:clamp(251px,34svh,305px)}
+}
+@media(min-width:661px) and (max-width:850px),(min-width:1000px) and (max-width:1210px){
+  .folio .main #skills .ability-panel{--pane-pad:13px;gap:9px 16px}
+  .folio .main #skills .ability-panel .inline-actions{gap:6px}
+  .folio .main #skills .ability-intro h3{font-size:17px}
+  .folio .main #skills .inline-actions :is(.action-link,.read-more){font-size:14px;padding-inline:8px}
 }
 .folio .reader-page.ability-page .co-op{margin-top:20px}
 .folio .reader-page.ability-page .skp>.pts li{padding-inline-start:26px}
@@ -42,13 +89,24 @@
 }
 @media(max-width:660px){
   :root.orbit.folio #skills .skc .sk>h3{overflow-wrap:anywhere;font-size:clamp(12px,3.2vw,13px);min-height:3.6em}
-  .folio #skills .ability-panel{grid-template-columns:1fr 34%;gap:12px;min-height:0}
+  .folio #skills .ability-panel{--pane-pad:clamp(10px,3.2vw,16px);grid-template-columns:1fr 32%;gap:10px;min-height:0}
+  .folio #skills .ability-intro .overline{font-size:13px}
   .folio #skills .ability-intro h3{font-size:16px;line-height:1.35;margin-top:3px}
   .folio #skills .ability-panel .case-art{aspect-ratio:1.38}
-  .folio #skills .ability-panel .case-art span{display:none}
+  .folio .main #skills .ability-panel .case-art span{
+    font-size:0;justify-content:flex-end;padding:12px 6px 6px
+  }
+  .folio .main #skills .ability-panel .case-art span:after{width:13px;height:13px}
   .folio #skills .ability-panel .case-text{grid-area:2/1/3/3}
   .folio #skills .case-text .ability-survey{padding-top:7px}
   .folio #skills .skill-cases li{gap:2px}
+  .folio .main #skills .ability-panel .inline-actions{gap:6px}
+}
+@media(max-width:370px){
+  .folio .main #skills .inline-actions :is(.action-link,.read-more){font-size:13px;padding-inline:8px}
+}
+@media(pointer:coarse){
+  .folio .main #skills .inline-actions :is(.action-link,.read-more){min-height:42px}
 }
 .folio .reader-page .original-evidence{display:grid;gap:8px;margin:20px 0}
 .folio .reader-page .original-evidence>span{display:grid;grid-template-columns:1fr 1fr;gap:10px}

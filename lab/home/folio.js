@@ -71,80 +71,15 @@ if(document.documentElement.classList.contains('orbit')){
 
   // First screen leads with work. Personal interests stay available by choice.
   const hero=$('.hero'),profile=el('div','profile'), intro=el('div','lead-work');
-  const path=$('.hero-path'), introCopy=$('.one',hero);
+  const introCopy=$('.one',hero);
   const interest=el('div','interest');
   interest.append(copyOf('.intro-copy'),copyOf('.profile-facts'),$('.bdg',hero));
   interest.addEventListener('click',e=>{if(e.target.closest('button'))dialog.close();},true);
   const about=button('소개 전문',()=>read($('.design-badge',src).textContent,[interest],'interests'));
   $('.hero .role').textContent=$('.hero-heading>p',src).textContent;
   profile.append($('.role',hero),$('h1',hero),about);
-  const mainPlay=$('.orbit-play',hero);
-  mainPlay.className='play-reel';
-  mainPlay.innerHTML='<img fetchpriority="high" src="../../curtaincall/assets/m3-tightrope-duet.webp" alt=""><span class="watch"><i aria-hidden="true"></i>전체 영상 <time datetime="PT53S">0:53</time></span><strong>커튼콜</strong><small>2~4인 협동 서커스 탈출 게임</small>';
-  const reel=el('div','reel-shell');
-  // A tiny, blurred sample carries light from the playing scene onto the surrounding glass.
-  const spill=el('canvas','reel-light');
-  spill.width=32;spill.height=18;spill.setAttribute('aria-hidden','true');
-  const light=spill.getContext('2d');
-  const poster=$('img',mainPlay);
-  const matte=el('i','reel-matte');
-  matte.setAttribute('aria-hidden','true');
-  matte.style.setProperty('--still','url("'+poster.src+'")');
-  mainPlay.prepend(matte);
-  function bounce(frame){
-    if(!light||root.dataset.motion==='off'||!reel.isConnected)return;
-    light.drawImage(frame,0,0,32,18);
-    spill.classList.add('lit');
-  }
-  poster.addEventListener('load',()=>bounce(poster));
-  let lastBounce=-1;
-
-  const movie=el('video','reel-preview');
-  movie.muted=true;movie.playsInline=true;movie.loop=true;movie.preload='none';
-  movie.setAttribute('aria-hidden','true');
-  document.addEventListener('folio:teaser',e=>{teaser=e.detail;updatePreview()});
-  let teaser=false;
-  mainPlay.querySelector('img').after(movie);
-  const progress=el('i','reel-progress');
-  progress.setAttribute('aria-hidden','true');
-  mainPlay.append(progress);
-  movie.addEventListener('timeupdate',()=>{
-    if(movie.duration)progress.style.transform='scaleX('+movie.currentTime/movie.duration+')';
-    if(visible&&!movie.paused&&movie.readyState>=2&&Math.abs(movie.currentTime-lastBounce)>.36){
-      lastBounce=movie.currentTime;bounce(movie);
-    }
-  });
-  const toggle=button('',()=>{autoplay=!autoplay;updatePreview();},'reel-toggle');
-  const pauseIcon='<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>';
-  const playIcon='<path d="M6 3v18l15-9z"/>';
-  function previewLabel(playing){
-    toggle.title=playing?'미리보기 멈추기':'미리보기 재생';
-    toggle.setAttribute('aria-label',toggle.title);
-    toggle.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+(playing?pauseIcon:playIcon)+'</svg><span>미리보기</span>';
-  }
-  let autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData, visible=false;
-  function updatePreview(){
-    if(!autoplay||!visible||document.hidden||$('dialog[open]')||teaser){
-      movie.pause();previewLabel(teaser&&autoplay);return;
-    }
-    if(!movie.hasAttribute('src'))movie.src=$('.top .tbv').dataset.v;
-    movie.play().catch(error=>{
-      if(error.name==='NotAllowedError'){autoplay=false;previewLabel(false);}
-    });
-  }
-  previewLabel(false);
-  movie.addEventListener('playing',()=>{movie.classList.add('ready');previewLabel(true);});
-  movie.addEventListener('error',()=>{movie.classList.remove('ready');toggle.hidden=true;});
-  new IntersectionObserver(([entry])=>{
-    visible=entry.intersectionRatio>=.25;updatePreview();
-  },{threshold:[0,.25]}).observe(mainPlay);
-  new MutationObserver(updatePreview).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
-  document.addEventListener('visibilitychange',updatePreview);
-  // Keep the background control independent of an explicit video pause.
-  new IntersectionObserver(([entry])=>{
-    root.classList.toggle('past-reel',!entry.isIntersecting && entry.boundingClientRect.bottom<=(entry.rootBounds?.top??52)+1);
-  },{rootMargin:'-52px 0px 0px'}).observe(reel);
-  reel.append(spill,mainPlay,toggle);
+  const link=(title,url)=>{const a=el('a','',title);a.href=url;return a;};
+  mountShowcase({intro,$,el,button,choose,link});
   // The unabridged copy remains in 소개 전문. These are short first-person excerpts.
   const stories=[
     ['외줄을 건너는 것만으로도 재밌을까?',
@@ -164,39 +99,9 @@ if(document.documentElement.classList.contains('orbit')){
   topics.append(...choices);
   introCopy.setAttribute('aria-live','polite');
   introduce(0);
-  const front=el('div','front-label');
-  front.append(el('span','','대표 프로젝트'),el('span','','Unity 6  ·  4인 팀장'));
-  const role=el('p','work-role','외줄타기 규칙을 설계하고 인간 대포와 탈출로를 직접 구현했습니다.');
-  const steps=el('div','front-actions');
-  const link=(title,url)=>{
-    const a=el('a','',title);a.href=url;return a;
-  };
-  const test=$('a[href="#test"]',path);
-  test.replaceChildren('외줄 완주',el('span','','0/6 → 4/12'));
-  test.setAttribute('aria-label','외줄타기 완주 기록과 개선 과정, 1차 6회 중 0회에서 2차 12회 중 4회');
-  test.href='../cc/index.html?from=island#rope-findings';
-  const allWorks=$('a[href="#projects"]',path);
-  allWorks.textContent='전체 프로젝트';
-  steps.append(link('커튼콜 기획서','../cc/index.html?from=island'),test,allWorks);
-  const pins=el('div','front-links');
-  const features=[
-    [$('a[href*="sub/axe"]',path),'갓 오브 워','전투 분석','../../analysis/leviathan-axe/img/axe-hero.webp','갓 오브 워 분석'],
-    [link('','https://youtu.be/BcirzU4BLig'),'Doll Eye Pinball','핀볼 영상','../../pinball/wave-one.webp','핀볼 영상'],
-    [link('','../sub/qa/index.html?from=island'),'펄어비스','QA 근무 기록','../../qa-journal/notes/thumb-02.webp?v=privacy-7','펄어비스 QA']
-  ];
-  for(const [a,title,subtitle,src,compact] of features){
-    const image=el('img',''),name=el('span','');
-    image.src=src;image.alt='';
-    a.setAttribute('aria-label',title+' '+subtitle);
-    if(title==='Doll Eye Pinball')a.dataset.preview='../../pinball/gameplay.mp4';
-    name.append(el('b','',title),el('small','',subtitle),el('span','compact-name',compact));
-    const art=el('span','feature-thumb');
-    art.append(image);a.replaceChildren(art,name);pins.append(a);
-  }
-  intro.append(front,reel,role,steps,pins);
   const story=el('div','story-tabs');
   story.append(topics,introCopy);
-  $('.how',hero).remove();$('.orbit-links',hero).remove();
+  $('.how',hero).remove();
   hero.append(profile,intro,story);
   $('.goal').textContent=$('.closing-copy',src).textContent;
   const shortGoal=el('div','short-goal');
@@ -222,48 +127,7 @@ if(document.documentElement.classList.contains('orbit')){
   $('.fw').append(pdf);
   window.restoreAbilities({src,read,button,el,choose,$,all});
 
-  const career=$('#career');
-  const careers=all('#career .career-entry',src);
-  const resume=copyOf('#career>dl');
-  $('.career-tools',resume)?.remove();
-  const award=$('.award-zoom',resume);
-  if(award)award.classList.add('zm');
-  $('.sh',career).append(button('전체 이력',()=>read('개인 이력',[resume],'published-bio')));
-  const jobs=all('.cr',career);
-  jobs.forEach((row,i)=>{
-    const body=$(':scope > div',row), date=$('.ck span',row).textContent;
-    const next=el('div','bio');
-    const original=careers[[2,0,1][i]];
-    const name=original?$('.career-heading span',original).textContent.trim():'해병대 만기전역';
-    const copy=original?all('.career-facts li',original).map(n=>n.textContent.trim()).join(' · '):'';
-    const when=i===1?date+'　·　아르바이트, 계약 기간 만료':i===3?date:$('.ck b',row).textContent;
-    if(i===1){
-      $('.cw',body).textContent='붉은사막 QA 아르바이트 · 3개월, 계약 기간 만료';
-      const proof=el('div','qa-record');
-      proof.append(el('h3','','노션 일지 53편 · 손노트 100쪽 이상'),
-        el('p','','진행이 멈춘 장면에서 입력을 바꿔 본 결과를 손노트에 적었습니다. 여러 번 다시 시작한 뒤에야 진행된 경우도 따로 표시했습니다.'),
-        el('p','','12월 18일에는 제가 여러 번 재현한 오류를 담당자가 더 짧은 경로로 보여 주셨습니다. 저는 이슈를 Jira에 등록하면서, 동료가 같은 현상을 확인하려면 어떤 단계가 꼭 필요한지 배웠습니다.'));
-      const gallery=el('div','qa-gallery');
-      for(const [id,caption] of [['02','퀘스트 재현과 재검증'],['04','Jira 이슈 등록과 확인']]){
-        const base='../../qa-journal/notes/',file=id+'.webp?v=privacy-7';
-        const photo=el('a','zm'),im=el('img','');
-        photo.href=base+file;im.src=base+'thumb-'+file;im.alt=caption+' 손노트 공개본';im.loading='lazy';
-        photo.append(im,el('span','',caption+'　⤢'));gallery.append(photo);
-      }
-      const journal=$('.lk',body);
-      journal.replaceChildren('QA 근무 기록 보기 ↗',el('small','','공개 자료　일지 목록 19편 · 사례 5건 · 업무 정보를 가린 사진 6장'));
-      proof.append(gallery,journal);
-      $('.cw',body).after(proof);
-    }
-    const info=el('div','bio-body');
-    info.append(el('small','',when),el('strong','',name));
-    if(copy)info.append(el('span','career-copy',copy),el('span','brief-career',$('.career-facts li',original).textContent));
-    if(i===1)info.append(el('b','qa-hint','일지 53편 · 손노트 100쪽 이상　기록 보기'));
-    const b=button('',()=>i===3?read(name,[copyOf('.profile-facts')],'published-bio'):read(name,[body],'bio-page'),'bio-link');
-    b.append(info);b.append(el('i','disclose'));next.append(b);
-    row.append(next);
-  });
-
+  mountExperience({src,read,button,el,copyOf,$,all});
   window.restoreRecords({src,read,button,el,choose,$,all});
 
   const work=$('#projects'), projects=all('.ft',work);
@@ -289,77 +153,173 @@ if(document.documentElement.classList.contains('orbit')){
       }
       parts.push(captions);
     }
+    if(i===1){
+      const youtube=el('a','spec-link','YouTube에서 핀볼 영상 보기 ↗');
+      youtube.href='https://youtu.be/BcirzU4BLig';
+      parts.push(youtube);
+    }
     read(names[i],parts,'work-page published-work');
   };
   const chooser=el('div','work-select'), spotlight=el('div','spotlight');
+  chooser.setAttribute('role','group');
+  chooser.setAttribute('aria-label','프로젝트 선택');
+  spotlight.id='selected-work';
+  spotlight.setAttribute('role','region');
+  spotlight.setAttribute('aria-labelledby','work-heading');
   const options=names.map((name,i)=>{
     const b=button(name,()=>{showWork(i);remember('#work-'+i);},'work-pick');
+    b.setAttribute('aria-controls',spotlight.id);
+    const thumb=copyOf(':scope>.shot img,:scope>.ph .shot img',projects[i]);
+    thumb.alt='';thumb.loading='lazy';
+    b.prepend(thumb);
     b.dataset.work=i;return b;
   });
   chooser.append(...options);header.after(chooser,spotlight);
+
+  // One native player for every clip. Keep its dimensions identical to the poster.
+  const deck=el('div','work-player'), film=el('video','work-film');
+  film.controls=true;film.playsInline=true;film.preload='none';film.tabIndex=0;
+  const returnToCover=button('닫기',()=>stopWorkFilm(true),'work-return');
+  returnToCover.setAttribute('aria-label','영상 닫고 소개 화면으로 돌아가기');
+  const filmLabel=el('span','film-label');
+  deck.append(film,filmLabel,returnToCover);
+  deck.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!document.fullscreenElement)stopWorkFilm(true);
+  });
+  // Scrubbing the seek bar must not swipe to the next project.
+  deck.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+  const onScreen=new IntersectionObserver(entries=>{
+    if(!entries.at(-1).isIntersecting)film.pause();
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)film.pause()});
+  document.addEventListener('play',e=>{
+    if(e.target!==film&&!e.target.muted)film.pause();
+  },true);
+  let movieSource;
+  function stopWorkFilm(restoreFocus=false){
+    if(!deck.isConnected)return;
+    onScreen.disconnect();
+    film.pause();film.removeAttribute('src');film.load();
+    deck.remove();
+    const screen=$('.project-screen',spotlight);
+    screen.classList.remove('screening');
+    for(const b of all('[data-film-url]',spotlight))b.dataset.preview=b.dataset.filmUrl;
+    all('button',screen).forEach(b=>b.inert=false);
+    all('.clip-link',spotlight).forEach(b=>b.setAttribute('aria-pressed','false'));
+    if(restoreFocus)movieSource.focus({preventScroll:true});
+    movieSource=null;
+  }
+  function screenFilm(control,label){
+    const screen=$('.project-screen',spotlight);
+    movieSource=control;
+    screen.classList.add('screening');
+    all('.clip-link',spotlight).forEach(b=>b.setAttribute('aria-pressed',b===control));
+    if(!deck.isConnected){
+      all('button',screen).forEach(b=>b.inert=true);
+      for(const b of all('[data-preview]',spotlight)){
+        b.dataset.filmUrl=b.dataset.preview;
+        delete b.dataset.preview;
+      }
+      screen.append(deck);
+      onScreen.observe(deck);
+    }
+    film.src=control.dataset.filmUrl;
+    filmLabel.textContent=label;
+    film.setAttribute('aria-label',label);
+    film.focus({preventScroll:true});
+    const box=screen.getBoundingClientRect();
+    if(box.top<$('.top').offsetHeight||box.bottom>innerHeight){
+      screen.scrollIntoView({behavior:'instant',block:'center'});
+    }
+    film.play().catch(()=>{}); // Native controls remain available if automatic start is blocked.
+  }
   function showWork(i){
+    const previous=work.dataset.feature;
+    if(previous===String(i)&&spotlight.childElementCount)return;
+    stopWorkFilm();
     choose(options,i);
     work.dataset.feature=i;
     work.style.setProperty('--project-hue',['#ff9368','#ff9dd0','#eab87e','#8bd6ff'][i]);
+    spotlight.style.setProperty('--enter-x',previous>i?'-15px':'15px');
     const p=projects[i],source=$(':scope>.shot,:scope>.ph .shot',p);
     const img=$('img',source).cloneNode();img.loading='lazy';
+    const screen=el('div','project-screen');
     const photo=button('',()=>source.click(),'project-image');
     photo.style.setProperty('--still','url("'+img.src+'")');
-    if(i===0)photo.dataset.preview=source.dataset.v;
-    else if(i===1)photo.dataset.preview='../../pinball/gameplay.mp4';
-    photo.append(img,el('span','',i===0?'플레이 영상 · 53초':'이미지 확대'));
+    screen.append(photo);
+    photo.append(img);
+    if(i<2){
+      photo.dataset.preview=i===0?source.dataset.v:'../../pinball/gameplay.mp4';
+      photo.onclick=()=>screenFilm(photo,names[i]+' 플레이 영상');
+      photo.classList.add('has-film');
+      const caption=el('span','',i===0?'전체 영상':'플레이 영상');
+      caption.append(el('time','',i===0?'0:53':'0:13'));
+      photo.append(caption);
+      if(i===1)screen.append(button('이미지 확대',()=>source.click(),'work-zoom'));
+    }else photo.append(el('span','','이미지 확대'));
     const text=el('div','project-copy');
     const spec=$('.project-spec,.analysis-body',projectSources[i]);
     const title=copyOf('h3',spec),subtitle=$('small',title);
-    text.append(el('b','overline',(i===0?'PC · 2~4인 ':'')+subtitle.textContent));
+    title.id='work-heading';
+    const overline=el('b','overline',['PC · 2~4인 · ','웹 · ','학생 창업 · ',''][i]+subtitle.textContent);
     subtitle.remove();
     const pitch=copyOf('.project-pitch,.analysis-question',spec);
     if(i===0)pitch.textContent='공연으로 돈을 벌고 대기실에서 단서를 찾습니다. 무대에서 익힌 묘기로 서커스를 탈출합니다.';
-    text.append(title,pitch);
-    const facts=all('dl>div',spec);
-    for(const n of i===3?[0,1]:i===0?[0,2,3]:[0,1,2]){
-      const fact=el('div','project-fact');
-      fact.append(el('b','',$('dt',facts[n]).textContent),el('span','',$('dd',facts[n]).textContent));
-      if(n===2){
-        fact.classList.add('own-work');
-        fact.lastChild.textContent=[
-          '4인 팀장 · 외줄타기 규칙 설계, 인간 대포와 탈출로 구현',
-          '3인 팀 PM · 수리 부품과 보드 설계, 아트와 사운드 제작',
-          '4인 팀장 · 게임 화면에 공략을 띄우는 서비스 기획'
-        ][i];
-      }
-      text.append(fact);
-    }
+    text.append(overline,title,pitch);
     const actions=el('div','inline-actions'),docLink=$(':scope > a.bt',p).cloneNode();
-    docLink.className='project-link';docLink.textContent=['기획서 보기','핀볼 기획서','창업 기록','분석서 읽기'][i];
-    actions.append(docLink,button(['담당 업무','담당 업무','기획과 성과','분석 범위'][i],()=>showSpec(i)));
-    text.append(actions);
-    const block=el('div','project-feature');block.append(photo,text);
+    docLink.className='project-link';docLink.textContent=['프로젝트 보기','프로젝트 보기','창업 기록 보기','분석서 읽기'][i];
+    docLink.setAttribute('aria-label',names[i]+' '+docLink.textContent);
+    const facts=all('dl>div',spec);
+    const fact=(label,content,style='')=>{
+      const row=el('div','project-fact '+style),body=el('span','');
+      body.append(content);row.append(el('b','',label),body);text.append(row);
+    };
+    if(i<3){
+      fact($('dt',facts[0]).textContent,$('dd',facts[0]).textContent);
+      fact('내 역할',[
+        '4인 팀장 · 외줄타기 규칙 설계, 인간 대포와 탈출로 구현',
+        '3인 팀 PM · 수리 부품과 보드 설계, 아트와 사운드 제작',
+        'KeyMix 4인 팀장 · 서비스 기획 총괄'
+      ][i],'own-work');
+    }else fact($('dt',facts[1]).textContent,$('dd',facts[1]).textContent,'own-work');
+    const [key,result,hash]=[
+      ['외줄 완주','1차 6회 중 0회 → 2차 12회 중 4회','rope-findings'],
+      ['수리 부품','기획한 4종 중 3종을 게임에 적용','parts'],
+      ['팀 성과','교내 창업아이디어 대회 입상 · 학생창업유망팀 300 선정','results'],
+      ['분석 사례','도끼가 손에 돌아오는 1초 동안의 연출','recall']
+    ][i];
+    const proof=el('a','work-proof',result);
+    proof.href=docLink.href+'#'+hash;
+    fact(key,proof);
+    const details=button(['담당 업무','담당 업무','기획과 성과','분석 범위'][i],()=>{film.pause();showSpec(i)});
+    details.setAttribute('aria-haspopup','dialog');
+    actions.append(docLink,details);text.append(actions);
+    const block=el('div','project-feature');block.append(screen,text);
     spotlight.replaceChildren(block);
     const tools=all('.project-tools .tool-list > li',spec);
     if(tools.length){
       const strip=el('div','work-tools');
       const list=el('ul','');
-      list.setAttribute('aria-label',names[i]+' 사용 도구');
+      list.setAttribute('aria-label',names[i]+' 활용 가능한 도구');
       list.append(...tools.map(tool=>tool.cloneNode(true)));
-      strip.append(el('h4','','사용 도구'),list);
+      strip.append(el('h4','','활용 가능한 도구'),list);
       spotlight.append(strip);
-    }
-    if(i===1){
-      const video=link('핀볼 영상','https://youtu.be/BcirzU4BLig');
-      video.className='project-link';docLink.className='read-more';
-      actions.prepend(video);
     }
     if(i===0){
       const clips=el('div','clip-list');
+      clips.setAttribute('role','group');clips.setAttribute('aria-label','커튼콜 장면별 영상');
+      const labels=all('.clip-choice button',projectSources[0]);
       all('.clip',p).forEach((c,k)=>{
-        const b=button('',()=>c.click(),'clip-link');
+        const clip=labels[k],seconds=[8,9,34][k];
+        const b=button('',()=>screenFilm(b,'커튼콜 · '+clip.textContent),'clip-link');
         const im=$('img',c).cloneNode();im.alt='';
-        const clip=all('.clip-choice button',projectSources[0])[k];
         b.title=clip.dataset.caption;
         b.dataset.preview=c.dataset.v;
+        b.setAttribute('aria-pressed','false');
+        b.setAttribute('aria-label',clip.textContent+' 영상 재생, '+seconds+'초');
         const thumb=el('i','clip-thumb');thumb.append(im);
-        b.append(thumb,el('span','',clip.textContent));clips.append(b);
+        b.append(thumb,el('span','',clip.textContent),el('time','','0:'+String(seconds).padStart(2,'0')));
+        clips.append(b);
       });
       spotlight.append(clips);
     }
@@ -417,7 +377,7 @@ if(document.documentElement.classList.contains('orbit')){
       });
       return;
     }
-    const a=e.target.closest('.nv a,.toc a,.hero a,.orbit-links a,.top a');
+    const a=e.target.closest('.nv a,.toc a,.hero a,.top a');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     const sec=target(a.getAttribute('href'));if(!sec)return;
     if(a.hash==='#test')all('.skc .sk')[2].click();

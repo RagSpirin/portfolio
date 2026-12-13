@@ -7,24 +7,6 @@ if (document.documentElement.classList.contains('orbit')) {
   if(navWork)find('.nv a[href="#skills"]')?.before(navWork);
   const photo = find('.hero .pt');
   photo.insertAdjacentHTML('afterbegin',`<div class="orbit-portrait" aria-hidden="true"><i></i><i></i><i></i></div>`);
-  const how = find('.hero .how');
-  how.innerHTML = `<button type="button" class="orbit-play"><span aria-hidden="true"></span><b>커튼콜 플레이 영상<small>4인 팀장 · 기획 및 구현</small></b></button>
-    <div class="hero-path"><a href="../sub/axe/index.html">갓 오브 워 전투 분석 <span aria-hidden="true">↗</span></a><a href="#test">외줄 테스트 기록 <span aria-hidden="true">↓</span></a>
-    <a href="#projects" class="orbit-projects">전체 프로젝트 <span aria-hidden="true">↓</span></a></div>`;
-  how.insertAdjacentHTML('afterend','<nav class="orbit-links" aria-label="구역 바로가기"></nav>');
-  const links=find('.orbit-links');
-  for(const section of document.querySelectorAll('.main:not(.pj) .sec[id]')){
-    const link=document.createElement('a');
-    link.href='#'+section.id;
-    link.textContent=section.querySelector('h2').textContent;
-    link.onclick=e=>{e.preventDefault();section.scrollIntoView({behavior:'smooth'});};
-    links.append(link);
-  }
-  find('.orbit-play').onclick=()=>find('.tbv').click();
-  find('.orbit-projects').onclick=e=>{
-    const link=find('.toc a[href="#projects"]');
-    if(link){e.preventDefault();link.click();}
-  };
   const layout = ()=>{
     const el=document.documentElement;
     const r=photo.getBoundingClientRect();

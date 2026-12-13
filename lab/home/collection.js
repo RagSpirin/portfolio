@@ -142,13 +142,6 @@ export function attachCollection(entries,loader,scene) {
   function enable(key){
     const group=inventory.filter(i=>i.key===key&&i.p.model);
     if(!group.length)return;
-    const first=group[0].p;
-    const bar=first.host.closest('.shelf')?.querySelector('.hint')||first.it.sec.querySelector('.sh');
-    const inspect=document.createElement('button');
-    inspect.type='button';inspect.className='inspect-model';inspect.textContent='3D 소품 보기';
-    inspect.setAttribute('aria-haspopup','dialog');
-    inspect.onclick=()=>show(group.find(i=>i.p.host.matches('[aria-pressed=true]'))||group.find(i=>i.p.host.matches('.orbit-active'))||group[0]);
-    bar.append(inspect);
     for(const info of group){
       const {p,name}=info;
       p.ob.title=key==='skills'?name+' · 기획 사례 선택':name+' · 크게 보기';

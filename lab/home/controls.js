@@ -28,9 +28,10 @@ if(document.documentElement.classList.contains('folio')){
   const navigation=[...document.querySelectorAll('.toc a')];
   const icons={'#top':'person','#skills':'stack','#career':'case','#play':'pad','#media':'books','#projects':'folder','#goal':'mail'};
   navigation.forEach(a=>a.prepend(icon(icons[a.hash])));
-  find('.front-actions a').prepend(icon('page'));
-  find('.front-actions a[href$="#rope-findings"]').prepend(icon('graph'));
-  find('.front-actions a[href="#projects"]').append(icon('down'));
+  find('.feature-open').prepend(icon('page'));
+  find('.feature-open').append(icon('arrow'));
+  find('.proof-link').prepend(icon('graph'));
+  find('.proof-link').append(icon('arrow'));
   find('.top .tbk').prepend(icon('mail'));
   find('.compact-nav').append(icon('chevron'));
   find('.ct a[href^="mailto:"]').prepend(icon('mail'));
@@ -66,7 +67,7 @@ if(document.documentElement.classList.contains('folio')){
   });
 
   // Arrow keys keep focus with the actual selection, including the active 3D gallery.
-  const sets=['.topics','.work-select','.switcher','.cv','.skc','.toc'];
+  const sets=['.feature-nav','.topics','.work-select','.switcher','.cv','.skc','.toc'];
   document.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
     const parent=e.target.closest(sets.join(','));
@@ -98,30 +99,46 @@ if(document.documentElement.classList.contains('folio')){
     document.fonts.ready.then(place);
   }
 
-  // Collect pointer updates once per frame. Only the nearby edge of a control catches light.
-  const fine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  const track='.toc a,.skc .sk,.front-links a,.work-pick,.topics .topic,.bio-link,.clip-link,.cv button,.play-reel';
-  let current=null,frame=0,x,y;
+  // Separate the diffuse light from the pointer's precise highlight on each control.
+  const fine=matchMedia('(hover:hover) and (pointer:fine)');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const root=document.documentElement;
+  const glow=document.createElement('div');
+  glow.className='pointer-light';glow.setAttribute('aria-hidden','true');document.body.append(glow);
+  const track='.toc a,.top :is(button,a),.skc .sk,.feature-option,.feature-actions a,.work-pick,.topic,.bio-link,.clip-link,.cv button,.reel-hit,.review-step,.action-link,.read-more,.project-link,.pick,.ct a,.pdf-links a';
+  let current=null,frame=0,x,y,fx,fy,dirty=false;
   const clear=()=>{
     current?.classList.remove('near-pointer');current=null;
-    cancelAnimationFrame(frame);frame=0;
+    glow.classList.remove('on');fx=fy=undefined;cancelAnimationFrame(frame);frame=0;
   };
   function draw(){
     frame=0;
-    const box=current.getBoundingClientRect();
-    current.style.setProperty('--px',Math.round(x-box.left)+'px');
-    current.style.setProperty('--py',Math.round(y-box.top)+'px');
-    current.classList.add('near-pointer');
+    if(dirty&&current?.isConnected){
+      const box=current.getBoundingClientRect();
+      current.style.setProperty('--px',Math.round(x-box.left)+'px');
+      current.style.setProperty('--py',Math.round(y-box.top)+'px');
+      current.classList.add('near-pointer');
+    }
+    dirty=false;
+    const follow=reduced.matches?1:.20;
+    fx+=(x-fx)*follow;fy+=(y-fy)*follow;
+    glow.style.transform='translate3d('+fx+'px,'+fy+'px,0) translate(-50%,-50%)';
+    if(Math.abs(fx-x)+Math.abs(fy-y)>.6)frame=requestAnimationFrame(draw);
   }
   document.addEventListener('pointermove',e=>{
-    if(!fine.matches||e.pointerType==='touch')return;
+    if(!fine.matches||e.pointerType==='touch'||root.dataset.motion==='off')return;
+    if(e.target.closest('video[controls],dialog')){clear();return;}
     const target=e.target.closest(track);
-    if(current!==target){clear();current=target}
-    if(!current)return;
-    x=e.clientX;y=e.clientY;
+    if(current!==target){current?.classList.remove('near-pointer');current=target;}
+    x=e.clientX;y=e.clientY;fx??=x;fy??=y;dirty=true;
+    glow.classList.add('on');
     if(!frame)frame=requestAnimationFrame(draw);
   },{passive:true});
-  document.documentElement.addEventListener('pointerleave',clear);
+  window.addEventListener('folio:palette',e=>glow.style.setProperty('--glow',e.detail.color));
+  window.addEventListener('folio:motion',clear);
+  fine.addEventListener('change',clear);
+  root.addEventListener('pointerleave',clear);
   document.addEventListener('scroll',clear,{passive:true});
+  document.addEventListener('keydown',clear);
   window.addEventListener('blur',clear);
 }

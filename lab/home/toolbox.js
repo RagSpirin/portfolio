@@ -7,7 +7,7 @@ if(document.documentElement.classList.contains('folio')){
   shelf.setAttribute('aria-labelledby','tool-heading');
   const heading=document.createElement('h3');
   heading.id='tool-heading';
-  heading.textContent='사용 도구';
+  heading.textContent='활용 가능한 도구';
   const groups=document.createElement('div');
   groups.className='tool-rows';
   for(const group of inventory.children){

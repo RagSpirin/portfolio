@@ -192,34 +192,18 @@
 .folio .hero .play-reel .watch i:after{content:"";background:#0d1527;clip-path:polygon(5% 0,100% 50%,5% 100%);width:31%;height:33%;margin-left:7%}
 .folio .watch time{color:#d8e3f7;font-size:14px;align-self:start;font-weight:500;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .folio .hero .lead-work .work-role{font-size:clamp(15px,1.18vw,19px);font-weight:520;line-height:1.5;margin:0;word-break:keep-all;text-wrap:pretty;letter-spacing:-.023em;text-align:left;color:#f0f5ff}
-.folio .hero .front-actions{gap:clamp(14px,1.55vw,22px)}
-.folio .hero .front-actions a{flex:none;background:none;border:none;box-shadow:none;color:#eaf0ff;border-radius:7px;font-size:clamp(14px,1.14vw,17px);font-weight:590;letter-spacing:-.02em;min-height:43px;padding:0 4px;gap:8px}
-.folio .hero .front-actions a:first-child,.folio .main .project-link,.folio .object-view footer button{
+.folio .main .project-link,.folio .object-view footer button{
   background:#eef5ff;color:#0f1b31;min-height:43px;box-sizing:border-box;border:0;
   padding:0 clamp(16px,1.52vw,24px);box-shadow:0 5px 20px #0a122129;border-radius:7px;font-weight:680
 }
-.folio .hero .front-actions a:nth-child(2) span{font-variant-numeric:tabular-nums;color:#bde6ff}
-.folio .hero .front-actions a:last-child{margin-left:auto;padding-right:0}
-.folio .hero .front-actions a:last-child .glyph{width:16px;transition:transform .25s var(--ease)}
-.folio .hero .front-links{
-  display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:clamp(10px,1.55svh,16px)
-}
-.folio .hero .front-links a{
-  justify-content:start;gap:clamp(7px,.85vw,15px);font-size:clamp(14px,1.08vw,17px);min-width:0;
-  text-align:left;padding:0;background:none;text-decoration:none;color:#f5f7ff;border-radius:7px
-}
-.folio .front-links .feature-thumb,.folio .clip-thumb{
+.folio .clip-thumb{
   display:block;position:relative;overflow:hidden;
   width:clamp(62px,6.25vw,100px);height:clamp(44px,7svh,66px);border-radius:6px;
   box-shadow:0 0 0 1px #fff2;transition:transform .25s var(--ease),box-shadow .25s
 }
-.folio .front-links a .feature-thumb img,.folio .clip-link .clip-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.folio .clip-link .clip-thumb img{display:block;width:100%;height:100%;object-fit:contain}
 .folio .hover-film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#070b14;opacity:0;transition:opacity .28s;pointer-events:none}
 .folio .hover-film.ready{opacity:1}
-.folio .front-links a>span:last-child{display:grid;gap:1px;white-space:nowrap}
-.folio .front-links .compact-name{display:none}
-.folio .front-links b{font-weight:650;letter-spacing:-.025em}
-.folio .front-links small{color:#d0dbee;font-size:13px;font-weight:490}
 .folio .hero.col .story-tabs{max-width:none;width:auto}
 .folio .story-tabs{
   grid-area:3/1/4/3;justify-self:stretch;display:grid;grid-template-columns:26% minmax(0,1fr);
@@ -247,12 +231,7 @@
 @media(min-width:761px) and (max-width:960px){
   :root.orbit.folio .profile h1{font-size:45px}
   :root.orbit.folio .profile .role{font-size:14px}
-  .folio .hero .front-actions{gap:9px}
-  .folio .hero .front-actions a{font-size:14px;gap:5px}
-  .folio .hero .front-links .feature-thumb{width:48px;height:36px}
-  .folio .hero .front-links b{font-size:12px}
   :root.orbit.folio .hero .profile .role{max-width:none;white-space:normal;text-wrap:balance;text-align:center}
-  .folio .hero .front-links a{font-size:13px}
 }
 @media(max-width:760px){
   :root.orbit.folio{--measure:min(90vw,580px)}
@@ -269,17 +248,7 @@
   .folio .play-reel strong{font-size:30px}
   .folio .play-reel small{font-size:13px}
   .folio .hero .lead-work .work-role{font-size:14.5px;line-height:1.42}
-  .folio .hero .front-actions{gap:8px}
-  .folio .hero .front-actions a{font-size:14px;gap:4px;padding-inline:1px}
-  .folio .hero .front-actions a:first-child{padding:0 12px}
-  .folio .hero .front-actions a:nth-child(2) svg{display:none}
   .folio .hero .front-label{font-size:13px}
-  .folio .hero .front-links{gap:12px;padding-top:11px}
-  .folio .hero .front-links a{display:grid;gap:5px;justify-content:stretch;padding:0;text-align:center}
-  .folio .hero .front-links .feature-thumb{width:100%;height:clamp(48px,7.1svh,86px)}
-  .folio .hero .front-links small{color:#e5edff;font-size:14px}
-  .folio .hero .front-links :is(b,small){display:none}
-  .folio .hero .front-links .compact-name{display:block;font-size:clamp(12px,3.6vw,14px);letter-spacing:-.035em;color:#eff4ff;font-weight:570}
   .folio .story-tabs{grid-template-columns:1fr;padding:0;gap:11px;margin-top:13px;border-top:0}
   .folio .story-tabs .topics{display:flex;justify-content:space-between;gap:4px;border:0;border-bottom:1px solid var(--line);padding:0}
   .folio .story-tabs .topic{padding:6px 0 9px;font-size:14px;min-height:40px}
@@ -288,19 +257,7 @@
   .folio .story-tabs .one strong{font-size:17px;margin-bottom:5px}
   .folio .hero .one .story-more{display:inline;margin:0 0 0 8px;font-size:14px;min-height:25px;white-space:nowrap}
 }
-@media(max-width:520px){
-  .folio .hero .front-actions a:nth-child(2){display:grid;gap:0;line-height:1.2;padding-block:3px;text-align:center}
-  .folio .hero .front-actions a:nth-child(2) span{font-size:12px}
-  .folio .hero .front-actions a:last-child{margin-left:0}
-  .folio .hero .front-actions a{font-size:13.5px}
-  .folio .hero .front-actions a:first-child{padding-inline:10px}
-}
 @media(max-width:365px){
-  .folio .hero .front-actions a{font-size:13px}
-  .folio .hero .front-actions a:first-child{padding-inline:7px}
-  .folio .hero .front-actions a .glyph{display:none}
-  .folio .hero .front-links{gap:7px}
-  .folio .hero .front-links .compact-name{font-size:12px}
   .folio .hero .play-reel .watch{display:flex;flex-direction:column;gap:3px;--dial:34px;font-size:12px}
   .folio .hero .watch time{display:none}
   .folio .story-tabs .topic{font-size:13px}
@@ -310,8 +267,6 @@
   :root.orbit.folio .hero.col{padding-block:8px}
   .folio .hero .lead-work{margin-top:6px;gap:7px}
   .folio .story-tabs{margin-top:8px;gap:7px}
-  .folio .hero .front-links{padding-top:8px}
-  .folio .hero .front-links .feature-thumb{height:6.8svh}
 }
 
 /* Reading surface. Keep the moving game hardware clear of text and navigation. */
@@ -357,17 +312,9 @@
   display:flex;align-items:center;justify-content:space-between;gap:6px;
   background:linear-gradient(transparent,#080e20dc);padding-bottom:12px;letter-spacing:-.015em
 }
-.folio .main :is(.case-art,.project-image)>span:after,.folio .inspect-model:before{
+.folio .main :is(.case-art,.project-image)>span:after{
   content:"";display:block;flex:none;width:15px;height:15px;background:currentColor;
   mask:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' fill='none'%3E%3Cpath d='M4 10V4h6 M14 4h6v6 M20 14v6h-6 M10 20H4v-6'/%3E%3C/svg%3E")
-}
-.folio .main .inspect-model{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;
-  font-size:14px;letter-spacing:-.015em;color:var(--ice);font-weight:600
-}
-.folio .inspect-model:before{
-  width:17px;height:17px;
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10'/%3E%3C/svg%3E")
 }
 :root.orbit.folio #career .cr{border-radius:0}
 .folio #career .bio-link{border-radius:8px}
@@ -387,7 +334,7 @@
 .folio .main .project-link,.folio .main .project-link:hover{color:#111e36;text-decoration:none}
 .folio .main .inline-actions{column-gap:clamp(12px,1.6vw,24px)}
 .folio .main .read-more{font-weight:580;letter-spacing:-.018em}
-.folio .main .sh .read-more,.folio .main .sh .inspect-model{font-size:14px;min-height:36px}
+.folio .main .sh .read-more{font-size:14px;min-height:36px}
 .folio .main .sh .read-more{color:#e2eafa}
 .folio .main .switcher,.folio .work-select{
   display:flex;align-items:stretch;gap:5px;background:none;padding:0;border-radius:0
@@ -532,13 +479,9 @@
 .folio dialog .interest button{font-weight:550;border:none;border-radius:7px;background:#e4edff0a}
 @media(max-width:660px){
   :root.orbit.folio .main.col>.sec>.sh{gap:7px}
-  .folio .main .sh .read-more,.folio .main .sh .inspect-model,.folio .main .inspect-model{font-size:13px}
+  .folio .main .sh .read-more{font-size:13px}
   .folio .main .switcher .pick{padding:4px 6px;min-height:36px}
-  .folio .main .sh .read-more:after,.folio .main .inspect-model:before{display:none}
-  .folio #career .sh .inspect-model{position:relative;padding-left:11px}
-  .folio #career .sh .inspect-model:after{
-    content:"";position:absolute;left:2px;top:calc(50% - 7px);height:14px;width:1px;background:var(--line)
-  }
+  .folio .main .sh .read-more:after{display:none}
   .folio .main .project-link{min-height:41px;padding-inline:12px;font-size:14px}
   .folio .main .clip-link{gap:6px}
   .folio .main #projects .project-copy{gap:6px}
@@ -608,28 +551,21 @@
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;
   transition:color .19s,background-color .19s,box-shadow .2s,transform .25s var(--ease),scale .18s var(--ease)
 }
-:root.orbit.folio .near-pointer:not(.play-reel){
+:root.orbit.folio .near-pointer:not(.reel-hit,.feature-open,.project-link){
   background-image:radial-gradient(ellipse 135px 98px at var(--px) var(--py),#deefff1a,transparent)!important
-}
-.folio .hero .play-reel.near-pointer:after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(ellipse 280px 200px at var(--px) var(--py),#d8efff1c,transparent)
 }
 @media(hover:hover) and (pointer:fine){
   :root.orbit.folio .top :is(.tbk,.dl a,.download-toggle,.motion-toggle):hover,
   .folio .fw .pdf-links a:hover,.folio .reader .dismiss:hover,.folio .interest button:hover{color:white;background-color:#e8f3ff1c}
   :root.orbit.folio .top [aria-expanded=true]:hover{color:#13223a;background-color:#fff}
-  .folio .hero .front-actions a:first-child:hover,.folio .main .project-link:hover,.folio .object-view footer button:hover,
+  .folio .main .project-link:hover,.folio .object-view footer button:hover,
   :root.orbit.folio .top .tbv:hover,.folio .hero .reel-toggle:not([hidden]):hover{
     color:#0e1830;background:#fff;box-shadow:0 4px 17px #0c152b4d,0 0 0 3px #d9edff44;transform:translateY(-1px)
   }
   .folio .hero .play-reel:hover{border-color:#e0f3ff9e;box-shadow:0 18px 48px #02082066}
   .folio .hero .play-reel:hover .watch i{transform:scale(1.09);box-shadow:0 0 0 6px #ffffff26}
-  .folio .hero .front-actions a:not(:first-child):hover,.folio .hero .front-links a:hover,
-  .folio .main .inspect-model:hover,.folio .main .read-more:hover,:root.orbit.folio .hero .profile .read-more:hover,
-  :root.orbit.folio .fin .fw .ct a:hover,.folio .hero .front-links a:hover small{color:var(--ice);text-decoration:none}
-  .folio .hero .front-links a:hover .feature-thumb{transform:scale(1.05);box-shadow:0 0 0 2px var(--ice)}
-  .folio .hero .front-actions a:last-child:hover .glyph{transform:translateY(3px)}
+  .folio .main .read-more:hover,:root.orbit.folio .hero .profile .read-more:hover,
+  :root.orbit.folio .fin .fw .ct a:hover{color:var(--ice);text-decoration:none}
   .folio .bio-link:hover .disclose,.folio .read-more:hover:after,.folio .project-link:hover:after{
     transform:translateX(3px) rotate(45deg)
   }
@@ -653,12 +589,11 @@
   scale:.975;transition-duration:.08s
 }
 @media(pointer:coarse){
-  :root.orbit.folio .top :is(.tbk,.motion-toggle,.download-toggle),.folio .main .sh :is(.read-more,.inspect-model),
-  .folio .front-actions a,.folio .main .work-pick,.folio .clip-link,.folio .reader .dismiss{min-height:42px}
+  :root.orbit.folio .top :is(.tbk,.motion-toggle,.download-toggle),.folio .main .sh .read-more,
+  .folio .main .work-pick,.folio .clip-link,.folio .reader .dismiss{min-height:42px}
   .folio .record-stats a,:root.orbit.folio .main .record-stats .library-launch:not([hidden]){min-height:37px}
   :root.orbit.folio .main .shelf .record-more{padding-block:6px}
-  :root.orbit.folio .main .shelf .inspect-model{min-height:40px}
-  .folio .hero .front-links a:active,.folio .main .bio-link:active{background-color:#ddeaff15}
+  .folio .main .bio-link:active{background-color:#ddeaff15}
 }
 @media(prefers-reduced-motion:reduce){
   .folio :is(.hero,.main,.top,.toc,.fw,dialog) *,.folio dialog[open]{animation:none!important;transition:none!important;transform-origin:center}

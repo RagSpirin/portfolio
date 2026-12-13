@@ -9,8 +9,15 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
   stash.append(...histories);
   const openRecord=i=>read(titles[i],[histories[i]],'history-page');
   $('#play .sh').append(button('플레이 이력',()=>openRecord(0)));
-  const tabs=['영화 6','책 8'].map((title,k)=>button(title,()=>selectShelf(k+1),'pick'));
+  const tabs=['영화','책'].map((title,k)=>{
+    const shelf=shelves[k+1],count=all('.cv button',shelf).length;
+    const tab=button(title+' '+count,()=>selectShelf(k+1),'pick');
+    shelf.id=shelf.id||'record-shelf-'+k;
+    tab.setAttribute('aria-controls',shelf.id);
+    return tab;
+  });
   const switcher=el('div','switcher');
+  switcher.setAttribute('role','group');switcher.setAttribute('aria-label','감상 기록 종류');
   const record=button('영화 기록',()=>openRecord(shelves[1].hidden?2:1));
   switcher.append(...tabs);media.append(switcher,record);
   function selectShelf(i){
@@ -141,24 +148,55 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     mountIntro(i,s,source,picks,covers);
     const entries=notes.map((n,k)=>restoreNote(n,picks[k]));
     const review=el('div','review');review.id='review-'+i;
-    review.setAttribute('aria-live','polite');pk.before(review);
+    review.setAttribute('role','region');
+    review.setAttribute('aria-label',['게임별 감상','영화와 시리즈 감상','독서 노트'][i]);
+    const text=el('div','review-copy'),heading=el('div','review-title'),body=el('div','review-body');
+    heading.setAttribute('aria-live','polite');heading.setAttribute('aria-atomic','true');
+
+    // Leave both switches in place while the text changes. The covers are the single
+    // selection path for the arrows, the swipe gesture and the 3D objects.
+    const nav=el('div','review-nav'),position=el('span','review-position');
+    const count=covers.length,kind=['게임','작품','책'][i];
+    let current;
+    const adjacent=delta=>(current+delta+count)%count;
+    function step(delta){
+      const b=button('',()=>covers[adjacent(delta)].click(),'review-step');
+      b.setAttribute('aria-controls',review.id);
+      b.setAttribute('aria-label',(delta<0?'이전 ':'다음 ')+kind);
+      return b;
+    }
+    const prev=step(-1),next=step(1);
+    nav.append(prev,position,next);
+    nav.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
+      const dest={ArrowLeft:adjacent(-1),ArrowRight:adjacent(1),Home:0,End:count-1}[e.key];
+      if(!Number.isInteger(dest))return;
+      e.preventDefault();covers[dest].click();
+    });
+    text.append(heading,body);review.append(nav,text);pk.before(review);
     function render(k){
       const note=notes[k],{title,by,aspect,copy}=entries[k];
       choose(covers,k);notes.forEach((n,j)=>n.hidden=j!==k);
+      if(k===current)return;
+      current=k;
+      prev.title=entries[adjacent(-1)].title;next.title=entries[adjacent(1)].title;
+      position.replaceChildren(el('strong','',String(k+1)), ' / '+count);
+      const column=cols=>((k%cols+.5)/cols*100)+'%';
+      review.style.setProperty('--cover-x',column(count));
+      review.style.setProperty('--cover-x-small',column(count/2));
       const original=$('img',covers[k]);
       const enlarged=$('.bigc',pk);
       enlarged.src=original.src;enlarged.alt=title+' 표지';
-      const text=el('div','review-copy'),heading=el('div','review-title');
-      heading.append(el('h3','',title),el('b','overline',aspect));
+      heading.replaceChildren(el('h3','',title),el('b','overline',aspect));
       if(by)heading.append(el('span','review-author',by.textContent));
-      text.append(heading,reviewText(copy));
       const links=el('div','inline-actions');
       const meta=$('.compare',note)?'장면 비교 보기':i===2?'책 정보와 독서 노트':'작품 정보와 감상';
       const openNote=()=>read(title,[pk],'full-note');
       links.append(button(meta,openNote,'read-more open-meta'));
       if(i===2&&k===4)links.append(button('제가 쓴 QA 손노트',()=>all('#career .bio-link')[1].click()));
       const proof=$('a.proof-link',note);if(proof)links.append(proof.cloneNode(true));
-      text.append(links);review.replaceChildren(text);
+      // Keep the live heading attached so only the new selection is announced.
+      body.replaceChildren(reviewText(copy),links);
     }
     covers.forEach((b,k)=>{
       b.title=entries[k].title;b.setAttribute('aria-label',b.title);

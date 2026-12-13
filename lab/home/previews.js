@@ -7,7 +7,9 @@ if(document.documentElement.classList.contains('folio')){
   const menu=document.querySelector('.toc');
   const shades={'#top':'#e88774','#skills':'#709ede','#career':'#c8966f',
     '#play':'#8294ef','#media':'#bc8bbd','#goal':'#dda364'};
+  shades['#top']=document.querySelector('.lead-work').style.getPropertyValue('--accent')||shades['#top'];
   let tint;
+  document.addEventListener('folio:feature',e=>{shades['#top']=e.detail;palette();});
   function palette(){
     const current=menu.querySelector('[aria-current]')?.hash;
     const color=current==='#projects'?project.style.getPropertyValue('--project-hue'):shades[current];
@@ -38,8 +40,8 @@ if(document.documentElement.classList.contains('folio')){
     if(!target||!target.dataset.preview||root.dataset.motion==='off'||navigator.connection?.saveData||document.hidden)return;
     current=target;
     timer=setTimeout(()=>{
-      if(!target.isConnected||document.querySelector('dialog[open]'))return stop();
-      const anchor=target.querySelector('.feature-thumb,.clip-thumb')||target;
+      if(!target.isConnected||!target.dataset.preview||document.querySelector('dialog[open],.project-screen.screening'))return stop();
+      const anchor=target.querySelector('.clip-thumb')||target;
       if(player.getAttribute('src')!==target.dataset.preview)player.src=target.dataset.preview;
       anchor.append(player);
       document.dispatchEvent(new CustomEvent('folio:teaser',{detail:true}));
@@ -59,6 +61,7 @@ if(document.documentElement.classList.contains('folio')){
     if(e.target.matches(':focus-visible'))preview(e.target.closest(match));
   });
   document.addEventListener('focusout',e=>{if(current===e.target)stop()});
+  document.addEventListener('play',e=>{if(e.target!==player&&!e.target.muted)stop();},true);
   document.addEventListener('visibilitychange',stop);
   window.addEventListener('scroll',stop,{passive:true});
   window.addEventListener('blur',stop);
@@ -69,7 +72,7 @@ if(document.documentElement.classList.contains('folio')){
   function swipe(surface,group){
     let start;
     surface.addEventListener('touchstart',e=>{
-      start=e.touches.length===1?e.touches[0]:null;
+      start=e.touches.length===1&&!e.target.closest('video,.work-player,.review-nav')?e.touches[0]:null;
     },{passive:true});
     surface.addEventListener('touchmove',e=>{
       if(e.touches.length!==1)start=null;
@@ -88,6 +91,7 @@ if(document.documentElement.classList.contains('folio')){
     },{passive:false});
   }
   swipe(spotlight,project.querySelector('.work-select'));
+  swipe(document.querySelector('.reel-shell'),document.querySelector('.feature-nav'));
   document.querySelectorAll('.shelf').forEach(s=>{
     const review=s.querySelector('.review');
     if(review)swipe(review,s.querySelector('.cv'));
