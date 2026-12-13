@@ -78,3 +78,118 @@
     to{opacity:1;transform:translateY(0)}
   }
 }
+
+/* A dark reading surface dissolves into the selected game's art or film poster. */
+.folio .main .shelf .review[data-scene]{
+  --art-space:23%;
+  --tint:color-mix(in srgb,var(--scene-color) 70%,white);
+  --ink-tone:color-mix(in srgb,var(--scene-color) 9%,#080e20);
+  border-color:color-mix(in srgb,var(--scene-color) 30%,transparent);
+  background:
+    radial-gradient(ellipse 46% 105% at 90% 45%,color-mix(in srgb,var(--scene-color) 28%,transparent),transparent),
+    linear-gradient(115deg,var(--ink-tone),#0c1326 52%,var(--ink-tone));
+  box-shadow:0 10px 24px #04071b24,inset 0 1px #ffffff0a
+}
+.folio .shelf .review[data-scene]::before{
+  background:var(--tint);box-shadow:0 0 12px var(--scene-color),0 3px 20px var(--scene-color)
+}
+:root.orbit.folio .main :is(#media,#play) .shelf:not(.bk) .cv button[aria-pressed=true] img{
+  outline-color:color-mix(in srgb,var(--scene-color) 68%,white);
+  box-shadow:0 6px 17px #0307169e,0 0 23px color-mix(in srgb,var(--scene-color) 31%,transparent)
+}
+.folio .main .review[data-scene] .review-copy{margin-right:var(--art-space)}
+.folio .review[data-scene] .review-nav{right:calc(var(--art-space) + var(--inset))}
+.folio .main .review[data-scene] .review-title .overline,
+.folio .main .review[data-scene] .inline-actions .proof-link{color:var(--tint)}
+.folio .main .review[data-scene] p.pick-note{color:#f0f3fd}
+.folio .review-art{
+  position:absolute;inset:0 0 0 auto;width:calc(var(--art-space) * 1.96);
+  pointer-events:none;z-index:-1;overflow:hidden;border-radius:0 12px 12px 0;container-type:size;
+  mask-image:linear-gradient(90deg,transparent,#0001 32%,#0002 46%,#000a 63%,black 79%)
+}
+.folio .review-art::before{
+  content:"";position:absolute;top:42%;left:73%;
+  width:100%;width:max(100%,var(--scene-zoom));aspect-ratio:2/3;
+  transform:translate(calc(-1 * var(--scene-x)),calc(-1 * var(--scene-y)));
+  background:var(--scene-image) center/cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent 6%,black 27%)
+}
+.folio .review[data-scene=landscape] .review-art::before{aspect-ratio:3/2;top:51%}
+.folio .review[data-scene=galaxy] .review-art::before{min-width:112%}
+@container (aspect-ratio < 1.16){
+  .folio .review[data-scene=duo] .review-art::before{--scene-x:42%}
+  .folio .review[data-scene=galaxy] .review-art::before{--scene-x:77%}
+  .folio .review[data-scene=closeup] .review-art::before{--scene-x:63%}
+}
+.folio .review[data-scene=wordmark] .review-art{
+  background:radial-gradient(ellipse at 77% 65%,#500921,#000 48%)
+}
+.folio .review[data-scene=wordmark] .review-art::before{
+  top:49%;left:74%;width:49%;mask-image:linear-gradient(transparent,black 26%,black 69%,transparent)
+}
+.folio .review[data-scene=type] .review-art::before{
+  width:min(49%,97cqh);left:72%;top:50%;transform:translate(-50%,-34%);
+  mask-image:linear-gradient(90deg,transparent,black 14%,black 95%,transparent),
+    linear-gradient(transparent,black 9%,black 59%,transparent 69%);mask-composite:intersect
+}
+.folio .review[data-scene=closeup] .review-art::before{
+  mask-image:linear-gradient(transparent 8%,black 14%,black 30%,transparent 37%)
+}
+/* An illuminated dot pattern for games, a narrow strip of film at the outer edge for cinema. */
+.folio #play .review-art::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at center,var(--tint) .85px,transparent 1.05px) 0 0/7px 7px;
+  opacity:.36;mask-image:linear-gradient(125deg,#000 21%,transparent 54%,transparent 80%,#000)
+}
+.folio #media .review-art::after{
+  content:"";position:absolute;right:0;top:0;bottom:0;width:14px;
+  background:linear-gradient(#060911ad,#060911ad);
+  mask-image:linear-gradient(90deg,black 4px,transparent 4px 10px,black 10px),
+    repeating-linear-gradient(transparent 0 5px,black 5px 11px)
+}
+@media(prefers-reduced-motion:no-preference){
+  .folio:not([data-motion=off]) .review-art{animation:develop-art .5s var(--ease)}
+  @keyframes develop-art{from{opacity:.22}}
+}
+@media(min-width:661px) and (max-height:940px) and (orientation:landscape){
+  :root.orbit.folio .main.col>:is(#media,#play){
+    --jacket:clamp(106px,min(19svh,16vw),180px);
+    padding-block:clamp(12px,18svh - 143px,34px) 12px
+  }
+}
+@media(min-width:661px) and (max-height:800px){
+  .folio .main .shelf .review[data-scene]{--art-space:20%}
+  :root.orbit.folio .main.col>:is(#media,#play){--jacket:clamp(106px,17.5svh,140px)}
+}
+@media(min-width:661px) and (orientation:portrait){
+  :root.orbit.folio .main.col>:is(#media,#play){gap:1.5svh;padding-top:4svh}
+  .folio .main .shelf .review[data-scene]{--art-space:21%;margin-top:1.8svh}
+  .folio .main .shelf .review[data-scene] p.pick-note{font-size:16px;line-height:1.65}
+}
+@media(max-width:660px){
+  .folio .main .review[data-scene] .review-copy{margin:0}
+  .folio .review[data-scene] .review-nav{right:auto;left:var(--inset)}
+  .folio .main .shelf .review[data-scene] .review-title{
+    flex-direction:row;align-items:center;min-height:32px;margin-top:calc(var(--step) + 8px);gap:2px 11px;
+    text-shadow:0 1px 6px #03060b
+  }
+  .folio .shelf .review[data-scene] .review-title .overline{order:0;min-height:0;max-width:100%}
+  .folio .review[data-scene=landscape] .review-art::before{top:29%}
+  .folio .review[data-scene=wordmark] .review-art::before{top:26%}
+  .folio .review-art{
+    width:68%;height:140px;border-radius:0 12px 0 0;
+    mask-image:linear-gradient(90deg,transparent 16%,#0002 33%,black 68%),
+      linear-gradient(black 8%,#000b 32%,#0002 56%,transparent);
+    mask-composite:intersect
+  }
+}
+/* Carry the selected palette into the expanded note, even while detached from the shelf. */
+.folio .reader .full-note .pk[data-scene]{position:relative;isolation:isolate}
+.folio .reader .full-note .pk[data-scene]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto auto;
+  width:60%;height:230px;background:var(--scene-image) var(--scene-x) var(--scene-y)/cover no-repeat;
+  mask-image:radial-gradient(ellipse 80% 73% at 65% 40%,black,transparent 85%);opacity:.2
+}
+.folio .reader .full-note .pk[data-scene] .note :is(.kd,.record-source,.pick-to b){
+  color:color-mix(in srgb,var(--scene-color) 72%,white)
+}
