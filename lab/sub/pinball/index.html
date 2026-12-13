@@ -15,7 +15,9 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/sub/sub.css"><link rel="stylesheet" href="../lab/cc/light.css"><link rel="stylesheet" href="../lab/home/topbar.css"><link rel="stylesheet" href="../lab/sub/glass.css">
 <link rel="stylesheet" href="../lab/preview/sky.css">
 <link rel="stylesheet" href="../lab/sub/scene-lead.css">
+<link rel="stylesheet" href="../lab/sub/cases.css">
 <script defer src="../lab/sub/scene-lead.js"></script>
+<script defer src="../lab/sub/cases.js"></script>
 <script defer src="../lab/preview/proximity.js"></script>
 </head>
 <body class="pin-page" data-page="pinball" data-kit="pinball" data-top=".pin-cover" data-pics=".pin-gallery img, .pin-chapter img" data-wide=".pin-gallery, .pin-chapter"><canvas id="bg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>핀볼</em><b></b><i><u></u></i></p>
@@ -24,13 +26,49 @@
 <section id="scene-lead" aria-label="DOLL EYE PINBALL 주요 장면">
   <div class="sl-dark"><div class="sl-box">
     <div class="sl-line"><span class="sl-label">핀볼 로그라이트</span><span>3인 팀 PM · 수리부품 규칙과 보드 설계</span></div>
-    <div class="sl-stage">
+    <div class="sl-stage" id="brooch-routes">
       <div class="sl-left">
         <div class="sl-steps" role="group" aria-label="장면 선택"><button type="button" data-step="0" aria-pressed="true" aria-controls="sl-still-0 sl-copy-0">첫 보드</button><button type="button" data-step="1" aria-pressed="false" aria-controls="sl-still-1 sl-copy-1">부품 배치</button><button type="button" data-step="2" aria-pressed="false" aria-controls="sl-still-2 sl-copy-2">세 번째 판</button><button type="button" data-step="3" aria-pressed="false" aria-controls="sl-still-3 sl-copy-3">보스전</button></div>
         <div class="sl-stack">
       <figure id="sl-still-0" aria-hidden="false">
-        <button class="sl-media" type="button" aria-label="웹 제출 버전 · 첫 번째 보드의 단추 범퍼 확대" aria-haspopup="dialog"><img src="../pinball/wave-one.webp" alt="웹 제출 버전 · 첫 번째 보드의 단추 범퍼" fetchpriority="high"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
-        <figcaption><span>웹 제출 버전 · 첫 번째 보드의 단추 범퍼</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+        <button class="sl-media" type="button" aria-label="웹 제출 버전 · 첫 번째 보드 원본 확대" aria-haspopup="dialog">
+          <img src="../pinball/wave-one.webp" alt="웹 제출 버전 · 첫 번째 보드의 단추 범퍼" fetchpriority="high">
+          <svg class="board-map" aria-hidden="true" viewBox="0 0 1280 720" fill="none">
+            <g class="board-hit">
+              <circle cx="562" cy="204" r="48"/>
+              <circle cx="327" cy="439" r="40"/>
+              <circle cx="952" cy="439" r="40"/>
+            </g>
+            <g class="board-text">
+              <text x="562" y="135">브로치</text>
+              <text x="327" y="548">A</text>
+              <text x="952" y="548">B</text>
+            </g>
+            <g class="board-route" data-path="ab">
+              <path pathLength="1" d="M528 238 355 411 M367 439H912 M918 418 603 229"/>
+              <path class="board-arrows" d="m435 320 -17 28 28 -17 M627 426l28 13-28 13 M747 301l-32-4 19 25"/>
+            </g>
+            <g class="board-route" data-path="aa">
+              <path pathLength="1" d="M528 238 355 411 M288 445C80 495 109 243 311 402"/>
+              <path class="board-arrows" d="m435 320 -17 28 28 -17 M207 320l30 17-35 4"/>
+            </g>
+          </svg>
+          <span class="sl-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <figcaption class="board-caption">
+          <span class="board-trace">웹 제출 버전 · 첫 번째 보드의 단추 범퍼</span>
+          <button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button>
+        </figcaption>
+        <div class="board-check" hidden>
+          <div class="board-switch" role="group" aria-label="단추 타격 순서 비교">
+            <button type="button" data-sequence="aa" aria-pressed="false" aria-controls="board-outcome">A → A</button>
+            <button type="button" data-sequence="ab" aria-pressed="true" aria-controls="board-outcome">A → B</button>
+          </div>
+          <div id="board-outcome" role="status" aria-atomic="true">
+            <strong></strong>
+            <span></span>
+          </div>
+        </div>
       </figure>
       <figure id="sl-still-1" aria-hidden="true" inert>
         <button class="sl-media" type="button" aria-label="첫 판 준비 · 브로치 위치 선택 확대" aria-haspopup="dialog"><img src="../pinball/place-brooch.webp" alt="첫 판 준비 · 브로치 위치 선택" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>

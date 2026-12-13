@@ -148,3 +148,104 @@
   .folio .pointer-light,.folio[data-motion=on] .pointer-light.on{transition:none}
   .folio .hero .story-tabs p.one>:is(strong,span){animation:none}
 }
+
+/* Match the navigation, reflected light and controls to the selected work. */
+@property --folio-light{syntax:"<color>";inherits:true;initial-value:#aacdff}
+:root.orbit.folio .toc .mk{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--folio-light) 16%,transparent),transparent 94%);
+  box-shadow:inset 3px 0 var(--folio-light);
+  transition:transform .43s var(--ease),height .24s,box-shadow .55s,background .5s
+}
+:root.orbit.folio .toc .mk:before{
+  content:"";display:block;position:absolute;left:0;top:19%;height:62%;width:3px;border-radius:10px;
+  background:var(--folio-light);box-shadow:0 0 13px var(--folio-light);transition:box-shadow .55s,background-color .55s
+}
+:root.orbit.folio .toc a[aria-current] .glyph{color:var(--folio-light);transition:color .5s}
+.folio .hero .feature-actions .proof-link :is(b,.glyph:first-child){
+  color:color-mix(in srgb,var(--accent) 68%,white);transition:color .35s
+}
+.folio .hero .feature-actions .proof-link{border-radius:7px;white-space:nowrap}
+.folio .main .project-image .past-frame{
+  width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none;background:#090f1d
+}
+.folio .play-reel .past-frame{pointer-events:none;background:#0c1121}
+.folio .main .qa-trail{
+  display:flex;align-items:center;width:fit-content;gap:9px;padding-block:4px;
+  color:#b8e4dd;line-height:1.45;letter-spacing:0;font-size:13px;border-radius:5px
+}
+.folio .main .qa-trail b{
+  display:inline-flex;align-items:center;gap:10px;font-weight:620;
+  transition:color .25s,text-shadow .32s
+}
+.folio .main .qa-trail b:nth-child(2){transition-delay:40ms}
+.folio .main .qa-trail b:nth-child(3){transition-delay:80ms}
+.folio .main .qa-trail b:nth-child(4){transition-delay:120ms}
+.folio .main .qa-trail b:not(:last-child):after{
+  content:"";width:5px;height:5px;rotate:45deg;border:solid currentColor;border-width:1px 1px 0 0;opacity:.72
+}
+.folio .main .qa-trail:after{content:"↗";transition:translate .35s}
+.folio .main .qa-trail:is(:hover,:focus-visible) b{color:white;text-shadow:0 0 12px #90ffe1ad}
+.folio .main .qa-trail:is(:hover,:focus-visible):after{translate:2px -2px}
+:root.orbit.folio .main .ob.model-ready{
+  background:radial-gradient(ellipse 40% 8% at 50% 90%,#02081770,transparent),
+    radial-gradient(ellipse 56% 51% at 50% 58%,color-mix(in srgb,var(--scene-color,var(--folio-light)) 17%,transparent),transparent);
+  transition:filter .28s,box-shadow .32s
+}
+:root.orbit.folio .main .ob.model-ready:is(.hv,:focus-visible){
+  background:radial-gradient(ellipse 45% 9% at 50% 91%,#02081794,transparent),
+    radial-gradient(ellipse 52% 56% at 50% 58%,color-mix(in srgb,var(--scene-color,var(--folio-light)) 34%,transparent),transparent)
+}
+:root.orbit.folio .near-pointer:not(.reel-hit,.feature-open,.project-link,.cv button){
+  background-image:radial-gradient(ellipse 124px 80px at var(--px) var(--py),color-mix(in srgb,var(--accent,var(--folio-light)) 19%,transparent),transparent)!important
+}
+:root.orbit.folio :is(.top,.main,.hero,.toc,.fw) :is(a,button,[role=button]):focus-visible{
+  outline:2px solid var(--folio-light);outline-offset:3px
+}
+@media(hover:hover) and (pointer:fine){
+  .folio .main :is(.inline-actions,.role-actions,.feature-actions) :is(button,a).near-pointer:not(:hover){
+    box-shadow:0 0 22px color-mix(in srgb,var(--folio-light) 15%,transparent)
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  .folio :is(.work-pick,.topic,.feature-option,.clip-link,.tool-choice,.bio-link,.action-link,.review-step,.pick,.read-more,.feature-open,.project-link):active{
+    scale:.97
+  }
+}
+@media(max-width:420px){
+  .folio .main .qa-trail,.folio .main .qa-trail b{gap:6px;font-size:12px}
+  .folio .main .qa-trail{min-height:34px}
+}
+
+.folio .hero .feature-nav{position:relative}
+.folio .hero .feature-option[aria-pressed=true]:after{display:none}
+.folio .hero .feature-nav:after{
+  content:"";position:absolute;inset:-2px auto auto 0;pointer-events:none;
+  width:calc(var(--slot-width,0px)*.38);height:3px;
+  transform:translate(calc(var(--slot,0px) + var(--slot-width,0px)*.31),var(--baseline,0px));
+  border-radius:6px;background:white;box-shadow:0 0 12px var(--accent)
+}
+.folio .hero .feature-option:is(:hover,:focus-visible){transform:none}
+.folio .hero .feature-option img{transition:scale .35s,opacity .26s}
+.folio .hero .feature-option:is(:hover,:focus-visible) img{scale:1.06}
+@media(prefers-reduced-motion:no-preference){
+  .folio .hero .feature-nav:after{transition:transform .4s cubic-bezier(.23,.72,.16,1),box-shadow .34s}
+  /* Keep the heading and controls still while one work dissolves into the next. */
+  .folio #projects .spotlight .project-screen{animation:none}
+  .folio #projects .spotlight .project-copy{animation:work-copy .38s var(--ease)}
+  @keyframes work-copy{from{opacity:.47;translate:var(--enter-x) 0}to{opacity:1;translate:0 0}}
+}
+.folio .main .shelf.bk .review{
+  --paper-edge:color-mix(in srgb,var(--scene-color) 50%,transparent);
+  border-color:color-mix(in srgb,var(--scene-color) 24%,transparent);
+  background:
+    linear-gradient(90deg,transparent 6px,#0002 8px,var(--paper-edge) 9px,transparent 10px),
+    radial-gradient(ellipse 70% 150% at 15% 0%,color-mix(in srgb,var(--scene-color) 14%,transparent),transparent),
+    linear-gradient(115deg,#18182b,#0d172b);
+  padding-left:calc(var(--inset) + 10px);
+  box-shadow:inset 0 -3px 0 #0f1426,inset 0 -4px 0 var(--paper-edge),0 9px 24px #0002
+}
+.folio .main .shelf.bk .review:before{background:var(--scene-color);box-shadow:0 0 15px var(--scene-color)}
+.folio .main .shelf.bk .review :is(.overline,.proof-link){color:color-mix(in srgb,var(--scene-color) 80%,white)}
+:root.orbit.folio .main #media .shelf.bk .cv button[aria-pressed=true] img{
+  outline-color:var(--scene-color);box-shadow:0 0 21px color-mix(in srgb,var(--scene-color) 32%,transparent)
+}

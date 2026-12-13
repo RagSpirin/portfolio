@@ -1,0 +1,54 @@
+/* The scan and the condensed reading notes share one evidence surface. */
+#scene-lead #qa-workflow .sl-steps{width:100%;grid-auto-columns:minmax(0,1fr)}
+#scene-lead #qa-workflow .sl-steps button{position:relative;padding-inline:1px}
+#scene-lead #qa-workflow .sl-steps button+button::before{
+  content:"";position:absolute;left:0;top:50%;width:6px;height:6px;
+  border-top:1px solid #c8f5ee84;border-right:1px solid #c8f5ee84;transform:translate(-60%,-50%) rotate(45deg)
+}
+#scene-lead #qa-workflow .sl-steps button[aria-pressed=true]{
+  background:linear-gradient(transparent,#96efce15)
+}
+#qa-workflow .sl-left{container-type:inline-size}
+#qa-workflow .sl-stack figure{
+  display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);align-items:stretch
+}
+#scene-lead #qa-workflow .sl-paper{
+  max-height:49svh;aspect-ratio:4/3;height:auto;border-radius:10px 0 0 10px;
+  background:linear-gradient(140deg,#12212e,#0b171d);border:0;box-shadow:none;align-self:stretch
+}
+#qa-workflow .qa-record{
+  margin:0;display:grid;gap:0;align-content:center;padding:clamp(14px,3cqw,30px);
+  background:
+    repeating-linear-gradient(transparent 0 26px,#c3dcee09 26px 27px),
+    linear-gradient(115deg,#172435f2,#101928eb);
+  border:1px solid #d8fff126;border-left:0;border-radius:0 10px 10px 0
+}
+#qa-workflow .qa-record>div+div{
+  border-top:1px solid #dcfff330;margin-top:clamp(12px,3cqw,24px);padding-top:clamp(12px,3cqw,24px)
+}
+#qa-workflow .qa-record dt{
+  color:var(--sl-ice);font-weight:650;font-size:clamp(13px,2.05cqw,16px);line-height:1.4
+}
+#qa-workflow .qa-record dd{
+  margin:6px 0 0;color:#f1f6ff;font-size:clamp(14px,2.45cqw,20px);line-height:1.48;
+  letter-spacing:-.03em;font-weight:545;text-wrap:pretty
+}
+#qa-workflow figcaption{grid-column:1/-1}
+main .lessons li[id]{scroll-margin-top:20px}
+main .lessons li[id]:target{border-top-color:var(--work-light);background:linear-gradient(100deg,#91e3d513,transparent)}
+@container (max-width:560px){
+  #qa-workflow .sl-stack figure{display:block}
+  #scene-lead #qa-workflow .sl-paper{border-radius:9px 9px 0 0;max-height:clamp(172px,36svh,285px)}
+  #qa-workflow .qa-record{
+    grid-template-columns:1fr 1fr;border-radius:0 0 9px 9px;border-left:1px solid #d8fff126;
+    padding:10px 12px;gap:14px
+  }
+  #qa-workflow .qa-record>div+div{
+    border-top:0;border-left:1px solid #dcfff330;margin-top:0;padding:0 0 0 14px
+  }
+  #qa-workflow .qa-record dt{font-size:12px}
+  #qa-workflow .qa-record dd{font-size:13px;line-height:1.35;margin-top:3px}
+}
+@media(max-height:530px) and (min-width:761px){
+  #scene-lead #qa-workflow .sl-paper{max-height:none}
+}

@@ -24,7 +24,10 @@
   home.textContent = brand.textContent;
   home.setAttribute('aria-label', brand.textContent + (island ? ' 포트폴리오 처음으로' : ' 이력서 처음으로'));
   brand.replaceChildren(home);
-  const workLabel = island ? '포트폴리오' : '이력서';
+  const record = new URLSearchParams(location.search).get('return');
+  const fromRecord = island && /^(?:(?:play|film)-[1-6]|book-[1-8])$/.test(record);
+  const workLabel = fromRecord ? {play:'플레이 기록',film:'영화 기록',book:'독서 기록'}[record.split('-')[0]] :
+    island ? '포트폴리오' : '이력서';
   const kit = document.body.dataset.kit;
   const key = {pinball:'pin', golem:'go', council:'co'}[kit] || kit;
   const footerBack = document.querySelector('#scene-end a[href$="#work"]');
@@ -49,7 +52,7 @@
     }
   }
   footerBack.textContent = workLabel;
-  address.hash = island ? (projectIndex >= 0 ? 'work-' + projectIndex : 'career') : 'work-' + key;
+  address.hash = fromRecord ? record : island ? (projectIndex >= 0 ? 'work-' + projectIndex : 'career') : 'work-' + key;
   back.href = footerBack.href = address.href;
   // Keep labels accessible. The static document uses text arrows if JS is unavailable.
   const paths = {
@@ -135,14 +138,15 @@
     previous = 0;
     request();
   }
+  const motionPreference=island?'portfolio.motion':'jhr-motion';
   function restoreMotion() {
     let option;
-    try { option = localStorage.getItem('jhr-motion'); } catch {}
+    try { option = localStorage.getItem(motionPreference); } catch {}
     setMotion(option ? option === 'on' : !reduced.matches);
   }
   motion.onclick = () => {
     setMotion(!playing);
-    try { localStorage.setItem('jhr-motion', html.dataset.motion); } catch {}
+    try { localStorage.setItem(motionPreference, html.dataset.motion); } catch {}
   };
   function visibility() {
     blocked = Boolean(document.querySelector('dialog[open]'));
@@ -151,7 +155,7 @@
   }
   restoreMotion();
   reduced.addEventListener('change', restoreMotion);
-  window.addEventListener('storage', e => { if (e.key === 'jhr-motion') restoreMotion(); });
+  window.addEventListener('storage', e => { if (e.key === motionPreference) restoreMotion(); });
   window.addEventListener('folio:motion', e => { if (typeof e.detail === 'boolean') setMotion(e.detail); });
   window.addEventListener('pageshow', restoreMotion);
   document.addEventListener('visibilitychange', visibility);
@@ -172,6 +176,16 @@
   const articles = [...root.querySelectorAll('.sl-stack article')];
   // Keep project, genre and contribution together, above the selected scene.
   root.querySelector('.sl-line').prepend(root.querySelector('.sl-kicker'));
+  const light=document.createElement('i');
+  light.className='sl-halo';light.setAttribute('aria-hidden','true');
+  root.querySelector('.sl-dark').append(light);
+  root.addEventListener('pointermove',e=>{
+    if(!playing||e.pointerType==='touch'||reduced.matches)return;
+    const r=light.parentElement.getBoundingClientRect();
+    light.style.translate=(e.clientX-r.left)+'px '+(e.clientY-r.top)+'px';
+    light.classList.add('lit');
+  },{passive:true});
+  root.addEventListener('pointerleave',()=>light.classList.remove('lit'));
   const tint = getComputedStyle(root).getPropertyValue('--work-light').trim() || '#a6dfff';
   figures.forEach((figure, i) => {
     const img = figure.querySelector('img');
@@ -279,6 +293,11 @@
       }
     });
     jump.href = here(articles[i].dataset.target);
+    if(playing&&!reduced.matches)return;
+    const article=articles[i];
+    article.getAnimations().filter(a=>a.id==='scene-copy').forEach(a=>a.cancel());
+    article.animate(reduced.matches?{opacity:[.7,1]}:{opacity:[.45,1],translate:['0 6px','0 0']},
+      {id:'scene-copy',duration:reduced.matches?130:390,easing:'cubic-bezier(.22,.74,.25,1)'});
   }
 
   function fromHash() {

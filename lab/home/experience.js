@@ -8,7 +8,7 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
     },
     {
       title:'펄어비스 붉은사막 QA',
-      summary:'진행 오류와 크래시를 재현해 Jira에 등록했습니다. 일지 53편과 손노트 100쪽 이상을 남겼습니다.',
+      summary:'진행 오류와 크래시를 재현했습니다. 일지 53편과 손노트 100쪽 이상을 남겼습니다.',
       details:'업무와 손노트', link:'QA 근무일지'
     },
     {
@@ -54,6 +54,13 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
     meta.append(el('b','',category),date);
     info.append(meta,el('strong','',entry.title));
     if(entry.summary)info.append(el('span','',entry.summary));
+    if(i===1){
+      const steps=el('a','qa-trail');
+      steps.href='../sub/qa/index.html?from=island#qa-workflow';
+      steps.setAttribute('aria-label','검수 과정 보기. 발견, 재현, Jira 등록, 재검증');
+      for(const label of ['발견','재현','Jira 등록','재검증'])steps.append(el('b','',label));
+      info.append(steps);
+    }
     const actions=el('div','role-actions');
     const source=$('.lk,.aw a',body);
     if(source&&entry.link){

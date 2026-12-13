@@ -12,13 +12,17 @@ if(document.documentElement.classList.contains('folio')){
   document.addEventListener('folio:feature',e=>{shades['#top']=e.detail;palette();});
   function palette(){
     const current=menu.querySelector('[aria-current]')?.hash;
-    const color=current==='#projects'?project.style.getPropertyValue('--project-hue'):shades[current];
+    const shelf=current==='#play'||current==='#media'?document.querySelector(current+' .shelf:not([hidden])'):null;
+    const color=current==='#projects'?project.style.getPropertyValue('--project-hue'):
+      shelf?.style.getPropertyValue('--scene-color')||shades[current];
     if(color&&color!==tint){
-      tint=color;
+      tint=color;root.style.setProperty('--folio-light',color);
       window.dispatchEvent(new CustomEvent('folio:palette',{detail:{color}}));
     }
   }
   new MutationObserver(palette).observe(menu,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+  const lights=new MutationObserver(palette);
+  for(const shelf of document.querySelectorAll('.shelf'))lights.observe(shelf,{attributes:true,attributeFilter:['style','hidden']});
   palette();
   const player=document.createElement('video');
   player.className='hover-film';

@@ -9,9 +9,15 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
   stash.append(...histories);
   const openRecord=i=>read(titles[i],[histories[i]],'history-page');
   $('#play .sh').append(button('플레이 이력',()=>openRecord(0)));
+  const types=['play','film','book'];
+  const locationFor=(i,k)=>types[i]+'-'+(k+1);
+  function rememberRecord(i,k){
+    const hash='#'+locationFor(i,k);
+    if(location.hash!==hash)history.replaceState(history.state,'',hash);
+  }
   const tabs=['영화','책'].map((title,k)=>{
     const shelf=shelves[k+1],count=all('.cv button',shelf).length;
-    const tab=button(title+' '+count,()=>selectShelf(k+1),'pick');
+    const tab=button(title+' '+count,()=>{selectShelf(k+1);rememberRecord(k+1,all('.cv button',shelf).findIndex(b=>b.getAttribute('aria-pressed')==='true'));},'pick');
     shelf.id=shelf.id||'record-shelf-'+k;
     tab.setAttribute('aria-controls',shelf.id);
     return tab;
@@ -276,6 +282,7 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       review.style.setProperty('--cover-x-small',column(count/2));
       const original=$('img',covers[k]);
       scene?.(k);
+      if(i===2)s.style.setProperty('--scene-color',['#f5c18c','#a5dbda','#fcc3a3','#c2b7fe','#f0d6a2','#a4b5ed','#fab7ba','#e8d2ac'][k]);
       const enlarged=$('.bigc',pk);
       enlarged.src=original.src;enlarged.alt=title+' 표지';
       heading.replaceChildren(el('h3','',title),el('b','overline',aspect));
@@ -285,7 +292,20 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       const openNote=()=>read(title,[pk],'full-note');
       links.append(button(meta,openNote,'read-more open-meta'));
       if(i===2&&k===4)links.append(button('제가 쓴 QA 손노트',()=>all('#career .bio-link')[1].click()));
-      const proof=$('a.proof-link',note);if(proof)links.append(proof.cloneNode(true));
+      const proof=$('a.proof-link',note);
+      if(proof){
+        const jump=proof.cloneNode(true),url=new URL(proof.href);
+        const section=[
+          {0:'case-route',2:'camera-timeline',5:'boards'},
+          {3:'case-route'},
+          {0:'rope-compare',5:'rope-findings'}
+        ][i][k];
+        if(section)url.hash=section;
+        url.searchParams.set('from','island');
+        url.searchParams.set('return',locationFor(i,k));
+        jump.href=url.href;
+        links.append(jump);
+      }
       // Keep the live heading attached so only the new selection is announced.
       body.replaceChildren(reviewText(copy),links);
       if(changing&&reduced.matches)text.animate({opacity:[.32,1]},{duration:190,easing:'ease-out'});
@@ -300,9 +320,10 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       }
     }
     covers.forEach((b,k)=>{
+      b.dataset.record=locationFor(i,k);
       b.title=entries[k].title;b.setAttribute('aria-label',b.title);
       b.setAttribute('aria-controls',review.id);
-      b.addEventListener('click',()=>{selectShelf(i);render(k);});
+      b.addEventListener('click',()=>{selectShelf(i);render(k);rememberRecord(i,k);});
     });
     render([2,3,0][i]);
   });
@@ -310,4 +331,12 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
   // The library binds its controls at execution time, after both sets of buttons exist.
   const script=document.createElement('script');script.src='../../play-library.js';
   document.head.append(script);
+  return hash=>{
+    const match=/^#(play|film|book)-([1-8])$/.exec(hash);
+    if(!match)return;
+    const s=shelves[types.indexOf(match[1])],cover=all('.cv button',s)[match[2]-1];
+    if(!cover)return;
+    cover.click();
+    return s.closest('.sec');
+  };
 };

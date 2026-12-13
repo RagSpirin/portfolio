@@ -4,7 +4,9 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/cc/light.css"><link rel="stylesheet" href="../lab/home/topbar.css"><link rel="stylesheet" href="../lab/sub/glass.css">
 <link rel="stylesheet" href="../lab/preview/sky.css">
 <link rel="stylesheet" href="../lab/sub/scene-lead.css">
+<link rel="stylesheet" href="../lab/sub/cases.css">
 <script defer src="../lab/sub/scene-lead.js"></script>
+<script defer src="../lab/sub/cases.js"></script>
 <script defer src="../lab/preview/proximity.js"></script>
 </head>
 <body data-kit="cc" data-ch="[[&quot;lead&quot;, &quot;담당 범위&quot;], [&quot;origin&quot;, &quot;기획의 출발&quot;], [&quot;overview&quot;, &quot;게임 진행 구조&quot;], [&quot;stage-wire&quot;, &quot;공연에서 탈출까지&quot;], [&quot;case-tightrope&quot;, &quot;외줄타기&quot;], [&quot;case-cannon&quot;, &quot;인간 대포&quot;], [&quot;case-route&quot;, &quot;탈출로&quot;], [&quot;team-log&quot;, &quot;팀장으로서 정한 개발 순서&quot;], [&quot;documents&quot;, &quot;기획서 원문&quot;]]" data-pics=".sequence img, .reel-grid video[poster], .doc-thumb img"><canvas id="bg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>커튼콜</em><b></b><i><u></u></i></p>
@@ -12,13 +14,33 @@
 <section id="scene-lead" aria-label="커튼콜 주요 장면">
   <div class="sl-dark"><div class="sl-box">
     <div class="sl-line"><span class="sl-label">2~4인 협동 탈출 게임</span><span>4인 팀의 팀장 · 게임 원안, 묘기 규칙과 탈출로 설계</span></div>
-    <div class="sl-stage">
+    <div class="sl-stage" id="rope-compare">
       <div class="sl-left">
         <div class="sl-steps" role="group" aria-label="장면 선택"><button type="button" data-step="0" aria-pressed="true" aria-controls="sl-still-0 sl-copy-0">외줄타기</button><button type="button" data-step="1" aria-pressed="false" aria-controls="sl-still-1 sl-copy-1">인간 대포</button><button type="button" data-step="2" aria-pressed="false" aria-controls="sl-still-2 sl-copy-2">탈출로</button></div>
         <div class="sl-stack">
       <figure id="sl-still-0" aria-hidden="false">
         <button class="sl-media" type="button" aria-label="3차 플레이테스트 · 두 단원의 외줄타기 영상 재생" aria-haspopup="dialog" data-film="../curtaincall/assets/m3-tightrope.mp4"><img src="../curtaincall/assets/m3-tightrope-duet.webp" alt="3차 플레이테스트 · 두 단원의 외줄타기" fetchpriority="high"><span class="sl-play"><i></i>플레이 영상 보기</span></button>
-        <figcaption><span>3차 플레이테스트 · 두 단원의 외줄타기</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+        <div class="rope-pair" id="rope-pair" hidden>
+          <div class="rope-split">
+            <img width="1920" height="1080" loading="lazy" src="assets/played-m2-practice.webp" alt="2차 테스트 때 추가한 짧은 리허설용 외줄">
+            <img width="1920" height="1080" loading="lazy" src="assets/played-m1-rope.webp" alt="1차 테스트 때 연습 없이 들어간 본 공연">
+            <span class="rope-edge" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="1차와 2차 외줄 화면 비교" aria-describedby="rope-guide">
+          </div>
+          <div class="rope-readout">
+            <span>1차 · 본 공연<b>6회 중 0회 완주</b></span>
+            <span>2차 · 리허설 추가<b>12회 중 4회 완주</b></span>
+          </div>
+        </div>
+        <figcaption>
+          <span class="rope-label">3차 플레이테스트 · 두 단원의 외줄타기</span>
+          <span id="rope-guide" hidden>가운데 선을 좌우로 밀어 보세요</span>
+          <button type="button" class="case-toggle" aria-controls="rope-pair" aria-expanded="false" hidden>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 1v18M7 4H2v12h5M13 4h5v12h-5M6 8l-2 2 2 2M14 8l2 2-2 2"/></svg>
+            <b>1·2차 비교</b>
+          </button>
+          <button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button>
+        </figcaption>
       </figure>
       <figure id="sl-still-1" aria-hidden="true" inert>
         <button class="sl-media" type="button" aria-label="3차 플레이테스트 · 트램펄린으로 동료 받기 영상 재생" aria-haspopup="dialog" data-film="../curtaincall/assets/m3-cannon-catch.mp4"><img src="../curtaincall/assets/m3-cannon-catch.webp" alt="3차 플레이테스트 · 트램펄린으로 동료 받기" fetchpriority="low"><span class="sl-play"><i></i>플레이 영상 보기</span></button>
@@ -36,7 +58,7 @@
       <article id="sl-copy-0" data-target="case-tightrope" aria-hidden="false">
         <h2>첫 테스트에서 여섯 번 모두 외줄에서 떨어졌습니다</h2>
         <p>외줄에서 동료를 어깨에 태우고 걸을 때는 둘이 균형을 맞춰야 합니다. 위에 탄 사람이 몸을 기울이면 아래 사람도 같은 쪽으로 쏠립니다. 처음에는 연습할 틈 없이 공연 도중에 이 조작을 익혀야 했습니다.</p>
-        <div class="sl-result"><b>두 번째 테스트에서 12회 중 4회 완주</b>공연 전에 짧은 줄에서 둘이 연습해 보자고 제안했고, 담당 팀원이 리허설을 구현했습니다. 두 번째 테스트에서는 회전 톱 앞에서 많이 떨어져 이 구간부터 손보기로 했습니다.</div>
+        <div class="sl-result"><b>두 번째 테스트에서 12회 중 4회 완주</b>원하는 동작을 하기 어려웠다는 응답이 많아, 저는 짧은 줄에서 둘이 먼저 연습하는 리허설을 제안했습니다. 담당 팀원이 구현한 뒤에도 회전 톱 앞에서 자주 떨어졌습니다. 이 구간 조정은 다음 과제로 남겼습니다.</div>
       </article>
       <article id="sl-copy-1" data-target="case-cannon" aria-hidden="true" inert>
         <h2>동료가 봉을 잡은 사이에 트램펄린을 옮깁니다</h2>
