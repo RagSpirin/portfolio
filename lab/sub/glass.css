@@ -1,8 +1,8 @@
 /* 하위 페이지 새 판(12/12, 형락 님 "하위 페이지도 싹다 수정해"): 홈(lab/home)과 같은 남색 빛 바탕(../home/aura.js), 가운데 유리 판, 위 막대, 글자 색.
    기본이 이 판(:root[data-tone=glass]). 주소 끝 ?tone=sheet 면 예전 흰 판, ?tone=base 면 예전 검은 판으로 비교할 수 있다.
    cc.css 가 원본 색 변수를 모든 요소에 !important 로 덮어 두어서, 같은 범위를 한 단계 높게 다시 덮는다. */
-:root[data-tone=glass],:root[data-tone=glass] body,:root[data-tone=glass] body *{--paper:#0a1228!important;--ink:#f1edf7!important;--muted:#b9c0d6!important;--sub:#dcd6e7!important;--line:#ffffff1f!important;
-  --accent:#a6b5ff!important;--acc:#a6b5ff!important;--soft:#0f1834!important;--band:#0c142e!important;
+:root[data-tone=glass],:root[data-tone=glass] body,:root[data-tone=glass] body *{--paper:#0a1228!important;--ink:#f3f6fe!important;--muted:#c1ccdf!important;--sub:#d9e1f1!important;--line:#ffffff1f!important;
+  --accent:#a6dfff!important;--acc:#a6dfff!important;--soft:#0f1834!important;--band:#0c142e!important;
   --mp-paper:#0a1228!important;--mp-ink:#f1edf7!important;--mp-soft:#b9c0d6!important;--mp-line:#ffffff1f!important;--mp-mark:#18224a!important;--mp-band-soft:#0f1834!important}
 :root[data-tone=glass]{--ga:#4d6bff;--gb:#9a6bff;--t3:#b9c0d6;--bg:#0a1226;background:#081128!important}
 
@@ -13,7 +13,7 @@
 
 /* 본문 뒤에 반투명 유리 판을 깐다. */
 :root[data-tone=glass] main::before{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,#0d15309c,#0a122896);border-inline:1px solid #ffffff1a;box-shadow:inset 0 1px 0 #ffffff14,0 46px 100px 20px #02061280;
+  background:#0a142ac7;border-inline:1px solid #d4e5ff1c;box-shadow:0 24px 72px #02071659;
   -webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
 /* 화면 끝까지 그은 구역 줄(커튼콜 탈출로 머리)은 유리 판 밖으로 나가서 지운다 */
 :root[data-tone=glass] .route-section{border-top-color:transparent!important}
@@ -57,23 +57,60 @@
 /* 글자: 홈과 같은 색(제목 #f1edf7, 본문 #dcd6e7, 보조 #b9c0d6), 작은 머리글은 홈 역할 줄과 같은 연한 파랑 */
 :root[data-tone=glass] main :is(h1,h2,h3,h4,h5,b,strong,th,summary){color:var(--ink)!important}
 :root[data-tone=glass] main :is(h1,h2){font-weight:800}
-:root[data-tone=glass] .kicker,:root[data-tone=glass] main .eyebrow{color:#a6b5ff!important}
+:root[data-tone=glass] .kicker,:root[data-tone=glass] main .eyebrow{color:#a6dfff!important}
 
-/* 단추: 홈과 같은 네모 단추(모서리 4px). 채운 단추는 밝은 바탕에 어두운 글자 */
-:root[data-tone=glass] :is(.primary,.docs-jump){background:#f1edf7!important;color:#0a1226!important;border-radius:4px!important}
-:root[data-tone=glass] :is(.primary,.docs-jump) *{color:inherit!important}
-:root[data-tone=glass] :is(.primary,.docs-jump):hover{background:#dcd6e7!important}
-:root[data-tone=glass] :is(.region-buttons button,.compare-buttons button,.mile-picks button,.deck-tabs button,[role=tab]){border-radius:4px!important;border-color:#ffffff2e!important;background:#ffffff0a!important}
-:root[data-tone=glass] :is(.region-buttons [aria-pressed=true],.compare-buttons [aria-pressed=true],.mile-picks [aria-pressed=true],[role=tab][aria-selected=true]){background:#f1edf7!important;border-color:#f1edf7!important}
+/* Article controls use one filled state. Individual game demos keep their own feedback colours. */
+:root[data-tone=glass] main#main :is(a,button,summary){touch-action:manipulation;text-underline-offset:.25em}
+:root[data-tone=glass] main#main :is(a,button,summary):focus-visible{
+  outline:2px solid #ace0ff!important;outline-offset:3px;scroll-margin-block:84px
+}
+:root[data-tone=glass] main#main :is(.primary,.docs-jump,.pin-actions a){
+  min-height:44px;border-radius:7px!important;border:1px solid transparent!important;
+  background:#f1f6ff!important;color:#101827!important;font-weight:680;box-shadow:0 3px 12px #080d1c30
+}
+:root[data-tone=glass] main#main :is(.primary,.docs-jump,.pin-actions a) *{color:inherit!important}
+:root[data-tone=glass] main#main :is(.primary,.docs-jump,.pin-actions a):is(:hover,.near,:focus-visible){
+  background:white!important;box-shadow:0 0 0 3px #badfff48
+}
+:root[data-tone=glass] main#main :is(.region-buttons,.compare-buttons,.mile-picks,.deck-tabs,.switches,.brooch-actions) button{
+  min-height:42px;border-radius:7px!important;font-weight:610;cursor:pointer;
+  border:1px solid #c3daff38!important;background:#d6e6ff09!important
+}
+:root[data-tone=glass] main#main :is(.region-buttons,.compare-buttons,.mile-picks,.deck-tabs,.switches,.brooch-actions)
+button:is(:hover,.near,:focus-visible):not([aria-pressed=true],[aria-selected=true]){
+  background:#cce5ff19!important;border-color:#c7e6ff85!important
+}
+:root[data-tone=glass] main#main :is(.region-buttons,.compare-buttons,.mile-picks,.deck-tabs,.switches)
+button:is([aria-pressed=true],[aria-selected=true]){background:#e9f2ff!important;color:#0d182a!important;border-color:#e9f2ff!important}
+:root[data-tone=glass] main#main .deck-tabs [aria-selected=true] small{color:#344665!important}
+:root[data-tone=glass] main#main :is(.doc-link,.docs-links a,.docs-title,.case-source,summary):is(:hover,.near,:focus-visible){
+  color:#bde7ff!important;text-decoration:underline
+}
+:root[data-tone=glass] main#main :is(.docs-card,.player button,.doc-thumb){
+  border-radius:8px!important;cursor:pointer
+}
+:root[data-tone=glass] main#main :is(.docs-card,.player button,.doc-thumb):is(:hover,.near,:focus-visible){
+  box-shadow:0 0 0 2px #b1deff9e
+}
+:root[data-tone=glass] main#main :is(button,summary):active{opacity:.78}
+:root[data-tone=glass] #note-view :is(.note-toolbar button,.note-nav){
+  border-radius:7px;background:#101a2eeb!important;min-height:40px;min-width:40px
+}
+:root[data-tone=glass] #note-view :is(.note-toolbar button,.note-nav):is(:hover,.near,:focus-visible){background:#233d5e!important}
+@media(prefers-reduced-motion:no-preference){
+  :root[data-tone=glass]:not([data-motion=off]) main#main :is(a,button,summary){
+    transition:color .16s,background-color .16s,border-color .16s,box-shadow .16s,opacity .12s
+  }
+}
 :root[data-tone=glass] main :is(.route-gallery,.empty-shot,.case-media,.deck-viewer,.origin-steps-wrap,details,.design-notes li,.intent>div,.profile dl>div){background:#ffffff0a!important;border-color:#ffffff1f!important}
 
 /* 왼쪽 지금 읽는 장: 홈 목차 판과 같은 남색 유리 판 */
-:root[data-tone=glass] .chp{width:178px;padding:14px 14px 13px;box-sizing:border-box;background:linear-gradient(180deg,#111a38eb,#0c132ce6);border:1px solid #ffffff1f;border-radius:10px;
-  box-shadow:0 26px 60px -20px #020512b3,inset 0 1px 0 #ffffff14;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-:root[data-tone=glass] .chp em{font-size:13px;letter-spacing:0;color:#a6b5ff}
+:root[data-tone=glass] .chp{width:178px;padding:14px 14px 13px;box-sizing:border-box;background:#111a30e8;border:1px solid #d4e5ff21;border-radius:9px;
+  box-shadow:0 8px 32px #02051236;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+:root[data-tone=glass] .chp em{font-size:13px;letter-spacing:0;color:#a6dfff}
 :root[data-tone=glass] .chp b{margin-top:6px;font-size:17px;line-height:1.35;color:#f3f5fb}
 :root[data-tone=glass] .chp i{height:4px;margin-top:9px;background:#ffffff17}
-:root[data-tone=glass] .chp u{background:linear-gradient(90deg,var(--ga),var(--gb))}
+:root[data-tone=glass] .chp u{background:#a6dfff}
 
 /* 가장 작은 글자 13px(홈 글자 크기 표와 같은 바닥) */
 :root[data-tone=glass] :is(.profile dt,.shot figcaption span,.split-lanes small,.is-wait small,.gw){font-size:13px!important}

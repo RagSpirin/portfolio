@@ -52,7 +52,8 @@ if(document.documentElement.classList.contains('orbit')){
     root.dataset.motion=on?'on':'off';
     motion.title=on?'배경 멈추기':'배경 재생';
     motion.setAttribute('aria-label',motion.title);
-    motion.textContent=on?'Ⅱ 배경':'▶ 배경';
+    motion.setAttribute('aria-pressed',String(on));
+    motion.textContent='배경';
     dispatchEvent(new CustomEvent('folio:motion',{detail:on}));
     try{localStorage.setItem('portfolio.motion',root.dataset.motion);}catch{}
   }
@@ -74,17 +75,23 @@ if(document.documentElement.classList.contains('orbit')){
   const interest=el('div','interest');
   interest.append(copyOf('.intro-copy'),copyOf('.profile-facts'),$('.bdg',hero));
   interest.addEventListener('click',e=>{if(e.target.closest('button'))dialog.close();},true);
-  const about=button('소개 전문 ＋',()=>read($('.design-badge',src).textContent,[interest],'interests'));
+  const about=button('소개 전문',()=>read($('.design-badge',src).textContent,[interest],'interests'));
   $('.hero .role').textContent=$('.hero-heading>p',src).textContent;
   profile.append($('.role',hero),$('h1',hero),about);
   const mainPlay=$('.orbit-play',hero);
   mainPlay.className='play-reel';
-  mainPlay.innerHTML='<img fetchpriority="high" src="../../curtaincall/assets/m3-tightrope-duet.webp" alt=""><span class="watch"><i aria-hidden="true"></i>플레이 영상 · 53초</span><strong>커튼콜</strong><small>2~4인 협동 서커스 탈출 게임</small>';
+  mainPlay.innerHTML='<img fetchpriority="high" src="../../curtaincall/assets/m3-tightrope-duet.webp" alt=""><span class="watch"><i aria-hidden="true"></i>전체 영상 <time datetime="PT53S">0:53</time></span><strong>커튼콜</strong><small>2~4인 협동 서커스 탈출 게임</small>';
   const reel=el('div','reel-shell');
   const movie=el('video','reel-preview');
   movie.muted=true;movie.playsInline=true;movie.loop=true;movie.preload='none';
   movie.setAttribute('aria-hidden','true');
   mainPlay.querySelector('img').after(movie);
+  const progress=el('i','reel-progress');
+  progress.setAttribute('aria-hidden','true');
+  mainPlay.append(progress);
+  movie.addEventListener('timeupdate',()=>{
+    if(movie.duration)progress.style.transform='scaleX('+movie.currentTime/movie.duration+')';
+  });
   const toggle=button('',()=>{autoplay=!autoplay;updatePreview();},'reel-toggle');
   const pauseIcon='<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>';
   const playIcon='<path d="M6 3v18l15-9z"/>';
@@ -93,7 +100,7 @@ if(document.documentElement.classList.contains('orbit')){
     toggle.setAttribute('aria-label',toggle.title);
     toggle.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+(playing?pauseIcon:playIcon)+'</svg>';
   }
-  let autoplay=play&&!navigator.connection?.saveData, visible=false;
+  let autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData, visible=false;
   function updatePreview(){
     if(!autoplay||!visible||document.hidden||$('dialog[open]')){
       movie.pause();previewLabel(false);return;
@@ -111,13 +118,16 @@ if(document.documentElement.classList.contains('orbit')){
   },{threshold:[0,.25]}).observe(mainPlay);
   new MutationObserver(updatePreview).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
   document.addEventListener('visibilitychange',updatePreview);
-  addEventListener('folio:motion',({detail})=>{autoplay=detail&&!navigator.connection?.saveData;updatePreview();});
+  // Keep the background control independent of an explicit video pause.
+  new IntersectionObserver(([entry])=>{
+    root.classList.toggle('past-reel',!entry.isIntersecting && entry.boundingClientRect.bottom<=(entry.rootBounds?.top??52)+1);
+  },{rootMargin:'-52px 0px 0px'}).observe(reel);
   reel.append(mainPlay,toggle);
   const sections=all('.intro-copy p',src);
   const topics=el('div','topics');
   const mobileIntro=el('div','short-intro');
   const excerpt=el('span','');
-  mobileIntro.append(excerpt,button('소개 전문 ＋',()=>about.click()));
+  mobileIntro.append(excerpt,button('소개 전문',()=>about.click()));
   const choices=['기획 철학','커튼콜의 시작','나를 만든 경험'].map((s,i)=>button(s,()=>introduce(i),'topic'));
   function introduce(i){
     choose(choices,i);
@@ -128,19 +138,29 @@ if(document.documentElement.classList.contains('orbit')){
   introCopy.setAttribute('aria-live','polite');
   introduce(0);
   const front=el('div','front-label');
-  front.append(el('span','','대표 프로젝트'),el('span','','Unity 6　·　4인 팀장'));
+  front.append(el('span','','대표 프로젝트'),el('span','','Unity 6  ·  4인 팀장'));
   const steps=el('div','front-actions');
   const link=(title,url)=>{
     const a=el('a','',title);a.href=url;return a;
   };
   const test=$('a[href="#test"]',path);
-  test.textContent='외줄 테스트 0/6 → 4/12';
-  test.onclick=e=>{
-    e.preventDefault();all('.skc .sk')[2].click();remember('#test');jump($('#skills'));
-  };
-  steps.append(link('커튼콜 기획서 ↗','../cc/index.html?from=island'),test);
+  test.replaceChildren('외줄 테스트',el('span','','0/6 → 4/12'));
+  const allWorks=$('a[href="#projects"]',path);
+  allWorks.textContent='전체 프로젝트';
+  steps.append(link('커튼콜 기획서','../cc/index.html?from=island'),test,allWorks);
   const pins=el('div','front-links');
-  pins.append($('a[href*="sub/axe"]',path),link('핀볼 영상 ↗','https://youtu.be/BcirzU4BLig'),$('a[href="#projects"]',path));
+  const features=[
+    [$('a[href*="sub/axe"]',path),'갓 오브 워','전투 분석','../../analysis/leviathan-axe/img/axe-hero.webp'],
+    [link('','https://youtu.be/BcirzU4BLig'),'Doll Eye Pinball','핀볼 영상','../../pinball/wave-one.webp'],
+    [link('','../sub/qa/index.html?from=island'),'펄어비스','QA 근무 기록','../../qa-journal/notes/thumb-02.webp?v=privacy-7']
+  ];
+  for(const [a,title,subtitle,src] of features){
+    const image=el('img',''),name=el('span','');
+    image.src=src;image.alt='';
+    a.setAttribute('aria-label',title+' '+subtitle);
+    name.append(el('b','',title),el('small','',subtitle));
+    a.replaceChildren(image,name);pins.append(a);
+  }
   intro.append(front,reel,steps,pins);
   const story=el('div','story-tabs');
   story.append(topics,introCopy,mobileIntro);
@@ -148,7 +168,7 @@ if(document.documentElement.classList.contains('orbit')){
   hero.append(profile,intro,story);
   $('.goal').textContent=$('.closing-copy',src).textContent;
   const shortGoal=el('div','short-goal');
-  shortGoal.append(el('span','',$('.goal').textContent.split(/(?<=\.)\s/)[0]),button('목표 전문 ＋',()=>read('앞으로의 목표',[copyOf('.closing-copy')])));
+  shortGoal.append(el('span','',$('.goal').textContent.split(/(?<=\.)\s/)[0]),button('목표 전문',()=>read('앞으로의 목표',[copyOf('.closing-copy')])));
   $('.goal').after(shortGoal);
   $('.gl').textContent=$('.closing-lead',src).textContent;
   const shots=all('.closing-shots li',src);
@@ -163,7 +183,7 @@ if(document.documentElement.classList.contains('orbit')){
     const title=$(hash+' h2');
     if(title)title.textContent=name;
   }
-  $('.fw .ct').append(link('GitHub ↗','https://github.com/RagSpirin'));
+  $('.fw .ct').append(link('GitHub','https://github.com/RagSpirin'));
   const pdf=$('.dl').cloneNode(true);
   pdf.className='pdf-links';
   pdf.firstChild.textContent='포트폴리오 PDF　';
@@ -176,7 +196,7 @@ if(document.documentElement.classList.contains('orbit')){
   $('.career-tools',resume)?.remove();
   const award=$('.award-zoom',resume);
   if(award)award.classList.add('zm');
-  $('.sh',career).append(button('이력 전체 ＋',()=>read('개인 이력',[resume],'published-bio')));
+  $('.sh',career).append(button('전체 이력',()=>read('개인 이력',[resume],'published-bio')));
   const jobs=all('.cr',career);
   jobs.forEach((row,i)=>{
     const body=$(':scope > div',row), date=$('.ck span',row).textContent;
@@ -206,9 +226,9 @@ if(document.documentElement.classList.contains('orbit')){
     const info=el('div','bio-body');
     info.append(el('small','',when),el('strong','',name));
     if(copy)info.append(el('span','career-copy',copy),el('span','brief-career',$('.career-facts li',original).textContent));
-    if(i===1)info.append(el('b','qa-hint','일지 53편 · 손노트 100쪽 이상　기록 보기 ＋'));
+    if(i===1)info.append(el('b','qa-hint','일지 53편 · 손노트 100쪽 이상　기록 보기'));
     const b=button('',()=>i===3?read(name,[copyOf('.profile-facts')],'published-bio'):read(name,[body],'bio-page'),'bio-link');
-    b.append(info);if(i!==1)b.append(el('i','','＋'));next.append(b);
+    b.append(info);b.append(el('i','disclose'));next.append(b);
     row.append(next);
   });
 
@@ -250,7 +270,7 @@ if(document.documentElement.classList.contains('orbit')){
     const p=projects[i],source=$(':scope>.shot,:scope>.ph .shot',p);
     const img=$('img',source).cloneNode();img.loading='lazy';
     const photo=button('',()=>source.click(),'project-image');
-    photo.append(img,el('span','',i===0?'▶　플레이 영상 · 53초':'이미지 확대　⤢'));
+    photo.append(img,el('span','',i===0?'플레이 영상 · 53초':'이미지 확대'));
     const text=el('div','project-copy');
     const spec=$('.project-spec,.analysis-body',projectSources[i]);
     const title=copyOf('h3',spec),subtitle=$('small',title);
@@ -264,8 +284,8 @@ if(document.documentElement.classList.contains('orbit')){
       text.append(fact);
     }
     const actions=el('div','inline-actions'),docLink=$(':scope > a.bt',p).cloneNode();
-    docLink.className='project-link';docLink.textContent=['기획서 보기','핀볼 상세','창업 기록','분석서 읽기'][i]+' ↗';
-    actions.append(docLink,button(['담당 업무','담당 업무','기획과 성과','분석 범위'][i]+' ＋',()=>showSpec(i)));
+    docLink.className='project-link';docLink.textContent=['기획서 보기','핀볼 상세','창업 기록','분석서 읽기'][i];
+    actions.append(docLink,button(['담당 업무','담당 업무','기획과 성과','분석 범위'][i],()=>showSpec(i)));
     text.append(actions);
     const block=el('div','project-feature');block.append(photo,text);
     spotlight.replaceChildren(block);
@@ -279,7 +299,7 @@ if(document.documentElement.classList.contains('orbit')){
       spotlight.append(strip);
     }
     if(i===1){
-      const video=link('▶ 핀볼 영상','https://youtu.be/BcirzU4BLig');
+      const video=link('핀볼 영상','https://youtu.be/BcirzU4BLig');
       video.className='project-link';docLink.className='read-more';
       actions.prepend(video);
     }
@@ -290,7 +310,7 @@ if(document.documentElement.classList.contains('orbit')){
         const im=$('img',c).cloneNode();im.alt='';
         const clip=all('.clip-choice button',projectSources[0])[k];
         b.title=clip.dataset.caption;
-        b.append(im,el('span','',clip.textContent+'　▶'));clips.append(b);
+        b.append(im,el('span','',clip.textContent));clips.append(b);
       });
       spotlight.append(clips);
     }
@@ -307,10 +327,12 @@ if(document.documentElement.classList.contains('orbit')){
   }
   const target=hash=>{
     if(hash==='#top')return $('.hero');
+    if(hash==='#test')return $('#skills');
     if(hash==='#goal'||hash==='#fin')return $('.fw');
     return [...groups,work].find(g=>'#'+g.id===hash);
   };
   function route(){
+    if(location.hash==='#test')all('.skc .sk')[2].click();
     if(location.hash==='#books'){
       $('#media .switcher .pick:last-child')?.click();
       jump($('#media'),true);
@@ -326,7 +348,7 @@ if(document.documentElement.classList.contains('orbit')){
   document.addEventListener('click',e=>{
     // Preserve the pointer's position while changing the selected card.
     const choice=e.target.closest('.main .work-pick,.main .pick,.main .cv button,.main .skc .sk');
-    if(e.isTrusted&&choice){
+    if(choice&&e.isTrusted){
       const section=choice.closest('.sec');
       requestAnimationFrame(()=>{
         const rect=section.getBoundingClientRect(),head=$('.top').offsetHeight;
@@ -337,24 +359,39 @@ if(document.documentElement.classList.contains('orbit')){
     const a=e.target.closest('.nv a,.toc a,.hero a,.orbit-links a,.top a');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     const sec=target(a.getAttribute('href'));if(!sec)return;
+    if(a.hash==='#test')all('.skc .sk')[2].click();
     if(sec===work)showWork(0);
     e.preventDefault();e.stopPropagation();remember(a.hash);jump(sec);
     const title=$('h1,h2,.lb',sec);
     if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
   },true);
   addEventListener('hashchange',route);addEventListener('load',route);
+
+  // Re-align a chapter on rotation or window resize only if it was already lined up.
+  // Scrolling partway through a longer section leaves the reader in control.
+  const chapters=[...groups,work,$('.fw')];
+  let aligned, width=innerWidth, height=innerHeight;
+  function trackChapter(){
+    if(innerWidth!==width||innerHeight!==height)return;
+    const top=$('.top').offsetHeight+10;
+    aligned=chapters.find(node=>Math.abs(node.getBoundingClientRect().top-top)<12);
+  }
+  addEventListener('load',trackChapter);
+  addEventListener('onscrollend' in window?'scrollend':'scroll',trackChapter,{passive:true});
+  addEventListener('resize',()=>{
+    const reflow=width!==innerWidth||(innerWidth>760&&height!==innerHeight);
+    width=innerWidth;height=innerHeight;
+    if(aligned&&reflow&&!$('dialog[open]'))jump(aligned,true);
+  });
   root.classList.add('folio');
   const bar=el('nav','compact-nav');
   bar.setAttribute('aria-label','구역 선택');
   const select=el('select','');select.setAttribute('aria-label','이동할 구역');
   const anchors=all('.toc a');
   anchors.forEach((a,i)=>select.add(new Option($('span',a).textContent,i)));
-  select.add(new Option('PDF 가로','landscape'));select.add(new Option('PDF 세로','portrait'));
+
   const sync=()=>{select.selectedIndex=Math.max(0,anchors.findIndex(a=>a.hasAttribute('aria-current')));};
   new MutationObserver(sync).observe($('.toc'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
-  select.onchange=()=>{
-    if(isNaN(+select.value)){all('.dl a')[select.value==='landscape'?0:1].click();sync();}
-    else anchors[+select.value].click();
-  };
-  bar.append(select);$('.top').append(bar);sync();
+  select.onchange=()=>anchors[select.selectedIndex]?.click();
+  bar.append(select);$('.top .motion-toggle').before(bar);sync();
 }

@@ -55,7 +55,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       }
     });
     const label=$('.case-no',page);
-    if(label)label.textContent='0'+(i+1)+'  /  '+front;
+    if(label)label.textContent=front;
     $('.lg',page).textContent=line;
     const list=points.cloneNode(true);
     list.className='pts';
@@ -79,10 +79,10 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     const art=el('a','case-art zm'),image=el('img','');
     image.src=art.href='../../'+file;image.alt=alt;
     if(position)image.style.objectPosition=position;
-    art.append(image,el('span','',alt+'  ⤢'));
+    art.append(image,el('span','',alt));
     const intro=el('div','ability-intro');
     intro.append(el('b','overline',name),el('h3','',line));
-    const more=button(i===2?'테스트 기록과 설문 보기 ＋':'기획 과정과 자료 보기 ＋',
+    const more=button(i===2?'테스트 기록과 설문 보기':'기획 과정과 자료 보기',
       ()=>read(name,[detail],'ability-page'));
     const text=el('div','case-text');
     text.append(points);

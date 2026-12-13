@@ -141,18 +141,28 @@ export function attachCollection(entries,loader,scene) {
     const first=group[0].p;
     const bar=first.host.closest('.shelf')?.querySelector('.hint')||first.it.sec.querySelector('.sh');
     const inspect=document.createElement('button');
-    inspect.type='button';inspect.className='inspect-model';inspect.textContent='3D 소품 보기 ⤢';
+    inspect.type='button';inspect.className='inspect-model';inspect.textContent='3D 소품 보기';
     inspect.setAttribute('aria-haspopup','dialog');
-    inspect.onclick=()=>show(group.find(i=>i.p.host.matches('[aria-pressed=true],.orbit-active'))||group[0]);
+    inspect.onclick=()=>show(group.find(i=>i.p.host.matches('[aria-pressed=true]'))||group.find(i=>i.p.host.matches('.orbit-active'))||group[0]);
     bar.append(inspect);
     for(const info of group){
       const {p,name}=info;
       p.ob.title=key==='skills'?name+' · 기획 사례 선택':name+' · 크게 보기';
       p.ob.classList.add('model-ready');
+      // On skills the entire card is already a single interactive control.
+      if(key==='skills')continue;
+      p.ob.removeAttribute('aria-hidden');
+      p.ob.setAttribute('role','button');
+      p.ob.setAttribute('aria-haspopup','dialog');
+      p.ob.setAttribute('aria-label',p.ob.title);
+      p.ob.tabIndex=0;
+      p.ob.addEventListener('keydown',e=>{
+        if(e.key!=='Enter'&&e.key!==' ')return;
+        e.preventDefault();e.stopPropagation();
+        if(!e.repeat)p.ob.click();
+      });
       p.ob.addEventListener('click',e=>{
-        if(e.metaKey||e.ctrlKey||e.altKey)return;
-        // Cover controls already select their text. Let skill cards keep that same behavior.
-        if(key==='skills')return;
+        e.stopPropagation();
         show(info);
       });
     }

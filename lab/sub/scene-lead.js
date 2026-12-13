@@ -28,11 +28,52 @@
   const kit = document.body.dataset.kit;
   const key = {pinball:'pin', golem:'go', council:'co'}[kit] || kit;
   const footerBack = document.querySelector('#scene-end a[href$="#work"]');
-  back.lastChild.textContent = ' ' + workLabel;
   header.querySelector('.sl-pages').setAttribute('aria-label', '작업 목록');
   footerBack.textContent = workLabel;
   address.hash = island ? ({cc:'work-0',pin:'work-1',go:'work-2',axe:'work-3'}[key] || 'career') : 'work-' + key;
   back.href = footerBack.href = address.href;
+  // Keep labels accessible. The static document uses text arrows if JS is unavailable.
+  const paths = {
+    pause:'M8 5v14 M16 5v14', play:'M7 4l13 8-13 8z',
+    mail:'M3 5h18v14H3z M3 6l9 7 9-7',
+    back:'M20 12H4m7-7-7 7 7 7', forward:'M4 12h16m-7-7 7 7-7 7',
+    up:'M12 20V4m-7 7 7-7 7 7', down:'M12 4v16m-7-7 7 7 7-7',
+    external:'M5 19 19 5 M6 5h13v13', close:'M6 6l12 12 M6 18 18 6',
+    expand:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
+    index:'M4 6h1m4 0h11 M4 12h1m4 0h11 M4 18h1m4 0h11'
+  };
+  function icon(key) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    const path = document.createElementNS(ns, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'sl-icon');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.dataset.icon = key;
+    path.setAttribute('d', paths[key]);
+    svg.append(path);
+    return svg;
+  }
+  const arrows = {'←':'back','→':'forward','↓':'down','↑':'up','↗':'external','⤢':'expand','×':'close','▶':'play'};
+  for (const link of document.querySelectorAll('#scene-lead .sl-actions > *, #scene-lead [data-enlarge], #scene-lead [data-close], #scene-lead .sl-index a, #scene-end nav a')) {
+    const text = link.textContent.trim();
+    const mark = text.match(/^[←▶]|[→↓↑↗⤢×]$/)?.[0];
+    if (!mark) continue;
+    const label = text.replace(mark, '').trim();
+    if (text.startsWith(mark)) link.replaceChildren(icon(arrows[mark]), label);
+    else link.replaceChildren(label, icon(arrows[mark]));
+  }
+  back.replaceChildren(icon('back'), workLabel);
+  header.querySelector('.tbk').prepend(icon('mail'));
+  root.querySelectorAll('.sl-play i').forEach(node => node.replaceChildren(icon('play')));
+  root.querySelectorAll('.sl-zoom').forEach(node => node.replaceChildren(icon('expand')));
+  const pages = header.querySelector('.sl-pages');
+  const selected = pages.querySelector('[aria-current]');
+  if (selected && pages.scrollWidth > pages.clientWidth) {
+    const offset = selected.getBoundingClientRect().left - pages.getBoundingClientRect().left;
+    pages.scrollLeft += offset - (pages.clientWidth - selected.offsetWidth) / 2;
+  }
+
   // A single clock for the background, aura and assembly. A paused
   // scene only repaints when its layout, chapter or loaded assets change.
   const html = document.documentElement;
@@ -72,6 +113,7 @@
     html.dataset.motion = on ? 'on' : 'off';
     motion.title = on ? '배경 움직임 멈추기' : '배경 움직임 켜기';
     motion.setAttribute('aria-label', motion.title);
+    motion.replaceChildren(icon(on ? 'pause' : 'play'));
     previous = 0;
     request();
   }
@@ -103,10 +145,9 @@
   function updateBacking() {
     const top = Math.round(Math.max(0, main.getBoundingClientRect().top)) + 'px';
     if (main.style.getPropertyValue('--sl-start') !== top) main.style.setProperty('--sl-start', top);
+    const hideIndex = top !== '0px' || innerHeight + scrollY >= document.documentElement.scrollHeight - 95;
+    if (find.hidden !== hideIndex) find.hidden = hideIndex;
   }
-  updateBacking();
-  new ResizeObserver(updateBacking).observe(root);
-  window.addEventListener('scroll', updateBacking, {passive:true});
 
   const tabs = [...root.querySelectorAll('.sl-steps button')];
   const figures = [...root.querySelectorAll('.sl-stack figure')];
@@ -140,6 +181,53 @@
   for (const a of document.querySelectorAll('#scene-lead a[href*="#"],#scene-end a[href*="#scene-lead"]')) {
     if (a.hash && !a.target) a.href = here(a.hash);
   }
+
+  // Offer chapter navigation once the inline index has left the viewport.
+  // Only mount its links while open. They reuse the resolved URL (including ?from=island).
+  const index = root.querySelector('.sl-index');
+  const find = document.createElement('button');
+  find.type = 'button';
+  find.className = 'sl-find';
+  find.hidden = true;
+  find.append(icon('index'), '목차');
+  find.setAttribute('aria-haspopup', 'dialog');
+  find.setAttribute('aria-label', '본문 목차 열기');
+  const directory = document.createElement('dialog');
+  directory.id = 'sl-directory';
+  directory.setAttribute('aria-label', '본문 목차');
+  const directoryTitle = document.createElement('div');
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.setAttribute('aria-label', '목차 닫기');
+  dismiss.append(icon('close'));
+  directoryTitle.append(root.querySelector('.sl-kicker').textContent + ' 목차', dismiss);
+  directory.append(directoryTitle);
+  root.append(find, directory);
+  updateBacking();
+  new ResizeObserver(updateBacking).observe(root);
+  window.addEventListener('scroll', updateBacking, {passive:true});
+  find.addEventListener('click', () => {
+    const chapters = index.cloneNode(true);
+    chapters.className = 'sl-chapters';
+    let active, closest = -Infinity;
+    for (const link of chapters.querySelectorAll('a')) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) continue;
+      const y = target.getBoundingClientRect().top;
+      if (y < innerHeight * .35 && y >= closest) {
+        active = link;
+        closest = y;
+      }
+    }
+    active?.setAttribute('aria-current', 'location');
+    directory.replaceChildren(directoryTitle, chapters);
+    directory.showModal();
+    active?.focus();
+  });
+  directory.addEventListener('click', event => {
+    if (event.target === directory || event.target.closest('a,button')) directory.close();
+  });
+  directory.addEventListener('close', () => directory.replaceChildren(directoryTitle));
 
   function select(i) {
     if (!tabs[i]) return;

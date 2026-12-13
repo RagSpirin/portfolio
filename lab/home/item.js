@@ -256,7 +256,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
     it.parts.forEach(p => { if (!p.so) return; let host = null, ob = null;
       if (id === 'skills') { host = Q(it.sec, '.skc .sk', p.card); if (host) host.prepend(ob = ob0()); }
       else if (id === 'career') { host = Q(it.sec, 'article.cr', p.card); if (host) host.append(ob = ob0()); }
-      else { const c = cvs[p.cv]; host = c && c.children[p.card]; ob = rows[p.cv] && rows[p.cv].children[p.card]; if (ob && host) ob.addEventListener('click', () => host.click()); }
+      else { const c = cvs[p.cv]; host = c && c.children[p.card]; ob = rows[p.cv] && rows[p.cv].children[p.card]; if (ob && host) ob.addEventListener('click', () => { if (!ob.classList.contains('model-ready')) host.click(); }); }
       if (!host || !ob) return; host.classList.add('hob'); Object.assign(p, {host, ob, it, a0: 0, hv: 0, ht: 0, k0: 0, f0: 0, fq: 0});
       // 누르면 동작. 한 번이라도 누르면 줄마다 첫 물건의 누르기 표시(home.css .ob::after)가 모두 사라진다(root.obk)
       const go = () => { p.k0 = now0(); if (orbit) dispatchEvent(new CustomEvent('orbit:pick', {detail:p})); root.classList.add('obk'); ob.classList.add('tried'); }; host.addEventListener('click', go); host.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(); });

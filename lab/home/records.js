@@ -8,16 +8,16 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
   const histories=sources.map(()=>el('div','record-history'));
   stash.append(...histories);
   const openRecord=i=>read(titles[i],[histories[i]],'history-page');
-  $('#play .sh').append(button('플레이 기록 ＋',()=>openRecord(0)));
+  $('#play .sh').append(button('플레이 이력',()=>openRecord(0)));
   const tabs=['영화 6','책 8'].map((title,k)=>button(title,()=>selectShelf(k+1),'pick'));
   const switcher=el('div','switcher');
-  const record=button('감상 기록 ＋',()=>openRecord(shelves[1].hidden?2:1));
+  const record=button('영화 기록',()=>openRecord(shelves[1].hidden?2:1));
   switcher.append(...tabs);media.append(switcher,record);
   function selectShelf(i){
     if(i===0)return;
     choose(tabs,i-1);
     shelves[1].hidden=i!==1;shelves[2].hidden=i!==2;
-    record.textContent=i===1?'감상 기록 ＋':'독서 노트 ＋';
+    record.textContent=i===1?'영화 기록':'독서 기록';
   }
 
   // Put profile and library actions next to the figures even before the reader opens.
@@ -26,15 +26,15 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     if(i===0){
       const steam=$('.steam-profile',source).cloneNode(false);
       steam.append('Steam ',el('strong','',$('.steam-stats .record-total',source).textContent),
-        ' · '+$('.steam-games strong',source).textContent+' ↗');
-      steam.setAttribute('aria-label',steam.textContent.replace(' ↗',' · 스팀 프로필 열기'));
+        ' · '+$('.steam-games strong',source).textContent);
+      steam.setAttribute('aria-label',steam.textContent+' · 스팀 프로필 열기');
       line.append(steam);
       for(const device of all('.device-summary',source)){
         const wrap=el('span','device-summary');
         const b=$('[data-library]',device).cloneNode(false);
         const total=el('span','record-total');
         total.append(...$('.record-total',device).cloneNode(true).childNodes);
-        b.append($('h3',device).textContent+' ',total,' ↗');
+        b.append($('h3',device).textContent+' ',total);
         total.id='total-'+b.dataset.library;
         b.setAttribute('aria-describedby',total.id);
         wrap.append(b);line.append(wrap);
@@ -42,7 +42,7 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     }else if(i===1){
       const watcha=$('.cinema-profile',source).cloneNode(false);
       watcha.append('왓챠피디아　'+all('.cinema-stats div',source).map(d=>
-        $('dt',d).textContent+' '+$('dd',d).textContent).join(' · ')+' ↗');
+        $('dt',d).textContent+' '+$('dd',d).textContent).join(' · '));
       line.append(watcha);
     }
     return line;
@@ -119,7 +119,7 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       const proof=el('a','zm record-shot'),frame=el('span',''),img=el('img','');
       proof.href=img.src=shot;img.alt=shotAlt;img.loading='lazy';
       img.style.transformOrigin=shotPos;img.style.transform='scale('+shotZoom+')';
-      frame.append(img);proof.append(frame,el('small','',shotAlt+'　⤢'));note.append(proof);
+      frame.append(img);proof.append(frame,el('small','',shotAlt));note.append(proof);
     }
     note.append(...old);
     return {title,by,aspect,copy};
@@ -142,11 +142,11 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       text.append(heading,el('p','pick-note',copy));
       text.append(el('p','review-opening',$('.take',note).textContent));
       const links=el('div','inline-actions');
-      const meta=$('.compare',note)?'장면 비교 ＋':i===2?'책 정보 ＋':'작품 정보 ＋';
+      const meta=$('.compare',note)?'장면 비교':i===2?'책 정보':'작품 정보';
       const openNote=()=>read(title,[pk],'full-note');
       links.append(button(meta,openNote,'read-more open-meta'),
-        button(i===2?'독서 노트 전문 ＋':'감상 전문 ＋',openNote,'read-more open-review'));
-      if(i===2&&k===4)links.append(button('제가 쓴 QA 손노트 ＋',()=>all('#career .bio-link')[1].click()));
+        button(i===2?'독서 노트 전문':'감상 전문',openNote,'read-more open-review'));
+      if(i===2&&k===4)links.append(button('제가 쓴 QA 손노트',()=>all('#career .bio-link')[1].click()));
       const proof=$('a.proof-link',note);if(proof)links.append(proof.cloneNode(true));
       text.append(links);review.replaceChildren(text);
     }
