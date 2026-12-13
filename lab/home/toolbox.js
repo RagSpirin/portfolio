@@ -3,7 +3,7 @@ if(document.documentElement.classList.contains('folio')){
   const $=(q,base=document)=>base.querySelector(q);
   const source=$('#published').content;
   const wide=matchMedia('(min-width:1101px) and (min-height:640px)');
-  const skills=$('#skills'), shelf=document.createElement('aside');
+  const skills=$('#skills'), hero=$('.hero'), shelf=document.createElement('aside');
   shelf.className='toolbox';
   shelf.setAttribute('aria-labelledby','tool-heading');
   const heading=document.createElement('h3');
@@ -43,8 +43,7 @@ if(document.documentElement.classList.contains('folio')){
   }
   function mount(){
     // A viewport-fixed rail must live outside the transformed chapter container.
-    if(wide.matches)document.body.append(shelf);
-    else $('.sh',skills).after(shelf);
+    (wide.matches ? document.body : hero).append(shelf);
     populate();
   }
   const current=new MutationObserver(populate);

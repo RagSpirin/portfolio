@@ -99,11 +99,10 @@ if(document.documentElement.classList.contains('orbit')){
   const link=(title,url)=>{
     const a=el('a','',title);a.href=url;return a;
   };
-  const skillFocus=()=>$('#skills .toolbox')?$('#skills .skc'):$('#skills');
   const test=$('a[href="#test"]',path);
   test.textContent='외줄 테스트 0/6 → 4/12';
   test.onclick=e=>{
-    e.preventDefault();all('.skc .sk')[2].click();jump(skillFocus());
+    e.preventDefault();all('.skc .sk')[2].click();jump($('#skills'));
   };
   steps.append(link('커튼콜 기획서 ↗','../cc/index.html?from=island'),test);
   const pins=el('div','front-links');
@@ -288,7 +287,7 @@ if(document.documentElement.classList.contains('orbit')){
     // Keep a changed overview under the fixed header, even from halfway down a section.
     const choice=e.target.closest('.main .work-pick,.main .pick,.main .cv button,.main .skc .sk');
     if(e.isTrusted&&choice){
-      const section=choice.matches('.skc .sk')?skillFocus():choice.closest('.sec');
+      const section=choice.closest('.sec');
       requestAnimationFrame(()=>{
         if(Math.abs(section.getBoundingClientRect().top-$('.top').offsetHeight-10)>3)jump(section,true);
       });
