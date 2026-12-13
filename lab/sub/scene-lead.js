@@ -33,7 +33,7 @@
   footerBack.textContent = workLabel;
   address.hash = island ? ({cc:'work-0',pin:'work-1',go:'work-2',axe:'work-3'}[key] || 'career') : 'work-' + key;
   back.href = footerBack.href = address.href;
-  // A single clock for the background, aura, assembly and character. A paused
+  // A single clock for the background, aura and assembly. A paused
   // scene only repaints when its layout, chapter or loaded assets change.
   const html = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');

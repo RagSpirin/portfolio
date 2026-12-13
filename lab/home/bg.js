@@ -177,9 +177,13 @@ if (cv) {
     // back-to-back with the first when the ribbon wraps.
     const period = devices.length;
     const half = Math.tan(T.MathUtils.degToRad(cam.fov*.5));
-    const neutral = new T.DirectionalLight(0xfffbf2, 1.88);
-    neutral.position.set(0, 3, 7);
-    scene.add(neutral);
+    const neutral = new T.DirectionalLight(0xfff2de, 1.9);
+    neutral.position.set(-4, 6, 7);
+    const edge=new T.DirectionalLight(0xa0caff,2.1);
+    edge.position.set(5,4,-4);
+    scene.add(neutral,edge);
+    R.toneMapping=T.ACESFilmicToneMapping;
+    R.toneMappingExposure=1.04;
     slots.forEach(({b,row,side})=>{
       const isDevice = b.k>=100;
       b.o.rotation.set(FLAT.has(b.k) ? .68 : .14, -side*.22, side*(row%4<2 ? -.25 : .22));
@@ -189,10 +193,12 @@ if (cv) {
     });
     // Keep the consoles inside the space on either side of the content column.
     const column = document.getElementById('skills');
-    let space;
+    let leftSpace, rightSpace;
     function measure() {
-      const width = column?.getBoundingClientRect().width || innerWidth*.7;
-      space = Math.max(0, (document.documentElement.clientWidth-width)/2 - Math.min(38, innerWidth*.0225));
+      const col=column?.getBoundingClientRect(),width=document.documentElement.clientWidth;
+      const pad=Math.min(34,innerWidth*.02);
+      leftSpace=Math.max(0,(col?.left??width*.15)-pad);
+      rightSpace=Math.max(0,width-(col?.right??width*.85)-pad);
     }
     measure();
     if(column) new ResizeObserver(measure).observe(column);
@@ -200,8 +206,7 @@ if (cv) {
     return (time,scroll,kick,amount)=>{
       const w = innerWidth, h = innerHeight;
       const narrow = w < 750, pitch = h / (narrow ? 4.35 : 5.48);
-      const band = w>1100 ? space : Math.max(space, w*(narrow ? .17 : .125));
-      const size = Math.min(163, pitch*.77, band*.66);
+      const outside = w*(narrow ? .17 : .125);
       // Each side has its own current. All rows on the same side travel
       // together, leaving room for a small independent bob in each slot.
       const left = time*.114 + scroll*1.8;
@@ -219,7 +224,11 @@ if (cv) {
         model.visible = top > -pitch*.81 && top < h+pitch*.81;
         if (!model.visible) continue;
         const unit = 2*b.depth*half/h;
-        const inset = band*(row%4<2 ? .55 : .45) + size*(sway*.143 + sx*.139*side*parallax);
+        // Account for the left navigation rail when framing the two streams.
+        const space=side<0 ? leftSpace : rightSpace;
+        const band=w>1100 ? space : Math.max(space,outside);
+        const size=Math.min(150,pitch*.74,band*(w>1100 ? .78 : .66));
+        const inset=band*(row%4<2 ? .53 : .47)+size*(sway*.084+sx*.082*side*parallax);
         const x = w*.5-inset;
         model.scale.setScalar(unit*size*(near ? 1 : .78)/b.span);
         model.position.set(side*x*unit, (h*.5-top)*unit, -b.depth);

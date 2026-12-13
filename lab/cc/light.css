@@ -43,6 +43,5 @@
 :root.lt[data-tone=sheet] .resume-navigation{background:#17131fe6!important;border-color:#ffffff14!important}
 :root.lt[data-tone=sheet] .chp{left:max(16px,calc(50vw - 530px - 186px));width:min(170px,calc(50vw - 530px - 30px))}
 :root.lt[data-tone=sheet] .chp b{color:#f2eff8!important}
-:root.lt[data-tone=sheet] .chp span{color:#b4adc6!important}
 :root.lt[data-tone=sheet] .chp em{color:color-mix(in srgb,var(--accent) 45%,#fff)!important}
 :root.lt[data-tone=sheet] .chp i{background:#ffffff1f}

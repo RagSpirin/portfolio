@@ -6,19 +6,20 @@ import * as T from 'three';
 import {attachCollection} from './collection.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {studioLight} from './studio.js';
 const root = document.documentElement, q = new URLSearchParams(location.search);
 if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 1100 || root.classList.contains('orbit'))) {
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const cv = document.createElement('canvas'); cv.id = 'ci'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
   root.classList.add('itm');
-  const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); const ratio=Math.max(1.35,devicePixelRatio || 1);
+  R.setPixelRatio(Math.min(2,ratio,Math.max(1,Math.sqrt(3400000/(innerWidth*innerHeight)))));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), D = 40; cam.position.set(0, 0, D);
-  { const pm = new T.PMREMGenerator(R); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose(); } // 금속(금화, 도끼 날, 경첩)이 검게 죽지 않게 방 빛을 비춤(12/11)
+  studioLight(R,scene); // 금속(금화, 도끼 날, 경첩)이 검게 죽지 않게 방 빛을 비춤(12/11)
   const hemi = new T.HemisphereLight(0xffffff, 0x262a3c, 1.0), key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(-4, 7, 9);
   const glow = new T.PointLight(0x4fd2ff, 0, 30), fill = new T.PointLight(0xffffff, 0, 30); scene.add(hemi, key, glow, fill);
   // 윤곽 빛(12/11 18시 "물건이 배경에 가려져 잘 안 보임"): 뒤 위에서 비춰 물건 테두리가 밝게 떠서 어두운 유리 위 어두운 물건, 흰 판 위 흰 물건 모두 모양이 읽힘. 어두운 판(lt 없음)이면 전체 빛도 조금 올림
-  const DKT = !root.classList.contains('lt'), rim = new T.DirectionalLight(0xdcd2ff, DKT ? 2.8 : 1.8); rim.position.set(3, 6, -10); scene.add(rim); if (DKT) { hemi.intensity = 1.35; key.intensity = 2.2; }
+  const DKT = !root.classList.contains('lt'), rim = new T.DirectionalLight(0xdcd2ff, DKT ? 2.8 : 1.8); rim.position.set(3, 6, -10); scene.add(rim); hemi.intensity=.68;key.intensity=2.35;key.color.setHex(0xfff0df);rim.intensity=2;
 
   const rr = (w, h, r) => { const s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
   const ext = (shape, d, bv) => { const g = new T.ExtrudeGeometry(shape, {depth: d, bevelEnabled: bv > 0, bevelThickness: bv, bevelSize: bv, bevelSegments: 4, curveSegments: 22}); g.translate(0, 0, -d / 2); return g; };
@@ -315,7 +316,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
   const SCOL = {skills: 0xff9cc0, career: 0xffd27a, play: 0x72e6d2, media: 0x9ab8ff}, _tc = new T.Color();
   const trail = (pos, id, n) => { _tc.setHex(SCOL[id] || 0xffe2a8); for (let k = 0; k < n; k++) { const i = tI++ % NT; tPo.set([pos.x + (Math.random() - .5) * .3, pos.y + (Math.random() - .5) * .3, pos.z], i * 3); tK.set([_tc.r, _tc.g, _tc.b], i * 3); tL[i] = .55; } tA = .6; };
   let w = 0, h = 0, upp = 1, last = 0, armed = false, ikL = ''; setTimeout(() => armed = true, 400);
-  const size = () => { const a = innerWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
+  const size = () => { const a = document.documentElement.clientWidth, b = innerHeight; if (a !== w || b !== h) { w = a; h = b; R.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); upp = 2 * D * Math.tan(cam.fov * Math.PI / 360) / b; } };
   const W2 = (px, py) => new T.Vector3((px - w / 2) * upp, -(py - h / 2) * upp, 0);
   const mainCol = document.querySelector('.main .sec') || document.querySelector('.col.main');
   const ccr = () => { const cc = document.getElementById('cc'), r = cc && cc.getBoundingClientRect(); return r && r.width ? r : null; };
@@ -337,7 +338,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
         const passed = compact ? it.sec.getBoundingClientRect().bottom < H * .82 : on && card.top + card.height / 2 < H * .42;
         const pass = gone || passed;
         const back = !gone && (compact ? it.sec.getBoundingClientRect().bottom > H * .91 : on && (orbit ? card.top + card.height / 2 > H * .53 : r.top > H * .6));
-        if (pass) { if (!p.rd) { p.rd = now; if (first || orbit && calm.matches) { p.eq = 1; p.fq = 0; p.f0 = 0; } } }
+        if (pass) { if (!p.rd) { p.rd = now; if (first || orbit && (calm.matches || !window.pfChar)) { p.eq = 1; p.fq = 0; p.f0 = 0; } } }
         else if (back && (p.rd || p.eq || p.fq || p.f0)) { p.rd = 0; p.eq = 0; p.fq = 0; p.f0 = 0; p.a0 = 0; p.qk = 0; }
         p.lag = gone || compact && !on || on && r.bottom < 56; });
       const pend = ps.some(p => p.fq || p.f0 || p.rd && !p.eq); if (pend && !it.sec.dataset.ih) it.sec.dataset.ih = '1'; else if (!pend && it.sec.dataset.ih) delete it.sec.dataset.ih;
@@ -352,7 +353,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
     const n = SO.find(p => p.rd && !p.eq && !p.fq && !p.f0); if (n) { n.fq = now; n.qk = 0; n.fd = orbit ? 640 : 1050; } };
   const gaC = new T.Color(0x4fd2ff), vT = new T.Vector3(); let blank = false;
   function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const t = ms / 1000, dt = Math.min(.05, t - last); last = t; size(); const now = now0();
-    read(now); send(now); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga);
+    read(now); if(!orbit || window.pfChar)send(now); const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga);
     // 오른쪽 캐릭터 자리와 크기(home.css :root.mt #cc 가 --ix, --iy, --is 를 씀). 왼쪽 물건은 없어졌지만 캐릭터 크기와 높이는 그대로 둔다
     const colL = (mainCol && mainCol.getBoundingClientRect().left) || 230, A = [Math.max(100, colL / 2), h * .5 + 6], BS = Math.min(250, colL * .62);
     const ik = Math.round(A[0]) + ',' + Math.round(A[1]) + ',' + Math.round(BS); if (ik !== ikL) { ikL = ik; root.style.setProperty('--ix', Math.round(A[0]) + 'px'); root.style.setProperty('--iy', Math.round(A[1]) + 'px'); root.style.setProperty('--is', Math.round(BS) + 'px'); }
@@ -362,7 +363,7 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
     const E = window.pfChar && window.pfChar.entry && window.pfChar.entry(), rc = ccr(), EP = [E ? E.x : rc ? rc.left + rc.width / 2 : w - 140, E ? E.y : h * .4];
     let any = false, flash = 0, fpos = null;
     SO.forEach(p => { if (!p.gm) return; if (!p.d) p.d = mkD(p); const {S, Rt} = p.d;
-      const r = p.ob.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, side = Math.min(r.width, r.height) * (p.model ? .92 : p.cv === 1 ? .9 : .84);
+      const r = p.ob.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, side = Math.min(r.width, r.height) * (p.model ? .95 : p.cv === 1 ? .9 : .84);
       p.hv += (p.ht - p.hv) * Math.min(1, dt * 7);
       if (p.fq && now >= p.fq) { p.fq = 0; p.f0 = now; p.fp = [cx, Math.max(clipTop + side * .55, Math.min(h - side * .55, cy))]; p.fsd = side; }
       if (p.f0) { const u = cl((now - p.f0) / (p.fd || 1050)), e = ease(u), px = p.fp[0] + (EP[0] - p.fp[0]) * e, py = p.fp[1] + (EP[1] - p.fp[1]) * e - Math.sin(u * PI) * 90;
@@ -374,12 +375,12 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
       const sz = side * upp, bob = orbit && calm.matches ? 0 : Math.sin(t * 1.4 + p.card * .9) * .035;
       S.visible = true; any = true; S.position.copy(W2(cx, cy)); S.position.x += (A2.x || 0) * sz; S.position.y += ((A2.y || 0) + bob + p.hv * .08) * sz;
       S.scale.setScalar(Math.max(1e-4, sz * ae * (A2.s || 1) * (1 + p.hv * .06)));
-      Rt.rotation.set(.14 + (A2.rx || 0) + (1 - ap) * .6, (orbit && calm.matches ? 0 : Math.sin(t * .7 + p.card) * (p.model ? .21 : .38)) + (A2.ry || 0) + (1 - ap) * PI * 1.4 + p.hv * .35, (p.sr || 0) + (A2.rz || 0));
+      Rt.rotation.set(.14 + (A2.rx || 0) + (1 - ap) * .6, (orbit && calm.matches ? 0 : Math.sin(t * .52 + p.card) * (p.model ? .17 : .38)) + (A2.ry || 0) + (1 - ap) * PI * 1.4 + p.hv * .35, (p.sr || 0) + (A2.rz || 0));
       if (A2.fl && A2.fl > flash) { flash = A2.fl; fpos = S.position.clone(); fpos.z += sz * .9; } });
     if (tA > 0) { tA -= dt; for (let i = 0; i < NT; i++) { const f = Math.max(0, tL[i]) / .55; tL[i] -= dt; tCo[i * 4] = tK[i * 3]; tCo[i * 4 + 1] = tK[i * 3 + 1]; tCo[i * 4 + 2] = tK[i * 3 + 2]; tCo[i * 4 + 3] = f * f; } tGe.attributes.position.needsUpdate = true; tGe.attributes.color.needsUpdate = true; any = true; }
     if (!any) { if (!blank) { R.setScissorTest(false); R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }
-    pop.intensity = flash * 60; if (fpos) pop.position.copy(fpos);
-    glow.color.lerp(gaC, .1); glow.position.set(-6, 6, 10); glow.intensity = 40; fill.position.set(6, -4, 12); fill.intensity = 34; LB.emissive.lerp(gaC, .1); LB.emissiveIntensity = 1.2 + Math.sin(t * 3) * .2;
+    pop.intensity = flash * 18; if (fpos) pop.position.copy(fpos);
+    glow.color.lerp(gaC, .1); glow.position.set(-6, 6, 10); glow.intensity = 12; fill.position.set(6, -4, 12); fill.intensity = 17; LB.emissive.lerp(gaC, .1); LB.emissiveIntensity = 1.2 + Math.sin(t * 3) * .2;
     R.setScissorTest(false); R.clear(); R.setScissorTest(true); R.setScissor(0, 0, w, Math.max(0, h - clipTop)); R.render(scene, cam); }
   R.autoClear = false;
   requestAnimationFrame(loop);

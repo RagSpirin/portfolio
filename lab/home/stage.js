@@ -115,46 +115,16 @@ if (document.documentElement.classList.contains('orbit')) {
     p.prepend(row);
   });
   const firstShot=get(':scope > .shot',projects[0]);firstShot.classList.add('opening');
-  const show=document.createElement('div');show.className='proscenium';show.setAttribute('aria-hidden','true');
-  show.innerHTML='<i></i><i></i><b></b><b></b>';document.body.prepend(show);
-  const stage=get('#reveal');
   const route=()=>{
     if(location.hash==='#test'){
       many('.skc .sk')[2].click();
       requestAnimationFrame(()=>scrollTo({top:get('#skills').getBoundingClientRect().top+scrollY-get('.top').offsetHeight-10,behavior:'instant'}));
     }else if(location.hash==='#curtain'){
-      requestAnimationFrame(()=>scrollTo({top:stage.getBoundingClientRect().top+scrollY-72,behavior:'instant'}));
+      requestAnimationFrame(()=>go(get('#projects')));
     }
   };
   addEventListener('load',route);
   addEventListener('hashchange',route);
-  addEventListener('DOMContentLoaded',()=>{
-    get('.rv em').textContent='29개의 경험이 모였습니다';
-    get('.rv b').textContent='이제, 커튼콜';
-    get('.rv span').textContent='친구와 겨우 건넌 외줄이, 이번에는 공장을 탈출할 길이 됩니다.';
-    const skip=button('플레이 영상으로 ↓',()=>go(get('#projects')));skip.className='encore';get('.rv').append(skip);
-    const levels=['작업대','집과 길','점프 발판','야외극장','작은 서재'];
-    get('.toc .sum span').textContent='모은 경험';
-    const status=document.createElement('div');status.className='chapter';get('.toc .sum').after(status);
-    function progress(){
-      const rows=window.pfChar?.got?.();if(!rows)return;
-      const n=Object.values(rows).reduce((a,v)=>a+v[0],0);
-      const unlocks=[5,9,15,21,29],i=unlocks.findIndex(k=>k>n);
-      status.textContent=i===-1?'섬 완성　✦':levels[i]+'까지 '+(unlocks[i]-n)+'개';
-    }
-    addEventListener('pf:got',progress);progress();
-  });
-  let raf=0;
-  function scene(){
-    raf=0;
-    const r=stage.getBoundingClientRect(),h=innerHeight;
-    const fade=Math.max(0,Math.min(1,(h*.64-r.top)/(h*.24),(r.bottom-h*.54)/(h*.47)));
-    show.style.opacity=fade;
-    show.style.setProperty('--open',(1-Math.max(0,Math.min(1,(r.bottom/h-.5)/.95)))*96+'%');
-    root.classList.toggle('near-stage',fade>.02);
-  }
-  const schedule=()=>{if(!raf)raf=requestAnimationFrame(scene);};
-  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);scene();
   const face=get('.hero .pt');
   addEventListener('pointermove',e=>{
     if(reduced.matches||scrollY>innerHeight)return;

@@ -1,147 +1,67 @@
-/* Match navigation on the project pages, including their reduced-motion preference. */
-::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
-@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none}}
-:root[data-motion=off]::view-transition-group(*),:root[data-motion=off]::view-transition-new(*),:root[data-motion=off]::view-transition-old(*){animation:none}
-
-/* The island remains available through the compass. Keep the landing page clear. */
-:root.orbit.folio:not(.on-tour):not(.end) #cs{visibility:hidden}
-:root.orbit.folio .tour-launch{
-  inset:auto!important;width:auto!important;height:auto!important;display:inline-flex;
-  position:relative;align-items:center;justify-content:center;margin:0;cursor:pointer
-}
-:root.orbit.folio .tour-launch span{position:static;transform:none;font-size:13px;display:inline-flex;padding:7px 12px}
-:root.orbit.folio .tour-launch:hover span,:root.orbit.folio .tour-launch:focus-visible span{background:#33436e}
-:root.orbit.folio .toc .tour-launch{display:flex;width:100%!important;margin-top:12px}
-:root.orbit.folio.on-tour .tour-launch{visibility:hidden}
+/* The inventory belongs to the skills chapter. Project-specific tools stay in their overview. */
 .folio .toolbox{
-  text-align:left;box-sizing:border-box;color:#edf3ff;letter-spacing:-.02em;
-  font-size:14px;line-height:1.3;min-width:0;
-  --mark:22px;--label:13px;--slot:6px;--group:14px
+  --mark:clamp(19px,2.55svh,23px);
+  --step:clamp(4px,.7svh,8px);
+  box-sizing:border-box;color:#edf3ff;letter-spacing:-.02em;text-align:left;
+  font-size:clamp(13.5px,1vw,15px);line-height:1.3;min-width:0;
+  padding-top:16px;border-top:1px solid var(--line)
 }
 .folio .toolbox>h3{
-  display:flex;gap:9px;align-items:center;font-size:18px;font-weight:740;
-  color:#fff;letter-spacing:-.03em;margin:0 0 var(--group);line-height:1.32
+  display:flex;gap:10px;align-items:center;font-size:19px;line-height:1.3;
+  font-weight:720;color:white;letter-spacing:-.04em;margin:0 0 14px
 }
 .folio .toolbox>h3::before{
   content:"";width:16px;height:16px;flex:none;border-radius:3px;
   background:linear-gradient(135deg,#9ffae8,#a2cbff);
-  mask:conic-gradient(at 7px 7px,#000 0 0) 0 0/7px 7px space
+  mask:linear-gradient(#000 0 0) 0 0/7px 7px space
 }
-.folio .toolbox>p{font-size:15px;font-weight:700;color:white;margin:0 0 12px}
-.folio .toolbox>p:empty{display:none}
-.tool-rows{display:grid;gap:var(--group)}
+.tool-rows{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
 .tool-rows>div{min-width:0}
-.folio .tool-rows h4{font-size:var(--label);margin:0 0 var(--slot);letter-spacing:-.02em;color:#a1e7e4;font-weight:650}
-.folio .tool-rows ul{display:flex;flex-wrap:wrap;align-items:center;gap:var(--slot) 13px;margin:0;padding:0;list-style:none}
-.folio .tool-rows li{display:flex;align-items:center;gap:6px;line-height:1.24;white-space:nowrap;font-weight:540;padding:0;margin:0}
+.folio .tool-rows h4{font-size:14px;font-weight:650;color:#abeced;margin:0 0 var(--step)}
+.folio .tool-rows ul{display:flex;flex-wrap:wrap;gap:var(--step) 14px;align-items:center;list-style:none;margin:0;padding:0}
+.folio .tool-rows li{display:flex;align-items:center;gap:6px;min-width:0;margin:0;padding:0;white-space:nowrap;font-weight:520}
 .folio .tool-rows img{box-sizing:border-box;background:#f5f7ff;object-fit:contain;padding:2px;width:var(--mark);height:var(--mark);border-radius:5px;flex:none}
-.folio .tool-rows small{color:#cfdaef;white-space:normal;line-height:1.4;font-size:13px}
-.folio .toolbox[data-list="2"] li{display:grid;grid-template-columns:auto 1fr;gap:4px 8px}
-.folio .toolbox[data-list="2"] small{grid-column:2}
-.folio .toolbox[data-list="2"] ul{gap:16px}
-@media(min-width:1101px) and (min-height:640px){
-  :root.orbit.folio{--measure:min(1050px,calc(100vw - 561px));--rail-shift:31px;--rail-w:252px}
-  :root.orbit.folio .hero.col,:root.orbit.folio .main.col>.sec,:root.orbit.folio .fin .fw{margin-left:calc((100% - var(--measure)) / 2 - var(--rail-shift));margin-right:auto}
-  .folio .toolbox{
-    position:fixed;z-index:5;right:max(12px,calc((100vw - var(--measure)) / 2 + var(--rail-shift) - var(--rail-w) - var(--gutter) - 19px));
-    width:var(--rail-w);top:calc(50% + 25px);transform:translateY(-50%);padding:16px;
-    border-radius:17px;border:1px solid #cde5ff3a;backdrop-filter:blur(18px);
-    background:linear-gradient(145deg,#1c2e50df,#0e1631ee);
-    box-shadow:0 16px 48px #04072752,inset 0 1px #ffffff10;max-height:calc(100svh - 74px);
-    overflow-y:auto;scrollbar-width:thin;scrollbar-color:#607997 transparent
+@media(min-width:1000px){
+  :root.orbit.folio .main.col>#skills{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(248px,18.7vw,296px);
+    grid-template-rows:auto auto auto;column-gap:clamp(20px,2vw,34px);align-content:center;
+    align-items:center;padding-block:14px
   }
-  .folio .tool-rows>div+div{padding-top:calc(var(--group) * .65);border-top:1px solid var(--line)}
-  .folio .tool-rows{row-gap:calc(var(--group) * .65)}
-  .folio .toolbox:not([data-list="all"]){--group:19px;--slot:10px}
-  .folio .toolbox:not([data-list="all"])>h3{margin-bottom:4px;color:var(--ice);font-size:14px}
-  .folio .toolbox:not([data-list="all"])>p{font-size:19px;margin-bottom:18px}
-  .folio #projects .work-tools{display:none}
-  .folio .toolbox:not([data-list="2"]) ul{
-    display:grid;grid-template-columns:1fr 1fr;column-gap:6px
+  #skills>.sh,#skills>.skc,#skills>.ability-panel{grid-column:1}
+  .folio #skills .toolbox{
+    grid-area:1/2/4/3;align-self:stretch;display:flex;flex-direction:column;justify-content:center;
+    border:0;border-left:1px solid var(--line);padding:0 0 0 clamp(18px,1.65vw,28px)
   }
-  .folio .toolbox:not([data-list="2"]) li{gap:5px}
-  .folio .toolbox:not([data-list="2"]) li:last-child:nth-child(odd){grid-column:span 2}
-  .folio .toolbox[data-list="all"] ul{grid-template-columns:51% 1fr}
-  .folio .toolbox[data-list="2"] ul{display:grid;grid-template-columns:1fr}
-  .folio .main .sh{padding-right:0}
+  .tool-rows{grid-template-columns:1fr;gap:calc(var(--step) + 1px)}
+  .tool-rows>div+div{border-top:1px solid #c5daff20;padding-top:calc(var(--step) + 1px)}
+  .folio .tool-rows ul{display:grid;grid-template-columns:51% 1fr;column-gap:6px}
+  .folio .tool-rows li:last-child:nth-child(odd){grid-column:1/-1}
+  .folio #skills .ability-panel{min-height:0}
 }
-@media(min-width:1101px) and (max-width:1319px) and (min-height:640px){
-  :root.orbit.folio{--measure:calc(100vw - 462px);--rail-shift:51px;--rail-w:238px;--gutter:19px}
-  .folio .toolbox{padding-inline:13px;font-size:13.5px}
-  :root.orbit.folio .top{padding-inline:3vw;gap:16px}
-  :root.orbit.folio .top .nv{flex-wrap:nowrap;gap:16px;margin-left:0;white-space:nowrap}
-  .folio .toolbox:not([data-list="2"]) li{gap:4px}
-  .folio .toolbox:not([data-list="2"]) ul{column-gap:4px}
-  .folio .toolbox{--mark:20px}
-  :root.orbit.folio .hero.col{grid-template-columns:31% 64%}
-  :root.orbit.folio .hero .profile h1{font-size:clamp(48px,5vw,62px)}
+@media(min-width:1000px) and (max-width:1250px){
+  :root.orbit.folio #skills .skc .sk>h3{white-space:normal;word-break:keep-all;text-wrap:balance;font-size:14px;min-height:2.7em;display:grid;place-items:center}
+  .folio #skills .ability-panel{column-gap:16px}
+  .folio #skills .skill-cases{font-size:14px}
 }
-@media(min-width:1101px) and (min-height:640px) and (max-height:860px){
-  .folio .toolbox[data-list="all"]{--group:clamp(8px,1.38svh,12px);--slot:clamp(4px,.69svh,6px);--mark:clamp(18px,2.65svh,22px);font-size:13.5px;padding-block:12px}
-  .folio .toolbox[data-list="all"] .tool-rows>div+div{padding-top:calc(var(--group) * .48)}
-  .folio .toolbox[data-list="all"] .tool-rows{row-gap:calc(var(--group) * .48)}
+@media(min-width:1000px) and (max-height:700px){
+  .folio .toolbox{--step:4px;--mark:18px}
+  .folio .toolbox>h3{margin-bottom:10px}
+  .folio #skills .ability-panel{row-gap:9px}
 }
-@media(min-width:1101px) and (max-height:680px){
-  :root.orbit.folio .hero .profile .read-more{display:none}
-  .folio #projects .project-feature{grid-template-columns:1fr 1.1fr;gap:16px}
-  .folio #projects .project-fact{font-size:14px;gap:6px}
-  .folio #projects .project-fact b{min-width:5.7em}
-  .folio #projects .clip-list{margin-top:10px}
+@media(max-width:999px){
+  .folio .toolbox{--mark:19px;--step:6px;font-size:14px}
+  :root.orbit.folio .main.col>#skills{gap:16px}
+  .folio #skills .ability-panel{min-height:0}
 }
-@media(max-width:1100px),(max-height:639px){
-  .folio .hero .toolbox{
-    grid-column:1/-1;grid-row:3;width:100%;margin:22px 0 0;padding:16px;
-    background:linear-gradient(145deg,#1c2e50dc,#0e1631eb);
-    border-radius:17px;border:1px solid var(--line);box-shadow:0 14px 36px #0208273b
-  }
-  .folio .tool-rows{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}
-  .folio .toolbox>h3{font-size:17px}
-  .folio .tool-rows ul{gap:7px 12px}
-  .folio .toolbox{--mark:20px}
-}
-@media(max-width:1100px){
-  :root.orbit.folio .hero.col{grid-template-columns:32% 1fr;grid-template-rows:auto auto;column-gap:5%}
-  :root.orbit.folio .hero .pt{grid-area:1/1;justify-self:end;align-self:center;width:min(100%,16svh,128px);margin:0}
-  :root.orbit.folio .hero .profile{grid-area:1/2;display:flex;flex-direction:column;justify-self:start;align-items:flex-start;align-self:center;gap:6px;margin-top:0;text-align:left}
-  :root.orbit.folio .hero .profile .role{order:-2;max-width:none;margin:0;font-size:14px}
-  :root.orbit.folio .hero .profile .read-more{display:none}
-  :root.orbit.folio .hero .lead-work{grid-area:2/1/3/3;min-width:0}
-  :root.orbit.folio .profile .tour-launch span{padding:5px 10px;font-size:12px}
-  :root.orbit.folio .top .compact-nav{min-width:0}
-  .folio .hero .lead-work .short-intro{display:block}
-  .folio .hero :is(.front-links a,.topics .topic,.short-intro,.front-label,.profile .role){
-    text-shadow:0 1px 3px #060d26,0 1px 10px #0a1029cc
-  }
-  :root.orbit.folio .hero .lead-work p.one{display:none}
-}
-@media(min-width:890px) and (max-width:1100px) and (min-height:640px){
-  :root.orbit.folio .hero.col{
-    width:min(94vw,940px);column-gap:3%;
-    grid-template-columns:20% minmax(0,1fr) 242px
-  }
-  :root.orbit.folio .hero .profile h1{font-size:clamp(36px,4vw,46px)}
-  .folio .hero .toolbox{grid-area:1/3/3/4;padding:14px;margin:0;align-self:center;font-size:13px;--slot:5px;--group:10px}
-  .folio .tool-rows{grid-template-columns:1fr;gap:10px}
-  .folio .tool-rows ul{display:grid;grid-template-columns:51% 1fr;gap:6px 5px}
-  .folio .tool-rows li{gap:4px}
-  .folio .tool-rows li:last-child:nth-child(odd){grid-column:span 2}
-}
-@media(max-width:889px){
-  .folio .hero .tool-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:610px){
+@media(max-width:660px){
   .folio .toolbox{font-size:13.5px;--mark:18px}
-  .folio .hero .tool-rows{grid-template-columns:1fr;gap:12px}
-  .folio .hero .toolbox{margin-top:16px;padding:14px 12px}
+  .folio .toolbox>h3{font-size:17px}
+  .folio .tool-rows{grid-template-columns:1fr;gap:13px}
   .folio .tool-rows>div{display:grid;grid-template-columns:5.7em 1fr;gap:5px}
-  .folio .tool-rows h4{line-height:1.45;word-break:keep-all}
+  .folio .tool-rows h4{line-height:1.45;word-break:keep-all;font-size:13px}
   .folio .tool-rows ul{gap:7px 10px}
   .folio .tool-rows li{gap:4px}
 }
 @media(max-width:420px){
-  :root.orbit.folio .top{padding-inline:4vw;gap:8px;justify-content:space-between}
-  :root.orbit.folio .top .compact-nav{margin:0}
   .folio .tool-rows>div{display:block}
-  .folio .tool-rows ul{padding-right:6px}
-  .folio .tool-rows h4{margin-bottom:5px}
 }

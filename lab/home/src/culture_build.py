@@ -1,4 +1,4 @@
-"""Collectibles for the six game and film notes. Each piece uses one material / draw.
+"""Collectibles for the six game and film notes. Vertex colour plus PBR finishes.
 blender -b -t 5 -P src/culture_build.py -- [absolute path to optional contact sheet.png]
 """
 from pathlib import Path
@@ -11,15 +11,34 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 out = Path(__file__).resolve().parents[1] / 'items' / 'culture.glb'
 preview = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 sc = bpy.context.scene
-mat = bpy.data.materials.new('Souvenir satin')
-mat.use_nodes = True
-sh = mat.node_tree.nodes.get('Principled BSDF')
-sh.inputs['Roughness'].default_value = .39
-sh.inputs['Metallic'].default_value = .055
-paint = mat.node_tree.nodes.new('ShaderNodeVertexColor')
-paint.layer_name = 'Col'
-mat.node_tree.links.new(paint.outputs['Color'], sh.inputs['Base Color'])
-V, F, S, C, pieces = [], [], [], [], []
+# Physical materials are shared across the library. Only create a new primitive
+# when two surfaces need different responses to the light in the viewer.
+finishes={}
+def finish(name,roughness,metallic,coat=0):
+    m=bpy.data.materials.new(name)
+    m.use_nodes=True
+    sh=m.node_tree.nodes.get('Principled BSDF')
+    sh.inputs['Roughness'].default_value=roughness
+    sh.inputs['Metallic'].default_value=metallic
+    if coat:
+        sh.inputs['Coat Weight'].default_value=coat
+        sh.inputs['Coat Roughness'].default_value=.15
+    paint=m.node_tree.nodes.new('ShaderNodeVertexColor')
+    paint.layer_name='Col'
+    m.node_tree.links.new(paint.outputs['Color'],sh.inputs['Base Color'])
+    finishes[name]=m
+
+finish('Souvenir satin',.39,.055)
+finish('Emerald facets',.105,.34,.5)
+finish('Burnished gold',.26,.81)
+finish('Ruby lacquer',.235,.19,.25)
+finish('Ivory inlay',.31,.28)
+finish('Tool steel',.29,.79)
+finish('Ochre enamel',.33,.26,.2)
+finish('Linen',.78,0)
+finish('Patinated bronze',.52,.43)
+finish('Oiled timber',.58,.02)
+V,F,S,C,surfaces,pieces=[],[],[],[],[],[]
 
 def rgb(c):
     return tuple(((c >> shift) & 255) / 255 for shift in (16, 8, 0)) + (1,)
@@ -31,6 +50,7 @@ def geom(coords, faces, c, pos, rot=(0,0,0), smooth=False):
     C.extend([rgb(c)] * len(coords))
     F.extend(tuple(i+j for j in f) for f in faces)
     S.extend([smooth] * len(faces))
+    surfaces.extend([c]*len(faces))
 
 def beveled(points, faces, color, pos, rot, r, steps=1):
     if not r:
@@ -86,7 +106,7 @@ def sparkle(c,x,y,z,r,ang=0):
     pts=[(r*(.38 if j%2 else 1)*cos(j*pi/4),r*(.38 if j%2 else 1)*sin(j*pi/4)) for j in range(8)]
     slab(pts,r*.39,c,x,y,z,r*.067,(0,ang,0))
 
-def done(label):
+def done(label,base='Souvenir satin',overrides=None):
     me=bpy.data.meshes.new(label+' sculpt')
     mid=Vector([(min(p[a] for p in V)+max(p[a] for p in V))*.5 for a in range(3)])
     me.from_pydata([p-mid for p in V],[],F)
@@ -94,7 +114,15 @@ def done(label):
     for p,s in zip(me.polygons,S):p.use_smooth=s
     color=me.color_attributes.new(name='Col',type='BYTE_COLOR',domain='POINT')
     for vert,rgba in zip(color.data,C):vert.color_srgb=rgba
-    me.materials.append(mat)
+    me.materials.append(finishes[base])
+    if overrides:
+        indices={}
+        for title,colors in overrides.items():
+            indices.update({c:len(me.materials) for c in colors})
+            me.materials.append(finishes[title])
+        for p,surface in zip(me.polygons,surfaces):
+            p.material_index=indices.get(surface,0)
+    surfaces.clear()
     root=bpy.data.objects.new(label,None)
     piece=bpy.data.objects.new(label+'_sculpt',me)
     sc.collection.objects.link(root)
@@ -125,41 +153,55 @@ def arc(c,x,y,z,r1,r2,a,b,n=18,depth=.09):
     p=[(r1*cos(t),r1*sin(t)) for t in angles]+[(r2*cos(t),r2*sin(t)) for t in reversed(angles)]
     slab(p,depth,c,x,y,z,.01)
 
-# play0: carved lapis tablet, brass traces and luminous blue inlaid eye.
-copper, ochre, lapis, cyan = 0xb46c2c,0xffb445,0x263454,0x23deff
-ring(copper,0,0,.873,.31,.102,front)
-box(lapis,0,0,-.027,1.75,.365,1.75,.215)
-box(copper,0,-.023,-.034,1.784,.324,1.553,.171)
-box(0x253049,0,-.066,-.03,1.668,.30,1.5,.135)
-for s in [-1,1]:
-    box(ochre,.692*s,-.242,.54,.207,.101,.191,.039)
-    box(ochre,.692*s,-.242,-.55,.207,.101,.191,.039)
-    for a in [-1,1]:
-        stripe(ochre,[(.224*s,.66*a),(.454*s,.66*a),(.512*s,.46*a),(.713*s,.31*a),(.713*s,.204*a)],-.245,.059)
-        relief(0x20bce1,.702*s,-.285,.23*a,.062,.043,10)
-    stripe(ochre,[(.787*s,.076),(.584*s,.076),(.447*s,.226)],-.265,.057)
-    stripe(ochre,[(.787*s,-.13),(.618*s,-.13),(.407*s,-.32),(.337*s,-.481)],-.265,.061)
-relief(0x0f1c3e,0,-.239,0,.527,.129,28)
-ring(copper,0,-.305,0,.516,.037,front)
-eye=[(-.565,.068),(-.304,.265),(0,.32),(.304,.265),(.565,.068),(.317,-.095),(0,-.165),(-.317,-.095)]
-slab(eye,.064,cyan,0,-.343,0,.02)
-relief(lapis,0,-.373,.071,.214,.075)
-relief(0x148afc,0,-.415,.071,.147,.065)
-relief(white,-.043,-.458,.112,.066,.042)
-slab([(-.085,-.129),(.085,-.129),(.096,-.366),(0,-.626),(-.096,-.366)],.06,cyan,0,-.338,0,.014)
-for i in [-1,0,1]:
-    slab([(-.093,0),(.093,0),(0,.205)],.063,cyan,.275*i,-.344,.288-.059*abs(i),.012,(0,i*27,0))
-pose(0,-9)
-done('play0')
+# play0: double-ended step cut. The depth of the stone is suggested with a
+# secondary fan of refracted colour on each crown, without a transmission pass.
+cut=[(0,1.07),(-.622,.556),(-.622,-.556),(0,-1.07),(.622,-.556),(.622,.556)]
+def facet(points,swatches):
+    geom(points,[tuple(range(len(points)))],swatches[0],(0,0,0))
+    C[-len(points):]=[rgb(c) for c in swatches]
+for side in (-1,1):
+    outline=cut if side==-1 else list(reversed(cut))
+    rows=[[(x*k,y*side,z*h) for x,z in outline] for k,y,h in
+          [(1,0,1),(.999,.034,.997),(.954,.077,.965),(.698,.293,.782),
+           (.666,.309,.755),(.587,.33,.692)]]
+    palettes=[
+        [0x034931,0x24b484,0x056543,0x03342e,0x005137,0x1e997a],
+        [0x7fffe5,0x009a59,0x10ce74,0x045944,0x71ff8e,0x88ffd3],
+        [0x13cd87,0x20ff81,0x005a3d,0x126245,0x039c5c,0x05a46a],
+        [0xbaefd8,0x63ffe0,0x03d397,0x03af64,0x57ec91,0x48ffbc],
+        [0x056e49,0x008e6e,0x038f62,0x003d32,0x00bb5a,0x00473c]]
+    reflected=[0x74ffbb,0x087251,0x1ff2a7,0x17bb6a,0x00504c,0xaaff95]
+    for j,(outer,inner) in enumerate(zip(rows,rows[1:])):
+        pal=palettes[j]
+        for i in range(6):
+            k=(i+1)%6
+            if j==2:
+                # Split each broad facet into four. A lifted midpoint gives
+                # the flashes different normals when the jewel is turned.
+                ridge=(Vector(outer[i])+Vector(outer[k])+Vector(inner[k])+Vector(inner[i]))*.25
+                ridge.y+=.035*side
+                facet([outer[i],outer[k],ridge],[pal[i],pal[k],reflected[i]])
+                facet([outer[k],inner[k],ridge],[pal[k],pal[i],reflected[k]])
+                facet([inner[k],inner[i],ridge],[pal[i],pal[i-1],reflected[i]])
+                facet([inner[i],outer[i],ridge],[reflected[k],pal[i],pal[k]])
+            else:
+                facet([outer[i],outer[k],inner[k],inner[i]],[pal[i],pal[k],pal[i],pal[i-1]])
+    fan=rows[-1]
+    tones=[0x27fcb4,0x04975f,0x005942,0x0b9f48,0x00eb83,0x01ad60]
+    for i in range(6):
+        k=(i+1)%6
+        facet([fan[i],fan[k],(-.04,.377*side,.063)],[tones[i],tones[k],0x008055])
+pose(0,8)
+done('play0','Emerald facets')
 
 # play1: a stepped pixel heart. The sidewall is a single deeper red extrusion.
 stair=[(0,3.5),(1.5,3.5),(1.5,4.5),(4.5,4.5),(4.5,3.5),(5.5,3.5),(5.5,2.5),(6.5,2.5),(6.5,-.5)]
 for i in range(6):
     stair.extend([(5.5-i,-.5-i),(5.5-i,-1.5-i)])
 stair=stair[1:]+[(-x,z) for x,z in reversed(stair[1:])]
-for y,d,c in [(0,.39,0xb20014),(-.21,.13,0xff0000)]:
-    slab([(.166*x,.166*z) for x,z in stair],d,c,0,y,0,.013)
-done('play1')
+for y,d,c in [(0,.39,0x96081e),(-.21,.13,0xe90323)]:
+    slab([(.166*x,.166*z) for x,z in stair],d,c,0,y,0,.028)
+done('play1','Ruby lacquer')
 
 # play2: chipped scarlet omega and a diagonal ice-blue crescent emblem.
 a=[radians(-57+i*294/58) for i in range(59)]
@@ -186,54 +228,135 @@ slab(frost,.082,0x6cd9fc,0,-.285,0,.012)
 stripe(0xe6ffff,[(.766,1.024),(.882,.786),(.909,.48),(.791,.164),(.588,-.062)],-.326,.05)
 stripe(0x79adcf,[(-.163,.744),(.384,.793),(.51,.614),(.484,.489),(.289,.62),(.196,.543)],-.284,.055)
 stripe(honey,[(.06,.832),(.261,.685),(.066,.519),(-.139,.679),(.06,.832)],-.305,.037)
-relief(cyan,.06,-.334,.678,.087)
+relief(0x23deff,.06,-.334,.678,.087)
 pose(start,35,(-.204,0,-.013))
 done('play2')
 
-# play3: a ruby die in a horned gilded frame.
+# Raised text is flattened into the same vertex-colour mesh as each badge.
+def lettering(text,x,y,z,h,color,serif=False):
+    path=Path('C:/Windows/Fonts')/('timesbd.ttf' if serif else 'arialbd.ttf')
+    cu=bpy.data.curves.new('type','FONT')
+    if path.is_file():
+        cu.font=bpy.data.fonts.load(str(path),check_existing=True)
+    cu.body=text
+    cu.extrude=.038
+    cu.resolution_u=2
+    ob=bpy.data.objects.new('label',cu)
+    sc.collection.objects.link(ob)
+    bpy.context.view_layer.update()
+    me=ob.to_mesh()
+    co=[v.co.copy() for v in me.vertices]
+    mid=Vector([.5*(min(p[a] for p in co)+max(p[a] for p in co)) for a in range(3)])
+    k=h/(max(p.y for p in co)-min(p.y for p in co))
+    geom([(p-mid)*k for p in co],[tuple(poly.vertices) for poly in me.polygons],color,(x,y,z),front)
+    ob.to_mesh_clear()
+    bpy.data.objects.remove(ob,do_unlink=True)
+
+# play3: regular d20. Align a single face before building the whole die, so
+# the gold frame, bevels and all twenty raised numbers share the same planes.
 bm=bmesh.new()
-bmesh.ops.create_icosphere(bm,subdivisions=1,radius=1.0)
-bm.faces.index_update()
+bmesh.ops.create_icosphere(bm,subdivisions=1,radius=1)
 bm.normal_update()
-lead=bm.faces[:][0]
+faces=list(bm.faces)
+lead=faces[0]
 align=lead.normal.rotation_difference(Vector((0,-1,0))).to_matrix()
 v=align@lead.verts[0].co
 align=Matrix.Rotation(-math.atan2(v.x,v.z),3,'Y')@align
-for f in bm.faces:
-    verts=[]
-    for pt in f.verts:
-        p=align@pt.co
-        if p.y<-.70:p.x*=1.35;p.z*=1.35
-        verts.append(p)
-    center=sum(verts,Vector())/3
-    norm=center.normalized()
-    geom(verts,[(0,1,2)],honey,(0,0,0))
-    geom([center*.094+v*.906+.012*norm for v in verts],[(0,1,2)],(0x550528,0xcf1e3d,0xa0082f,0xea3643)[f.index%4],(0,0,0))
+bm.verts.index_update()
+beveled([align@p.co for p in bm.verts],[[v.index for v in f.verts] for f in faces],
+        0xecaa48,(0,0,0),(0,0,0),.021,2)
+# Number opposite faces in pairs adding to 21. Separate six and nine with pips.
+numbers={}
+for f,value in zip((f for f in faces if f not in numbers),[20,4,8,14,6,18,12,16,10,2]):
+    opposite=min(faces,key=lambda t:f.normal.dot(t.normal))
+    numbers[f]=value
+    numbers[opposite]=21-value
+assert sorted(numbers.values())==list(range(1,21))
+for index,f in enumerate(faces):
+    number=numbers[f]
+    pts=[align@v.co for v in f.verts]
+    center=sum(pts,Vector())/3
+    normal=center.normalized()
+    up=(max(pts,key=lambda t:t.z)-center).normalized()
+    right=up.cross(normal).normalized()
+    # Build the face in local X/Z. Its negative Y axis points outwards.
+    start=len(V)
+    enamel=(0x770322,0x4b0624,0xa1092e,0x650321)[index%4]
+    # Satin gilt border, narrow dark recess, hairline key and ruby lacquer.
+    for s,c,y in [(1,0x410e20,.001),(.951,0xffcf83,.006),(.917,enamel,.011)]:
+        slab([(-.487*s,-.281*s),(.487*s,-.281*s),(0,.562*s)],.014,c,0,-y,0)
+    for col,x,z,w,h in [(honey,0,.292,.046,.081),(0x8b0d25,0,.292,.021,.04),
+                        (honey,-.325,-.19,.032,.036),(honey,.325,-.19,.032,.036)]:
+        slab([(0,-h),(w,0),(0,h),(-w,0)],.012,col,x,-(.028 if col!=honey else .022),z)
+    lettering(str(number),0,-.024,-.034,.296 if number<10 else .269,0xffebbd,True)
+    if number in (6,9):relief(0xffebbd,0,-.023,-.222,.019,.016,10)
+    for j in range(start,len(V)):
+        x,y,z=V[j]
+        V[j]=center+x*right-y*normal+z*up
 bm.free()
-stripe(honey,[(-.338,.091),(-.295,.175),(-.17,.19),(-.087,.136),(-.09,.047),(-.326,-.196),(-.326,-.233),(-.062,-.233)],-.848,.074,.058,.015)
-stripe(honey,[(.079,.119),(.149,.191),(.25,.191),(.316,.109),(.316,-.172),(.245,-.238),(.14,-.238),(.079,-.161),(.079,.119)],-.848,.076,.058,.014)
-for s in (-1,1):
-    horn=[(.435,-.726),(.842,-.538),(1.119,-.213),(1.185,.266),(1.09,.659),(.856,.979),(.958,.499),(.94,.024),(.776,-.252)]
-    slab([(s*x,z) for x,z in horn],.241,0xe58d24,0,-.128,0,.029)
-    stripe(honey,[(.581*s,-.574),(.941*s,-.326),(1.112*s,.062),(1.043*s,.509),(.952*s,.745)],-.253,.072)
-sparkle(honey,0,-.854,.399,.115)
-done('play3')
+done('play3','Ruby lacquer',{'Burnished gold':{0xecaa48,0xffcf83,honey},'Ivory inlay':{0xffebbd}})
 
-# play4: an angular scarlet mark on a sun-yellow gear.
-for i in range(10):
-    a=2*pi*i/10
-    box(ink,sin(a)*.912,.045,cos(a)*.912,.398,.313,.349,.047,(0,i*36,0))
-    box(gold,sin(a)*.92,-.04,cos(a)*.92,.298,.278,.242,.021,(0,i*36,0))
-relief(ink,0,0,0,.996,.361,30)
-relief(0xffba0c,0,-.124,0,.937,.264,30)
-relief(0xffd32f,0,-.261,0,.771,.106,30)
-for i in range(6):
-    a=i*pi/3
-    relief(ink,.846*sin(a),-.257,.846*cos(a),.049,.074,6)
-for y,c,r in [(-.315,ink,.123),(-.386,0xe72315,.091)]:
-    arc(c,0,y,.054,.589+r,.589-r,-90,270,37,.109)
-    stripe(c,[(-.479,-.728),(0,.494),(.476,-.728)],y-.021,2.04*r,.138,.022)
-done('play4')
+# play4: a battered yellow vault hatch. Deep black seams, amber panels,
+# oversized rivets and a vermilion two-brace wheel in a recessed well.
+coal,rust,yolk,lemon=0x181824,0x9e351a,0xffb006,0xffdc39
+gunmetal,alloy=0x485569,0xc1cdd9
+relief(coal,0,0,0,1.012,.473,32)
+relief(gunmetal,0,.067,0,1.036,.138,32)
+relief(yolk,0,.251,0,.92,.125,32)
+relief(gunmetal,0,.302,0,.744,.109,32)
+relief(coal,0,.355,0,.615,.086,32)
+for i in range(8):
+    a=i*pi/4
+    x,z=sin(a),cos(a)
+    box(coal,.93*x,0,.93*z,.276,.514,.229,.031,(0,45*i,0))
+    box(yolk,.93*x,-.069,.93*z,.211,.437,.217,.027,(0,45*i,0))
+    relief(alloy,.801*x,.307,.801*z,.055,.051,6)
+    # Radial bars on the inside face when rotated in the viewer.
+    box(gunmetal,.37*x,.398,.37*z,.124,.08,.505,.019,(0,45*i,0))
+relief(yolk,0,.443,0,.209,.079,8)
+relief(coal,0,.494,0,.108,.044,6)
+relief(coal,0,-.218,0,.978,.128,40)
+for i in range(8):
+    a=i*45
+    arc(yolk,0,-.282,0,.941,.655,a+2,a+43,9,.118)
+    arc(lemon,0,-.341,0,.937,.895,a+3,a+42,8,.022)
+    arc(rust,0,-.341,0,.694,.662,a+3,a+42,8,.022)
+    t=radians(a+22.5)
+    x,z=.802*cos(t),.802*sin(t)
+    relief(coal,x,-.328,z,.068,.078,8)
+    relief(alloy,x,-.369,z,.046,.043,6)
+    box(coal,x,-.391,z,.063,.009,.014,.003,(0,a+12,0))
+    for pt in (a+9,a+36):
+        t=radians(pt)
+        stripe(coal,[(.731*cos(t),.731*sin(t)),(.894*cos(t+.091),.894*sin(t+.091))],-.342,.049,.016)
+# Scuffed paint with small sunlit flecks on non-repeating edges.
+for a in (18,82,121,148,217,285,337):
+    start=len(V)
+    slab([(-.069,.928),(-.042,.862),(-.025,.88),(.037,.917),(.043,.934)],.016,gunmetal,0,-.356,0)
+    stripe(cream,[(-.065,.924),(-.038,.871)],-.368,.012,.012)
+    pose(start,a)
+relief(gunmetal,0,-.299,0,.612,.108,32)
+relief(coal,0,-.36,0,.558,.069,32)
+relief(0x484455,0,-.39,0,.502,.049,32)
+relief(0x272436,0,-.416,0,.403,.047,32)
+ring(alloy,0,-.354,0,.619,.011,front,48)
+ring(gunmetal,0,-.449,0,.332,.011,front,48)
+ring(coal,0,-.475,0,.474,.121,front,36)
+ring(0xe33815,0,-.523,0,.465,.094,front,36)
+# Two braces keep the central spindle raised over the yellow lower latch.
+for s in (-1,1):
+    axis=[(0,.288),(.125*s,.004),(.285*s,-.372),(.336*s,-.469)]
+    stripe(coal,axis,-.569,.192,.126,.024)
+    stripe(0xe33815,axis,-.627,.115,.084,.014)
+    stripe(0xff9763,[(.095*s,.146),(.247*s,-.212)],-.674,.015,.012)
+    relief(coal,.32*s,-.654,-.438,.083,.073,8)
+    relief(alloy,.32*s,-.708,-.438,.048,.038,6)
+relief(coal,0,-.621,.261,.152,.149,12)
+relief(yolk,0,-.693,.261,.109,.092,8)
+relief(coal,0,-.753,.261,.062,.044,6)
+relief(alloy,0,-.784,.261,.037,.042,6)
+slab([(-.127,-.356),(.127,-.356),(0,-.08)],.068,yolk,0,-.469,0,.021)
+done('play4','Tool steel',{'Ochre enamel':{yolk,lemon,rust,0xe33815,cream,0xff9763}})
 
 # play5: puffy five-ray star with a tiny trail of jewel-like satellites.
 outline=[]
@@ -264,27 +387,7 @@ for i in range(5):
     ball(cream,.96*sin(a),.105,.912*cos(a),.029+i*.009,n=8)
 sparkle(white,-.721,.021,-.502,.143)
 pose(0,-10)
-done('play5')
-
-# Raised text is flattened into the same vertex-colour mesh as each badge.
-def lettering(text,x,y,z,h,color,serif=False):
-    path=Path('C:/Windows/Fonts')/('timesbd.ttf' if serif else 'arialbd.ttf')
-    cu=bpy.data.curves.new('type','FONT')
-    if path.is_file():
-        cu.font=bpy.data.fonts.load(str(path),check_existing=True)
-    cu.body=text
-    cu.extrude=.038
-    cu.resolution_u=2
-    ob=bpy.data.objects.new('label',cu)
-    sc.collection.objects.link(ob)
-    bpy.context.view_layer.update()
-    me=ob.to_mesh()
-    co=[v.co.copy() for v in me.vertices]
-    mid=Vector([.5*(min(p[a] for p in co)+max(p[a] for p in co)) for a in range(3)])
-    k=h/(max(p.y for p in co)-min(p.y for p in co))
-    geom([(p-mid)*k for p in co],[tuple(poly.vertices) for poly in me.polygons],color,(x,y,z),front)
-    ob.to_mesh_clear()
-    bpy.data.objects.remove(ob,do_unlink=True)
+done('play5','Emerald facets',{'Burnished gold':{0xffcf12,0xffdb26}})
 
 # film0: paneled orbital station, dark equatorial trench, recessed circular dish.
 steel,pewter,carbon = 0x9daab9,0x65738b,0x202734
@@ -323,7 +426,7 @@ disc(0x141318,0,0,0,.642,.081,n=18)
 disc(0x1f1d26,0,0,.204,.448,.36,.40,n=18)
 disc(0x4e4249,0,0,.127,.453,.121,.442,n=18)
 pose(start,-6,(-.509,0,.744))
-done('film1')
+done('film1','Ochre enamel',{'Linen':{0x141318,0x1f1d26,0x4e4249},'Ivory inlay':{white}})
 
 # film2: laurel hotel coin, black enamel key tag and ring.
 for i,(r,c) in enumerate([(.84,0xbb6816),(.811,honey),(.739,0xeb9529),(.667,0xfbd459)]):
@@ -342,7 +445,12 @@ for i,c in enumerate([gold,0x171727]):
 ring(gold,0,-.541,.482,.172,.029,front,n=16)
 lettering('C',0,-.523,-.049,.294,honey,True)
 pose(start,-17,(.574,0,-.315))
-done('film2')
+ring(0xffe193,-.166,-.229,.04,.679,.012,front,40)
+for j in range(44):
+    t=j*pi/22
+    x,z=-.166+.786*sin(t),.04+.786*cos(t)
+    box(0xffd57d,x,-.135,z,.025,.026,.041,.005,(0,math.degrees(t),0))
+done('film2','Burnished gold',{'Ruby lacquer':{0x171727}})
 
 # film3: inverted, tilted patina sculpture and the seven-point crown.
 jade,dark,moss=0x5ea998,0x266a66,0x90ddbb
@@ -376,7 +484,7 @@ stripe(jade,[(.217,.368),(.326,.073),(.433,.185)],-.073,.188,.183)
 box(dark,.43,-.219,.205,.328,.12,.491,.026,(0,21,0))
 box(moss,.413,-.287,.228,.255,.029,.406,.008,(0,21,0))
 pose(0,162)
-done('film3')
+done('film3','Patinated bronze',{'Ochre enamel':{orange,honey}})
 
 # film4: high iron fan, interwoven struts and dark stone steps.
 for j in range(3):
@@ -432,7 +540,12 @@ for s in [-1,1]:
 stripe(bark,[(-.762,.397),(-.976,.195),(-1.029,-.296)],0,.139,.124)
 for x in (-.29,-.039):box(bark,x,-.395,-.063,.041,.053,1.125,.005)
 for j in range(7):box(cream,-.165,-.432,-.499+j*.141,.293,.033,.039,.004)
-done('film5')
+for j in range(4):
+    z=.004+j*.137
+    for side in (-1,1):
+        stripe(0x673717,[(-.587,z-.011),(-.472,z-.021),(-.248,z-.012),(-.04,z-.019),(.133,z-.013)],side*.332,.009,.006)
+        stripe(0xd18e48,[(-.51,z+.043),(-.401,z+.031),(-.374,z+.041),(-.123,z+.041)],side*.332,.013,.005)
+done('film5','Oiled timber',{'Tool steel':{tar,ink}})
 
 bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',
     export_yup=True,export_apply=False,export_texcoords=False,

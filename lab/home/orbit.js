@@ -20,14 +20,6 @@ if (document.documentElement.classList.contains('orbit')) {
     const link=find('.toc a[href="#projects"]');
     if(link){e.preventDefault();link.click();}
   };
-  addEventListener('DOMContentLoaded',()=>{
-    const sum=find('.toc .sum span');
-    if(sum)sum.textContent='읽은 경험';
-    const guide=find('.toc .how');
-    if (guide) guide.innerHTML='<p><i class="h-tap" aria-hidden="true"></i>선택한 물건 살펴보기</p><p><i class="h-go" aria-hidden="true"></i>스크롤로 섬 키우기</p>';
-    const end=find('.rv span');
-    if(end)end.textContent='게임과 영화, 책에서 얻은 아이디어를 제가 만든 게임에 어떻게 담았는지 보여드릴게요.';
-  });
   const layout = ()=>{
     const el=document.documentElement;
     const r=photo.getBoundingClientRect();

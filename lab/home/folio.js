@@ -57,15 +57,16 @@ if(document.documentElement.classList.contains('orbit')){
     try{localStorage.setItem('portfolio.motion',root.dataset.motion);}catch{}
   }
   $('.top .tbx').before(motion);
-  let play=true;
-  try{play=localStorage.getItem('portfolio.motion')!=='off';}catch{}
+  let play=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{play=(localStorage.getItem('portfolio.motion')??(play?'on':'off'))==='on';}catch{}
   setMotion(play);
 
   const groups=all('.main:not(.pj)>.sec');
-  groups.forEach((section,i)=>{
-    const h=$('.sh',section);
-    h.prepend(el('span','folio-num','0'+(i+2)));
-  });
+  const brand=$('.top .me');
+  const symbol=$('.design-badge svg',src);
+  if(symbol)brand.prepend(symbol.cloneNode(true));
+  brand.append(el('span','brand-caption','게임 기획 포트폴리오'));
+  $('.toc a[href="#skills"] span').textContent='역량과 도구';
 
   // First screen leads with work. Personal interests stay available by choice.
   const hero=$('.hero'),profile=el('div','profile'), intro=el('div','lead-work');
@@ -79,6 +80,39 @@ if(document.documentElement.classList.contains('orbit')){
   const mainPlay=$('.orbit-play',hero);
   mainPlay.className='play-reel';
   mainPlay.innerHTML='<img fetchpriority="high" src="../../curtaincall/assets/m3-tightrope-duet.webp" alt=""><span class="watch"><i aria-hidden="true"></i>플레이 영상 · 53초</span><strong>커튼콜</strong><small>2~4인 협동 서커스 탈출 게임</small>';
+  const reel=el('div','reel-shell');
+  const movie=el('video','reel-preview');
+  movie.muted=true;movie.playsInline=true;movie.loop=true;movie.preload='none';
+  movie.setAttribute('aria-hidden','true');
+  mainPlay.querySelector('img').after(movie);
+  const toggle=button('',()=>{autoplay=!autoplay;updatePreview();},'reel-toggle');
+  const pauseIcon='<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>';
+  const playIcon='<path d="M6 3v18l15-9z"/>';
+  function previewLabel(playing){
+    toggle.title=playing?'미리보기 멈추기':'미리보기 재생';
+    toggle.setAttribute('aria-label',toggle.title);
+    toggle.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+(playing?pauseIcon:playIcon)+'</svg>';
+  }
+  let autoplay=play&&!navigator.connection?.saveData, visible=false;
+  function updatePreview(){
+    if(!autoplay||!visible||document.hidden||$('dialog[open]')){
+      movie.pause();previewLabel(false);return;
+    }
+    if(!movie.hasAttribute('src'))movie.src=$('.top .tbv').dataset.v;
+    movie.play().catch(error=>{
+      if(error.name==='NotAllowedError'){autoplay=false;previewLabel(false);}
+    });
+  }
+  previewLabel(false);
+  movie.addEventListener('playing',()=>{movie.classList.add('ready');previewLabel(true);});
+  movie.addEventListener('error',()=>{movie.classList.remove('ready');toggle.hidden=true;});
+  new IntersectionObserver(([entry])=>{
+    visible=entry.intersectionRatio>=.25;updatePreview();
+  },{threshold:[0,.25]}).observe(mainPlay);
+  new MutationObserver(updatePreview).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+  document.addEventListener('visibilitychange',updatePreview);
+  addEventListener('folio:motion',({detail})=>{autoplay=detail&&!navigator.connection?.saveData;updatePreview();});
+  reel.append(mainPlay,toggle);
   const sections=all('.intro-copy p',src);
   const topics=el('div','topics');
   const mobileIntro=el('div','short-intro');
@@ -102,14 +136,16 @@ if(document.documentElement.classList.contains('orbit')){
   const test=$('a[href="#test"]',path);
   test.textContent='외줄 테스트 0/6 → 4/12';
   test.onclick=e=>{
-    e.preventDefault();all('.skc .sk')[2].click();jump($('#skills'));
+    e.preventDefault();all('.skc .sk')[2].click();remember('#test');jump($('#skills'));
   };
   steps.append(link('커튼콜 기획서 ↗','../cc/index.html?from=island'),test);
   const pins=el('div','front-links');
   pins.append($('a[href*="sub/axe"]',path),link('핀볼 영상 ↗','https://youtu.be/BcirzU4BLig'),$('a[href="#projects"]',path));
-  intro.append(front,mainPlay,steps,pins,topics,introCopy,mobileIntro);
+  intro.append(front,reel,steps,pins);
+  const story=el('div','story-tabs');
+  story.append(topics,introCopy,mobileIntro);
   $('.how',hero).remove();$('.orbit-links',hero).remove();
-  hero.append(profile,intro);
+  hero.append(profile,intro,story);
   $('.goal').textContent=$('.closing-copy',src).textContent;
   const shortGoal=el('div','short-goal');
   shortGoal.append(el('span','',$('.goal').textContent.split(/(?<=\.)\s/)[0]),button('목표 전문 ＋',()=>read('앞으로의 목표',[copyOf('.closing-copy')])));
@@ -180,7 +216,7 @@ if(document.documentElement.classList.contains('orbit')){
 
   const work=$('#projects'), projects=all('.ft',work);
   const header=el('header','sh');
-  header.append(el('span','folio-num','06'),$('h2',work));work.prepend(header);
+  header.append($('h2',work));work.prepend(header);
   const names=['커튼콜','Doll Eye Pinball','G’olem','갓 오브 워'];
   const projectSources=all('#projects .resume-project,#analysis .analysis-entry',src);
   const showSpec=i=>{
@@ -205,7 +241,7 @@ if(document.documentElement.classList.contains('orbit')){
   };
   const chooser=el('div','work-select'), spotlight=el('div','spotlight');
   const options=names.map((name,i)=>{
-    const b=button(name,()=>showWork(i),'work-pick');
+    const b=button(name,()=>{showWork(i);remember('#work-'+i);},'work-pick');
     b.dataset.work=i;return b;
   });
   chooser.append(...options);header.after(chooser,spotlight);
@@ -262,6 +298,9 @@ if(document.documentElement.classList.contains('orbit')){
   showWork(0);
 
   const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  function remember(hash){
+    if(location.hash!==hash)history.pushState(null,'',hash);
+  }
   function jump(sec,instant=false){
     const top=sec===$('.hero')?0:sec.getBoundingClientRect().top+scrollY-$('.top').offsetHeight-10;
     scrollTo({top,behavior:instant||calm.matches?'instant':'smooth'});
@@ -280,24 +319,28 @@ if(document.documentElement.classList.contains('orbit')){
     if(location.hash==='#analysis'){showWork(3);jump(work,true);return;}
     const match=/^#work-([0-3])$/.exec(location.hash);
     if(match){showWork(+match[1]);jump(work,true);return;}
+    if(location.hash==='#projects')showWork(0);
     const sec=target(location.hash);
     if(sec)jump(sec,true);
   }
   document.addEventListener('click',e=>{
-    // Keep a changed overview under the fixed header, even from halfway down a section.
+    // Preserve the pointer's position while changing the selected card.
     const choice=e.target.closest('.main .work-pick,.main .pick,.main .cv button,.main .skc .sk');
     if(e.isTrusted&&choice){
       const section=choice.closest('.sec');
       requestAnimationFrame(()=>{
-        if(Math.abs(section.getBoundingClientRect().top-$('.top').offsetHeight-10)>3)jump(section,true);
+        const rect=section.getBoundingClientRect(),head=$('.top').offsetHeight;
+        if(rect.height<=innerHeight-head&&(rect.top<head||rect.bottom>innerHeight+1))jump(section,true);
       });
       return;
     }
     const a=e.target.closest('.nv a,.toc a,.hero a,.orbit-links a,.top a');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     const sec=target(a.getAttribute('href'));if(!sec)return;
-    if(a.matches('.hero .front-links a[href="#projects"]'))showWork(0);
-    e.preventDefault();e.stopPropagation();jump(sec);
+    if(sec===work)showWork(0);
+    e.preventDefault();e.stopPropagation();remember(a.hash);jump(sec);
+    const title=$('h1,h2,.lb',sec);
+    if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
   },true);
   addEventListener('hashchange',route);addEventListener('load',route);
   root.classList.add('folio');

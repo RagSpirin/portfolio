@@ -5,6 +5,7 @@ import bpy, sys, os, math
 from mathutils import Vector
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(__file__))
+from souvenir_finish import contact_shade, preview
 import bkit as k
 from bkit import box, prism, B
 from math import sin, cos, pi
@@ -18,7 +19,15 @@ ivory, amber, red, mint, sea, violet, rose, ink, sky, gold, blue, leather = [
     k.mat('ink_%06x' % c, c, .41) for c in
     (0xFFF3D8, 0xFF9945, 0xFA4D47, 0x52FAD7, 0x008F97, 0x7959E7,
      0xFF7691, 0x142144, 0x66CBFF, 0xFFD349, 0x315AC9, 0x78352B)]
-vinyl = k.mat('Island satin', 0xffffff, .41, .085)
+satin = k.mat('Satin porcelain', 0xffffff, .39, .04)
+glaze = k.mat('Enamel', 0xffffff, .185, .165)
+brass = k.mat('Spun brass', 0xffffff, .28, .79)
+paper = k.mat('Ivory paper', 0xffffff, .78)
+finishes = {gold:brass, amber:brass, ivory:paper, ink:glaze, sea:glaze, blue:glaze}
+for m in [satin,glaze,brass,paper]:
+    pigment = m.node_tree.nodes.new('ShaderNodeVertexColor')
+    pigment.layer_name='Pigment'
+    m.node_tree.links.new(pigment.outputs[0],m.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
 roots = []
 
 
@@ -57,7 +66,7 @@ def sparkle(x, y, z, r, m=gold):
 
 
 def collect(index):
-    # 하나의 스킨 재질과 정점색으로 합쳐 책 한 권에 한 번만 그린다.
+    # 색상은 정점에 굽고 표면 반사가 같은 부품끼리 묶는다.
     root = bpy.data.objects.new('read' + str(index), None)
     S.collection.objects.link(root)
     roots.append(root)
@@ -70,8 +79,7 @@ def collect(index):
         for v in layer.data:
             v.color = c
         o.data.color_attributes.active_color = layer
-        o.data.materials.clear()
-        o.data.materials.append(vinyl)
+        o.data.materials[0] = finishes.get(o.data.materials[0],satin)
     bpy.context.view_layer.objects.active = group[0]
     bpy.ops.object.join()
     ob = bpy.context.object
@@ -83,6 +91,7 @@ def collect(index):
     factor = 1.8 / max(ob.dimensions)
     ob.scale = (factor,)*3
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    contact_shade(root)
 
 
 # 0. 재미이론 — 규칙을 발견하는 순간. 마지막 조각은 아직 내려오는 중.
@@ -91,7 +100,8 @@ for m, cells in [(mint, [(0,0),(0,1),(0,2),(1,0)]), (amber, [(2,0),(3,0),(3,1)])
     for x,y in cells:
         p = ((x-1.5)*.435,(y-1.5)*.435+(.18 if m==red else 0),0)
         box(.426,.426,.54,p,m,.068)
-        dot((p[0],p[1],.266),(.093,.093,.024),m)
+        k.cylz(.108,.029,(p[0],p[1],.268),m,.009,20)
+        k.cylz(.07,.012,(p[0],p[1],.285),ivory,.004,20)
 sparkle(-.36,.77,0,.165)
 collect(0)
 
@@ -114,6 +124,15 @@ box(.32,.306,.049,(0,-.624,.35),red,.024)
 box(.053,.191,.035,(0,-.617,.388),ink,.01)
 for s in [-1,1]:
     box(.083,1.65,.849,(s*.607,-.115,-.084),blue,.037)
+for s in [-1,1]:
+    for y in [.85,-.624]:
+        k.cylz(.027,.025,(s*(.576 if y>0 else .109),y,.478 if y>0 else .379),gold,.005,12)
+    for j in range(4):
+        box(.162,.023,.034,(s*.377,-.55-j*.06,.333),blue,.009)
+    box(.246,.079,.695,(s*.455,-.976,-.053),ink,.028)
+    box(.031,.73,.045,(s*.541,.253,.39),gold,.009)
+disc((-.36,-.121,.62), .147,.046,ink)
+disc((-.36,-.1,.62), .087,.041,gold)
 collect(1)
 
 # 2. 숨 — 소프트웨어 객체의 생애 주기. 화면 속 가상 친구.
@@ -130,6 +149,13 @@ for side in [-1,1]:
 dot((0,-.032,.533),(.043,.024,.018),ink)
 for i,m in enumerate([red,gold,mint]):
     dot(((i-1)*.245,-.683+abs(i-1)*.032,.278),(.091,.085,.069),m)
+ring((0,-.013,.321),.602,.023,gold)
+for i in range(12):
+    a=i*pi/6
+    if abs(sin(a))<.8:
+        dot((.673*cos(a),.77*sin(a),.237),.033,gold)
+for s in [-1,1]:
+    dot((s*.119,.071,.55),.014,ivory)
 collect(2)
 
 # 3. 찬란한 멸종 — 범고래가 달 아래 수면을 가르는 장면.
@@ -147,16 +173,24 @@ for side in [-1,1]:
     dot((.771+side*.094,.025,0),(.212,.083,.108),ink,side*.678)
 for x in [-.71,.56,.711]:
     dot((x,-.399,.422),(.197,.077,.049),mint)
+dot((-.621,.089,.265),.028,sky)
+dot((-.625,.095,.28),.014,ink)
+for i,(x,y,r) in enumerate([(.746,-.241,.028),(.833,-.34,.041),(-.817,-.178,.034),(-.89,-.242,.054)]):
+    dot((x,y,.234),r,sky if i%2 else ivory)
+ring((.33,.348,-.322),.451,.019,amber)
 collect(3)
 
 # 4. 상상력 사전 — 열어 둔 노트에서 떠오르는 발상.
 for s in [-1,1]:
     a = s * .178
     k.slab(.752,.86,.063,.165,.033,(s*.386,-.341,-.075),leather,a)
-    k.slab(.672,.742,.06,.126,.04,(s*.363,-.321,.067),ivory,a)
+    for j in range(3):
+        k.slab(.716-j*.018,.78-j*.017,.05,.051,.009,(s*.363,-.321,-.008+j*.069),ivory,a)
     for j in range(3):
         k.slab(.421,.027,.01,.027,.013,(s*.373,-.167-j*.161,.177),sea if j==0 else amber,a)
 box(.113,.897,.11,(0,-.389,.089),red,.038)
+for y in [.056,.131,.206]:
+    ring((0,y,.139),.149,.021,gold,True)
 dot((0,.562,.147),(.394,.381,.312),gold)
 disc((0,.268,.139),.277,.271,amber,.5)
 disc((0,.093,.139),.141,.152,ink)
@@ -178,6 +212,8 @@ for s, m in [(-1,rose),(1,sky)]:
     dot((s*.474,-.174,.285),(.171,.181,.158),m)
     dot((s*.162,-.644,-.063),(.129,.283,.117),violet,s*.2)
 sparkle(.556,.737,.38,.227,gold)
+for i in range(6):
+    dot((.312-.137*i,.696-.058*i,.376),.035-.002*i,gold)
 collect(5)
 
 # 6. 철학은 어떻게 삶의 무기가 되는가 — 서로 다른 의견을 다는 저울.
@@ -196,6 +232,14 @@ for s in [-1,1]:
 dot((0,.552,.052),.154,gold)
 dot((0,.552,.176),.075,ink)
 sparkle(0,.841,0,.16,gold)
+for y,r in [(-.549,.122),(-.435,.108),(.279,.105),(.372,.104)]:
+    disc((0,y,0),r,.043,gold)
+for side in [-1,1]:
+    cy=.553+side*.054
+    for depth in [-.316,.316]:
+        rod((side*.721,cy,0),(side*.721,cy-.652,depth),.015,gold)
+    disc((side*.721,cy-.789,0),.221,.048,gold)
+ring((0,-.727,0),.424,.023,amber,True)
 collect(6)
 
 # 7. 거츠 — 짧은 밧줄과 황동 고리가 달린 닻.
@@ -211,39 +255,15 @@ for i in range(4):
     ring((0,.228-i*.084,0),.127,.046,ivory,True)
 dot((0,-.362,.114),(.179,.179,.063),gold)
 sparkle(0,-.363,.186,.122,red)
+for s in [-1,1]:
+    rod((s*.36,.313,0),(s*.433,.313,0),.117,gold)
+    k.cylz(.045,.048,(s*.573,-.52,.094),gold,.01,16)
+    k.cylz(.029,.04,(s*.306,-.695,.094),gold,.009,16)
+ring((0,.688,0),.221,.022,amber)
+k.cylz(.073,.057,(0,.32,.103),gold,.012,24)
 collect(7)
 
 bpy.ops.export_scene.gltf(filepath=args[0],export_yup=True,export_animations=False,export_texcoords=False,
                           export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_materials='EXPORT')
 if len(args)>1:
-    pigment = vinyl.node_tree.nodes.new('ShaderNodeVertexColor')
-    pigment.layer_name='Pigment'
-    vinyl.node_tree.links.new(pigment.outputs[0],vinyl.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
-    for i,root in enumerate(roots):
-        root.location=B((i%4-1.5)*2.26,(.5-i//4)*2.26,0)
-        root.rotation_euler=(.12,0,-.23)
-    w = bpy.data.worlds.new('world')
-    S.world = w
-    w.use_nodes=True
-    w.node_tree.nodes['Background'].inputs[0].default_value=(.04,.063,.139,1)
-    for xyz, color, energy in [((-4,-5,6),(1,.896,.83),950),((5,-3,4),(.61,.75,1),780),((0,3,4),(.84,.68,1),960)]:
-        lamp=bpy.data.lights.new('Area','AREA')
-        lamp.energy=energy
-        lamp.color=color
-        lamp.size=5
-        obj=bpy.data.objects.new('Light',lamp)
-        S.collection.objects.link(obj)
-        obj.location=xyz
-        obj.rotation_euler=(-obj.location).to_track_quat('-Z','Y').to_euler()
-    cam=bpy.data.cameras.new('cam')
-    cam.type='ORTHO'
-    cam.ortho_scale=9.2
-    co=bpy.data.objects.new('preview',cam)
-    S.collection.objects.link(co)
-    co.location=(0,-12,0)
-    co.rotation_euler=(pi/2,0,0)
-    S.camera=co
-    S.render.resolution_x=1200
-    S.render.resolution_y=600
-    S.render.filepath=args[1]
-    bpy.ops.render.render(write_still=True)
+    preview(roots,4,args[1])

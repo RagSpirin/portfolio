@@ -1,54 +1,24 @@
-// Source the general inventory and each project's tool list from the public résumé.
+// Keep the full tool list in the skills chapter, regardless of the current project.
 if(document.documentElement.classList.contains('folio')){
-  const $=(q,base=document)=>base.querySelector(q);
-  const source=$('#published').content;
-  const wide=matchMedia('(min-width:1101px) and (min-height:640px)');
-  const skills=$('#skills'), hero=$('.hero'), shelf=document.createElement('aside');
+  const section=document.querySelector('#skills');
+  const inventory=document.querySelector('#published').content.querySelector('.career-tool-groups');
+  const shelf=document.createElement('aside');
   shelf.className='toolbox';
   shelf.setAttribute('aria-labelledby','tool-heading');
   const heading=document.createElement('h3');
   heading.id='tool-heading';
   heading.textContent='사용 도구';
-  const scope=document.createElement('p');
-  const inventory=$('.career-tool-groups',source);
-  const works=[...source.querySelectorAll('.resume-project')];
   const groups=document.createElement('div');
   groups.className='tool-rows';
-  shelf.append(heading,scope,groups);
-  // The non-interactive fallback already contains an inline list.
-  const original=$('.tools',skills);
-  $('.th',skills).remove();
-  original.replaceWith(shelf);
-  const toc=$('.toc'), picks=$('.work-select');
-  let last;
-  function populate(){
-    const selected=wide.matches && $('.toc .on a')?.getAttribute('href')==='#projects'
-      ? $('.work-pick[aria-pressed="true"]',picks) : null;
-    const work=works[selected?.dataset.work];
-    const key=work ? selected.dataset.work : 'all';
-    if(last===key)return;
-    last=key;
-    const sourceGroups=work ? work.querySelectorAll('.project-tools .tool-groups>li') : inventory.children;
-    scope.textContent=work ? selected.textContent : '';
-    shelf.dataset.list=key;
-    const rows=Array.from(sourceGroups,group=>{
-      const row=document.createElement('div'),label=document.createElement('h4');
-      label.textContent=group.firstElementChild.textContent;
-      const items=$('ul',group).cloneNode(true);
-      items.className='';
-      row.append(label,items);
-      return row;
-    });
-    groups.replaceChildren(...rows);
+  for(const group of inventory.children){
+    const row=document.createElement('div'), label=document.createElement('h4');
+    label.textContent=group.firstElementChild.textContent;
+    const items=group.querySelector('ul').cloneNode(true);
+    items.className='';
+    row.append(label,items);
+    groups.append(row);
   }
-  function mount(){
-    // A viewport-fixed rail must live outside the transformed chapter container.
-    (wide.matches ? document.body : hero).append(shelf);
-    populate();
-  }
-  const current=new MutationObserver(populate);
-  current.observe(toc,{subtree:true,attributeFilter:['aria-current']});
-  current.observe(picks,{subtree:true,attributeFilter:['aria-pressed']});
-  wide.addEventListener('change',mount);
-  mount();
+  shelf.append(heading,groups);
+  section.querySelector('.th').remove();
+  section.querySelector('.tools').replaceWith(shelf);
 }

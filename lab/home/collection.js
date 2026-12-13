@@ -1,11 +1,11 @@
 import * as T from 'three';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {studioLight} from './studio.js';
 
 // Each model is bound to the original card, not its current screen position.
 const collections={
   skills:['tokens','주요 역량',['길을 밝히는 등불','협동 게임패드','테스트 피드백','팀 깃발','빛의 프리즘']],
   career:['tokens','경력과 경험',['탐험가의 배낭','QA 손노트와 연필','학사모와 졸업장','군번줄']],
-  play:['culture','플레이 기록',['시커 스톤','붉은 도트 하트','리바이어던 도끼와 오메가','20면체 주사위','볼트 문양','파워스타와 스타구슬']],
+  play:['culture','플레이 기록',['초록빛 루피','붉은 도트 하트','리바이어던 도끼와 오메가','20면체 주사위','황무지의 볼트 금고문','파워스타와 스타구슬']],
   film:['culture','영화와 시리즈',['데스 스타','Br과 Ba','콘티넨탈 금화','거꾸로 선 자유의 여신상','철왕좌','트로이 목마']],
   read:['reading','독서 노트',['맞물리는 블록','아케이드 게임기','디지털 생명체','범고래와 달','아이디어 수첩','주의와 기억','판단의 저울','밧줄과 닻']]
 };
@@ -43,8 +43,8 @@ export function attachCollection(entries,loader,scene) {
     if(!viewer.open||!subject)return;
     const width=canvas.clientWidth,height=canvas.clientHeight;
     if(!width||!height)return;
-    renderer.setSize(width,height,false);
-    const aspect=width/height,d=1.29;
+    if(canvas.width!==2*width||canvas.height!==2*height)renderer.setSize(width,height,false);
+    const aspect=width/height,d=1.24;
     camera.left=-Math.max(1,aspect)*d;camera.right=-camera.left;
     camera.top=Math.max(1,1/aspect)*d;camera.bottom=-camera.top;
     camera.updateProjectionMatrix();
@@ -55,15 +55,22 @@ export function attachCollection(entries,loader,scene) {
   const prepare=()=>{
     if(renderer)return;
     renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
-    renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+    // Supersample this small, on-demand canvas even on 1x displays.
+    renderer.setPixelRatio(2);
     camera=new T.OrthographicCamera(-1,1,1,-1,.1,18);camera.position.z=6;
     room=new T.Scene();
-    const pm=new T.PMREMGenerator(renderer),studio=new RoomEnvironment();
-    room.environment=pm.fromScene(studio,.04).texture;
-    studio.dispose();pm.dispose();
-    const sun=new T.DirectionalLight(0xfff2df,1.85),edge=new T.DirectionalLight(0xb6ddff,2.5);
-    sun.position.set(-4,6,7);edge.position.set(4,3,-5);
-    room.add(new T.HemisphereLight(0xf5faff,0x615c86,1.42),sun,edge);
+    studioLight(renderer,room);
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=T.PCFSoftShadowMap;
+    const sun=new T.DirectionalLight(0xffeddc,2.4),edge=new T.DirectionalLight(0xacd7ff,2.1);
+    sun.position.set(-5,7,5);edge.position.set(4,3,-5);
+    sun.castShadow=true;
+    Object.assign(sun.shadow.camera,{near:6,far:15,left:-1.65,right:1.65,top:1.65,bottom:-1.65});
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.mapSize.set(1024,1024);
+    sun.shadow.normalBias=.008;
+    sun.shadow.bias=-.0003;
+    room.add(new T.HemisphereLight(0xf5faff,0x675687,.62),sun,edge);
     new ResizeObserver(draw).observe(canvas);
   };
   function show(info){
@@ -71,7 +78,7 @@ export function attachCollection(entries,loader,scene) {
     if(!p.model)return;
     prepare();active=info;
     const row=inventory.filter(it=>it.key===key);
-    const title=p.host.getAttribute('aria-label')||p.host.querySelector('.bio-body strong,h3')?.textContent||section;
+    const title=p.host.querySelector('.bio-body strong,h3')?.textContent||p.host.getAttribute('aria-label')||section;
     const note=p.host.closest('.shelf')?.querySelectorAll('.note')[p.card];
     const caption=note?.querySelector('.take')?.textContent||p.host.querySelector('.bio-body span')?.textContent||
       ['벽 사이에 틈을 내고 빛을 비춰 다음 발판을 알려 줍니다.','한 사람이 공중에서 봉을 잡는 동안 동료는 지상에서 착지를 준비합니다.','여섯 번 모두 실패한 외줄에 연습 구간을 넣었습니다.','공연과 탈출로에서 같은 조작이 같은 결과를 내도록 규칙을 모았습니다.','좁은 공장을 지나 새벽 하늘이 보이는 장면을 설계했습니다.'][key==='skills'?p.card:-1]||'';
@@ -82,13 +89,16 @@ export function attachCollection(entries,loader,scene) {
     visit.textContent=key==='career'?'이력 보기 →':key==='skills'?'기획 사례 보기 →':'기록 보기 →';
     if(subject)room.remove(subject);
     subject=new T.Group();const mesh=p.model.clone(true);
+    mesh.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;}});
     const box=new T.Box3().setFromObject(mesh),sz=box.getSize(new T.Vector3());
     mesh.position.sub(box.getCenter(new T.Vector3()));subject.add(mesh);
     subject.scale.setScalar(2/Math.max(sz.x,sz.y,sz.z,.01));room.add(subject);
     if(!viewer.open)viewer.showModal();
     viewer.scrollTop=0;
-    const front=info.node==='play1';
-    pitch=front?0:.17;yaw=front?0:-.23;draw();
+    const front=['play1','play3'].includes(info.node);
+    pitch=front?0:.1;yaw=front?0:-.18;
+    if(info.node==='play3')pitch=-.06;
+    draw();
   }
   function cycle(step){
     const group=inventory.filter(i=>i.key===active.key&&i.p.model);

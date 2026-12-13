@@ -49,16 +49,12 @@ mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--ink
 :root.in .chp{opacity:1}
 .chp em{display:block;font-style:normal;font-size:.74rem;color:var(--accent);font-weight:700;letter-spacing:.04em}
 .chp b{display:block;margin-top:6px;font-size:1.2rem;line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
-.chp span{display:block;margin-top:8px;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .chp i{display:block;height:3px;margin-top:8px;background:#ffffff14;border-radius:3px;overflow:hidden}
 .chp u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ga),var(--accent));transition:width .6s}
 .chp.nw b{animation:chpin .7s cubic-bezier(.2,.8,.2,1)!important}
 @keyframes chpin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* 오른쪽: 완성된 캐릭터 */
-#fg{position:fixed;z-index:2;right:max(12px,calc(50vw - 520px - 228px));bottom:11vh;width:200px;height:260px;pointer-events:none;opacity:0;transition:opacity .6s}
-:root.in #fg{opacity:1}
-@media(max-width:1100px){.chp,#fg{display:none}}
+@media(max-width:1100px){.chp,#ci{display:none}}
 
 /* 원본의 개별 글자 색(밝은 바탕용)을 한꺼번에 덮는다 */
 main :is(p,li,dd,td,figcaption,span,div,small,label,cite,em,time,a){color:var(--sub)!important}
@@ -85,7 +81,7 @@ body[data-kit=golem],body[data-kit=golem] *{--accent:#4fe3a1!important;--acc:#4f
 body[data-kit=council],body[data-kit=council] *{--accent:#ffb547!important;--acc:#ffb547!important}
 body[data-kit=qa],body[data-kit=qa] *{--accent:#a6ff7a!important;--acc:#a6ff7a!important}
 body[data-kit=axe],body[data-kit=axe] *{--accent:#86d6ff!important;--acc:#86d6ff!important}
-/* 왼쪽 아이템: 전체 화면 캔버스(끝에서 오른쪽 캐릭터로 건너갈 때 글 위를 짧게 지난다). 이름표는 아이템 바로 아래(자리는 theme.js) */
+/* 왼쪽 소품과 현재 장의 이름표 위치는 theme.js에서 함께 정한다. */
 #ci{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none}
 :root.itm .chp{transform:none;width:176px}
 .chp em{line-height:1.35}
@@ -95,7 +91,3 @@ body[data-kit=axe],body[data-kit=axe] *{--accent:#86d6ff!important;--acc:#86d6ff
 main button[aria-pressed=true]:not(:has(img,picture,video)):not(#_z),main [role=tab][aria-selected=true]:not(#_z){background:var(--ink)!important;border-color:var(--ink)!important}
 /* 위 머리줄(이력서로 돌아가기)이 가운데 단 뒤의 어두운 막에 덮여 반쯤 흐려 보이던 것: 머리줄을 그 막보다 위로 */
 .resume-navigation{z-index:6!important}
-/* 양옆 키우기(형락 님 12/10): 오른쪽 캐릭터를 오른쪽 여백 가운데에 크게 */
-/* 캐릭터는 왼쪽 아이템과 거울처럼: 같은 높이(--iy), 같은 크기(--is), 오른쪽 여백 가운데(--ix). 값은 theme.js 가 넣는다.
-   캔버스 비율 1:1.3 에서 (발판 포함) 캐릭터 키는 캔버스 높이의 약 .83, 캐릭터 가운데는 캔버스 위에서 .53 (캡처로 잰 값) */
-#fg{--fh:calc(var(--is,220px) * 1.45);--fw:calc(var(--fh) / 1.3);width:var(--fw);height:var(--fh);right:calc(var(--ix,115px) - var(--fw) / 2);top:calc(var(--iy,40vh) - var(--fh) * .53 + 18px);bottom:auto}

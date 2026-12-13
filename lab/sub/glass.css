@@ -11,16 +11,24 @@
 :root[data-tone=glass] body::after{display:none}
 :root[data-tone=glass] #bg{filter:blur(1.6px) saturate(.95) brightness(.92);opacity:.72}
 
-/* 가운데 유리 판: 글 단(theme.js 가 잰 --colL)보다 34px 넓게, 홈 구역 판과 같은 남색 유리 */
-:root[data-tone=glass] main::before{content:"";position:fixed;top:0;bottom:0;left:calc(var(--colL,max(230px,50vw - 520px)) - 34px);right:calc(var(--colL,max(230px,50vw - 520px)) - 34px);z-index:-1;pointer-events:none;
+/* 본문 뒤에 반투명 유리 판을 깐다. */
+:root[data-tone=glass] main::before{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,#0d15309c,#0a122896);border-inline:1px solid #ffffff1a;box-shadow:inset 0 1px 0 #ffffff14,0 46px 100px 20px #02061280;
   -webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
-@media(max-width:1100px){:root[data-tone=glass] main::before{left:0;right:0}}
 /* 화면 끝까지 그은 구역 줄(커튼콜 탈출로 머리)은 유리 판 밖으로 나가서 지운다 */
 :root[data-tone=glass] .route-section{border-top-color:transparent!important}
 
-/* 넓은 화면에서 1460px 판(표지, 구역 판)이 양옆 캐릭터와 조립 자리까지 덮지 않게, 홈처럼 양옆 300px 를 남긴다(1440 이하는 그대로 980px) */
-:root[data-tone=glass] body[data-page] main :is(.cover,.pin-cover,.frame,.reflection){max-width:min(1460px,max(980px,100vw - 600px))!important}
+/* 데스크톱에서는 왼쪽에만 소품 공간을 두고 본문과 유리 판을 함께 넓힌다. */
+@media(min-width:1101px){
+  :root[data-tone=glass] main#main{
+    --read-width:min(1140px,100% - 304px);--read-left:calc((100% - var(--read-width)) / 2 + 88px);
+    width:var(--read-width)!important;max-width:none!important;margin-inline:var(--read-left) auto!important
+  }
+  :root[data-tone=glass] main#main::before{left:calc(var(--read-left) - 34px);right:auto;width:calc(var(--read-width) + 68px)}
+  :root[data-tone=glass] main#main>:is(header,article,section),
+  :root[data-tone=glass] main#main :is(.shell,.wrap,.frame){width:100%!important;max-width:100%!important}
+  :root[data-tone=glass] main#main .cover>.wrap{width:94%!important}
+}
 /* 첫 화면 판(핀볼, G'olem, 분석서): 페이지마다 다른 색(자주, 청록) 대신 유리 판 안의 한 단 밝은 남색 판. 핀볼 표지 그림은 옅게 그대로 비친다 */
 :root[data-tone=glass] body[data-page] main :is(.cover,.pin-cover){background:linear-gradient(180deg,#141f44c7,#0e1736c2)!important;border:1px solid #ffffff1a;border-radius:6px;box-shadow:inset 0 1px 0 #ffffff14}
 :root[data-tone=glass] body[data-page=pinball] main .pin-cover{background:linear-gradient(100deg,#111a3cf0,#0e1736e6),url("../../pinball/title-screen.webp") center/cover!important}
@@ -64,13 +72,8 @@
   box-shadow:0 26px 60px -20px #020512b3,inset 0 1px 0 #ffffff14;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 :root[data-tone=glass] .chp em{font-size:13px;letter-spacing:0;color:#a6b5ff}
 :root[data-tone=glass] .chp b{margin-top:6px;font-size:17px;line-height:1.35;color:#f3f5fb}
-:root[data-tone=glass] .chp span{margin-top:8px;font-size:13px;color:#b4bdd4}
 :root[data-tone=glass] .chp i{height:4px;margin-top:9px;background:#ffffff17}
 :root[data-tone=glass] .chp u{background:linear-gradient(90deg,var(--ga),var(--gb))}
-
-/* 오른쪽 캐릭터: 홈처럼 첫 화면부터 보이고, 처음 한 번만 서서히 나타난다 */
-:root[data-tone=glass] #fg{opacity:1}
-@starting-style{:root[data-tone=glass] #fg{opacity:0}}
 
 /* 가장 작은 글자 13px(홈 글자 크기 표와 같은 바닥) */
 :root[data-tone=glass] :is(.profile dt,.shot figcaption span,.split-lanes small,.is-wait small,.gw){font-size:13px!important}
