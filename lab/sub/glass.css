@@ -137,3 +137,47 @@ button:is([aria-pressed=true],[aria-selected=true]){background:#e9f2ff!important
 
 /* 가장 작은 글자 13px(홈 글자 크기 표와 같은 바닥) */
 :root[data-tone=glass] :is(.profile dt,.shot figcaption span,.split-lanes small,.is-wait small,.gw){font-size:13px!important}
+
+/* Preserve the complete game frame and the margins of diagrams and event photographs. */
+body[data-kit=cc] main#main :is(.reel-grid,.shot,.doc-thumb,.zone-img,.zone-concept,.zone-unity,
+  .pursuer-shots,.build-shot,.docs-card-art) :is(img,video),
+body[data-kit=council] main#main .event-grid img{
+  object-fit:contain;object-position:center;background-color:#0a1020
+}
+body[data-kit=cc] main#main .docs-card:hover .docs-card-art img{transform:none}
+body[data-kit=cc] main#main :is(.shot,.case-film,.cover-media) figcaption{flex-wrap:wrap;row-gap:4px}
+body[data-kit=cc] main#main :is(.shot,.case-film,.cover-media) figcaption span,
+body[data-kit=cc] main#main :is(.docs-links,.docs-more) a{
+  white-space:normal;overflow-wrap:anywhere;min-width:0
+}
+@media(max-width:450px){
+  body[data-kit=council] main#main .event-grid img{aspect-ratio:auto}
+}
+
+/* When labels compete for space the numbered key sits under the original screenshot. */
+body[data-kit=axe] main#main .shot:has(.tag:nth-of-type(5)) .tag span{display:none}
+body[data-kit=axe] main#main .shot:has(.tag:nth-of-type(5)) + ol.legend{display:block}
+body[data-kit=axe] main#main .shot + ol.legend{color:var(--sub);overflow-wrap:anywhere;line-height:1.65}
+@media(max-width:1200px){
+  body[data-kit=axe] main#main .shot .tag span{display:none}
+  body[data-kit=axe] main#main .shot + ol.legend{display:block}
+}
+
+/* Keep all notebook text visible at fit-to-screen size. Place navigation outside the paper. */
+#note-view .note-toolbar{flex-wrap:wrap;row-gap:4px}
+#note-view #note-title{min-width:0;overflow-wrap:anywhere;flex:1 1 7em}
+@media(max-width:365px){
+  #note-view #note-title{flex-basis:100%}
+  #note-view .note-toolbar{justify-content:space-between}
+}
+#note-view .note-stage{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1px;
+  --note-limit:max(72px,calc(92dvh - var(--viewer-chrome,110px) - 3px))
+}
+#note-view .note-scroll{grid-column:1/-1;min-width:0;max-height:var(--note-limit);background:#101729}
+#note-view:not(.is-zoomed) .note-scroll img{max-height:var(--note-limit)}
+#note-view .note-stage .note-nav{
+  position:static;margin:0;width:100%;height:42px;border-radius:0;
+  border:0;border-top:1px solid var(--line);box-shadow:none
+}
+#note-view .note-nav svg{height:20px;width:20px}

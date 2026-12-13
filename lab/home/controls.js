@@ -26,8 +26,8 @@ if(document.documentElement.classList.contains('folio')){
   };
   const find=s=>document.querySelector(s);
   const navigation=[...document.querySelectorAll('.toc a')];
-  const icons=['person','stack','case','pad','books','folder','mail'];
-  navigation.forEach((a,i)=>a.prepend(icon(icons[i])));
+  const icons={'#top':'person','#skills':'stack','#career':'case','#play':'pad','#media':'books','#projects':'folder','#goal':'mail'};
+  navigation.forEach(a=>a.prepend(icon(icons[a.hash])));
   find('.front-actions a').prepend(icon('page'));
   find('.front-actions a[href$="#rope-findings"]').prepend(icon('graph'));
   find('.front-actions a[href="#projects"]').append(icon('down'));

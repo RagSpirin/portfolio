@@ -163,8 +163,14 @@
   border-radius:14px;box-shadow:0 15px 48px #06091f52;gap:6px;
   transition:border-color .24s,box-shadow .3s
 }
-.folio .play-reel .reel-preview{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;opacity:0;z-index:-2;pointer-events:none;transition:opacity .36s ease}
+.folio .play-reel .reel-preview{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;opacity:0;z-index:-2;pointer-events:none;transition:opacity .36s ease}
 .folio .play-reel .reel-preview.ready{opacity:1}
+.folio .play-reel:has(.reel-preview.ready) img{opacity:0}
+.folio .play-reel .reel-matte,.folio .project-image:before{
+  content:"";position:absolute;inset:-12%;background:var(--still) center/cover no-repeat;
+  pointer-events:none;filter:blur(18px) brightness(.45)
+}
+.folio .play-reel .reel-matte{z-index:-3}
 .folio .play-reel:before{background:linear-gradient(0deg,#05091af7,transparent 48%),linear-gradient(36deg,#110f23cf,transparent 48%)}
 .folio .play-reel strong{letter-spacing:-.05em;font-size:clamp(36px,3.3vw,55px);font-weight:760}
 .folio .play-reel small{font-weight:540;color:#f1f4fc}
@@ -207,8 +213,8 @@
   width:clamp(62px,6.25vw,100px);height:clamp(44px,7svh,66px);border-radius:6px;
   box-shadow:0 0 0 1px #fff2;transition:transform .25s var(--ease),box-shadow .25s
 }
-.folio .front-links a .feature-thumb img,.folio .clip-link .clip-thumb img{width:100%;height:100%;object-fit:cover}
-.folio .hover-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .28s;pointer-events:none}
+.folio .front-links a .feature-thumb img,.folio .clip-link .clip-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.folio .hover-film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#070b14;opacity:0;transition:opacity .28s;pointer-events:none}
 .folio .hover-film.ready{opacity:1}
 .folio .front-links a>span:last-child{display:grid;gap:1px;white-space:nowrap}
 .folio .front-links .compact-name{display:none}
@@ -243,7 +249,7 @@
   :root.orbit.folio .profile .role{font-size:14px}
   .folio .hero .front-actions{gap:9px}
   .folio .hero .front-actions a{font-size:14px;gap:5px}
-  .folio .hero .front-links .feature-thumb{width:48px;height:42px}
+  .folio .hero .front-links .feature-thumb{width:48px;height:36px}
   .folio .hero .front-links b{font-size:12px}
   :root.orbit.folio .hero .profile .role{max-width:none;white-space:normal;text-wrap:balance;text-align:center}
   .folio .hero .front-links a{font-size:13px}
@@ -376,6 +382,8 @@
 }
 .folio .main .shelf .review-copy button.read-more:after{display:inline-block}
 .folio #career .disclose{margin-right:8px;font-size:18px}
+.folio #career .qa-hint{text-wrap:balance}
+.folio #career .bio-body small{white-space:normal;text-wrap:pretty}
 .folio .main .project-link,.folio .main .project-link:hover{color:#111e36;text-decoration:none}
 .folio .main .inline-actions{column-gap:clamp(12px,1.6vw,24px)}
 .folio .main .read-more{font-weight:580;letter-spacing:-.018em}
@@ -385,7 +393,13 @@
   display:flex;align-items:stretch;gap:5px;background:none;padding:0;border-radius:0
 }
 .folio .work-select{border-bottom:1px solid var(--line)}
+/* Changing the project must not move the tab the reader has just pressed. */
+:root.orbit.folio .main.col>#projects.sec{justify-content:flex-start}
 :root.orbit.folio .main.col>#projects>.sh{border:0;padding-bottom:0}
+.folio .main #projects .spotlight{display:flex;flex:1 0 auto;flex-direction:column;justify-content:center}
+@media(max-width:760px){
+  .folio .main #projects .spotlight{justify-content:flex-start}
+}
 .folio .main :is(.switcher .pick,.work-pick){
   position:relative;background:none;border:0;border-radius:7px 7px 0 0;
   color:#c2cfe7;font-weight:530;box-shadow:none;min-height:40px
@@ -428,21 +442,60 @@
 }
 .folio #skills .ability-panel .inline-actions{gap:0 20px}
 .folio #skills .ability-panel .inline-actions a{color:#e4edff}
-.folio .main :is(#media,#play) .shelf .cv button:not([aria-pressed=true]) img{filter:saturate(.8);transition:filter .22s}
-:root.orbit.folio .main :is(#media,#play) .shelf .cv button:is(:hover,:focus-visible) img{filter:none}
-:root.orbit.folio .main :is(#media,#play) .shelf .cv button[aria-pressed=true]{box-shadow:0 10px 23px #0a0b185e}
 @media(max-width:760px){
   .folio .main .clip-link .clip-thumb{width:100%;height:clamp(38px,6.5svh,70px)}
 }
 .folio .main .clip-link span{display:flex;align-items:center;gap:8px}
 .folio .main .clip-link span:before{content:"";width:9px;height:11px;clip-path:polygon(0 0,100% 50%,0 100%);background:var(--ice)}
 .folio .main .project-fact b{color:#bccee7;font-weight:510}
-:root.orbit.folio .main :is(#media,#play) .shelf .cv button{
-  border-radius:7px;box-shadow:none;outline:2px solid transparent;outline-offset:3px;
-  transition:transform .28s var(--ease),opacity .23s,outline-color .22s
+
+/* Keep the hit targets aligned with the objects, and frame the individual covers. */
+:root.orbit.folio .main.col>:is(#media,#play){
+  justify-content:flex-start;padding-block:clamp(18px,16svh - 94px,136px) 20px;overflow:visible;
+  --jacket:clamp(116px,min(21.6svh,16vw),224px)
 }
-:root.orbit.folio .main :is(#media,#play) .shelf .cv button[aria-pressed=true]{outline-color:var(--ice);opacity:1;box-shadow:none}
-:root.orbit.folio .main .shelf .cv button img{animation:none}
+:root.orbit.folio .main :is(#media,#play) .shelf .cv button{
+  display:flex;align-items:center;justify-content:center;min-width:0;height:var(--jacket);
+  border:0;border-radius:0;box-shadow:none;outline:none;overflow:visible;background:transparent;
+  transition:transform .24s var(--ease),opacity .2s;opacity:.84
+}
+:root.orbit.folio .main :is(#media,#play) .shelf .cv button img{
+  display:block;width:auto;height:auto;max-height:100%;max-width:100%;animation:none;
+  object-fit:contain;object-position:center;transform:none;border-radius:5px;
+  outline:2px solid transparent;outline-offset:3px;box-shadow:0 6px 15px #03081555;
+  transition:outline-color .23s,box-shadow .26s
+}
+:root.orbit.folio .main :is(#media,#play) .shelf .cv button[aria-pressed=true]{opacity:1}
+:root.orbit.folio .main :is(#media,#play) .shelf .cv button[aria-pressed=true] img{
+  outline-color:var(--ice);box-shadow:0 8px 25px #030716af,0 0 14px #a0d8ff30
+}
+:root.orbit.folio .main .shelf.bk .cv button{--jacket:clamp(110px,min(21svh,13.5vw),202px)}
+:root.orbit.folio .main .shelf .review{overflow:visible;height:auto}
+@media(max-height:760px) and (min-width:661px){
+  :root.orbit.folio .main.col>:is(#media,#play){padding-block:15px;--jacket:clamp(108px,19.5svh,146px)}
+}
+@media(min-width:661px) and (orientation:portrait){
+  :root.orbit.folio .main.col>:is(#media,#play){gap:2.4svh;padding-top:8svh}
+  .folio .main .shelf .review{margin-top:3.2svh;padding-top:2.5svh}
+  .folio .main .shelf .review-copy p.pick-note{font-size:17px;line-height:1.72}
+  .folio .main .shelf .record-intro{gap:6px;margin-bottom:1.4svh}
+}
+/* On narrow displays pair each row of objects with its row of covers. */
+@media(max-width:660px){
+  :root.orbit.folio .main.col>:is(#media,#play){padding-block:16px;--jacket:clamp(98px,min(31vw,14svh),145px)}
+  :root.orbit.folio .main :is(#media,#play) .shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}
+  :root.orbit.folio .main #media .shelf.bk{grid-template-columns:repeat(4,minmax(0,1fr))}
+  :root.orbit.folio .main .shelf.bk .cv button{--jacket:clamp(80px,min(23.5vw,13.5svh),133px)}
+  :root.orbit.folio .main .shelf :is(.cv,.obr){display:contents}
+  .folio .shelf :is(.record-intro,.review){grid-column:1/-1}
+  .folio .shelf .review{grid-row:6;margin-top:11px}
+  :root.orbit.folio .main .shelf .obr .ob{grid-row:2;height:clamp(35px,5.3svh,56px)}
+  .folio .shelf .cv button{grid-row:3}
+  :root.orbit.folio .main .shelf:not(.bk) .obr .ob:nth-child(n+4),
+  :root.orbit.folio .main .shelf.bk .obr .ob:nth-child(n+5){grid-row:4;margin-top:6px}
+  .folio .shelf:not(.bk) .cv button:nth-child(n+4),.folio .shelf.bk .cv button:nth-child(n+5){grid-row:5}
+  .folio .shelf .record-intro{grid-row:1}
+}
 .folio .main .record-intro .hint{align-items:center}
 .folio .shelf .review-title h3{color:#fafcff}
 .folio .main .record-stats a,:root.orbit.folio .main .record-stats .library-launch:not([hidden]){
@@ -468,6 +521,14 @@
 .folio dialog:is(.reader,.object-view){border-radius:14px;background:#111b30;border-color:#e6eeff40}
 .folio dialog:is(.reader,.object-view)>header{background:#141f36ec;backdrop-filter:blur(17px)}
 .folio dialog .dismiss{border-radius:50%}
+.folio .object-copy,.folio .object-view header span{overflow-wrap:anywhere}
+.folio .object-view header button,.folio .object-tools button{flex:none}
+.folio .object-view :is(header,.object-tools){gap:10px}
+.folio .reader .reader-head{gap:10px}
+.folio .reader-page :is(.aw,.cap,.ev.pr .zm,.co-op,.iterations,.wipe) img{object-fit:contain}
+.folio .reader-page .wipe{background:#070c19}
+.folio .reader-page .ev.pr .zm{aspect-ratio:auto}
+.folio .reader-page .ev.pr .zm img{height:auto}
 .folio dialog .interest button{font-weight:550;border:none;border-radius:7px;background:#e4edff0a}
 @media(max-width:660px){
   :root.orbit.folio .main.col>.sec>.sh{gap:7px}
@@ -491,7 +552,7 @@
   .folio .main .clip-link span{gap:4px}
   .folio .main .clip-link span:before{width:7px;height:8px}
   .folio .main .record-intro .hint{gap:0 6px}
-  :root.orbit.folio .main :is(#media,#play) .shelf .cv button{outline-offset:1px;border-radius:4px}
+  :root.orbit.folio .main :is(#media,#play) .shelf .cv button img{outline-offset:2px;border-radius:4px}
   .folio #skills .skill-cases li{grid-template-columns:10px 1fr}
   :root.orbit.folio .fin .fw .ct{gap:0 14px}
   .folio .fw .pdf-links{font-size:13px;flex-wrap:wrap}
@@ -520,7 +581,7 @@
   :root.orbit.folio .main.col>#projects.sec>.sh{padding-bottom:7px}
 }
 @media(min-width:1000px){
-  :root.orbit.folio .main.col>#projects.sec{gap:clamp(10px,1.8svh,21px);padding-block:15px}
+  :root.orbit.folio .main.col>#projects.sec{gap:clamp(10px,1.8svh,21px);padding-block:clamp(18px,14svh - 72px,100px) 22px}
   .folio .spotlight{min-height:0}
   .folio .main .project-copy{gap:clamp(6px,1.15svh,13px)}
   .folio .clip-list{margin-top:clamp(10px,1.7svh,22px)}
@@ -576,7 +637,10 @@
   .folio .main .pick:hover,.folio .topics .topic:hover,.folio .main .bio-link:hover,
   .folio .main .clip-link:hover{background-color:#e1edff10;color:white}
   :root.orbit.folio .main :is(#media,#play) .shelf .cv button:hover{
-    transform:translateY(-4px);outline-color:#e5edffb5;opacity:1
+    transform:translateY(-3px);opacity:1
+  }
+  :root.orbit.folio .main :is(#media,#play) .shelf .cv button:not([aria-pressed=true]):hover img{
+    outline-color:#e5edffb5
   }
   :root.orbit.folio .main .model-ready.hv{background:radial-gradient(ellipse at 50% 65%,#81e5fd33,transparent 70%)}
 }

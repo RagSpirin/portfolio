@@ -87,6 +87,10 @@ if(document.documentElement.classList.contains('orbit')){
   spill.width=32;spill.height=18;spill.setAttribute('aria-hidden','true');
   const light=spill.getContext('2d');
   const poster=$('img',mainPlay);
+  const matte=el('i','reel-matte');
+  matte.setAttribute('aria-hidden','true');
+  matte.style.setProperty('--still','url("'+poster.src+'")');
+  mainPlay.prepend(matte);
   function bounce(frame){
     if(!light||root.dataset.motion==='off'||!reel.isConnected)return;
     light.drawImage(frame,0,0,32,18);
@@ -300,6 +304,7 @@ if(document.documentElement.classList.contains('orbit')){
     const p=projects[i],source=$(':scope>.shot,:scope>.ph .shot',p);
     const img=$('img',source).cloneNode();img.loading='lazy';
     const photo=button('',()=>source.click(),'project-image');
+    photo.style.setProperty('--still','url("'+img.src+'")');
     if(i===0)photo.dataset.preview=source.dataset.v;
     else if(i===1)photo.dataset.preview='../../pinball/gameplay.mp4';
     photo.append(img,el('span','',i===0?'플레이 영상 · 53초':'이미지 확대'));
@@ -373,7 +378,7 @@ if(document.documentElement.classList.contains('orbit')){
     if(hash==='#top')return $('.hero');
     if(hash==='#test')return $('#skills');
     if(hash==='#goal'||hash==='#fin')return $('.fw');
-    return [...groups,work].find(g=>'#'+g.id===hash);
+    return [work,...groups].find(g=>'#'+g.id===hash);
   };
   function route(){
     if(location.hash==='#test')all('.skc .sk')[2].click();
@@ -396,7 +401,19 @@ if(document.documentElement.classList.contains('orbit')){
       const section=choice.closest('.sec');
       requestAnimationFrame(()=>{
         const rect=section.getBoundingClientRect(),head=$('.top').offsetHeight;
-        if(rect.height<=innerHeight-head&&(rect.top<head||rect.bottom>innerHeight+1))jump(section,true);
+        if(rect.height<=innerHeight-head){
+          if(rect.top<head||rect.bottom>innerHeight+1)jump(section,true);
+          return;
+        }
+        // Reveal the new review on a phone without scrolling the selected cover under the header.
+        // Keyboard navigation, swipes and dialog actions retain their reading position.
+        if(!choice.matches('.cv button')||!e.detail||innerWidth>660)return;
+        const shelf=choice.closest('.shelf');
+        if(shelf.querySelector('.review').getBoundingClientRect().bottom<=innerHeight-12)return;
+        // Align whole rows of objects and covers, never half of the introductory line.
+        const start=shelf.querySelector('.obr .ob')||shelf.querySelector('.cv button');
+        const distance=start.getBoundingClientRect().top-head-12;
+        if(distance>12)scrollTo({top:scrollY+distance,behavior:calm.matches?'instant':'smooth'});
       });
       return;
     }
@@ -413,12 +430,17 @@ if(document.documentElement.classList.contains('orbit')){
 
   // Re-align a chapter on rotation or window resize only if it was already lined up.
   // Scrolling partway through a longer section leaves the reader in control.
-  const chapters=[...groups,work,$('.fw')];
+  const chapters=[work,...groups,$('.fw')];
   let aligned, width=innerWidth, height=innerHeight;
   function trackChapter(){
     if(innerWidth!==width||innerHeight!==height)return;
     const top=$('.top').offsetHeight+10;
     aligned=chapters.find(node=>Math.abs(node.getBoundingClientRect().top-top)<12);
+    // A mobile reader can also be aligned with the top row of covers.
+    if(!aligned&&width<=660){
+      const row=all('.shelf:not([hidden]) .obr .ob:first-child').find(el=>Math.abs(el.getBoundingClientRect().top-top)<12);
+      aligned=row?.closest('.sec');
+    }
   }
   addEventListener('load',trackChapter);
   addEventListener('onscrollend' in window?'scrollend':'scroll',trackChapter,{passive:true});

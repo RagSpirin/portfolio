@@ -28,9 +28,28 @@
   const kit = document.body.dataset.kit;
   const key = {pinball:'pin', golem:'go', council:'co'}[kit] || kit;
   const footerBack = document.querySelector('#scene-end a[href$="#work"]');
-  header.querySelector('.sl-pages').setAttribute('aria-label', '작업 목록');
+  const pages = header.querySelector('.sl-pages');
+  pages.setAttribute('aria-label', '작업 목록');
+  // The portfolio's project tabs, document switcher and footer follow the same order.
+  const workOrder = ['cc','pinball','golem','axe'];
+  const projectIndex = workOrder.indexOf(kit);
+  if (island) {
+    const links = new Map(Array.from(pages.querySelectorAll('a'), a => [new URL(a.href).pathname.split('/').at(-2), a]));
+    const ordered = [...workOrder, 'qa', 'council'].map(id => links.get(id)).filter(Boolean);
+    pages.append(...ordered);
+    const current = ordered.findIndex(a => a.hasAttribute('aria-current'));
+    const [prev, next] = document.querySelectorAll('#scene-end nav > a');
+    if (current >= 0 && prev && next) {
+      const before = ordered[(current + ordered.length - 1) % ordered.length];
+      const after = ordered[(current + 1) % ordered.length];
+      prev.href = before.href;
+      prev.textContent = '← 이전 ' + before.textContent;
+      next.href = after.href;
+      next.textContent = '다음 ' + after.textContent + ' →';
+    }
+  }
   footerBack.textContent = workLabel;
-  address.hash = island ? ({cc:'work-0',pin:'work-1',go:'work-2',axe:'work-3'}[key] || 'career') : 'work-' + key;
+  address.hash = island ? (projectIndex >= 0 ? 'work-' + projectIndex : 'career') : 'work-' + key;
   back.href = footerBack.href = address.href;
   // Keep labels accessible. The static document uses text arrows if JS is unavailable.
   const paths = {
@@ -67,7 +86,6 @@
   header.querySelector('.tbk').prepend(icon('mail'));
   root.querySelectorAll('.sl-play i').forEach(node => node.replaceChildren(icon('play')));
   root.querySelectorAll('.sl-zoom').forEach(node => node.replaceChildren(icon('expand')));
-  const pages = header.querySelector('.sl-pages');
   const selected = pages.querySelector('[aria-current]');
   if (selected && pages.scrollWidth > pages.clientWidth) {
     const offset = selected.getBoundingClientRect().left - pages.getBoundingClientRect().left;
@@ -184,6 +202,7 @@
   const scalePhoto = () => {
     const enlarged = screen.classList.toggle('sl-enlarged');
     zoom.textContent = enlarged ? '화면 맞춤' : '더 크게';
+    if (!enlarged) screen.scrollTo(0, 0);
   };
   zoom.onclick = scalePhoto;
 
@@ -311,6 +330,18 @@
   }
   caption.setAttribute('aria-live', 'polite');
   screen.before(gallery);
+  // Reserve the exact control height, even after late font loads or device rotation.
+  function fitViewer(dialog, bars) {
+    const fit = new ResizeObserver(() => {
+      if (!dialog.open) return;
+      const height = bars.reduce((sum, bar) => sum + bar.offsetHeight, 0);
+      dialog.style.setProperty('--viewer-chrome', height + 'px');
+    });
+    bars.forEach(bar => fit.observe(bar));
+  }
+  fitViewer(view, [caption.parentElement, gallery]);
+  const notes = document.getElementById('note-view');
+  if (notes) fitViewer(notes, [notes.querySelector('.note-toolbar'), notes.querySelector('.note-prev')]);
   view.addEventListener('keydown', e => {
     if (gallery.hidden || e.altKey || e.ctrlKey || e.metaKey || screen.classList.contains('sl-enlarged')) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;

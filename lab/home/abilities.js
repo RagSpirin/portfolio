@@ -9,10 +9,10 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
   detail.before(panel);
 
   const covers=[
-    ['curtaincall/assets/escape-final-concept.webp','커튼콜 탈출로 구상도','30% 50%'],
+    ['curtaincall/assets/escape-final-concept.webp','커튼콜 탈출로 구상도'],
     ['curtaincall/assets/m3-tightrope-duet.webp','두 단원이 함께 건너는 외줄'],
     ['curtaincall/assets/played-m2-practice.webp','외줄 리허설 구간'],
-    ['student-council/weekly-meeting.webp?v=face-edit-3','학생회 주간 회의','58% 50%'],
+    ['student-council/weekly-meeting.webp?v=face-edit-3','학생회 주간 회의'],
     ['assets/hagia-sophia.webp','아야 소피아 대성당 내부']
   ];
 
@@ -82,10 +82,9 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
 
   function show(i){
     const {name,front,points}=entries[i];
-    const [file,alt,position]=covers[i];
+    const [file,alt]=covers[i];
     const art=el('a','case-art zm'),image=el('img','');
     image.src=art.href='../../'+file;image.alt=alt;
-    if(position)image.style.objectPosition=position;
     art.append(image,el('span','',alt));
     const intro=el('div','ability-intro');
     const [headline,action,url]=examples[i];

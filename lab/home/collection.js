@@ -117,6 +117,8 @@ export function attachCollection(entries,loader,scene) {
     const target=key==='career'?p.host.querySelector('.bio-link'):p.host;
     target?.focus({preventScroll:true});
     if(key==='career')target?.click();
+    // Open the full text directly, even when it falls below two rows of covers.
+    p.host.closest('.shelf')?.querySelector('.open-meta')?.click();
   };
   viewer.onclick=e=>{if(e.target===viewer)viewer.close();};
   viewer.onclose=()=>{grip=null;};

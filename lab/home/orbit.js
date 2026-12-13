@@ -1,5 +1,10 @@
 if (document.documentElement.classList.contains('orbit')) {
   const find = s => document.querySelector(s);
+  // Show the work before the résumé. Keep the legacy scene and goal section intact.
+  const projects=find('#projects').closest('.pj');
+  find('.hero').after(projects);
+  const navWork=find('.nv a[href="#projects"]');
+  if(navWork)find('.nv a[href="#skills"]')?.before(navWork);
   const photo = find('.hero .pt');
   photo.insertAdjacentHTML('afterbegin',`<div class="orbit-portrait" aria-hidden="true"><i></i><i></i><i></i></div>`);
   const how = find('.hero .how');

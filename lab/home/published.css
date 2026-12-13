@@ -46,7 +46,7 @@
 .folio .fw .gw .gl{margin:6px 0 12px;font-size:15px}
 .folio .fw .gw .goty{display:grid;grid-template-columns:repeat(6,1fr);list-style:none;padding:0;gap:12px;margin:0}
 .folio .fw .gw .goty li{display:flex;flex-direction:column;text-align:left;gap:4px;min-width:0}
-.folio .fw .gw .goty li img{border-radius:8px;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
+.folio .fw .gw .goty li img{border-radius:8px;width:100%;height:auto;aspect-ratio:1.5;object-fit:contain}
 .folio .fw .gw .goty li :is(span,b){position:static;line-height:1.4;font-size:13px;color:white}
 .folio .fw .gw .goty li span{font-size:12px;color:#bad8f4}
 @media(max-width:1100px){
@@ -74,22 +74,19 @@
 }
 
 .folio .published-caption figcaption{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;color:#bedaff}
-.folio .short-intro,.folio .short-goal,.folio #career .brief-career,
-.folio .main .review-copy .review-opening,.folio .main .shelf .review-copy .inline-actions .open-review{display:none}
+.folio .short-intro,.folio .short-goal,.folio #career .brief-career{display:none}
 @media(max-width:900px),(max-width:1100px) and (max-height:930px),(max-height:680px){
-  :root.orbit.folio .hero .lead-work p.one,.folio .main .review-copy p.pick-note,
-  .folio .main .shelf .review-copy .inline-actions .open-meta{display:none}
-  .folio .short-intro,.folio .main .review-copy p.review-opening{display:block;text-align:left;font-size:15px;line-height:1.52;letter-spacing:-.02em}
+  :root.orbit.folio .hero .lead-work p.one{display:none}
+  .folio .short-intro{display:block;text-align:left;font-size:15px;line-height:1.52;letter-spacing:-.02em}
   .folio .short-intro .read-more,.folio .short-goal .read-more{display:inline;margin-left:8px;font-size:14px;white-space:nowrap}
-  .folio .main .shelf .review-copy .inline-actions .open-review{display:inline-flex}
   .folio #career .career-copy{display:none}
   .folio #career .brief-career{display:block}
 }
 @media(max-width:660px){
   :root.orbit.folio .fin .fw .goal{display:none}
   .folio .short-goal{display:block;text-align:left;font-size:15px;line-height:1.6}
-  .folio .fw .gw .goty{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:10px}
-  .folio .fw .gw .goty li{flex:0 0 42%;scroll-snap-align:start}
+  .folio .fw .gw .goty{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 9px;padding-bottom:8px}
+  .folio .fw .gw .goty li{min-width:0}
   .folio .fw .gw .goty li b{word-break:keep-all;overflow-wrap:anywhere}
   .folio .fw .gw .gl{font-size:14px}
   .folio .fw .ct{gap:7px}

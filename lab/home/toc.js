@@ -1,7 +1,8 @@
 // The only desktop section selector. The highlight follows the section in view.
 (() => {
   const ST = [['소개', '.hero'], ['주요 역량', '#skills', 'skills'], ['개인 이력', '#career', 'career'], ['플레이 스토리', '#play', 'play'], ['영화와 책', '#media', 'media'], ['프로젝트', '#projects'], ['목표와 연락', '.fw']]
-    .map(([n, s, k]) => [n, document.querySelector(s), k]).filter(x => x[1]);
+    .map(([n, s, k]) => [n, document.querySelector(s), k]).filter(x => x[1])
+    .sort((a,b) => a[1] === b[1] ? 0 : a[1].compareDocumentPosition(b[1]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
   if (!ST.length) return;
   const root = document.documentElement, nav = document.createElement('nav'); nav.className = 'toc'; nav.setAttribute('aria-label', '목차');
   nav.innerHTML = '<p class="tt">목차</p><ol></ol>';

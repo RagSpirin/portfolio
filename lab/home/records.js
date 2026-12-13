@@ -93,8 +93,19 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     history.append($('.picks-head h4',source),list);
   }
 
+  // Break a long reflection once, at a sentence boundary. Keep all original words.
+  function reviewText(copy){
+    const body=el('p','pick-note');
+    const ends=copy.length>210?[...copy.matchAll(/(?<=다\.)\s+/g)].map(m=>m.index)
+      .filter(n=>n>copy.length*.23&&n<copy.length*.77):[];
+    const split=ends.sort((a,b)=>Math.abs(copy.length/2-a)-Math.abs(copy.length/2-b))[0];
+    if(split)body.append(copy.slice(0,split),el('span','thought',copy.slice(split)));
+    else body.textContent=copy;
+    return body;
+  }
+
   function restoreNote(note,pick){
-    const {about,keys,aspect,shot,shotAlt,shotPos,shotZoom}=pick.dataset;
+    const {about,keys,aspect,shot,shotAlt}=pick.dataset;
     const old=all('.compare,a.proof-link',note);
     const title=$('h5',pick).textContent,by=$('.pick-by',pick);
     const keyline=el('p','ky');
@@ -118,7 +129,6 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     if(shot){
       const proof=el('a','zm record-shot'),frame=el('span',''),img=el('img','');
       proof.href=img.src=shot;img.alt=shotAlt;img.loading='lazy';
-      img.style.transformOrigin=shotPos;img.style.transform='scale('+shotZoom+')';
       frame.append(img);proof.append(frame,el('small','',shotAlt));note.append(proof);
     }
     note.append(...old);
@@ -135,17 +145,17 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     function render(k){
       const note=notes[k],{title,by,aspect,copy}=entries[k];
       choose(covers,k);notes.forEach((n,j)=>n.hidden=j!==k);
-      $('.bigc',pk).src=$('img',covers[k]).src;
+      const original=$('img',covers[k]);
+      const enlarged=$('.bigc',pk);
+      enlarged.src=original.src;enlarged.alt=title+' 표지';
       const text=el('div','review-copy'),heading=el('div','review-title');
       heading.append(el('h3','',title),el('b','overline',aspect));
       if(by)heading.append(el('span','review-author',by.textContent));
-      text.append(heading,el('p','pick-note',copy));
-      text.append(el('p','review-opening',$('.take',note).textContent));
+      text.append(heading,reviewText(copy));
       const links=el('div','inline-actions');
-      const meta=$('.compare',note)?'장면 비교와 감상 읽기':i===2?'독서 노트 읽기':'감상 전문 읽기';
+      const meta=$('.compare',note)?'장면 비교 보기':i===2?'책 정보와 독서 노트':'작품 정보와 감상';
       const openNote=()=>read(title,[pk],'full-note');
-      links.append(button(meta,openNote,'read-more open-meta'),
-        button(i===2?'독서 노트 전문':'감상 전문',openNote,'read-more open-review'));
+      links.append(button(meta,openNote,'read-more open-meta'));
       if(i===2&&k===4)links.append(button('제가 쓴 QA 손노트',()=>all('#career .bio-link')[1].click()));
       const proof=$('a.proof-link',note);if(proof)links.append(proof.cloneNode(true));
       text.append(links);review.replaceChildren(text);
