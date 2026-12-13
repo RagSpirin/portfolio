@@ -43,45 +43,12 @@
   display:grid;gap:4px;margin:0;padding:0;
   line-height:1.55;letter-spacing:-.02em
 }
-.folio #skills .skill-images{min-width:0;display:grid;align-items:center;gap:6px}
-.folio #skills .example-toggle{
-  display:flex;flex-wrap:wrap;gap:4px;margin:9px 0 0
+.folio #skills .case-text .ability-survey{
+  width:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;
+  padding:8px 0 0;border-top:1px solid var(--line);
+  font-size:clamp(14px,1.02vw,16px);line-height:1.5
 }
-.folio #skills .example-toggle button{
-  display:flex;align-items:center;justify-content:center;padding:4px 9px;
-  min-height:30px;min-width:40px;font:inherit;font-size:13px;font-weight:560;
-  line-height:1.35;letter-spacing:-.02em;border:1px solid #aec9ff38;
-  color:#dce8ff;background:#10204173;border-radius:6px;cursor:pointer;
-  transition:color .2s,background-color .2s,border-color .2s
-}
-.folio #skills .example-toggle button:is(:hover,:focus-visible){background:#a3cdff30;border-color:#bee7ffba}
-.folio #skills .example-toggle button[aria-pressed=true]{
-  color:#0e1c37;background:#d3eaff;border-color:#edf7ff;box-shadow:0 1px 13px #82c7ff21
-}
-.folio #skills .skill-images .case-art[hidden]{display:none}
-.folio #skills .skill-images .case-art{margin:0;box-sizing:border-box}
-.folio #skills .paired-views{grid-template-columns:1fr 1fr}
-.folio #skills .skill-images .case-art span{
-  font-size:12.5px;line-height:1.4;padding:20px 9px 7px;word-break:keep-all;text-align:left
-}
-.folio #skills .paired-views .case-art span{padding:10px 7px 5px;font-size:12px}
-.folio #skills .goal-survey{
-  box-sizing:border-box;display:grid;width:100%;gap:5px;padding-top:8px;
-  border-top:1px solid var(--line);font-size:13px;line-height:1.35;color:#d6e3fb
-}
-.folio #skills .goal-survey b{font-size:14px;font-weight:590;color:#fff}
-.folio #skills .survey-row{
-  display:grid;align-items:center;grid-template-columns:5.6em 1fr 4.6em;gap:8px
-}
-.folio #skills .survey-row strong{
-  font-variant-numeric:tabular-nums;text-align:right;font-weight:650;color:var(--ice)
-}
-.folio #skills .survey-track{border-radius:8px;background:#9cbbee24;overflow:hidden}
-.folio #skills .survey-track i{
-  display:block;height:6px;border-radius:inherit;transform-origin:left;background:#a6bddd
-}
-.folio #skills .survey-row:last-child i{background:linear-gradient(90deg,#8ab9fd,#baf8ff)}
-@keyframes survey-fill{from{transform:scaleX(0)}}
+.folio #skills .ability-survey strong{font-weight:630;color:var(--ice);font-variant-numeric:tabular-nums}
 .folio .main #skills .ability-panel .inline-actions{gap:6px 10px;margin-top:2px}
 .folio .main #skills .inline-actions .action-link{
   padding:0 13px;min-height:39px;font-size:clamp(14px,1.05vw,16px)
@@ -91,14 +58,14 @@
   to{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:no-preference){
-  :root.folio #skills .ability-panel:before{
+  :root.folio:not([data-motion=off]) #skills .ability-panel:before{
     transition:left .38s var(--ease)
   }
-  :root.folio #skills .ability-panel>:is(.ability-intro,.skill-images,.case-text){
+  :root.folio:not([data-motion=off]) #skills .ability-panel>:is(.ability-intro,.case-art,.case-text){
     animation:case-in .34s var(--ease)
   }
-  :root.folio #skills .ability-panel>.case-text{animation-duration:.42s}
-  :root.folio #skills .survey-track i{animation:survey-fill .5s var(--ease) .08s backwards}
+  :root.folio:not([data-motion=off]) #skills .ability-panel>.case-text{animation-duration:.42s}
+  :root.folio[data-motion=off] #skills .ability-panel .case-text{animation:none}
 }
 @media(min-width:661px){
   .folio .main #skills .ability-panel{min-height:clamp(251px,34svh,305px)}
@@ -108,16 +75,6 @@
   .folio .main #skills .ability-panel .inline-actions{gap:6px}
   .folio .main #skills .ability-intro h3{font-size:17px}
   .folio .main #skills .inline-actions :is(.action-link,.read-more){font-size:14px;padding-inline:8px}
-}
-@media(min-width:661px){
-  .folio #skills .ability-panel .skill-images.paired-views{
-    grid-template-columns:1fr;justify-self:center;width:min(100%,clamp(152px,25svh,235px))
-  }
-  .folio #skills .ability-panel .paired-views .case-art{aspect-ratio:16/9}
-}
-@media(min-width:661px) and (max-width:1210px){
-  .folio #skills .example-toggle button{padding-inline:6px;font-size:12.5px}
-  .folio #skills .skill-images .case-art span{font-size:12px}
 }
 .folio .reader-page.ability-page .co-op{margin-top:20px}
 .folio .reader-page.ability-page .skp>.pts li{padding-inline-start:26px}
@@ -136,15 +93,12 @@
   .folio #skills .ability-intro .overline{font-size:13px}
   .folio #skills .ability-intro h3{font-size:16px;line-height:1.35;margin-top:3px}
   .folio #skills .ability-panel .case-art{aspect-ratio:1.38}
-  .folio #skills .paired-views{grid-template-columns:1fr;gap:4px}
-  .folio #skills .paired-views .case-art{aspect-ratio:16/9}
-  .folio #skills .example-toggle button{padding-inline:6px;min-height:34px;font-size:12px}
-  .folio .main #skills .ability-panel .skill-images .case-art span{
+  .folio .main #skills .ability-panel .case-art span{
     font-size:0;justify-content:flex-end;padding:12px 6px 6px
   }
-  .folio .main #skills .ability-panel .skill-images .case-art span:after{width:13px;height:13px}
+  .folio .main #skills .ability-panel .case-art span:after{width:13px;height:13px}
   .folio #skills .ability-panel .case-text{grid-area:2/1/3/3}
-  .folio #skills .goal-survey{padding-top:6px;gap:4px}
+  .folio #skills .case-text .ability-survey{padding-top:7px}
   .folio #skills .skill-cases li{gap:2px}
   .folio .main #skills .ability-panel .inline-actions{gap:6px}
 }

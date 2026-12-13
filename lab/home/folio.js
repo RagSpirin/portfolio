@@ -42,8 +42,7 @@ if(document.documentElement.classList.contains('orbit')){
   for (const a of [...all('a[href]',src),...all('a[href]')]) {
     let href=a.getAttribute('href');
     for(const [from,to] of Object.entries(articles)) {
-      const prefix='../../'+from+'/index.html';
-      if(href===prefix||href.startsWith(prefix+'#'))href='../'+to+'/index.html'+href.slice(prefix.length);
+      if(href==='../../'+from+'/index.html')href='../'+to+'/index.html';
     }
     if(/^\.\.\/(cc|sub\/[^/]+)\/index\.html(?:#|$)/.test(href))a.setAttribute('href',href.replace('index.html','index.html?from=island'));
   }
@@ -83,8 +82,8 @@ if(document.documentElement.classList.contains('orbit')){
   mountShowcase({intro,$,el,button,choose,link});
   // The unabridged copy remains in 소개 전문. These are short first-person excerpts.
   const stories=[
-    ['어디서 웃고, 언제 손을 멈추는지 봅니다.',
-      '커튼콜을 만들 때는 기본 도형으로 외줄부터 만들었습니다. 팀원들과 번갈아 건너며 보상이 없어도 다시 도전하고 싶은지 살폈습니다.'],
+    ['외줄을 건너는 것만으로도 재밌을까?',
+      '커튼콜의 첫 외줄은 기본 도형으로 만들었습니다. 팀원들과 번갈아 건너며 보상이 없어도 다시 도전하고 싶은지 확인했습니다.'],
     ['대포를 쏘고 나면 땅에 남은 친구는 뭘 할까?',
       '한 명이 날아가는 동안 다른 한 명은 기다리기만 했습니다. 그래서 트램펄린을 들고 달려가 친구를 받게 했습니다.'],
     ['고등학교 축제에서 QR 코드로 보물찾기를 만들었습니다.',
@@ -129,7 +128,7 @@ if(document.documentElement.classList.contains('orbit')){
   window.restoreAbilities({src,read,button,el,choose,$,all});
 
   mountExperience({src,read,button,el,copyOf,$,all});
-  const restoreRecord=window.restoreRecords({src,read,button,el,choose,$,all});
+  window.restoreRecords({src,read,button,el,choose,$,all});
 
   const work=$('#projects'), projects=all('.ft',work);
   const header=el('header','sh');
@@ -204,8 +203,6 @@ if(document.documentElement.classList.contains('orbit')){
     deck.remove();
     const screen=$('.project-screen',spotlight);
     screen.classList.remove('screening');
-    const pitch=$('.project-pitch',spotlight);
-    if(pitch?.dataset.original)pitch.textContent=pitch.dataset.original;
     for(const b of all('[data-film-url]',spotlight))b.dataset.preview=b.dataset.filmUrl;
     all('button',screen).forEach(b=>b.inert=false);
     all('.clip-link',spotlight).forEach(b=>b.setAttribute('aria-pressed','false'));
@@ -228,11 +225,6 @@ if(document.documentElement.classList.contains('orbit')){
     }
     film.src=control.dataset.filmUrl;
     filmLabel.textContent=label;
-    const pitch=$('.project-pitch',spotlight);
-    if(pitch){
-      pitch.dataset.original??=pitch.textContent;
-      pitch.textContent=control.dataset.explain||pitch.dataset.original;
-    }
     film.setAttribute('aria-label',label);
     film.focus({preventScroll:true});
     const box=screen.getBoundingClientRect();
@@ -244,7 +236,6 @@ if(document.documentElement.classList.contains('orbit')){
   function showWork(i){
     const previous=work.dataset.feature;
     if(previous===String(i)&&spotlight.childElementCount)return;
-    const outgoing=$('.project-image > img:not(.past-frame)',spotlight);
     stopWorkFilm();
     choose(options,i);
     work.dataset.feature=i;
@@ -257,14 +248,6 @@ if(document.documentElement.classList.contains('orbit')){
     photo.style.setProperty('--still','url("'+img.src+'")');
     screen.append(photo);
     photo.append(img);
-    if(outgoing?.complete&&outgoing.naturalWidth){
-      const layer=outgoing.cloneNode();
-      layer.alt='';layer.className='past-frame';photo.append(layer);
-      const finish=()=>{
-        if(layer.isConnected)layer.animate({opacity:[1,0]},{duration:calm.matches?130:380,easing:'ease-out'}).onfinish=()=>layer.remove();
-      };
-      img.decode().then(finish,finish);
-    }
     if(i<2){
       photo.dataset.preview=i===0?source.dataset.v:'../../pinball/gameplay.mp4';
       photo.onclick=()=>screenFilm(photo,names[i]+' 플레이 영상');
@@ -284,7 +267,7 @@ if(document.documentElement.classList.contains('orbit')){
     if(i===0)pitch.textContent='공연으로 돈을 벌고 대기실에서 단서를 찾습니다. 무대에서 익힌 묘기로 서커스를 탈출합니다.';
     text.append(overline,title,pitch);
     const actions=el('div','inline-actions'),docLink=$(':scope > a.bt',p).cloneNode();
-    docLink.className='project-link';docLink.textContent=['커튼콜 기획서','보드 기획서','창업 기록 보기','전투 분석서'][i];
+    docLink.className='project-link';docLink.textContent=['프로젝트 보기','프로젝트 보기','창업 기록 보기','분석서 읽기'][i];
     docLink.setAttribute('aria-label',names[i]+' '+docLink.textContent);
     const facts=all('dl>div',spec);
     const fact=(label,content,style='')=>{
@@ -300,10 +283,10 @@ if(document.documentElement.classList.contains('orbit')){
       ][i],'own-work');
     }else fact($('dt',facts[1]).textContent,$('dd',facts[1]).textContent,'own-work');
     const [key,result,hash]=[
-      ['외줄 완주','1차 6회 중 0회 → 2차 12회 중 4회','rope-compare'],
-      ['수리 규칙','같은 단추와 다른 단추를 맞힌 결과 비교','brooch-routes'],
-      ['팀 성과','교내 창업아이디어 대회 입상 · 학생창업유망팀 300 선정','startup-path'],
-      ['카메라','도끼를 던지고 회수하는 네 장면 비교','camera-timeline']
+      ['외줄 완주','1차 6회 중 0회 → 2차 12회 중 4회','rope-findings'],
+      ['수리 부품','기획한 4종 중 3종을 게임에 적용','parts'],
+      ['팀 성과','교내 창업아이디어 대회 입상 · 학생창업유망팀 300 선정','results'],
+      ['분석 사례','도끼가 손에 돌아오는 1초 동안의 연출','recall']
     ][i];
     const proof=el('a','work-proof',result);
     proof.href=docLink.href+'#'+hash;
@@ -331,11 +314,6 @@ if(document.documentElement.classList.contains('orbit')){
         const b=button('',()=>screenFilm(b,'커튼콜 · '+clip.textContent),'clip-link');
         const im=$('img',c).cloneNode();im.alt='';
         b.title=clip.dataset.caption;
-        b.dataset.explain=[
-          '둘이 한 줄을 건넙니다. 한 사람의 움직임이 다른 사람의 균형에 어떤 영향을 주는지 볼 수 있습니다.',
-          '한 명이 대포를 타고 날아가면, 땅에 남은 사람이 트램펄린을 옮겨 착지를 돕습니다.',
-          '공장에서 추격자를 피해 갈림길로 흩어졌다가 마지막 작업장에서 다시 만나 출구를 엽니다.'
-        ][k];
         b.dataset.preview=c.dataset.v;
         b.setAttribute('aria-pressed','false');
         b.setAttribute('aria-label',clip.textContent+' 영상 재생, '+seconds+'초');
@@ -347,9 +325,6 @@ if(document.documentElement.classList.contains('orbit')){
     }
   }
   showWork(0);
-  document.addEventListener('folio:work',e=>{
-    if(e.detail!==null)showWork(e.detail);
-  });
 
   const calm=matchMedia('(prefers-reduced-motion: reduce)');
   function remember(hash){
@@ -367,9 +342,6 @@ if(document.documentElement.classList.contains('orbit')){
   };
   function route(){
     if(location.hash==='#test')all('.skc .sk')[2].click();
-    const shelf=restoreRecord(location.hash);
-    if(shelf){jump(shelf,true);return;}
-    if(location.hash==='#media')$('#media .switcher .pick:first-child:not([aria-pressed=true])')?.click();
     if(location.hash==='#books'){
       $('#media .switcher .pick:last-child')?.click();
       jump($('#media'),true);
@@ -378,6 +350,7 @@ if(document.documentElement.classList.contains('orbit')){
     if(location.hash==='#analysis'){showWork(3);jump(work,true);return;}
     const match=/^#work-([0-3])$/.exec(location.hash);
     if(match){showWork(+match[1]);jump(work,true);return;}
+    if(location.hash==='#projects')showWork(0);
     const sec=target(location.hash);
     if(sec)jump(sec,true);
   }
@@ -410,9 +383,8 @@ if(document.documentElement.classList.contains('orbit')){
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     const sec=target(a.getAttribute('href'));if(!sec)return;
     if(a.hash==='#test')all('.skc .sk')[2].click();
-    const active=sec.querySelector('.shelf:not([hidden]) .cv button[aria-pressed=true]');
-    const hash=sec===work?'#work-'+work.dataset.feature:active?.dataset.record?'#'+active.dataset.record:a.hash;
-    e.preventDefault();e.stopPropagation();remember(hash);jump(sec);
+    if(sec===work)showWork(0);
+    e.preventDefault();e.stopPropagation();remember(a.hash);jump(sec);
     const title=$('h1,h2,.lb',sec);
     if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
   },true);

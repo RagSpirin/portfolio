@@ -451,39 +451,3 @@ body[data-kit=council] #scene-lead .sl-media.sl-paper{background:#edf2fc}
 }
 @keyframes sl-arrive{from{transform:translateY(5px);opacity:.62}to{transform:translateY(0);opacity:1}}
 @media print{#scene-header,#scene-lead,#scene-end{display:none!important}}
-
-/* Carry each production's palette from the stills into controls and reading progress. */
-#scene-lead .sl-halo{
-  position:absolute;inset:-230px auto auto -310px;width:620px;height:460px;pointer-events:none;
-  background:radial-gradient(ellipse,color-mix(in srgb,var(--work-light) 13%,transparent),transparent 69%);
-  opacity:0;transition:opacity .42s,translate .5s cubic-bezier(.22,.76,.32,1)
-}
-:root[data-motion=on] #scene-lead .sl-halo.lit{opacity:1}
-#scene-lead .sl-steps:before{background:var(--work-light);box-shadow:0 0 14px color-mix(in srgb,var(--work-light) 38%,transparent)}
-#scene-lead .sl-steps button[aria-pressed=true]{color:var(--work-light)}
-#scene-lead :is(button,a):focus-visible{outline:2px solid var(--work-light);outline-offset:3px}
-#scene-lead :is(.sl-steps,.sl-index,.sl-actions) :is(a,button){transition:background-color .25s,color .2s,scale .2s,box-shadow .2s}
-#scene-lead :is(.sl-steps,.sl-index,.sl-actions) :is(a,button):active{scale:.975}
-#scene-lead .sl-steps:before{transition:transform .39s cubic-bezier(.2,.8,.24,1)}
-#scene-lead .sl-stack>figure{transition:opacity .29s ease}
-#scene-lead .sl-stack>figure[aria-hidden=true]{transition:opacity .29s ease,visibility 0s .29s}
-@supports(animation-timeline:scroll()){
-  #scene-header:after{
-    content:"";position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none;transform-origin:left;
-    background:linear-gradient(90deg,transparent,var(--work-light,var(--sl-ice)) 65%,white);
-    animation:sl-read linear both;animation-timeline:scroll(root block)
-  }
-  @keyframes sl-read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-}
-@media(prefers-reduced-motion:reduce){
-  #scene-lead .sl-steps:before,#scene-lead .sl-stack>figure{transition:none!important}
-  #scene-lead :is(.sl-steps,.sl-index,.sl-actions) :is(a,button):active{scale:1}
-}
-
-/* A shared lead link opens with the page title and work selector in view. */
-#scene-lead :is(#rope-compare,#brooch-routes,#qa-workflow,#camera-timeline){scroll-margin-top:300px}
-#scene-lead #startup-path{scroll-margin-top:clamp(96px,80svh,760px)}
-#scene-lead .sl-steps:has(>button[aria-pressed=true]):before{background:var(--work-light)}
-@media(max-width:760px){
-  #scene-lead #startup-path{scroll-margin-top:32px}
-}
