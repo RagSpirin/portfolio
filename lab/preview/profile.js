@@ -92,61 +92,19 @@
     return trigger;
   }
 
-  const careerHead=section(career, '경력과 경험');
-  const inspect=document.createElement('button');
-  inspect.type='button';
-  inspect.className='inspect';
-  inspect.textContent='3D 소품 보기 ⤢';
-  inspect.dataset.objects='career';
-  inspect.setAttribute('aria-haspopup','dialog');
-  careerHead.append(inspect);
-  const columns = make('div', 'career');
-  const timeline = make('div', 'timeline');
-  const entries = all('#career .career-entry');
-  // Graduation in February follows the January end of the QA role.
-  for (const [index, url] of [[2], [1,'../sub/council/index.html'], [0,'../sub/qa/index.html']]) {
-    const entry = entries[index];
-    const row = make('article', 'row');
-    const details = make('div', 'details');
-    const meta = make('div', 'meta');
-    meta.append(make('span', 'type', text('dt', entry.closest('dd').parentElement)));
-    const date = one('time', entry);
-    if (date) meta.append(date.cloneNode(true));
-    const heading = make('h3', 'company');
-    heading.append(one('.career-heading span', entry).cloneNode(true));
-    const facts = one('.career-facts', entry).cloneNode(true);
-    facts.className = 'pr-facts';
-    details.append(meta, heading, facts);
-    row.append(one('.career-icon', entry).cloneNode(), details);
-    if (url) {
-      const jump = link('jump', url);
-      jump.append(make('strong', 'action', text('.card-label strong', entry)),
-        make('small', 'context', index === 0 ? '퀘스트 검수와 오류 재현' : '새내기 배움터 운영'));
-      row.append(jump);
-    } else {
-      const image = one('.award-zoom img', entry);
-      const award = {label:text('.award-cert figcaption', entry), url:one('.award-zoom', entry).getAttribute('href'), image, alt:image.alt};
-      const full = imageLink(award, [award], 0);
-      full.append(make('span', 'action', award.label + ' ⤢'));
-      row.append(full);
-    }
-    timeline.append(row);
-  }
-  // Project summaries also appear in the printable résumé.
-  const samples = all('#career .print-project');
-  if (samples.length) {
-    const disclosure = make('details', 'samples');
-    const summary = make('summary', 'toggle', samples.map(x => text('dt', x)).join(' · '));
-    disclosure.append(summary);
-    samples.forEach((project, i) => {
-      const summaryLink = link('sample', i === 0 ? '../cc/index.html' : '../sub/pinball/index.html');
-      summaryLink.append(one('h3', project).cloneNode(true), one('p', project).cloneNode(true));
-      disclosure.append(summaryLink);
-    });
-    timeline.append(disclosure);
-  }
-  const tools = make('div', 'tools');
-  tools.append(make('h3', 'subtitle', text('#career .career-tools dt')));
+  const course = all('#career .career-entry')[2];
+  const certificate = one('.award-zoom img', course);
+  const award = {label:text('.award-cert figcaption', course), url:one('.award-zoom', course).getAttribute('href'), image:certificate, alt:certificate.alt};
+  const full = imageLink(award, [award], 0);
+  full.textContent = '공로상 보기 ⤢';
+  document.getElementById('award').append(full);
+
+  const tools = make('details', 'tools');
+  const compact = matchMedia('(max-width:760px)');
+  const toolLayout = () => { tools.open = !compact.matches; };
+  toolLayout();
+  compact.addEventListener('change', toolLayout);
+  tools.append(make('summary', 'subtitle', text('#career .career-tools dt')));
   const groups = make('dl', 'groups');
   all('#career .career-tool-group').forEach(group => {
     const part = make('div', 'group');
@@ -158,8 +116,7 @@
     groups.append(part);
   });
   tools.append(groups);
-  columns.append(timeline, tools);
-  career.append(columns);
+  document.getElementById('projects').append(tools);
 
   const aboutHeader = section(about, '자기소개');
   const badge = make('div', 'badge');

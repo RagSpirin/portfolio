@@ -236,7 +236,7 @@
     const index = hashIndex();
     if (index >= 0) {
       selectGroup(index);
-      window.scrollTo(0,0);
+      section.scrollIntoView();
     } else if (location.hash === '#library' || !panel.hasChildNodes()) selectGroup(0);
   }
   followHash();

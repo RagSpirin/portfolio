@@ -83,7 +83,7 @@ function tick(ms){
   dirty=false;
   last=ms;
   if(!paused){
-    frame.time+=dt*.32;
+    frame.time+=dt*.20;
     frame.pulse[2]+=dt*.75;
     for(let i=0;i<2;i++)frame.pointer[i]+=(target[i]-frame.pointer[i])*(1-Math.exp(-dt*2.65));
   }

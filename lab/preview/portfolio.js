@@ -171,7 +171,7 @@
     });
     display('담당 업무와 도구','specs',selector,detail);
   }
-  const commands={pdf:()=>display('포트폴리오 PDF','compact',one('#downloads').content.cloneNode(true)),
+  const commands={pdf:()=>display('이력서 및 포트폴리오 PDF','compact',one('#downloads').content.cloneNode(true)),
     contact,specs};
   all('[data-open]').forEach(b=>b.onclick=commands[b.dataset.open]);
 
@@ -186,7 +186,7 @@
   const works=[
     {
       credit:'2~4인 협동 탈출 게임  ·  팀장  ·  Unity',
-      blurb:'서커스 공연에서 배운 묘기로 공장을 탈출합니다. 저는 4인 팀을 이끌며 외줄타기와 인간 대포의 협동 규칙을 설계했습니다. 마지막 탈출로는 Unity로 직접 만들었습니다.',
+      blurb:'서커스 단원들이 함께 묘기를 부려 공장을 탈출하는 게임입니다. 4인 팀을 이끌며 외줄타기와 인간 대포의 규칙을 설계하고, 마지막 탈출 구간을 직접 만들었습니다.',
       action:'기획 과정 보기',glow:'#859bff',
       source:['기획서 원본 ↗','https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG']
     },{
@@ -216,9 +216,9 @@
       jump:['행사 준비 과정','#prep-title']
     }
   ];
-  const work=one('#work'),profile=one('#profile'),rail=one('.works');
+  const work=one('#work'),rail=one('.works');
   const feature=one('#feature'),detail=one('#detail'),source=one('#source-link');
-  let current=-1,hoverTimer;
+  let current=-1;
   const indexOf=key=>tiles.findIndex(b=>b.dataset.doc===key);
   const cacheKey='jhr-selected-work';
   const still=(name,path,alt,fit='contain')=>({name,src:'../../'+path+'.webp',alt,fit});
@@ -286,7 +286,7 @@
   const reel=one('.reel'),openMedia=one('#media-open'),footage=one('.footage');
   const takeList=one('.takes'),bar=one('.transport'),toggle=one('#media-toggle');
   const [elapsed,total]=all('time',bar),track=one('input',bar);
-  let take,preview=null,manualPause=prefersStatic.matches&&!moving(),inView=true;
+  let take,preview=null,manualPause=prefersStatic.matches&&!moving(),inView=false;
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   function reflect(){
     const isPlaying=preview&&!preview.paused&&!preview.ended;
@@ -305,7 +305,7 @@
   }
   function syncPreview(){
     if(!preview)return;
-    if(manualPause||document.hidden||work.hidden||!inView||one('dialog[open]')){
+    if(manualPause||document.hidden||!inView||one('dialog[open]')){
       preview.pause();
       return;
     }
@@ -323,7 +323,7 @@
     img.style.objectFit=entry.fit||'contain';
     img.onerror=()=>{
       img.onerror=null;
-      img.src=one('img',tiles[current]).src;
+      img.src=scenes[tiles[current].dataset.doc][0].src;
       img.alt=tiles[current].getAttribute('aria-label');
     };
     footage.replaceChildren(img);
@@ -403,7 +403,7 @@
   window.addEventListener('pageshow',syncPreview);
   document.addEventListener('visibilitychange',syncPreview);
   prefersStatic.addEventListener('change',()=>{
-    manualPause=prefersStatic.matches;
+    manualPause=prefersStatic.matches&&!moving();
     syncPreview();
   });
 
@@ -414,7 +414,6 @@
     if(distance)rail.scrollBy({left:distance,behavior:moving()?'smooth':'instant'});
   }
   function select(index,remember=true){
-    clearTimeout(hoverTimer);hoverTimer=0;
     const i=(index+tiles.length)%tiles.length;
     if(current===i){reveal(tiles[i]);return;}
     const btn=tiles[i],item=works[i];
@@ -422,14 +421,13 @@
     tiles.forEach((b,k)=>{b.setAttribute('aria-pressed',i===k);b.tabIndex=i===k?0:-1;});
     work.dataset.selected=btn.dataset.doc;
     work.style.setProperty('--glow',item.glow);
-    one('h1',feature).textContent=btn.getAttribute('aria-label');
+    one('h2',feature).textContent=btn.getAttribute('aria-label');
     one('#credit').textContent=item.credit;
     one('[data-open="specs"]').hidden=i>3;
     showWork(btn.dataset.doc);
     source.textContent=(item.source||item.jump)[0];
     source.href=item.source ? item.source[1] : detail.href+item.jump[1];
     source.target=item.source?'_blank':'_self';
-    one('.counter b').textContent=String(i+1).padStart(2,'0');
     if(remember){
       flash(one('.copy',feature),'change');
       history.replaceState(history.state,'','#work-'+btn.dataset.doc);
@@ -437,70 +435,61 @@
     try{sessionStorage.setItem(cacheKey,btn.dataset.doc);}catch{}
     reveal(btn);
   }
-  function route(){
-    const hash=location.hash.slice(1);
-    const pane=['games','films','books'].includes(hash)?'library':hash==='profile'?'career':hash;
-    const panes=all('#profile>section');
-    const isProfile=panes.some(p=>p.id===pane);
-    work.hidden=isProfile;
-    profile.hidden=!isProfile;
-    document.documentElement.dataset.zone=isProfile?pane:'work';
-    one('.skip').href=isProfile?'#'+pane:'#work';
-    for(const a of all('#sections a,.profile-tabs a')){
-      if(a.hash==='#'+(a.closest('#sections')?(isProfile?'profile':'work'):pane))a.setAttribute('aria-current','page');
+  // Deep links from individual case studies still refer to the original work keys.
+  document.documentElement.dataset.zone='work';
+  const menu=all('#sections a');
+  const parts=menu.map(a=>one(a.hash));
+  const mast=one('.mast');
+  function locate(){
+    const line=mast.getBoundingClientRect().bottom+innerHeight*.2;
+    let active=0;
+    parts.forEach((node,i)=>{if(node.getBoundingClientRect().top<=line)active=i;});
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)active=menu.length-1;
+    menu.forEach((a,i)=>{
+      if(i===active)a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
-    }
-    for(const p of panes)p.hidden=p.id!==pane;
-    if(!isProfile){
-      let i=hash.startsWith('work-')?indexOf(hash.slice(5)):-1;
-      if(i<0&&hash==='work'){
-        i=current;
-        if(i<0)try{i=indexOf(sessionStorage.getItem(cacheKey));}catch{}
-      }
-      select(Math.max(0,i),false);
-    }
-    syncPreview();
-    window.scrollTo(0,0);
+    });
+  }
+  function route(){
+    const key=location.hash.slice(1);
+    let i=key.startsWith('work-')?indexOf(key.slice(5)):-1;
+    if(key==='work'&&current<0)try{i=indexOf(sessionStorage.getItem(cacheKey));}catch{}
+    if(current<0||i>=0)select(Math.max(0,i),false);
+    if(key.startsWith('work-')||key==='profile')work.scrollIntoView();
+    locate();
   }
   route();
   window.addEventListener('hashchange',route);
-  window.addEventListener('resize',()=>{if(!work.hidden)reveal(tiles[current]);});
+  window.addEventListener('scroll',locate,{passive:true});
+  window.addEventListener('resize',()=>{locate();reveal(tiles[current]);});
+  window.addEventListener('load',()=>{
+    const key=location.hash.slice(1);
+    if(['projects','skills','library','about','games','films','books','preview'].includes(key)){
+      const section=['games','films','books'].includes(key)?one('#library'):document.getElementById(key);
+      section.scrollIntoView();
+    }
+    locate();
+  });
   tiles.forEach((btn,i)=>{
-    btn.onclick=()=>select(i);
-    // A stationary cursor may land on a new tile after resize or navigation.
-    // Only intentional mouse movement should start a preview.
-    btn.onpointermove=e=>{
-      if(e.pointerType!=='mouse'||e.buttons||!matchMedia('(hover:hover)').matches||i===current)return;
-      if(!e.movementX&&!e.movementY)return;
-      if(hoverTimer)return;
-      hoverTimer=setTimeout(()=>{
-        hoverTimer=0;
-        if(!work.hidden&&!stage.open&&btn.matches(':hover')){
-          select(i);
-          if(rail.contains(document.activeElement))btn.focus({preventScroll:true});
-        }
-      },220);
+    btn.onclick=()=>{
+      select(i);
+      const screen=one('.showcase');
+      if(matchMedia('(max-width:980px)').matches && screen.getBoundingClientRect().bottom>innerHeight)
+        screen.scrollIntoView({block:'start',behavior:moving()?'smooth':'instant'});
     };
-    btn.onpointerleave=()=>{clearTimeout(hoverTimer);hoverTimer=0;};
     btn.onkeydown=e=>{
-      if(e.key==='Enter'&&i===current){e.preventDefault();detail.click();}
+      const next={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:tiles.length-1}[e.key];
+      if(next===undefined||e.metaKey||e.altKey||e.ctrlKey)return;
+      e.preventDefault();
+      select(next);
+      tiles[current].focus({preventScroll:true});
     };
-    btn.onfocus=()=>{if(btn.matches(':focus-visible'))select(i);};
   });
-  document.addEventListener('keydown',e=>{
-    if(e.defaultPrevented||e.target===track||work.hidden||one('dialog[open]')||e.metaKey||e.altKey||e.ctrlKey)return;
-    const next={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:tiles.length-1}[e.key];
-    if(next===undefined)return;
-    e.preventDefault();
-    select(next);
-    tiles[current].focus({preventScroll:true});
-  });
-  all('.counter button').forEach((b,i)=>b.onclick=()=>select(current+(i?1:-1)));
   let start;
-  work.addEventListener('touchstart',e=>{
+  one('.showcase').addEventListener('touchstart',e=>{
     start=!e.target.closest('button,a,input,.works')&&e.touches.length===1?e.touches[0]:null;
   },{passive:true});
-  work.addEventListener('touchend',e=>{
+  one('.showcase').addEventListener('touchend',e=>{
     if(!start)return;
     const end=e.changedTouches[0],dx=end.clientX-start.clientX;
     if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(end.clientY-start.clientY))select(current+(dx<0?1:-1));

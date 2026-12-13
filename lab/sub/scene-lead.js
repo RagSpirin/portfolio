@@ -12,9 +12,9 @@
   address.hash = '';
   home.href = address.href;
   home.textContent = brand.textContent;
-  home.setAttribute('aria-label', brand.textContent + ' 포트폴리오 홈');
+  home.setAttribute('aria-label', brand.textContent + ' 이력서 처음으로');
   brand.replaceChildren(home);
-  const workLabel = '작업 선택';
+  const workLabel = '이력서';
   const kit = document.body.dataset.kit;
   const key = {pinball:'pin', golem:'go', council:'co'}[kit] || kit;
   const footerBack = document.querySelector('#scene-end a[href$="#work"]');

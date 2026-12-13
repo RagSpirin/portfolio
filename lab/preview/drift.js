@@ -2,7 +2,7 @@
 // stays clear even at the widest tilt and the narrowest desktop breakpoint.
 const drift=document.getElementById('drift');
 const work=document.getElementById('work');
-const deck=work?.querySelector('.deck'),profile=document.querySelector('#profile .profile-tabs');
+const deck=work?.querySelector('.deck'),profile=document.querySelector('#profile #projects');
 if(drift&&deck&&profile)startDrift(drift);
 
 function startDrift(canvas){
@@ -33,7 +33,7 @@ function startDrift(canvas){
       band=media.height;
       // A landscape phone uses the side-by-side layout, so the left edge of
       // the movie may be in the middle of the page. Only use real gutters.
-      left=right=Math.min(media.left-bounds.left,bounds.right-media.right)-2;
+      left=right=Math.min(left,right,media.left-bounds.left-2,bounds.right-media.right-2);
     }
     if(!allowed())stage?.clear();
     update();
@@ -55,7 +55,7 @@ function startDrift(canvas){
     if(!allowed()||stage.lost())return;
     const fixed=still();
     if(!fixed&&last&&now-last<(lite?62:32)){frame=requestAnimationFrame(draw);return;}
-    if(last&&!fixed)time+=.32*Math.min(.09,(now-last)/1000);
+    if(last&&!fixed)time+=.22*Math.min(.09,(now-last)/1000);
     last=now;
     stage.render(width,height,left,right,time,home,work.dataset.selected,portrait,top,band);
     if(!fixed)frame=requestAnimationFrame(draw);

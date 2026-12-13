@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#141835">
-<title>주형락 · 게임 기획 포트폴리오</title>
-<meta name="description" content="협동 게임 커튼콜의 기획과 구현, 핀볼 시스템 설계, 전투 분석, 펄어비스 QA 경험을 플레이 영상과 작업 기록으로 소개합니다.">
+<title>주형락 | 게임 기획자 이력서</title>
+<meta name="description" content="게임 기획자 주형락의 이력서입니다. 펄어비스 QA 경력과 협동 게임 커튼콜, 핀볼 등 프로젝트별 담당 업무와 플레이 영상을 확인할 수 있습니다.">
 <script>
 if(location.pathname.endsWith('/lab/preview')) history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash);
 try { document.documentElement.dataset.motion=localStorage.getItem('jhr-motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'); } catch {}
@@ -47,78 +47,148 @@ try { document.documentElement.dataset.motion=localStorage.getItem('jhr-motion')
 <canvas id="drift" aria-hidden="true"></canvas>
 <a href="#work" class="skip">본문으로 건너뛰기</a>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="#top"><svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true"><path fill="#c6e9ff" d="M12 2h4v18h-4v5H4v-4H0v-6h5v5h6V7H7V2z"/><path d="M19 7h5v7h6V7h5v22h-5V19h-6v10h-5z" fill="#d7ceff"/><path d="M28 0v6M25 3h6" stroke="#ffda89" stroke-width="2"/></svg><b>주형락</b><small>게임 기획자</small></a>
-  <nav id="sections" aria-label="포트폴리오"><a href="#work" aria-current="page">작업</a><a href="#profile">프로필</a></nav>
+  <a class="brand" href="#top" aria-label="주형락 이력서 처음으로"><svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true"><path fill="#c6e9ff" d="M12 2h4v18h-4v5H4v-4H0v-6h5v5h6V7H7V2z"/><path d="M19 7h5v7h6V7h5v22h-5V19h-6v10h-5z" fill="#d7ceff"/><path d="M28 0v6M25 3h6" stroke="#ffda89" stroke-width="2"/></svg><b>주형락</b></a>
+  <nav id="sections" aria-label="이력서 목차"><a href="#work" aria-current="location">이력서</a><a href="#projects">프로젝트</a><a href="#skills">주요 역량</a><a href="#library">게임·영화·책</a><a href="#about">자기소개</a></nav>
   <div class="utilities">
+    <a class="jump-preview" href="#preview">대표 작업 ↓</a>
     <button id="motion" title="배경 움직임 멈추기" aria-label="배경 움직임 멈추기"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg></button>
-    <button data-open="pdf" aria-label="포트폴리오 PDF 다운로드">PDF <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></button>
+    <button data-open="pdf" aria-label="이력서 및 포트폴리오 PDF 다운로드">PDF 다운로드 <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></button>
     <button data-open="contact">연락처</button>
   </div>
 </div></header>
 <main>
-  <section id="work" aria-label="프로젝트와 경험" tabindex="-1">
+  <section id="work" aria-label="주형락 이력서" tabindex="-1">
     <div class="wall" aria-hidden="true">
       <div class="haze"></div>
       <div class="dust"></div>
       <canvas id="aurora"></canvas>
     </div>
     <div class="deck wrap">
-      <div class="works" role="group" aria-label="작업 선택" aria-controls="feature media-open">
-        <button data-doc="cc" data-url="../cc/index.html" aria-label="커튼콜" aria-pressed="true"><span><img src="../../curtaincall/assets/m3-cannon-catch.webp" alt=""></span><strong>커튼콜</strong></button>
-        <button data-doc="pin" data-url="../sub/pinball/index.html" aria-label="DOLL EYE PINBALL" aria-pressed="false"><span><img src="../../pinball/teddy-boss.webp" alt=""></span><strong>핀볼</strong></button>
-        <button data-doc="axe" data-url="../sub/axe/index.html" aria-label="리바이어던 도끼" aria-pressed="false"><span><img src="../../analysis/leviathan-axe/img/axe-hero.webp" alt=""></span><strong>전투 분석</strong></button>
-        <button data-doc="go" data-url="../sub/golem/index.html" aria-label="G’olem" aria-pressed="false"><span><img src="../../golem/village-concept.webp" alt=""></span><strong>G’olem</strong></button>
-        <button data-doc="qa" data-url="../sub/qa/index.html" aria-label="펄어비스 QA" aria-pressed="false"><span><img src="../../qa-journal/notes/welcome-kit.webp" alt=""></span><strong>펄어비스 QA</strong></button>
-        <button data-doc="co" data-url="../sub/council/index.html" aria-label="새내기 배움터" aria-pressed="false"><span><img src="../../student-council/orientation-stage.webp" alt=""></span><strong>학생회</strong></button>
-      </div>
-      <div class="controls" role="group" aria-label="다른 작업 선택">
-        <div class="counter"><button aria-label="이전 작업" aria-keyshortcuts="ArrowLeft">‹</button><span><b>01</b> / 06</span><button aria-label="다음 작업" aria-keyshortcuts="ArrowRight">›</button></div>
-      </div>
-      <div class="spotlight">
-        <div id="feature">
-          <div class="copy" aria-live="polite" aria-atomic="true">
-            <p id="credit"></p>
-            <h1>커튼콜</h1>
-            <p id="blurb"></p>
+      <div class="resume">
+        <div class="identity">
+          <img width="103" height="128" src="../home/joo-cut.webp" fetchpriority="high" alt="주형락 증명사진">
+          <div>
+            <h1>주형락 <span>게임 기획자</span></h1>
+            <p>협동 게임의 규칙과 레벨을 설계합니다.<br>Unity로 구현하고 플레이테스트로 검증합니다.</p>
           </div>
-          <div class="actions">
-            <a class="primary" id="detail" href="../cc/index.html">기획 과정 보기</a>
-            <a id="source-link" href="https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG" target="_blank" rel="noopener">기획서 원본 ↗</a>
-          </div>
-          <button class="work-notes" data-open="specs" aria-haspopup="dialog">담당 업무와 도구 <span aria-hidden="true">＋</span></button>
         </div>
-        <div class="reel">
-          <div class="screen">
-            <button type="button" id="media-open" aria-haspopup="dialog" aria-label="크게 보기">
-              <span class="footage"></span>
-              <span class="enlarge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M3 12v5h5M12 3h5v5M12 17h5v-5"/></svg><span>크게 보기</span></span>
-            </button>
-            <div class="transport" hidden>
-              <button id="media-toggle" type="button" aria-label="영상 재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7z"/></svg></button>
-              <time>0:00</time>
-              <input type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치">
-              <time>0:00</time>
+        <address aria-label="연락처">
+          <a href="mailto:robot1227@naver.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>robot1227@naver.com</a>
+          <a href="tel:+821022964283"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H4c-1 0-2 1-2 2 2 10 7 15 17 17 1 0 2-1 2-2v-4l-5-2-2 2a14 14 0 0 1-6-6l2-2-2-5z"/></svg>010-2296-4283</a>
+          <a href="https://github.com/RagSpirin" target="_blank" rel="noopener">GitHub ↗</a>
+        </address>
+        <section id="career" aria-label="경력과 학력">
+          <h2>경력</h2>
+          <article class="pr-row">
+            <img src="../../qa-journal/pearlabyss.png" width="36" height="36" alt="">
+            <div>
+              <h3 class="pr-company"><span>펄어비스</span><small>2025.10 – 2026.01</small></h3>
+              <p>붉은사막 QA 아르바이트</p>
+              <p>퀘스트 진행 오류 재현 및 Jira 등록, 더빙 검수</p>
+              <a href="../sub/qa/index.html">QA 근무일지 53편 보기 →</a>
+            </div>
+          </article>
+          <h2>학력 및 교육</h2>
+          <article class="pr-row">
+            <img src="../../assets/skills/develrocket-mark.svg" width="36" height="36" alt="">
+            <div>
+              <h3 class="pr-company"><span>디벨로켓</span><small>2026.03 – 2026.12</small></h3>
+              <p>게임기획자과정 38기 <span class="former">· 구 경일게임아카데미</span></p>
+              <p>팀 프로젝트 3회 모두 팀장 <span id="award"></span></p>
+            </div>
+          </article>
+          <article class="pr-row">
+            <img src="../../assets/skills/hanyang-mark.png" width="36" height="36" alt="">
+            <div>
+              <h3 class="pr-company"><span>한양대학교 ERICA</span><small>2026.02 졸업</small></h3>
+              <p>ICT융합학부 · 한양대학교 총장 공로상</p>
+              <p>소프트웨어융합대학 제8대 학생회장</p>
+              <a href="../sub/council/index.html">1,800명 규모 새내기 배움터 운영 →</a>
+            </div>
+          </article>
+        </section>
+      </div>
+      <section id="preview" class="showcase" aria-label="대표 작업과 활동">
+        <div class="works" role="group" aria-label="작업 선택" aria-controls="feature media-open">
+          <button data-doc="cc" data-url="../cc/index.html" aria-label="커튼콜" aria-pressed="true"><strong>커튼콜</strong></button>
+          <button data-doc="pin" data-url="../sub/pinball/index.html" aria-label="DOLL EYE PINBALL" aria-pressed="false"><strong>핀볼</strong></button>
+          <button data-doc="axe" data-url="../sub/axe/index.html" aria-label="리바이어던 도끼" aria-pressed="false"><strong>전투 분석</strong></button>
+          <button data-doc="go" data-url="../sub/golem/index.html" aria-label="G’olem" aria-pressed="false"><strong>G’olem</strong></button>
+          <button data-doc="qa" data-url="../sub/qa/index.html" aria-label="펄어비스 QA" aria-pressed="false"><strong>펄어비스 QA</strong></button>
+          <button data-doc="co" data-url="../sub/council/index.html" aria-label="새내기 배움터" aria-pressed="false"><strong>학생회</strong></button>
+        </div>
+        <div class="spotlight">
+          <div id="feature">
+            <div class="copy" aria-live="polite" aria-atomic="true">
+              <p id="credit"></p>
+              <h2>커튼콜</h2>
+              <p id="blurb"></p>
+            </div>
+            <div class="actions">
+              <a class="primary" id="detail" href="../cc/index.html">기획 과정 보기</a>
+              <a id="source-link" href="https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG" target="_blank" rel="noopener">기획서 원본 ↗</a>
+              <button class="work-notes" data-open="specs" aria-haspopup="dialog">담당 업무와 도구 <span aria-hidden="true">＋</span></button>
             </div>
           </div>
-          <div class="takes" role="group" aria-label="작업 장면 선택"></div>
+          <div class="reel">
+            <div class="screen">
+              <button type="button" id="media-open" aria-haspopup="dialog" aria-label="크게 보기">
+                <span class="footage"></span>
+                <span class="enlarge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M3 12v5h5M12 3h5v5M12 17h5v-5"/></svg><span>크게 보기</span></span>
+              </button>
+              <div class="transport" hidden>
+                <button id="media-toggle" type="button" aria-label="영상 재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7z"/></svg></button>
+                <time>0:00</time>
+                <input type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치">
+                <time>0:00</time>
+              </div>
+            </div>
+            <div class="takes" role="group" aria-label="작업 장면 선택"></div>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   </section>
-  <div id="profile" class="theatre" hidden>
-    <nav class="profile-tabs wrap" aria-label="프로필 항목">
-      <a href="#career">경력과 경험</a><a href="#skills">주요 역량</a><a href="#library">게임·영화·책</a><a href="#about">자기소개</a>
-    </nav>
-    <section id="career" class="wrap"></section>
-    <section id="skills" class="wrap" hidden>
+  <div id="profile" class="theatre">
+    <section id="projects" class="wrap pr-section" aria-labelledby="project-title">
+      <div class="skill-top"><h2 id="project-title">프로젝트 및 분석</h2><button class="inspect" type="button" data-objects="career" aria-haspopup="dialog">경력 3D 소품 보기 ⤢</button></div>
+      <ul class="history">
+        <li><a href="../cc/index.html">
+          <div><strong>커튼콜</strong><small>2026.09 – 진행 중</small></div>
+          <span>4인 팀장 · 기획 및 구현</span>
+          <p>외줄타기와 인간 대포의 협동 규칙을 설계하고 마지막 탈출 구간을 Unity로 구현했습니다.</p>
+          <b>기획 과정 →</b>
+        </a></li>
+        <li><a href="../sub/pinball/index.html">
+          <div><strong>DOLL EYE PINBALL</strong><small>2026.07 – 2026.08</small></div>
+          <span>3인 팀 PM · 시스템 기획</span>
+          <p>장난감을 수리하는 규칙과 핀볼 보드를 설계했습니다. NHN Game × AI 해커톤에 웹 버전을 제출했습니다.</p>
+          <b>시스템 설계 →</b>
+        </a></li>
+        <li><a href="../sub/golem/index.html">
+          <div><strong>G’olem</strong><small>2025</small></div>
+          <span>4인 팀장 · 서비스 기획</span>
+          <p>게임 안에서 공략을 묻고 답하는 AI 도우미를 기획했습니다. 학생 창업유망팀 300에 선정됐습니다.</p>
+          <b>서비스 기획 →</b>
+        </a></li>
+        <li><a href="../sub/axe/index.html">
+          <div><strong>리바이어던 도끼</strong><small>갓 오브 워 시리즈</small></div>
+          <span>개인 작업 · 전투 역기획</span>
+          <p>두 작품의 공식 전투 영상에서 도끼를 던지고 맞히고 돌려받는 동작을 비교하고, 구현에 필요한 조건을 정리했습니다.</p>
+          <b>전투 분석서 →</b>
+        </a></li>
+      </ul>
+    </section>
+    <section id="skills" class="wrap">
       <div class="skill-top"><h2>주요 역량</h2><button type="button" class="inspect" data-objects="skills" aria-haspopup="dialog">3D 소품 보기 ⤢</button></div>
       <div id="abilities" class="choices" role="group" aria-label="기획 역량 선택"></div>
       <article id="evidence" aria-live="polite"></article>
     </section>
-    <section id="library" class="wrap" hidden></section>
-    <section id="about" class="wrap" hidden></section>
+    <section id="library" class="wrap"></section>
+    <section id="about" class="wrap"></section>
   </div>
 </main>
+<footer class="wrap"><a href="#top">처음으로 ↑</a><button data-open="contact">연락처</button><a href="../../pdf/joo-hyungrak-resume.pdf" download>이력서 PDF ↓</a></footer>
 <div hidden>
   <div class="channels">
     <a href="mailto:robot1227@naver.com">robot1227@naver.com</a>
@@ -131,9 +201,10 @@ try { document.documentElement.dataset.motion=localStorage.getItem('jhr-motion')
   <div id="sheets"></div>
 </dialog>
 <template id="downloads">
-  <p>주형락 · 게임 기획 포트폴리오</p>
-  <a href="../../pdf/joo-hyungrak-portfolio-landscape.pdf" download>가로형 PDF <span>다운로드 ↓</span></a>
-  <a href="../../pdf/joo-hyungrak-portfolio-portrait.pdf" download>세로형 PDF <span>다운로드 ↓</span></a>
+  <p>주형락 · 게임 기획자</p>
+  <a href="../../pdf/joo-hyungrak-resume.pdf" download>이력서 1장 <span>다운로드 ↓</span></a>
+  <a href="../../pdf/joo-hyungrak-portfolio-landscape.pdf" download>포트폴리오 가로형 <span>다운로드 ↓</span></a>
+  <a href="../../pdf/joo-hyungrak-portfolio-portrait.pdf" download>포트폴리오 세로형 <span>다운로드 ↓</span></a>
 </template>
 <template id="published" data-source="c5010003c20286160fafe26e79f7705eced94f79">
 <section class="circus-hero" id="work" aria-labelledby="intro-heading">
