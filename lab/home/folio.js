@@ -369,7 +369,9 @@ if(document.documentElement.classList.contains('orbit')){
         // Keyboard navigation, swipes and dialog actions retain their reading position.
         if(!choice.matches('.cv button')||!e.detail||innerWidth>660)return;
         const shelf=choice.closest('.shelf');
-        if(shelf.querySelector('.review').getBoundingClientRect().bottom<=innerHeight-12)return;
+        const review=shelf.querySelector('.review').getBoundingClientRect();
+        // Keep the grid still if the new heading and opening lines are already visible.
+        if(review.top+Math.min(168,review.height)<=innerHeight-12)return;
         // Align whole rows of objects and covers, never half of the introductory line.
         const start=shelf.querySelector('.obr .ob')||shelf.querySelector('.cv button');
         const distance=start.getBoundingClientRect().top-head-12;

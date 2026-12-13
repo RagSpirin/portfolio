@@ -142,50 +142,87 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     return {title,by,aspect,copy};
   }
 
-  // Frame the existing art by filename so the focal point stays with the work
-  // even when the shelf is reordered. Books keep their original reading surface.
-  // x and y are focal points on each original. The minimum zoom keeps
-  // cover titles outside the frame when a longer review makes the panel tall.
+  // Keep the small covers for navigation. The larger scene has its own
+  // focal point, expressed as a percentage of the source photograph.
   const scenes={
-    'cover-zelda-botw-full':{color:'#ffd18d',x:50,y:40,zoom:137},
-    'cover-undertale':{color:'#ff727d',x:50,y:49,style:'wordmark'},
-    'cover-god-of-war-ragnarok':{color:'#90d5ff',x:53,y:47,zoom:151,style:'duo'},
-    'cover-baldurs-gate-3':{color:'#ffbd8a',x:56,y:51,zoom:150,style:'landscape',wide:'closing-baldurs-gate-3.webp'},
-    'cover-borderlands-2':{color:'#ffc649',x:50,y:46,zoom:150},
-    'cover-super-mario-galaxy':{color:'#87aaff',x:75,y:60,zoom:166,style:'galaxy'},
-    'star-wars':{color:'#ffdb91',x:61,y:36,zoom:125},
-    'breaking-bad':{color:'#8fe6a3',x:50,y:29,style:'type'},
-    'john-wick':{color:'#6ce0eb',x:61,y:22,zoom:198,style:'closeup'},
-    'the-brutalist':{color:'#ffba7b',x:55,y:68,zoom:154},
-    'game-of-thrones':{color:'#c3cede',x:52,y:31,zoom:114},
-    'the-odyssey':{color:'#ff946b',x:51,y:64,zoom:150}
+    'cover-zelda-botw-full':{file:'zelda',color:'#83e6c9',x:50,y:50},
+    'cover-undertale':{file:'undertale',color:'#ff727d',x:62,y:50},
+    'cover-god-of-war-ragnarok':{file:'ragnarok',color:'#90d5ff',x:62,y:50},
+    'cover-baldurs-gate-3':{file:'baldurs-gate',color:'#ffbd8a',x:20,y:50},
+    'cover-borderlands-2':{file:'borderlands',color:'#ffc649',x:50,y:50},
+    'cover-super-mario-galaxy':{file:'galaxy',color:'#87aaff',x:66,y:69,scale:164},
+    'star-wars':{file:'star-wars',color:'#c1d4fc',x:55,y:50,scale:135},
+    'breaking-bad':{file:'breaking-bad',color:'#e7cf83',x:49,y:50},
+    'john-wick':{file:'john-wick',color:'#6ce0eb',x:50,y:35,scale:146},
+    'the-brutalist':{file:'brutalist',color:'#ffba7b',x:51,y:46,scale:114},
+    'game-of-thrones':{file:'thrones',color:'#c3cede',x:71,y:50,scale:110},
+    'the-odyssey':{file:'odyssey',color:'#ffd5a0',x:72,y:50,scale:113}
   };
-  function setScene(review,pk,original){
-    const url=new URL(original.src);
-    const scene=scenes[url.pathname.split('/').pop().replace(/\.webp$/,'')];
-    const old=$('.review-art',review);
-    const shelf=review.closest('.shelf');
-    if(!scene){
-      old?.remove();
-      shelf.style.removeProperty('--scene-color');
-      review.removeAttribute('data-scene');
-      pk.removeAttribute('data-scene');
-      return;
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const sceneOf=img=>scenes[new URL(img.src).pathname.split('/').pop().replace(/\.webp$/,'')];
+  const sceneURL=scene=>'stills/'+scene.file+'.webp';
+
+  function backdrop(shelf,review,pk,covers){
+    // Preload on intent, including arrow navigation, without loading the whole
+    // library on the first screen. A failed request still has a legible cover.
+    const previews=covers.map(b=>{
+      const cover=$('img',b),scene=sceneOf(cover);
+      if(!scene)return null;
+      const img=new Image();
+      img.alt='';img.decoding='async';
+      const load=()=>{if(!img.src)img.src=sceneURL(scene);return img;};
+      b.addEventListener('pointerenter',load,{once:true});
+      b.addEventListener('focus',load,{once:true});
+      return {scene,cover,load};
+    });
+    let request=0;
+    async function show(k){
+      const id=++request,entry=previews[k];
+      if(!entry){
+        all('.review-art',review).forEach(node=>node.remove());
+        shelf.style.removeProperty('--scene-color');
+        delete review.dataset.scene;
+        delete pk.dataset.scene;
+        return;
+      }
+      const {scene,cover,load}=entry;
+      shelf.style.setProperty('--scene-color',scene.color);
+      review.dataset.scene=pk.dataset.scene=scene.file;
+      const art=el('div','review-art');
+      art.setAttribute('aria-hidden','true');
+      art.dataset.scene=scene.file;
+      for(const node of [art,pk]){
+        node.style.setProperty('--scene-x',scene.x+'%');
+        node.style.setProperty('--scene-y',scene.y+'%');
+      }
+      art.style.setProperty('--frame',(scene.scale||100)+'%');
+      pk.style.setProperty('--scene-color',scene.color);
+      pk.style.setProperty('--scene-image','url("'+sceneURL(scene)+'")');
+      const img=load();
+      try{
+        await img.decode();
+        art.append(img.cloneNode());
+      }catch{
+        art.classList.add('cover-fallback');
+        art.append(cover.cloneNode());
+      }
+      // A slow download must never paint over a later selection.
+      if(id!==request)return;
+      const previous=$('.review-art:not(.leaving)',review);
+      previous?.classList.add('leaving');
+      review.insertBefore(art,$('.review-nav',review));
+      // The ambient playback switch is independent of user-driven changes.
+      // Even with reduced motion, a short dissolve avoids a flash between stills.
+      if(previous){
+        const duration=reduced.matches?200:440;
+        const opacity=Number(getComputedStyle(previous).opacity);
+        art.animate({opacity:[0,1]},{duration,easing:'ease-out'});
+        const fade=previous.animate({opacity:[opacity,0]},{duration,easing:'ease-in-out',fill:'forwards'});
+        fade.onfinish=()=>previous.remove();
+      }
     }
-    const image=scene.wide?new URL(scene.wide,url):url;
-    shelf.style.setProperty('--scene-color',scene.color);
-    for(const node of [review,pk]){
-      node.dataset.scene=scene.style||'picture';
-      node.style.setProperty('--scene-image','url("'+image.href+'")');
-      node.style.setProperty('--scene-x',scene.x+'%');
-      node.style.setProperty('--scene-y',scene.y+'%');
-    }
-    review.style.setProperty('--scene-zoom',(scene.zoom??0)+'cqh');
-    pk.style.setProperty('--scene-color',scene.color);
-    const art=el('div','review-art');
-    art.setAttribute('aria-hidden','true');
-    if(old)old.replaceWith(art);
-    else review.prepend(art);
+    show.warm=k=>previews[k]?.load();
+    return show;
   }
 
   shelves.forEach((s,i)=>{
@@ -203,10 +240,12 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     // selection path for the arrows, the swipe gesture and the 3D objects.
     const nav=el('div','review-nav'),position=el('span','review-position');
     const count=covers.length,kind=['게임','작품','책'][i];
-    let current;
+    const scene=i===2?null:backdrop(s,review,pk,covers);
+    let current,resize;
     const adjacent=delta=>(current+delta+count)%count;
     function step(delta){
       const b=button('',()=>covers[adjacent(delta)].click(),'review-step');
+      if(scene)for(const event of ['pointerenter','focus'])b.addEventListener(event,()=>scene.warm(adjacent(delta)));
       b.setAttribute('aria-controls',review.id);
       b.setAttribute('aria-label',(delta<0?'이전 ':'다음 ')+kind);
       return b;
@@ -224,6 +263,11 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       const note=notes[k],{title,by,aspect,copy}=entries[k];
       choose(covers,k);notes.forEach((n,j)=>n.hidden=j!==k);
       if(k===current)return;
+      const changing=current!==undefined;
+      const before=changing&&!reduced.matches?review.offsetHeight:0;
+      resize?.cancel();
+      const back=k===adjacent(-1)||(k<current&&k!==adjacent(1));
+      review.style.setProperty('--slide',back?'-11px':'11px');
       current=k;
       prev.title=entries[adjacent(-1)].title;next.title=entries[adjacent(1)].title;
       position.replaceChildren(el('strong','',String(k+1)), ' / '+count);
@@ -231,7 +275,7 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       review.style.setProperty('--cover-x',column(count));
       review.style.setProperty('--cover-x-small',column(count/2));
       const original=$('img',covers[k]);
-      if(i!==2)setScene(review,pk,original);
+      scene?.(k);
       const enlarged=$('.bigc',pk);
       enlarged.src=original.src;enlarged.alt=title+' 표지';
       heading.replaceChildren(el('h3','',title),el('b','overline',aspect));
@@ -244,6 +288,16 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       const proof=$('a.proof-link',note);if(proof)links.append(proof.cloneNode(true));
       // Keep the live heading attached so only the new selection is announced.
       body.replaceChildren(reviewText(copy),links);
+      if(changing&&reduced.matches)text.animate({opacity:[.32,1]},{duration:190,easing:'ease-out'});
+      // Only animate between measured heights. Leave no inline height behind
+      // when fonts, breakpoints, the reader or the active title change.
+      if(before){
+        const after=review.offsetHeight;
+        if(before!==after)resize=review.animate(
+          {height:[before+'px',after+'px'],overflow:['clip','clip']},
+          {duration:340,easing:'cubic-bezier(.2,.72,.23,1)'}
+        );
+      }
     }
     covers.forEach((b,k)=>{
       b.title=entries[k].title;b.setAttribute('aria-label',b.title);

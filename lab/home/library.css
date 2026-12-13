@@ -4,7 +4,7 @@
   --step:40px;
   --inset:clamp(16px,1.6vw,26px);
   --top:clamp(9px,1.5svh,17px);
-  position:relative;isolation:isolate;min-width:0;
+  position:relative;isolation:isolate;min-width:0;box-sizing:border-box;overflow-clip-margin:8px;
   padding:var(--top) var(--inset) 8px;
   border:1px solid #b2cbff24;border-top-color:#bfdfff44;border-radius:13px;
   background:linear-gradient(145deg,#a4bfff12,#97baff03 60%),#09132a5c
@@ -67,19 +67,65 @@
   }
   .folio .main .shelf .review-copy{gap:9px}
 }
+/* Animate the palette, the selected jacket and the reading surface together. */
+@property --scene-color{
+  syntax:"<color>";inherits:true;initial-value:#afe1ff
+}
 @media(prefers-reduced-motion:no-preference){
-  .folio:not([data-motion=off]) .shelf .review::before{transition:left .34s var(--ease)}
-  .folio:not([data-motion=off]) .shelf .review-title>*,
-  .folio:not([data-motion=off]) .shelf .review-body>.pick-note{
-    animation:review-arrive .3s var(--ease)
+  .folio .shelf{transition:--scene-color .48s ease}
+  .folio .shelf .review::before{transition:left .46s var(--ease)}
+  .folio .shelf .review-title>*,
+  .folio .shelf .review-body>*{
+    animation:review-arrive .34s var(--ease) backwards
   }
+  .folio .shelf .review-body>.pick-note{animation-delay:35ms}
+  .folio .shelf .review-body>.inline-actions{animation-delay:65ms}
   @keyframes review-arrive{
-    from{opacity:.3;transform:translateY(5px)}
-    to{opacity:1;transform:translateY(0)}
+    from{opacity:0;transform:translateX(var(--slide,0))}
+    to{opacity:1;transform:translateX(0)}
+  }
+  @media(min-width:661px){
+    :root.orbit.folio .main :is(#media,#play) .shelf .obr{margin-bottom:11px}
+  }
+  :root.orbit.folio .main :is(#media,#play) .shelf .cv button{
+    transition:transform .36s var(--ease),scale .34s var(--ease),opacity .32s;
+    animation:none
+  }
+  :root.orbit.folio .main :is(#media,#play) .shelf .cv button img{
+    transition:transform .42s cubic-bezier(.17,.85,.24,1.18),outline-color .32s,box-shadow .4s
+  }
+  :root.orbit.folio .main :is(#media,#play) .shelf .cv button[aria-pressed=true] img{
+    transform:scale(1.025)
+  }
+  :root.orbit.folio .main .shelf .review-step{
+    transition:scale .32s var(--ease),background-color .24s,border-color .24s,box-shadow .28s
+  }
+  :root.orbit.folio .main :is(#media,#play) .shelf :is(.cv button,.review-step):active{
+    scale:.94;transition-duration:.1s
+  }
+  @media(hover:hover){
+    :root.orbit.folio .main :is(#media,#play) .shelf .cv button:hover{
+      transform:translateY(-2px)
+    }
+    :root.orbit.folio .main .shelf .review-step:hover{
+      scale:1.07;background:color-mix(in srgb,var(--scene-color) 18%,#0f162b);
+      border-color:var(--scene-color);box-shadow:0 0 18px color-mix(in srgb,var(--scene-color) 24%,transparent)
+    }
   }
 }
 
-/* A dark reading surface dissolves into the selected game's art or film poster. */
+@media(prefers-reduced-motion:reduce){
+  /* Keep changes in light and colour, without moving the selected cover. */
+  :root.orbit.folio .main .shelf{transition:--scene-color .22s ease!important}
+  :root.orbit.folio .main :is(#media,#play) .shelf .cv button{
+    transform:none;transition:opacity .2s ease!important
+  }
+  :root.orbit.folio .main :is(#media,#play) .shelf .cv button img{
+    transition:outline-color .2s,box-shadow .22s!important
+  }
+}
+
+/* A dark reading surface dissolves into the selected game's art or film still. */
 .folio .main .shelf .review[data-scene]{
   --art-space:23%;
   --tint:color-mix(in srgb,var(--scene-color) 70%,white);
@@ -107,33 +153,35 @@
   pointer-events:none;z-index:-1;overflow:hidden;border-radius:0 12px 12px 0;container-type:size;
   mask-image:linear-gradient(90deg,transparent,#0001 32%,#0002 46%,#000a 63%,black 79%)
 }
-.folio .review-art::before{
-  content:"";position:absolute;top:42%;left:73%;
-  width:100%;width:max(100%,var(--scene-zoom));aspect-ratio:2/3;
+/* Each layer owns its crop so an outgoing image cannot jump to the
+   incoming scene's focal point while the two are dissolving. */
+.folio .review-art img{
+  position:absolute;left:73%;top:50%;max-width:none;max-height:none;
+  height:var(--frame);width:auto;object-fit:contain;
   transform:translate(calc(-1 * var(--scene-x)),calc(-1 * var(--scene-y)));
-  background:var(--scene-image) center/cover no-repeat;
-  mask-image:linear-gradient(90deg,transparent 6%,black 27%)
+  mask-image:linear-gradient(90deg,transparent,black 13%)
 }
-.folio .review[data-scene=landscape] .review-art::before{aspect-ratio:3/2;top:51%}
-.folio .review[data-scene=galaxy] .review-art::before{min-width:112%}
-@container (aspect-ratio < 1.16){
-  .folio .review[data-scene=duo] .review-art::before{--scene-x:42%}
-  .folio .review[data-scene=galaxy] .review-art::before{--scene-x:77%}
-  .folio .review[data-scene=closeup] .review-art::before{--scene-x:63%}
+.folio .review-art[data-scene=thrones] img{
+  mask-image:linear-gradient(90deg,transparent 51%,black 60%)
 }
-.folio .review[data-scene=wordmark] .review-art{
-  background:radial-gradient(ellipse at 77% 65%,#500921,#000 48%)
+.folio .review-art:is([data-scene=odyssey],[data-scene=thrones]) img{min-height:60cqw}
+.folio .review-art[data-scene=undertale]{
+  isolation:isolate;background:linear-gradient(90deg,transparent,#090008 70%,black)
 }
-.folio .review[data-scene=wordmark] .review-art::before{
-  top:49%;left:74%;width:49%;mask-image:linear-gradient(transparent,black 26%,black 69%,transparent)
+.folio .review-art[data-scene=undertale] img{
+  height:72%;mix-blend-mode:screen;opacity:.54;mask-image:linear-gradient(transparent,black 15%,transparent 45%,transparent 56%,black 84%,transparent)
 }
-.folio .review[data-scene=type] .review-art::before{
-  width:min(49%,97cqh);left:72%;top:50%;transform:translate(-50%,-34%);
-  mask-image:linear-gradient(90deg,transparent,black 14%,black 95%,transparent),
-    linear-gradient(transparent,black 9%,black 59%,transparent 69%);mask-composite:intersect
+.folio .review-art[data-scene=undertale]:not(.cover-fallback)::before{
+  content:"";position:absolute;inset:0;
+  background:url("../../assets/play-records/cover-undertale.webp") 95% 49% / 46% auto no-repeat;
+  mix-blend-mode:screen;
 }
-.folio .review[data-scene=closeup] .review-art::before{
-  mask-image:linear-gradient(transparent 8%,black 14%,black 30%,transparent 37%)
+.folio .review-art.cover-fallback img{
+  min-height:0;inset:5% 5% auto auto;height:90%;max-width:47%;transform:none;mask-image:none
+}
+@media(min-width:661px) and (max-width:920px){
+  .folio .review-art[data-scene=ragnarok] img{--scene-x:56%}
+  .folio .review-art[data-scene=baldurs-gate] img{--scene-x:21%;--scene-y:50%}
 }
 /* An illuminated dot pattern for games, a narrow strip of film at the outer edge for cinema. */
 .folio #play .review-art::after{
@@ -146,10 +194,6 @@
   background:linear-gradient(#060911ad,#060911ad);
   mask-image:linear-gradient(90deg,black 4px,transparent 4px 10px,black 10px),
     repeating-linear-gradient(transparent 0 5px,black 5px 11px)
-}
-@media(prefers-reduced-motion:no-preference){
-  .folio:not([data-motion=off]) .review-art{animation:develop-art .5s var(--ease)}
-  @keyframes develop-art{from{opacity:.22}}
 }
 @media(min-width:661px) and (max-height:940px) and (orientation:landscape){
   :root.orbit.folio .main.col>:is(#media,#play){
@@ -174,8 +218,15 @@
     text-shadow:0 1px 6px #03060b
   }
   .folio .shelf .review[data-scene] .review-title .overline{order:0;min-height:0;max-width:100%}
-  .folio .review[data-scene=landscape] .review-art::before{top:29%}
-  .folio .review[data-scene=wordmark] .review-art::before{top:26%}
+  .folio .review-art img{top:32%}
+  .folio .review-art[data-scene=undertale]::before{transform:translateY(-31%)}
+  .folio .review-art[data-scene=undertale] img{top:26%}
+  .folio .review-art:is([data-scene=breaking-bad],[data-scene=brutalist],[data-scene=ragnarok]) img{top:43%}
+  .folio .review-art[data-scene=galaxy] img{top:40%}
+  .folio .review-art[data-scene=baldurs-gate] img{top:48%}
+  .folio .review-art:is([data-scene=odyssey],[data-scene=thrones]) img{top:40%}
+  .folio .review-art[data-scene=john-wick] img{top:49%}
+  .folio .review-art[data-scene=star-wars] img{top:49%}
   .folio .review-art{
     width:68%;height:140px;border-radius:0 12px 0 0;
     mask-image:linear-gradient(90deg,transparent 16%,#0002 33%,black 68%),
