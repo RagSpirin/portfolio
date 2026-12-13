@@ -27,11 +27,16 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       const steam=$('.steam-profile',source).cloneNode(false);
       steam.append('Steam ',el('strong','',$('.steam-stats .record-total',source).textContent),
         ' · '+$('.steam-games strong',source).textContent+' ↗');
+      steam.setAttribute('aria-label',steam.textContent.replace(' ↗',' · 스팀 프로필 열기'));
       line.append(steam);
       for(const device of all('.device-summary',source)){
         const wrap=el('span','device-summary');
         const b=$('[data-library]',device).cloneNode(false);
-        b.append($('h3',device).textContent+' ',$('.record-total',device).cloneNode(true),' ↗');
+        const total=el('span','record-total');
+        total.append(...$('.record-total',device).cloneNode(true).childNodes);
+        b.append($('h3',device).textContent+' ',total,' ↗');
+        total.id='total-'+b.dataset.library;
+        b.setAttribute('aria-describedby',total.id);
         wrap.append(b);line.append(wrap);
       }
     }else if(i===1){

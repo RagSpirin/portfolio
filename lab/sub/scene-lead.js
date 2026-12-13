@@ -9,19 +9,29 @@
   const brand = header.querySelector('.me');
   const home = document.createElement('a');
   const address = new URL(back.href);
+  const island = new URLSearchParams(location.search).get('from') === 'island';
+  if(island){
+    address.pathname=address.pathname.replace('/lab/preview/','/lab/home/');
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const url=new URL(a.href);
+      if(url.origin===location.origin && /\/lab\/(cc|sub\/[^/]+)\/index\.html$/.test(url.pathname)){
+        url.searchParams.set('from','island');a.href=url.href;
+      }
+    });
+  }
   address.hash = '';
   home.href = address.href;
   home.textContent = brand.textContent;
-  home.setAttribute('aria-label', brand.textContent + ' 이력서 처음으로');
+  home.setAttribute('aria-label', brand.textContent + (island ? ' 포트폴리오 처음으로' : ' 이력서 처음으로'));
   brand.replaceChildren(home);
-  const workLabel = '이력서';
+  const workLabel = island ? '포트폴리오' : '이력서';
   const kit = document.body.dataset.kit;
   const key = {pinball:'pin', golem:'go', council:'co'}[kit] || kit;
   const footerBack = document.querySelector('#scene-end a[href$="#work"]');
   back.lastChild.textContent = ' ' + workLabel;
   header.querySelector('.sl-pages').setAttribute('aria-label', '작업 목록');
   footerBack.textContent = workLabel;
-  address.hash = 'work-' + key;
+  address.hash = island ? ({cc:'work-0',pin:'work-1',go:'work-2',axe:'work-3'}[key] || 'career') : 'work-' + key;
   back.href = footerBack.href = address.href;
   // A single clock for the background, aura, assembly and character. A paused
   // scene only repaints when its layout, chapter or loaded assets change.

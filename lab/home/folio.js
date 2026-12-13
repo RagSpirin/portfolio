@@ -36,6 +36,16 @@ if(document.documentElement.classList.contains('orbit')){
     dialog.showModal();root.classList.add('reading-details');dialog.scrollTop=0;
   }
   const src=$('#published').content;
+  // Keep links in copied reports inside this version of the portfolio.
+  const articles={'curtaincall':'cc','pinball':'sub/pinball','golem':'sub/golem',
+    'student-council':'sub/council','qa-journal':'sub/qa','analysis/leviathan-axe':'sub/axe'};
+  for (const a of [...all('a[href]',src),...all('a[href]')]) {
+    let href=a.getAttribute('href');
+    for(const [from,to] of Object.entries(articles)) {
+      if(href==='../../'+from+'/index.html')href='../'+to+'/index.html';
+    }
+    if(/^\.\.\/(cc|sub\/[^/]+)\/index\.html(?:#|$)/.test(href))a.setAttribute('href',href.replace('index.html','index.html?from=island'));
+  }
   const copyOf=(q,scope=src)=>$(q,scope).cloneNode(true);
   const motion=button('',()=>setMotion(root.dataset.motion==='off'),'motion-toggle');
   function setMotion(on){
@@ -68,7 +78,7 @@ if(document.documentElement.classList.contains('orbit')){
   profile.append($('.role',hero),$('h1',hero),about);
   const mainPlay=$('.orbit-play',hero);
   mainPlay.className='play-reel';
-  mainPlay.innerHTML='<img fetchpriority="high" src="../../curtaincall/assets/m3-tightrope-duet.webp" alt=""><span class="watch"><i aria-hidden="true"></i>플레이 영상</span><strong>커튼콜</strong><small>2~4인 협동 서커스 탈출 게임</small>';
+  mainPlay.innerHTML='<img fetchpriority="high" src="../../curtaincall/assets/m3-tightrope-duet.webp" alt=""><span class="watch"><i aria-hidden="true"></i>플레이 영상 · 53초</span><strong>커튼콜</strong><small>2~4인 협동 서커스 탈출 게임</small>';
   const sections=all('.intro-copy p',src);
   const topics=el('div','topics');
   const mobileIntro=el('div','short-intro');
@@ -89,12 +99,13 @@ if(document.documentElement.classList.contains('orbit')){
   const link=(title,url)=>{
     const a=el('a','',title);a.href=url;return a;
   };
+  const skillFocus=()=>$('#skills .toolbox')?$('#skills .skc'):$('#skills');
   const test=$('a[href="#test"]',path);
   test.textContent='외줄 테스트 0/6 → 4/12';
   test.onclick=e=>{
-    e.preventDefault();all('.skc .sk')[2].click();jump($('#skills'));
+    e.preventDefault();all('.skc .sk')[2].click();jump(skillFocus());
   };
-  steps.append(link('커튼콜 기획서 ↗','../cc/index.html'),test);
+  steps.append(link('커튼콜 기획서 ↗','../cc/index.html?from=island'),test);
   const pins=el('div','front-links');
   pins.append($('a[href*="sub/axe"]',path),link('핀볼 영상 ↗','https://youtu.be/BcirzU4BLig'),$('a[href="#projects"]',path));
   intro.append(front,mainPlay,steps,pins,topics,introCopy,mobileIntro);
@@ -127,6 +138,7 @@ if(document.documentElement.classList.contains('orbit')){
   const career=$('#career');
   const careers=all('#career .career-entry',src);
   const resume=copyOf('#career>dl');
+  $('.career-tools',resume)?.remove();
   const award=$('.award-zoom',resume);
   if(award)award.classList.add('zm');
   $('.sh',career).append(button('이력 전체 ＋',()=>read('개인 이력',[resume],'published-bio')));
@@ -174,6 +186,8 @@ if(document.documentElement.classList.contains('orbit')){
   const projectSources=all('#projects .resume-project,#analysis .analysis-entry',src);
   const showSpec=i=>{
     const source=projectSources[i],parts=[copyOf('.project-spec,.analysis-body',source)];
+    // Tools are already visible with the selected project.
+    $('.project-tools',parts[0])?.parentElement.remove();
     if($('.project-work',source))parts.push(copyOf('.project-work',source));
     const scene=$('figure',source);
     if(scene){
@@ -201,7 +215,7 @@ if(document.documentElement.classList.contains('orbit')){
     const p=projects[i],source=$(':scope>.shot,:scope>.ph .shot',p);
     const img=$('img',source).cloneNode();img.loading='lazy';
     const photo=button('',()=>source.click(),'project-image');
-    photo.append(img,el('span','',i===0?'▶　플레이 영상':'이미지 확대　⤢'));
+    photo.append(img,el('span','',i===0?'▶　플레이 영상 · 53초':'이미지 확대　⤢'));
     const text=el('div','project-copy');
     const spec=$('.project-spec,.analysis-body',projectSources[i]);
     const title=copyOf('h3',spec),subtitle=$('small',title);
@@ -209,17 +223,26 @@ if(document.documentElement.classList.contains('orbit')){
     subtitle.remove();
     text.append(title,copyOf('.project-pitch,.analysis-question',spec));
     const facts=all('dl>div',spec);
-    for(const n of i===3?[1]:[0,2]){
+    for(const n of i===3?[0,1]:i===0?[0,1,2,3]:[0,1,2]){
       const fact=el('div','project-fact');
       fact.append(el('b','',$('dt',facts[n]).textContent),el('span','',$('dd',facts[n]).textContent));
       text.append(fact);
     }
     const actions=el('div','inline-actions'),docLink=$(':scope > a.bt',p).cloneNode();
     docLink.className='project-link';docLink.textContent=['기획서 보기','핀볼 상세','창업 기록','분석서 읽기'][i]+' ↗';
-    actions.append(docLink,button(['담당 업무와 도구','담당 업무와 도구','기획과 성과','분석 범위'][i]+' ＋',()=>showSpec(i)));
+    actions.append(docLink,button(['담당 업무','담당 업무','기획과 성과','분석 범위'][i]+' ＋',()=>showSpec(i)));
     text.append(actions);
     const block=el('div','project-feature');block.append(photo,text);
     spotlight.replaceChildren(block);
+    const tools=all('.project-tools .tool-list > li',spec);
+    if(tools.length){
+      const strip=el('div','work-tools');
+      const list=el('ul','');
+      list.setAttribute('aria-label',names[i]+' 사용 도구');
+      list.append(...tools.map(tool=>tool.cloneNode(true)));
+      strip.append(el('h4','','사용 도구'),list);
+      spotlight.append(strip);
+    }
     if(i===1){
       const video=link('▶ 핀볼 영상','https://youtu.be/BcirzU4BLig');
       video.className='project-link';docLink.className='read-more';
@@ -255,6 +278,7 @@ if(document.documentElement.classList.contains('orbit')){
       jump($('#media'),true);
       return;
     }
+    if(location.hash==='#analysis'){showWork(3);jump(work,true);return;}
     const match=/^#work-([0-3])$/.exec(location.hash);
     if(match){showWork(+match[1]);jump(work,true);return;}
     const sec=target(location.hash);
@@ -264,7 +288,7 @@ if(document.documentElement.classList.contains('orbit')){
     // Keep a changed overview under the fixed header, even from halfway down a section.
     const choice=e.target.closest('.main .work-pick,.main .pick,.main .cv button,.main .skc .sk');
     if(e.isTrusted&&choice){
-      const section=choice.closest('.sec');
+      const section=choice.matches('.skc .sk')?skillFocus():choice.closest('.sec');
       requestAnimationFrame(()=>{
         if(Math.abs(section.getBoundingClientRect().top-$('.top').offsetHeight-10)>3)jump(section,true);
       });

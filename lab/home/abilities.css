@@ -50,3 +50,8 @@
   .folio #skills .case-text .ability-survey{padding-top:7px}
   .folio #skills .skill-cases li{gap:2px}
 }
+.folio .reader-page .original-evidence{display:grid;gap:8px;margin:20px 0}
+.folio .reader-page .original-evidence>span{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.folio .reader-page .original-evidence img{width:100%;height:auto;max-height:310px;object-fit:contain;border-radius:8px}
+.folio .reader-page .original-evidence figcaption{color:#c9d9ea;font-size:14px;line-height:1.6}
+.folio .reader-page .original-evidence a{display:block}

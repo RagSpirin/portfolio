@@ -447,7 +447,7 @@ else if (cv && !(TV && 'abd'.includes(TV))) {
       if (!LIST) build();
       if (ready) { world.pose(t,A,only); mixW(dt); mixer.update(dt); }
       world.frame(t, dt, LIST, HS, model);
-      R.render(scene,cam);
+      if (!root.classList.contains('folio') || root.classList.contains('on-tour') || root.classList.contains('end')) R.render(scene,cam);
       return;
     }
     placeWin(); if (!(tick++ % 2) || !LIST) read(t);

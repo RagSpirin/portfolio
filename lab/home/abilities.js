@@ -1,13 +1,12 @@
 // The five 3D selectors keep their existing keyboard, animation and reward handlers.
 window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
-  const section=$('#skills'), detail=$('.skd',section), tools=$('.tools',section);
+  const section=$('#skills'), detail=$('.skd',section);
   const cards=all('.skc .sk',section), pages=all('.skp',detail);
   const originals=all('#capabilities .skill-cards > li',src);
   const panel=el('div','case-panel ability-panel');
   panel.id='case-panel';
   panel.setAttribute('aria-live','polite');
   detail.before(panel);
-  $('.sh',section).append(button('사용 도구 ＋',()=>read('작업에 쓰는 도구',[tools])));
 
   const covers=[
     ['curtaincall/assets/escape-final-concept.webp','커튼콜 탈출로 구상도','30% 50%'],
@@ -44,6 +43,17 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     $('.ln',card).textContent=front;
     card.setAttribute('aria-controls',panel.id);
     card.setAttribute('aria-label',name+' · '+front);
+    // Preserve the original evidence and its caption alongside the interactive examples.
+    const original=$('.skill-figure',item).cloneNode(true);
+    original.classList.add('original-evidence');
+    all('img',original).forEach(image=>{
+      const a=image.closest('a')||el('a','');
+      a.classList.add('zm');
+      if(!a.hasAttribute('href')){
+        a.href=image.getAttribute('src');
+        image.before(a);a.append(image);
+      }
+    });
     const label=$('.case-no',page);
     if(label)label.textContent='0'+(i+1)+'  /  '+front;
     $('.lg',page).textContent=line;
@@ -58,6 +68,8 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       $('.svq',page).textContent=$('.skill-survey-q',survey).textContent.trim();
       $('.forms summary',page).textContent='다음 목표를 알 수 있었다 · 첫 테스트 1/12명 → 마지막 테스트 7/10명　설문 원본 보기';
     }
+    // The interactive survey above already includes the same two images and responses.
+    if(i!==2)$('.pts',page).after(original);
     return {name,front,line,points};
   });
 

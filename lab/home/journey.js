@@ -35,6 +35,14 @@ export function createTour(anchor) {
       <div class="entries"></div>
     </section>`;
   document.body.append(launch,modal);
+  const compact=matchMedia('(max-width:1100px)');
+  function placeButton(){
+    const parent=document.querySelector(compact.matches ? '.hero .profile' : '.toc');
+    if(root.classList.contains('folio') && parent)parent.append(launch);
+  }
+  placeButton();
+  addEventListener('load',placeButton,{once:true});
+  compact.addEventListener('change',placeButton);
   const find=q=>modal.querySelector(q);
   const view=find('.lookout'), rows=find('.entries');
   const mark=document.createComment('island');
@@ -141,7 +149,7 @@ export function createTour(anchor) {
   view.onlostpointercapture=()=>{grip=null;};
   state.update=n=>{
     collected=n;
-    if(modal.open)return;
+    if(modal.open || launch.parentNode!==document.body)return;
     const r=anchor.getBoundingClientRect();
     const rect=[r.x,r.y,r.width,r.height].map(Math.round);
     const key=rect.join(',');

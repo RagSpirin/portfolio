@@ -13,7 +13,7 @@ if (!body || /<(script|template)\b/i.test(body)) throw Error('Inspect the publis
 const source = body.replace(/<!--[\s\S]*?-->/g,'')
   .replace(/(\s(?:src|poster|href|data-shot)=")(?!(?:[a-z]+:|[\/#]))/gi,'$1../../')
   .split('\n').map(line=>line.trimEnd()).filter(Boolean).join('\n');
-const file = path.join(root, 'lab/preview/index.html');
+const file = path.join(root, process.argv.includes('--island') ? 'lab/home/index.html' : 'lab/preview/index.html');
 const page = fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n')
   .replace(/<template id="published"[^>]*>[\s\S]*?<\/template>\n?/,'');
 if(!page.includes('</body>'))throw Error('Cannot find the portfolio body');

@@ -11,7 +11,7 @@
 :root.orbit.folio .main.col>.sec>.sh h2{font-size:clamp(27px,3.85svh,40px);line-height:1.15;color:white;letter-spacing:-.05em;padding:0;margin:0 auto 0 0;opacity:1}
 .folio-num{font:600 15px/1.1 ui-monospace,monospace;color:var(--ice);letter-spacing:.07em}
 .folio .main .sec>.sh .pg,.folio .compact-nav,
-.folio #skills :is(.th,.tools,.skd),.folio #skills .skc .sk :is(.tb,.pm,.ln),
+.folio #skills .skd,.folio #skills .skc .sk :is(.tb,.pm,.ln),
 .folio #career .cr>:is(.ck,div:not(.bio)),.folio #play>:is(.mh,.lead,.cap,.rec),.folio #media>:is(.mh,.lead,.cap,.rec),
 .folio .main .shelf>.pk,.folio .main .shelf[hidden],.folio #projects .pin{display:none!important}
 .folio .main .gate{margin:0 auto;padding:0;height:6svh;min-height:0;visibility:hidden}
@@ -68,7 +68,7 @@
 :root.orbit.folio .main .shelf .cv button:after{display:none}
 .folio .review{margin-top:var(--space);padding-top:var(--space);border-top:1px solid var(--line)}
 /* Project selector */
-:root.orbit.folio .main #projects{width:var(--measure);padding:var(--space) 0;margin:0 auto}
+:root.orbit.folio .main #projects{width:var(--measure);padding:var(--space) 0}
 .folio .work-pick{flex:1;font-size:16px;padding:12px 6px}
 .folio .main .project-link{background:#a3f5df;color:#102844;padding:11px 16px;border-radius:9px}
 .folio .main .project-link:hover{background:#d3fff4;color:#16284a}
@@ -89,7 +89,6 @@ html.reading-details{overflow:hidden}
 .reader .dismiss{color:white;font-size:28px;line-height:1;justify-content:center;width:38px;height:38px;flex:none}
 .reader-page{padding:24px;word-break:keep-all;overflow-wrap:anywhere}
 .folio .reader-page>.skd,.folio .reader-page .pk{display:block;margin:0;padding:0;background:none;border:none}
-.reader-page .tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}
 .reader-page img{max-width:100%}
 .reader-page .bigc{float:left;width:min(24%,156px);margin:0 22px 12px 0;border-radius:9px}
 .reader-page .compare,.reader-page .nt{clear:both}
@@ -165,7 +164,6 @@ html.reading-details{overflow:hidden}
   .folio .clip-link{flex-direction:column;gap:7px;font-size:12px;padding-bottom:7px}
   .clip-link img{width:100%;height:14vw}
   .reader-page,.reader .reader-head{padding:14px}
-  .reader-page .tools{grid-template-columns:1fr}
 }
 @media(min-width:661px) and (max-height:755px){
   :root.folio{--space:14px}
@@ -244,7 +242,7 @@ html.reading-details{overflow:hidden}
   .folio .front-label{font-size:14px}
   :root.orbit.folio .top .compact-nav{display:flex!important;order:0;margin-left:auto;align-items:center}
   :root.orbit.folio .top .nv{display:none!important}
-  .folio .compact-nav select{font-family:inherit;font-size:14px;padding:7px;color:white;border:1px solid #c3dbff55;border-radius:8px;background:#18254a}
+  .folio .compact-nav select{min-width:0;width:100%;font-family:inherit;font-size:14px;padding:7px;color:white;border:1px solid #c3dbff55;border-radius:8px;background:#18254a}
   .folio .hero .front-links{gap:10px}
   .folio .compact-nav select option{background:#121b36}
 }
