@@ -29,7 +29,7 @@ if(document.documentElement.classList.contains('folio')){
   const icons=['person','stack','case','pad','books','folder','mail'];
   navigation.forEach((a,i)=>a.prepend(icon(icons[i])));
   find('.front-actions a').prepend(icon('page'));
-  find('.front-actions a[href="#test"]').prepend(icon('graph'));
+  find('.front-actions a[href$="#rope-findings"]').prepend(icon('graph'));
   find('.front-actions a[href="#projects"]').append(icon('down'));
   find('.top .tbk').prepend(icon('mail'));
   find('.compact-nav').append(icon('chevron'));
@@ -81,6 +81,22 @@ if(document.documentElement.classList.contains('folio')){
     buttons[n].focus({preventScroll:true});
     if(!toc)buttons[n].click();
   });
+
+  // A single moving underline also works with unequal labels and a resized typeface.
+  for(const row of document.querySelectorAll('.work-select,.switcher,.skc,.topics')){
+    const place=()=>{
+      const active=row.querySelector('[aria-pressed=true]');
+      if(!active||!row.offsetWidth)return;
+      const width=active.offsetWidth, inset=row.matches('.skc')?width*.12:0;
+      row.style.setProperty('--mark-x',active.offsetLeft+inset+'px');
+      row.style.setProperty('--mark-w',width-inset*2+'px');
+    };
+    row.classList.add('moving-mark');
+    new ResizeObserver(place).observe(row);
+    new MutationObserver(place).observe(row,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
+    place();
+    document.fonts.ready.then(place);
+  }
 
   // Collect pointer updates once per frame. Only the nearby edge of a control catches light.
   const fine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');

@@ -7,6 +7,10 @@ from math import pi, sin, cos, radians
 import bpy, bmesh
 from mathutils import Vector, Euler, Matrix
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from souvenir_finish import contact_shade
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 out = Path(__file__).resolve().parents[1] / 'items' / 'culture.glb'
 preview = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -128,6 +132,10 @@ def done(label,base='Souvenir satin',overrides=None):
     sc.collection.objects.link(root)
     sc.collection.objects.link(piece)
     piece.parent=root
+    # Recesses remain legible on the small shadowless gallery. Keep crown facets,
+    # flat enamel, and the thin die inlays free of vertex interpolation across faces.
+    if label not in ('play0', 'play1', 'play3', 'play5'):
+        contact_shade(root)
     pieces.append(piece)
     V.clear();F.clear();C.clear();S.clear()
 
@@ -230,7 +238,9 @@ stripe(0x79adcf,[(-.163,.744),(.384,.793),(.51,.614),(.484,.489),(.289,.62),(.19
 stripe(honey,[(.06,.832),(.261,.685),(.066,.519),(-.139,.679),(.06,.832)],-.305,.037)
 relief(0x23deff,.06,-.334,.678,.087)
 pose(start,35,(-.204,0,-.013))
-done('play2')
+done('play2','Souvenir satin',{'Oiled timber':{wood2,0x512929,0xc77535},
+    'Burnished gold':{honey},'Tool steel':{0x224262,0x6cd9fc,0xe6ffff,0x79adcf},
+    'Emerald facets':{0x23deff}})
 
 # Raised text is flattened into the same vertex-colour mesh as each badge.
 def lettering(text,x,y,z,h,color,serif=False):
@@ -411,7 +421,8 @@ for i in range(8):
 m=Euler((-.39,0,-.29)).to_matrix()
 for i in range(start,len(V)):V[i]=m@V[i]
 for x,z in [(.81,.692),(-.865,-.521)]:sparkle(cream,x,.04,z,.181)
-done('film0')
+done('film0','Souvenir satin',{'Tool steel':{steel,pewter,carbon,slate,0x919eae},
+    'Ivory inlay':{cream},'Emerald facets':{ice}})
 
 # film1: emerald element tiles with porcelain lettering under a low black hat.
 for i,(sym,num) in enumerate([('Br','35'),('Ba','56')]):
@@ -509,7 +520,7 @@ for s in (-1,1):
         pose(start,s*(2+4*i),(s*.551,-.49+i*.171,-.437))
     for j in range(3):
         stripe(steel if j%2 else pewter,[(s*.433,-.61),(s*(-.131+j*.154),-.232)],-.471,.069)
-done('film4')
+done('film4','Souvenir satin',{'Tool steel':{steel,pewter,0x464e68,0xc7d8e2}})
 
 # film5: plank-built siege horse, lashings, ladder and exposed wooden wheel hubs.
 oak,cedar,bark,tar=0xc28343,0x905126,0x58301c,0x2b2221

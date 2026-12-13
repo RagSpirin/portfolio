@@ -86,6 +86,27 @@ if (cv) {
     scene.add(o); objs.push({o, k, y, x, ph: rnd() * 6, sp: .16 + rnd() * .26, rx: 0, ry: 0, r0: o.rotation.y, fly: .8 + rnd() * 1.1}); });
   // 같은 물체를 한 벌 더(형락 님 12/11 "양옆에서 계속 쌓이게": 계속 떨어뜨릴 몫). 표지는 복제, 게임기와 물체는 같은 번호로 새로 만든다(glb 가 오면 함께 바뀜)
   if (PILE) objs.slice().forEach(b => { const o = b.k === undefined ? b.o.clone() : mk[b.k](); o.rotation.set((rnd() - .5) * 1.2, (rnd() - .5) * 1.2, (rnd() - .5) * .8); o.scale.copy(b.o.scale).multiplyScalar(.9 + rnd() * .2); scene.add(o); objs.push(Object.assign({}, b, {o})); });
+  // A broad softbox reflected in the bevels and a narrower one in glass.
+  // Matching reflection directions across devices avoids per-model HDR textures.
+  function hardwareFinish(mat) {
+    const display = mat.name === 'Display';
+    mat.roughness = display ? .19 : .42;
+    mat.metalness = display ? .12 : .075;
+    if (display) mat.emissive.setHex(0x101d35);
+    mat.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+        vec3 eye = normalize(vViewPosition);
+        vec3 ray = reflect(-eye, normal);
+        float grazing = 1.0 - clamp(dot(normal, eye), 0., 1.);
+        float softbox = abs(dot(ray, vec3(.38,.92,0.))-.46);
+        float windowLight = (1.-smoothstep(.015,.22,softbox))*max(0.,ray.z);
+        vec3 rim = mix(vec3(.17,.28,.55),vec3(.44,.23,.14),ray.x*.5+.5);
+        outgoingLight += rim*(.39*grazing*grazing);
+        outgoingLight += vec3(.092,.123,.175)*windowLight*(1.-roughnessFactor*1.95);
+        #include <opaque_fragment>
+      `);
+    };
+  }
   // Blender로 만든 같은 물체(items/bgkit.glb 의 k0 ~ k13)가 오면 모양만 바꾼다. 크기와 자리, 움직임은 그대로.
   const swap = async (url, pre, off) => {
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -105,7 +126,7 @@ if (cv) {
       if (!m.isMesh || !mat?.emissive || tuned.has(mat)) return;
       tuned.add(mat);
       if (pre === 'c') {
-        if (mat.name === 'Display') mat.emissive.setHex(0x172e50);
+        hardwareFinish(mat);
       } else if (!mat.emissive.getHex()) {
         mat.emissive.copy(mat.color).multiplyScalar(.28);
         mat.emissiveIntensity = 1;
@@ -177,11 +198,15 @@ if (cv) {
     // back-to-back with the first when the ribbon wraps.
     const period = devices.length;
     const half = Math.tan(T.MathUtils.degToRad(cam.fov*.5));
-    const neutral = new T.DirectionalLight(0xfff2de, 1.9);
+    const neutral = new T.DirectionalLight(0xffead3, 2.05);
     neutral.position.set(-4, 6, 7);
-    const edge=new T.DirectionalLight(0xa0caff,2.1);
+    const edge=new T.DirectionalLight(0x95c4ff,2.25);
     edge.position.set(5,4,-4);
-    scene.add(neutral,edge);
+    const fill=new T.HemisphereLight(0xb2cbff,0x865376,.62);
+    scene.add(neutral,edge,fill);
+    scene.fog.near=9.6;
+    scene.fog.far=20;
+    scene.fog.color.setHex(0x141931);
     R.toneMapping=T.ACESFilmicToneMapping;
     R.toneMappingExposure=1.04;
     slots.forEach(({b,row,side})=>{
@@ -193,10 +218,11 @@ if (cv) {
     });
     // Keep the consoles inside the space on either side of the content column.
     const column = document.getElementById('skills');
-    let leftSpace, rightSpace;
+    let leftSpace, rightSpace, scrollbar;
     function measure() {
       const col=column?.getBoundingClientRect(),width=document.documentElement.clientWidth;
       const pad=Math.min(34,innerWidth*.02);
+      scrollbar=innerWidth-width;
       leftSpace=Math.max(0,(col?.left??width*.15)-pad);
       rightSpace=Math.max(0,width-(col?.right??width*.85)-pad);
     }
@@ -209,8 +235,12 @@ if (cv) {
       const outside = w*(narrow ? .17 : .125);
       // Each side has its own current. All rows on the same side travel
       // together, leaving room for a small independent bob in each slot.
-      const left = time*.114 + scroll*1.8;
-      const right = time*.093 + scroll*1.8;
+      const left = time*.103 + scroll*1.28;
+      const right = time*.087 + scroll*1.28;
+      neutral.position.x=-4+Math.sin(time*.29)*.87;
+      edge.position.y=4+Math.sin(time*.32)*.7;
+      // The far field trails the consoles by at most 8% of one slot, even on a deep link.
+      const lag = Math.tanh(scrollLag*3.)*.08;
       const rise = amount*Math.sin(kick*Math.PI)*.09;
       for (const {b,side,row} of slots) {
         const model = b.o, drift = (side<0 ? left : right) + rise;
@@ -220,21 +250,23 @@ if (cv) {
         const near = b.k>=100;
         const parallax = amount*(near ? 1 : .48);
         const y = ((row + (narrow ? .65 : .96) + (side>0 ? .09 : 0) - drift + 1) % period + period) % period - 1;
-        const top = (y + .067*bob + sy*.094*parallax)*pitch;
+        const top = (y + .056*bob + sy*.135*parallax + (near ? -lag : lag)*.5)*pitch;
         model.visible = top > -pitch*.81 && top < h+pitch*.81;
         if (!model.visible) continue;
-        const unit = 2*b.depth*half/h;
+        const depth = b.depth + .36*sway;
+        const unit = 2*depth*half/h;
         // Account for the left navigation rail when framing the two streams.
         const space=side<0 ? leftSpace : rightSpace;
         const band=w>1100 ? space : Math.max(space,outside);
-        const size=Math.min(150,pitch*.74,band*(w>1100 ? .78 : .66));
-        const inset=band*(row%4<2 ? .53 : .47)+size*(sway*.084+sx*.082*side*parallax);
+        const size=Math.min(154,pitch*.75,band*(w>1100 ? .83 : .64));
+        const gutter=side>0?scrollbar:0;
+        const inset=gutter+band*(row%4<2 ? .52 : .48)+size*(sway*.061+sx*.14*side*parallax);
         const x = w*.5-inset;
-        model.scale.setScalar(unit*size*(near ? 1 : .78)/b.span);
-        model.position.set(side*x*unit, (h*.5-top)*unit, -b.depth);
+        model.scale.setScalar(unit*size*(near ? 1 : .74)*(b.depth/depth)/b.span);
+        model.position.set(side*x*unit, (h*.5-top)*unit, -depth);
         model.position.applyQuaternion(cam.quaternion).add(cam.position);
         model.rotation.x = (FLAT.has(b.k) ? .68 : .14) + .108*bob;
-        model.rotation.y = -side*.224 + .286*sway;
+        model.rotation.y = -side*.224 + .286*sway + lag*side;
         model.rotation.z = side*(row%4<2 ? -.25 : .22) + bob*.116;
       }
     };
@@ -252,6 +284,15 @@ if (cv) {
   })();
   const N = 520, pg = new T.BufferGeometry(), pa = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pa[i * 3] = (rnd() - .5) * 34; pa[i * 3 + 1] = (rnd() - .5) * 22; pa[i * 3 + 2] = -18 + rnd() * 24; } pg.setAttribute('position', new T.BufferAttribute(pa, 3));
   const pm = new T.PointsMaterial({color: 0x9fb6ff, size: .07, transparent: true, opacity: LT && !DKO ? .5 : .75, sizeAttenuation: true}), pts = new T.Points(pg, pm); scene.add(pts);
+  // Soft circular dust. Keep highlights muted on the reading surface.
+  pm.depthWrite=false;
+  pm.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>', `
+      float dust = max(0.,1.-2.*length(gl_PointCoord-.5));
+      diffuseColor.a *= smoothstep(.0,.86,dust);
+      #include <opaque_fragment>
+    `);
+  };
   const size = () => { const w = innerWidth, h = innerHeight;
     if (!PH && !lanes && (KIT || document.documentElement.classList.contains('orbit'))) {
       const ratio=Math.min(1,w/h/1.32);
@@ -277,22 +318,32 @@ if (cv) {
   // move the props or cause them to jump on the first frame after resume.
   let t = 0, amount = quiet.matches ? .44 : 1;
   let oldScroll = scrollY, sc = oldScroll / innerHeight;
+  let scrollLag = 0, oldHeight = innerHeight;
   let prevA, prevB;
   ambient.add((ms, dt, playing) => {
     amount += ((quiet.matches ? .44 : 1)-amount)*Math.min(1,dt*3);
     const driftDelta = dt * ambient.rate;
     t += driftDelta * amount;
-    if (playing && dt) sc += (scrollY-oldScroll)/innerHeight*amount;
+    if (playing && dt && !quiet.matches && oldHeight===innerHeight) {
+      const change=(scrollY-oldScroll)/Math.max(innerHeight,1);
+      scrollLag += change;
+      const follow = scrollLag*(1-Math.exp(-dt*8));
+      sc += follow;
+      scrollLag -= follow;
+    } else scrollLag=0;
     oldScroll = scrollY;
+    oldHeight = innerHeight;
     st = Math.min(4, window.pfStage ? window.pfStage() : document.querySelectorAll('.main .sec.gone').length);
     if (st !== pst) {
-      if (playing && kick === 0) kick = 1;
+      if (playing && !quiet.matches && kick === 0) kick = 1;
       pst = st;
       root.dataset.st = st;
     }
     kick = Math.max(0, kick - dt * .9);
     cur.forEach((c, i) => c.lerp(PAL[st][i], playing ? Math.min(1, dt * 1.4) : 1)); la.color.copy(cur[0]); lb.color.copy(cur[1]); pm.color.copy(LT && !DKO ? cur[0] : cur[2]);
-    la.intensity = (LT ? DKO ? 230 : 150 : 260) + kick * 500; lb.intensity = (LT ? DKO ? 200 : 130 : 220) + kick * 400; pm.size = .07 + kick * .08;
+    la.intensity = (lanes ? 123 : LT ? DKO ? 230 : 150 : 260) + kick * 74;
+    lb.intensity = (lanes ? 92 : LT ? DKO ? 200 : 130 : 220) + kick * 65;
+    pm.size = .092 + kick * .025;
     const a = cur[0].getHexString(), b = cur[1].getHexString();
     if (prevA !== a) root.style.setProperty('--ga', '#' + (prevA = a));
     if (prevB !== b) root.style.setProperty('--gb', '#' + (prevB = b));
@@ -304,7 +355,7 @@ if (cv) {
     else if (lanes) lanes(t, sc, kick, amount);
     else FL(t, driftDelta, sc, kick);
     if (TONE === 'dusk') { const H = document.documentElement.scrollHeight, f = Math.min(1, Math.max(0, (scrollY + innerHeight * .75) / H)); let k = 1; while (k < DUSK.length - 1 && DUSK[k][0] < f) k++; const [a, ca] = DUSK[k - 1], [b, cb] = DUSK[k]; scene.fog.color.copy(ca).lerp(cb, (f - a) / Math.max(1e-3, b - a)); }
-    pts.rotation.y = t * .006 + sx * .1; pts.position.y = (sc * .6) % 3;
+    pts.rotation.y = t * .006 + sx * .1; pts.position.y = 1.35*Math.sin(sc*.41);
     R.render(scene, cam);
   });
 }

@@ -34,6 +34,13 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     $('.co-op',page).before(gallery);
   }
 
+  const examples=[
+    ['공연에서 배운 동작을 탈출로에서 다시 쓰게 했습니다.', '탈출로 설계 보기', '../cc/index.html?from=island#case-route'],
+    ['친구가 날아가는 동안 남은 한 명도 할 일이 필요했습니다.', '인간 대포 설계 보기', '../cc/index.html?from=island#case-cannon'],
+    ['첫 테스트에선 여섯 번 모두 외줄에서 떨어졌습니다.', '외줄 수정 과정', '../cc/index.html?from=island#rope-findings'],
+    ['기획과 개발을 따로 맡던 팀을 장면별 담당제로 바꿨습니다.', '학생회 활동 보기', '../sub/council/index.html?from=island'],
+    ['여행에서 본 성당의 공간감을 탈출로에 옮겼습니다.', '탈출로 설계 보기','../cc/index.html?from=island#case-route']
+  ];
   const entries=originals.map((item,i)=>{
     const card=cards[i],page=pages[i],name=$('h4',item).textContent.trim();
     const summary=$('.skill-line',item),line=summary.textContent.trim();
@@ -74,20 +81,29 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
   });
 
   function show(i){
-    const {name,front,line,points}=entries[i];
+    const {name,front,points}=entries[i];
     const [file,alt,position]=covers[i];
     const art=el('a','case-art zm'),image=el('img','');
     image.src=art.href='../../'+file;image.alt=alt;
     if(position)image.style.objectPosition=position;
     art.append(image,el('span','',alt));
     const intro=el('div','ability-intro');
-    intro.append(el('b','overline',name),el('h3','',line));
+    const [headline,action,url]=examples[i];
+    intro.append(el('b','overline',name),el('h3','',headline));
     const more=button(i===2?'테스트 기록과 설문 보기':'기획 과정과 자료 보기',
       ()=>read(name,[detail],'ability-page'));
     const text=el('div','case-text');
+    if(i===2){
+      points.replaceChildren(
+        el('li','','왜 떨어졌는지 모르겠다는 의견을 듣고, 공연 전 둘이 짧은 줄을 건너 보는 리허설을 제안했습니다.'),
+        el('li','','담당 팀원이 연습 구간을 구현한 뒤, 두 번째 테스트에서는 12번 중 4번을 완주했습니다.')
+      );
+    }
     text.append(points);
-    if(i===2)text.append(el('p','ability-survey','다음 목표를 알 수 있었다는 응답은 첫 테스트 12명 중 1명에서 마지막 테스트 10명 중 7명으로 늘었습니다.'));
-    text.append(more);
+    if(i===2)text.append(el('p','ability-survey','다음 목표를 알 수 있었다고 답한 사람은 첫 테스트 12명 중 1명, 마지막 테스트 10명 중 7명이었습니다.'));
+    const actions=el('div','inline-actions'),see=el('a','read-more',action);
+    see.href=url;
+    actions.append(more,see);text.append(actions);
     art.title=front;
     panel.replaceChildren(intro,art,text);
   }

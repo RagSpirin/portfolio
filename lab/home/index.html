@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
-<style>@view-transition{navigation:auto}</style>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <script>
   // Some local preview servers strip /index.html together with its slash.
   if(location.pathname.endsWith('/lab/home')){
@@ -136,7 +136,7 @@
   <button type="button" data-x aria-label="영상 닫기">닫기</button>
   <video controls playsinline aria-label="커튼콜 플레이 영상"></video>
   <p role="status" hidden style="margin:0;padding:16px;background:#101a31;color:#f1f6ff;line-height:1.6">영상을 불러오지 못했습니다. <a target="_blank" rel="noopener" style="color:#a0f8e8;text-decoration:underline">원본 영상 열기 ↗</a></p>
-</dialog><script type="module" src="scene.js"></script><script src="fx.js" defer></script><script src="ambient.js" defer></script><script src="aura.js" defer></script><script type="module" src="bg.js"></script><script type="module" src="target.js"></script><script type="module" src="item.js"></script><script src="home.js" defer></script><script src="more.js" defer></script><script src="topbar.js" defer></script><script src="toc.js" defer></script><script src="abilities.js" defer></script><script src="records.js" defer></script><script src="folio.js" defer></script><script src="toolbox.js" defer></script><script src="controls.js" defer></script>
+</dialog><script type="module" src="scene.js"></script><script src="fx.js" defer></script><script src="ambient.js" defer></script><script src="aura.js" defer></script><script type="module" src="bg.js"></script><script type="module" src="target.js"></script><script type="module" src="item.js"></script><script src="home.js" defer></script><script src="more.js" defer></script><script src="topbar.js" defer></script><script src="toc.js" defer></script><script src="abilities.js" defer></script><script src="records.js" defer></script><script src="folio.js" defer></script><script src="toolbox.js" defer></script><script src="controls.js" defer></script><script src="previews.js" defer></script>
 <script>
 (()=>{
 const d=document.getElementById('vd'),v=d.querySelector('video');

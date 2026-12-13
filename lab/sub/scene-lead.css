@@ -8,7 +8,7 @@ html:has(#scene-lead dialog[open]){overflow:hidden}
 }
 :is(#scene-header,#scene-lead,#scene-end){
   --sl-pad:clamp(20px,4vw,75px);--sl-gap:clamp(22px,3.5vw,64px);
-  --sl-ink:#101827;--sl-ice:#a6dfff;--sl-paper:#f1f6ff;--sl-line:#c3cbde;
+  --sl-ink:#101827;--sl-ice:var(--work-light,#a6dfff);--sl-paper:#f1f6ff;--sl-line:#dae7ff33;
   --sl-glass:#111a2adb;--sl-edge:1px solid #d4e6ff33;
   position:relative;z-index:5;isolation:isolate;width:100%;max-width:none;margin:0;padding:0;
   font:400 16px/1.65 var(--portfolio-font,"Pretendard"),"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -28,9 +28,9 @@ html:has(#scene-lead dialog[open]){overflow:hidden}
 :is(#scene-lead,#scene-end,#scene-header) .sl-icon{display:block;flex:none;width:16px;height:16px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;fill:none}
 :is(#scene-lead,#scene-end,#scene-header) :is(button,a):focus-visible{outline:2px solid var(--sl-ice);outline-offset:3px}
 :is(#scene-lead,#scene-end,#scene-header) :is(button,a):active{opacity:.78}
-#scene-lead .sl-index a:focus-visible{outline-color:#3253ac}
+#scene-lead .sl-index a:focus-visible{outline-color:var(--sl-ice)}
 #scene-header.resume-navigation,#scene-end.resume-end{
-  background:#0c1424e8!important;color:#fff;border:0!important;
+  background:color-mix(in srgb,var(--work-night,#0c1424) 90%,transparent)!important;color:#fff;border:0!important;
   -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)
 }
 #scene-header.resume-navigation{
@@ -80,22 +80,77 @@ html:has(#scene-lead dialog[open]){overflow:hidden}
 @media(max-width:1100px){#ci{display:none}}
 
 /* The stacks keep the tallest copy in the layout. Changing scenes never pushes the document down. */
-#scene-lead{background:linear-gradient(130deg,#f3f7ff,#f2f1ff 85%,#ebf4ff)!important;color:var(--sl-ink)!important;scroll-margin-top:0}
-#scene-lead .sl-dark{color:#fff}
-/* Let the existing subject-specific 3D layers show through the lead. The
-   opaque reading strip and non-WebGL fallback keep their original contrast. */
+/* Each project has its own light source. The shared canvas stays visible beneath it. */
+body[data-kit=cc]{
+  --work-night:#1d101e;--work-light:#ffd29c;--work-wash:#a4203b;
+  --work-lights:
+    conic-gradient(from 133deg at 17% -12%,transparent,#ffda8e54 13deg,#ffb25715 26deg,transparent 30deg),
+    conic-gradient(from 188deg at 59% -12%,transparent,#ffcf8861 18deg,transparent 30deg),
+    radial-gradient(ellipse at 15% 60%,#bb253c7a,transparent 50%);
+  --work-pattern:repeating-linear-gradient(94deg,#7a0c2c3b 0,#ed414f47 3%,#3a001866 5%,#49082341 8%)
+}
+body[data-kit=pinball]{
+  --work-night:#100f2a;--work-light:#ffbbe6;--work-wash:#6722a3;
+  --work-lights:
+    radial-gradient(ellipse 24% 47% at 18% 83%,#0ad9fb9c,transparent),
+    radial-gradient(ellipse 42% 53% at 52% 25%,#ec3aa977,transparent),
+    linear-gradient(110deg,transparent 10%,#63d3ff38 21%,transparent 22% 44%,#ff69bd22 47%,transparent 52%);
+  --work-pattern:radial-gradient(circle,#baf9ff88 1px,transparent 1.5px) 0 0 / 12px 12px
+}
+body[data-kit=golem]{
+  --work-night:#181722;--work-light:#ffdda2;--work-wash:#924621;
+  --work-lights:
+    radial-gradient(ellipse at 27% 63%,#ffad4f99,transparent 41%),
+    radial-gradient(ellipse at 67% 13%,#9d624558,transparent 45%);
+  --work-pattern:repeating-radial-gradient(circle at 30% 54%,transparent 0 8vw,#f4ce8d63 calc(8vw + 1px),transparent calc(8vw + 2px) calc(8vw + 5px),#f4ce8d3b calc(8vw + 6px),transparent calc(8vw + 7px) 13vw)
+}
+body[data-kit=axe]{
+  --work-night:#081727;--work-light:#a1eaff;--work-wash:#14577d;
+  --work-lights:
+    linear-gradient(132deg,transparent 10%,#8ff5ff4d 32%,transparent 32.2% 34%,#aadfff24 34.3%,transparent 54%),
+    radial-gradient(ellipse at 18% 19%,#6298be82,transparent 57%);
+  --work-pattern:repeating-linear-gradient(132deg,transparent 0 75px,#52c2ed30 76px,transparent 77px 90px)
+}
+body[data-kit=qa]{
+  --work-night:#0f1b24;--work-light:#a2efd2;--work-wash:#20505d;
+  --work-lights:radial-gradient(ellipse at 32% 32%,#6fcfb859,transparent 54%);
+  --work-pattern:repeating-linear-gradient(transparent 0 27px,#8ce1bd3d 27px 28px)
+}
+body[data-kit=council]{
+  --work-night:#121b32;--work-light:#c4d6ff;--work-wash:#294ca9;
+  --work-lights:
+    radial-gradient(ellipse at 26% 97%,#efaf746e,transparent 50%),
+    radial-gradient(ellipse at 56% 7%,#627cf387,transparent 51%);
+  --work-pattern:linear-gradient(112deg,transparent 9%,#789fff38 9% 16%,transparent 16% 18%,#86b1ff40 18% 18.2%,transparent 18.2%)
+}
 :root[data-tone=glass] main::before{top:min(100vh,var(--sl-start,0px))}
-:root[data-tone=glass] #scene-lead{background:transparent!important}
-:root[data-tone=glass] #scene-lead>.sl-box{
-  background:#f2f3ff;box-shadow:0 0 0 100vmax #f2f3ff;clip-path:inset(0 -100vmax)
+#scene-lead{background:transparent!important;color:var(--sl-paper)!important;scroll-margin-top:0}
+#scene-lead .sl-dark{
+  color:white;background:var(--work-night)
 }
 :root.au #scene-lead .sl-dark{
-  background:linear-gradient(95deg,#171b5240,#0c14375c 47%,#0b1234bc 74%,#12163d66);
+  background:linear-gradient(97deg,
+    color-mix(in srgb,var(--work-wash) 52%,var(--work-night)) 0%,
+    color-mix(in srgb,var(--work-night) 55%,transparent) 30%,
+    color-mix(in srgb,var(--work-night) 89%,transparent) 69%,
+    color-mix(in srgb,var(--work-night) 76%,transparent))
 }
-:root.au #scene-lead .sl-dark::before{opacity:.58}
-:root.au #scene-lead .sl-dark::after{opacity:.33}
+#scene-lead .sl-dark::before{background:var(--work-lights);opacity:.82}
+#scene-lead .sl-dark::after{
+  background:var(--work-pattern);opacity:.69;
+  mask-image:linear-gradient(to right,#000 0%,#0008 13%,#0005 38%,transparent 70%)
+}
+#scene-lead>.sl-box{
+  --band-color:color-mix(in srgb,var(--work-night) 86%,#46567d);
+  background:var(--band-color);box-shadow:0 0 0 100vmax var(--band-color);
+  border-block:1px solid var(--sl-line);clip-path:inset(0 -100vmax)
+}
 @media(max-width:760px){
-  :root.au #scene-lead .sl-dark{background:linear-gradient(#14184655,#0e153ab8 68%,#0a1231c9)}
+  :root.au #scene-lead .sl-dark{
+    background:linear-gradient(color-mix(in srgb,var(--work-night) 65%,transparent),var(--work-night) 75%)
+  }
+  #scene-lead .sl-dark::after{mask-image:linear-gradient(to bottom,#000,transparent 55%)}
+  #scene-lead .sl-dark::before{inset:-32px -32px 38%;opacity:.68}
 }
 #scene-lead .sl-line,#scene-lead figcaption,#sl-view>div:first-child{
   display:flex;justify-content:space-between;align-items:center;gap:12px
@@ -132,7 +187,29 @@ html:has(#scene-lead dialog[open]){overflow:hidden}
   line-height:1.5;white-space:nowrap;border-radius:6px 6px 0 0
 }
 #scene-lead .sl-steps button:is(:hover,:focus-visible,.near){color:white;background:#e6f3ff14}
-#scene-lead .sl-steps button[aria-pressed=true]{color:#fff;font-weight:740}
+#scene-lead .sl-steps button[aria-pressed=true]{color:var(--sl-ice);font-weight:740}
+#scene-lead .sl-steps button{display:flex;gap:7px}
+#scene-lead .sl-steps button .sl-time{font-size:12px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums;color:inherit;opacity:.86}
+#scene-lead .sl-left{position:relative;isolation:isolate}
+#scene-lead .sl-stack>figure{position:relative;isolation:isolate}
+#scene-lead figure::before{
+  content:"";position:absolute;inset:0 4% 44px;z-index:-1;pointer-events:none;
+  background:var(--echo,none) center / cover;filter:blur(32px) saturate(1.65);opacity:.47
+}
+#scene-lead .sl-line .sl-kicker{font-size:clamp(19px,1.8vw,29px);font-weight:780;letter-spacing:-.045em;line-height:1.2;margin:0;white-space:nowrap}
+#scene-lead .sl-line .sl-kicker+.sl-label{margin-right:auto;padding-left:13px;border-left:1px solid var(--sl-line)}
+#scene-lead .sl-steps button:not([aria-pressed=true]){text-shadow:0 1px 6px #030612ad}
+@media(max-width:1000px){
+  #scene-lead .sl-steps button:has(.sl-time){flex-direction:column;gap:2px}
+  #scene-lead .sl-line .sl-kicker{font-size:18px}
+  #scene-lead .sl-line .sl-kicker+.sl-label{padding-left:9px}
+}
+@media(max-width:760px){
+  #scene-lead .sl-line .sl-kicker~span:last-child{flex-basis:100%}
+  #scene-lead .sl-line .sl-kicker+.sl-label{color:#edf2ff}
+  #scene-lead .sl-line .sl-kicker{margin-bottom:3px}
+  #scene-lead figure::before{display:none}
+}
 @supports not selector(:has(*)){
   #scene-lead .sl-steps button[aria-pressed=true]{box-shadow:0 2px var(--sl-ice)}
 }
@@ -141,7 +218,13 @@ html:has(#scene-lead dialog[open]){overflow:hidden}
   max-height:53svh;background:#070b21;border-radius:10px;cursor:zoom-in;
   box-shadow:0 12px 40px -16px #050b1d99
 }
-#scene-lead .sl-media.sl-paper{background:#e1e7f2}
+#scene-lead .sl-media.sl-paper{background:color-mix(in srgb,var(--work-light) 10%,var(--work-night))}
+body[data-kit=qa] #scene-lead .sl-media{background:#162330}
+body[data-kit=qa] #scene-lead .sl-media img{width:auto;left:50%;transform:translateX(-50%)}
+body[data-kit=golem] #scene-lead .sl-media.sl-paper{background:linear-gradient(#f5ede2,#fffaf3)}
+body[data-kit=council] #scene-lead .sl-media.sl-paper{background:#edf2fc}
+#scene-lead .sl-media:focus-visible{outline-offset:4px}
+#scene-lead .sl-media:is(:hover,.near,:focus-visible){box-shadow:0 0 0 1px var(--sl-ice),0 14px 42px -16px #050b1dcc}
 #scene-lead .sl-media[data-film]{cursor:pointer}
 :is(#scene-lead,#scene-header) button:hover{filter:none}
 #scene-lead .sl-media img{
@@ -176,10 +259,10 @@ html:has(#scene-lead dialog[open]){overflow:hidden}
   margin-top:clamp(12px,2.1svh,20px);max-width:31em;letter-spacing:-.025em
 }
 #scene-lead .sl-result{
-  border-left:2px solid #aedfff99;margin-top:19px;padding-left:16px;
+  border-left:2px solid var(--sl-ice);margin-top:19px;padding-left:16px;
   font-size:15px;color:#e3eaf7;line-height:1.65;letter-spacing:-.02em
 }
-#scene-lead .sl-result b{display:block;color:#c4e8ff!important;font-size:16px;line-height:1.46;margin-bottom:5px;font-weight:700}
+#scene-lead .sl-result b{display:block;color:var(--sl-ice)!important;font-size:16px;line-height:1.46;margin-bottom:5px;font-weight:700}
 #scene-lead .sl-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px 20px;margin-top:22px}
 #scene-lead .sl-actions :is(a,button){gap:6px;min-height:42px;color:#f4f7ff;font-size:14px;font-weight:620}
 #scene-lead .sl-actions :is(a,button):is(:hover,.near,:focus-visible),#scene-lead figcaption button:is(:hover,.near,:focus-visible){color:var(--sl-ice)}
@@ -190,12 +273,12 @@ html:has(#scene-lead dialog[open]){overflow:hidden}
 #scene-lead .sl-actions .sl-jump:is(:hover,.near,:focus-visible){background:#fff;color:#0c1733;box-shadow:0 0 0 3px #badfff3b}
 #scene-lead .sl-dip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sl-gap);padding:clamp(20px,3svh,32px) 0}
 #scene-lead .sl-dip>div+div{border-left:1px solid var(--sl-line);padding-left:var(--sl-gap)}
-#scene-lead .sl-dip h3{font-size:19px;letter-spacing:-.045em;font-weight:760;color:var(--sl-ink)!important;line-height:1.4}
-#scene-lead .sl-dip p{margin-top:7px;font-size:15px;line-height:1.62;max-width:42em;color:#374466}
+#scene-lead .sl-dip h3{font-size:19px;letter-spacing:-.045em;font-weight:760;color:var(--sl-paper)!important;line-height:1.4}
+#scene-lead .sl-dip p{margin-top:7px;font-size:15px;line-height:1.62;max-width:42em;color:#d9e2f3}
 #scene-lead .sl-index{display:flex;align-items:center;flex-wrap:wrap;gap:2px 22px;padding:12px 0 16px;border-top:1px solid var(--sl-line)}
-#scene-lead .sl-index a{min-height:40px;gap:6px;color:#344b79;font-weight:600;font-size:14px}
-#scene-lead .sl-index a:first-child{font-weight:800;color:var(--sl-ink)}
-#scene-lead .sl-index a:is(:hover,.near,:focus-visible){color:#214ea7;text-decoration:underline}
+#scene-lead .sl-index a{min-height:40px;gap:6px;color:#cfdaed;font-weight:600;font-size:14px}
+#scene-lead .sl-index a:first-child{font-weight:720;color:var(--sl-ice)}
+#scene-lead .sl-index a:is(:hover,.near,:focus-visible){color:var(--sl-ice);text-decoration:underline}
 #scene-end.resume-end{border-top:var(--sl-edge)!important}
 #scene-end nav.sl-box{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding-block:23px;font-size:14px;font-weight:650}
 #scene-end nav>a:first-child{justify-self:start}
@@ -243,10 +326,29 @@ html:has(#scene-lead dialog[open]){overflow:hidden}
 #sl-view :is(.sl-scale,[data-close]){gap:5px;min-height:38px;padding:5px 8px;border-radius:6px;background:transparent!important;color:white!important;white-space:nowrap}
 #sl-view :is(.sl-scale,[data-close]):is(:hover,.near,:focus-visible){background:#d9edff1c!important;color:var(--sl-ice)!important}
 #sl-view .sl-scale[hidden]{display:none}
+#sl-view .sl-photos:not([hidden]){
+  display:grid;grid-auto-flow:column;grid-auto-columns:1fr;
+  padding:0 clamp(8px,1.6vw,24px);background:#151f34;border-block:1px solid var(--sl-line)
+}
+#sl-view .sl-photos button{
+  gap:6px;min-height:44px;color:#c5d2ea!important;background:none!important;
+  font-size:14px;line-height:1.25;padding-block:5px;box-shadow:inset 0 -2px transparent
+}
+#sl-view .sl-photos button[aria-pressed=true]{
+  color:var(--sl-ice)!important;box-shadow:inset 0 -2px currentColor;font-weight:680
+}
+#sl-view .sl-photos button:is(:hover,:focus-visible,.near){background:#ffffff0d!important}
+#sl-view .sl-photos button:focus-visible{outline-offset:-3px}
+#sl-view .sl-time{color:inherit;font-size:12px;font-variant-numeric:tabular-nums}
 #sl-view .sl-screen{overflow:auto;max-height:78dvh;overscroll-behavior:contain}
+#sl-view .sl-photos:not([hidden])+.sl-screen{max-height:max(28dvh,calc(90dvh - 135px))}
+#sl-view .sl-screen:not(.sl-enlarged) img{max-height:max(28dvh,calc(90dvh - 135px))}
+@media(max-width:560px){
+  #sl-view .sl-photos button{flex-direction:column;gap:2px;font-size:13px}
+}
 #sl-view .sl-screen :is(img,video){display:block;width:100%;height:auto;max-height:78dvh;object-fit:contain;border:0;border-radius:0}
 #sl-view img{cursor:zoom-in}
-#sl-view .sl-enlarged img{width:auto;height:auto;max-width:none;max-height:none;min-width:115%;cursor:zoom-out}
+#sl-view .sl-screen.sl-enlarged img{width:auto;height:auto;max-width:none;max-height:none;min-width:115%;cursor:zoom-out}
 #sl-view .sl-screen p{padding:18px;color:white}
 #sl-view .sl-screen p a{text-decoration:underline;color:var(--sl-ice)}
 @media(min-width:1001px) and (max-height:830px){
@@ -280,7 +382,7 @@ html:has(#scene-lead dialog[open]){overflow:hidden}
   #scene-lead .sl-stage{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding-bottom:21px}
   #scene-lead .sl-media{max-height:none}
   #scene-lead .sl-steps{width:100%;margin-bottom:12px}
-  #scene-lead .sl-steps button{padding:7px 4px;font-size:13px}
+  #scene-lead .sl-steps button{padding:6px 4px;font-size:13px}
   #scene-lead figcaption{font-size:13px;margin-top:3px;gap:8px}
   #scene-lead .sl-play{gap:9px;font-size:13px}
   #scene-lead .sl-play i{width:40px;height:40px}

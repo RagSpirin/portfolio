@@ -142,7 +142,7 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       text.append(heading,el('p','pick-note',copy));
       text.append(el('p','review-opening',$('.take',note).textContent));
       const links=el('div','inline-actions');
-      const meta=$('.compare',note)?'장면 비교':i===2?'책 정보':'작품 정보';
+      const meta=$('.compare',note)?'장면 비교와 감상 읽기':i===2?'독서 노트 읽기':'감상 전문 읽기';
       const openNote=()=>read(title,[pk],'full-note');
       links.append(button(meta,openNote,'read-more open-meta'),
         button(i===2?'독서 노트 전문':'감상 전문',openNote,'read-more open-review'));

@@ -152,6 +152,21 @@
   const tabs = [...root.querySelectorAll('.sl-steps button')];
   const figures = [...root.querySelectorAll('.sl-stack figure')];
   const articles = [...root.querySelectorAll('.sl-stack article')];
+  // Keep project, genre and contribution together, above the selected scene.
+  root.querySelector('.sl-line').prepend(root.querySelector('.sl-kicker'));
+  const tint = getComputedStyle(root).getPropertyValue('--work-light').trim() || '#a6dfff';
+  figures.forEach((figure, i) => {
+    const img = figure.querySelector('img');
+    // Reuse the actual colour frame for light spill. Documents keep a neutral surround.
+    if (!figure.querySelector('.sl-paper')) figure.style.setProperty('--echo', 'url("' + img.src + '")');
+    if (kit !== 'axe') return;
+    const mark = figure.querySelector('figcaption span').textContent.match(/\d+(?:\.\d+)?초/);
+    if (!mark) return;
+    const time = document.createElement('span');
+    time.className = 'sl-time';
+    time.textContent = mark[0];
+    tabs[i].append(time);
+  });
   // Link the placement example to the board walkthrough and the retest to the dated journal.
   const related = {pinball: {parts:'overview'}, qa: {'index-title':'lessons-title'}}[kit];
   for (const article of articles) {
@@ -234,7 +249,7 @@
     if (playing && tabs[i].getAttribute('aria-pressed') !== 'true') {
       const r = tabs[i].getBoundingClientRect();
       if (r.bottom > 0 && r.top < innerHeight) {
-        window.pfAura?.wave(r.left + r.width / 2, r.top + r.height / 2, '#90e8ff', 1.15);
+        window.pfAura?.wave(r.left + r.width / 2, r.top + r.height / 2, tint, 1.15);
       }
     }
     tabs.forEach((tab, k) => {
@@ -268,17 +283,54 @@
   fromHash();
   window.addEventListener('hashchange', fromHash);
 
+  // Compare full-size stills directly. Browsing a photo never starts a film.
+  const gallery = document.createElement('nav');
+  gallery.className = 'sl-photos';
+  gallery.setAttribute('aria-label', '작품 사진 탐색');
+  let photoIndex = 0;
+  function showPhoto(i) {
+    photoIndex = (i + figures.length) % figures.length;
+    const img = figures[photoIndex].querySelector('img');
+    const photo = document.createElement('img');
+    photo.alt = caption.textContent = img.alt;
+    photo.src = img.src;
+    photo.title = '눌러서 크기 전환';
+    photo.addEventListener('click', scalePhoto);
+    screen.classList.remove('sl-enlarged');
+    screen.replaceChildren(photo);
+    screen.scrollTo(0,0);
+    zoom.textContent = '더 크게';
+    for (const [k, b] of [...gallery.children].entries()) b.setAttribute('aria-pressed', String(k === photoIndex));
+  }
+  for (const [i, tab] of tabs.entries()) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.append(...[...tab.childNodes].map(n => n.cloneNode(true)));
+    b.onclick = () => showPhoto(i);
+    gallery.append(b);
+  }
+  caption.setAttribute('aria-live', 'polite');
+  screen.before(gallery);
+  view.addEventListener('keydown', e => {
+    if (gallery.hidden || e.altKey || e.ctrlKey || e.metaKey || screen.classList.contains('sl-enlarged')) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    showPhoto(photoIndex + (e.key === 'ArrowLeft' ? -1 : 1));
+    gallery.children[photoIndex].focus({preventScroll:true});
+  });
+
   // Only create a video after the visitor asks to play it. Closing also stops the audio.
   root.addEventListener('click', e => {
     const trigger = e.target.closest('.sl-media,[data-film],[data-enlarge]');
     if (!trigger) return;
     const img = trigger.closest('figure')?.querySelector('img');
     const film = trigger.dataset.film;
-    const player = document.createElement(film ? 'video' : 'img');
+    gallery.hidden = Boolean(film);
     zoom.hidden = Boolean(film);
     zoom.textContent = '더 크게';
     caption.textContent = img?.alt || 'DOLL EYE PINBALL · 게임플레이';
     if (film) {
+      const player = document.createElement('video');
       player.controls = true;
       player.playsInline = true;
       player.autoplay = true;
@@ -295,13 +347,10 @@
         message.append('영상을 재생할 수 없습니다. ', link);
         player.replaceWith(message);
       }, {once:true});
+      screen.replaceChildren(player);
     } else {
-      player.alt = img.alt;
-      player.src = img.src;
-      player.title = '눌러서 원본 크기 전환';
-      player.addEventListener('click', scalePhoto);
+      showPhoto(figures.indexOf(trigger.closest('figure')));
     }
-    screen.replaceChildren(player);
     view.showModal();
   });
   view.querySelector('[data-close]').onclick = () => view.close();

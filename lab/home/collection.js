@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {studioLight} from './studio.js';
+import {finishCloseup} from './patina.js';
 
 // Each model is bound to the original card, not its current screen position.
 const collections={
@@ -44,7 +45,7 @@ export function attachCollection(entries,loader,scene) {
     const width=canvas.clientWidth,height=canvas.clientHeight;
     if(!width||!height)return;
     if(canvas.width!==2*width||canvas.height!==2*height)renderer.setSize(width,height,false);
-    const aspect=width/height,d=1.24;
+    const aspect=width/height,d=T.MathUtils.clamp(width/Math.max(1,width-96),1.24,1.58);
     camera.left=-Math.max(1,aspect)*d;camera.right=-camera.left;
     camera.top=Math.max(1,1/aspect)*d;camera.bottom=-camera.top;
     camera.updateProjectionMatrix();
@@ -60,17 +61,18 @@ export function attachCollection(entries,loader,scene) {
     camera=new T.OrthographicCamera(-1,1,1,-1,.1,18);camera.position.z=6;
     room=new T.Scene();
     studioLight(renderer,room);
+    renderer.toneMappingExposure=1.03;
     renderer.shadowMap.enabled=true;
     renderer.shadowMap.type=T.PCFSoftShadowMap;
-    const sun=new T.DirectionalLight(0xffeddc,2.4),edge=new T.DirectionalLight(0xacd7ff,2.1);
-    sun.position.set(-5,7,5);edge.position.set(4,3,-5);
+    const sun=new T.DirectionalLight(0xffefe0,2.75),edge=new T.DirectionalLight(0x9bcaff,3.15);
+    sun.position.set(-6,7,4);edge.position.set(5,1,-4);
     sun.castShadow=true;
     Object.assign(sun.shadow.camera,{near:6,far:15,left:-1.65,right:1.65,top:1.65,bottom:-1.65});
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.mapSize.set(1024,1024);
     sun.shadow.normalBias=.008;
     sun.shadow.bias=-.0003;
-    room.add(new T.HemisphereLight(0xf5faff,0x675687,.62),sun,edge);
+    room.add(new T.HemisphereLight(0xeef4ff,0x71577c,.4),sun,edge);
     new ResizeObserver(draw).observe(canvas);
   };
   function show(info){
@@ -89,7 +91,7 @@ export function attachCollection(entries,loader,scene) {
     visit.textContent=key==='career'?'이력 보기 →':key==='skills'?'기획 사례 보기 →':'기록 보기 →';
     if(subject)room.remove(subject);
     subject=new T.Group();const mesh=p.model.clone(true);
-    mesh.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;}});
+    mesh.traverse(finishCloseup);
     const box=new T.Box3().setFromObject(mesh),sz=box.getSize(new T.Vector3());
     mesh.position.sub(box.getCenter(new T.Vector3()));subject.add(mesh);
     subject.scale.setScalar(2/Math.max(sz.x,sz.y,sz.z,.01));room.add(subject);

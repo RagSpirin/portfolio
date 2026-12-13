@@ -1,7 +1,5 @@
-// lab/home 뒤 배경 빛(형락 님 12/11 21:40 참고 그림: 어두운 남색 바탕에 분홍, 노랑, 청록 빛이 흐릿하게 번지고, 뒤에서 파동처럼 퍼짐).
-// 화면 전체 한 장의 셰이더: 빛 덩어리 넷이 천천히 흘러 다니고, 물건을 받거나 구역이 바뀌거나 물건을 누르면 그 자리에서 빛의 물결(파동)이 퍼진다.
-// 다른 스크립트는 window.pfAura.wave(x, y, 색, 세기) 또는 'pf:wave' 이벤트(detail {x, y, c, s})로 파동을 부른다. x, y 는 화면 픽셀.
-// 주소 ?aura=0 이면 끈다(예전 보랏빛 판).
+// Low resolution light field shared by the home and project pages.
+// Pointer waves are measured in viewport pixels. Project colours affect the reflected light only.
 (() => {
   const root = document.documentElement;
   const ambient = window.pfAmbient;
@@ -10,11 +8,16 @@
   const bg = document.getElementById('bg'); (bg ? bg.parentNode : document.body).insertBefore(cv, bg || document.body.firstChild);
   const gl = cv.getContext('webgl', {antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false});
   if (!gl) { cv.remove(); return; }
-  const NW = 10;
+  const NW = 4;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const FS = `precision highp float;
-uniform vec2 R;uniform float T,SC,K;uniform vec3 C0,C1,C2,C3,BA,BB;uniform vec4 W[${NW}];uniform vec3 WC[${NW}];
+uniform vec2 R;uniform float T,SC,K;uniform vec3 C0,C1,C2,C3,BA,BB,ACC;uniform vec4 W[${NW}];uniform vec3 WC[${NW}];
 float g(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;return exp(-dot(d,d));}
+// Each sheet catches a narrow highlight against a much wider, feathered edge.
+float sheet(float d){
+  return exp(-abs(d)*13.)*.46+exp(-abs(d)*55.)*.30+exp(-abs(d)*177.)*.24;
+}
 void main(){
   vec2 uv=gl_FragCoord.xy/R;float as=R.x/R.y;vec2 p=vec2(uv.x*as,uv.y);
   vec2 q=p;vec3 add=vec3(0.);float lift=0.;
@@ -25,65 +28,112 @@ void main(){
     float radiusDelta=(d-r)/wd;
     float ring=exp(-radiusDelta*radiusDelta)*fade;
     float trail=(1.-smoothstep(r-.35,r,d))*smoothstep(0.,.25,d)*fade*.35;
-    q+=dv/(d+.001)*ring*.05;
-    add+=WC[i]*(ring*.42+trail*.12)+WC[i]*exp(-d*d/(.004+age*.02))*exp(-age*3.)*.5*W[i].w;
+    q+=dv/(d+.001)*ring*.019;
+    add+=WC[i]*(ring*.15+trail*.064)+WC[i]*exp(-d*d/(.004+age*.02))*exp(-age*3.)*.22*W[i].w;
     lift+=ring*.9+trail*.4;
   }
-  float t=T*.045*${ambient.rate},s=SC;
-  vec2 cP=vec2(as*(.26+.07*sin(t*1.3+s*.9)),.42+.09*cos(t*1.1)-.04*sin(s*.7));
-  vec2 cY=vec2(as*(.52+.06*cos(t*1.0+s*.6)),.46+.08*sin(t*.9+1.3));
-  vec2 cT=vec2(as*(.56+.10*sin(t*.7+2.)+.05*sin(s*.5)),.86+.06*cos(t*1.2));
-  vec2 cB=vec2(as*(.12+.05*cos(t*.8)),.18+.08*sin(t*.6+s*.4));
-  vec3 col=mix(BA,BB,clamp(uv.x*.75+(1.-uv.y)*.35,0.,1.));
-  col=mix(col,C3,g(q,cB,vec2(.55,.45))*.75);
-  col=mix(col,C2,g(q,cT,vec2(.75,.32))*.8);
-  col=mix(col,C0,g(q,cP,vec2(.42,.38))*.8);
-  col=mix(col,C1,g(q,cY,vec2(.40,.34))*.74);
-  col=mix(col,C2*.75,g(q,vec2(as*.85,.5),vec2(.35,.5))*.35);
-  col*=1.+lift*.55+K*.35;col+=add;
-  float v=length((uv-vec2(.5,.48))*vec2(as*.85,1.));col*=mix(1.,.55,smoothstep(.45,1.15,v));
-  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;
+  float t=T*.073*${ambient.rate},s=SC;
+  // Keep circular waves in physical screen space and fit the light field to the viewport.
+  vec2 f=vec2(q.x/as,q.y);
+  float edge=smoothstep(.125,.57,abs(f.x-.53));
+  float arc=.925-.33*cos(f.x*4.85+t*1.37+.36*s)+.088*sin(f.x*8.1-t*1.6);
+  float valley=.17+.228*sin(f.x*4.-t*1.27+.23*s)-.112*cos(f.x*7.9+t);
+  float drift=.048*sin(5.*f.y+t*2.1+s*.33);
+  f.x+=drift;
+  f.y+=.054*sin(f.x*5.+t*1.8-s*.18);
+  vec2 cP=vec2(.22+.072*sin(t*1.3+s*.9),.47+.08*cos(t*1.1)-.04*sin(s*.7));
+  vec2 cY=vec2(.54+.072*cos(t+s*.6),.67+.07*sin(t*.9+1.3));
+  vec2 cT=vec2(.65+.095*sin(t*.7+2.)+.044*sin(s*.5),.945+.054*cos(t*1.2));
+  vec2 cB=vec2(.118+.038*cos(t*.8),.165+.07*sin(t*.6+s*.4));
+  vec3 col=mix(BA,BB,clamp(uv.x*.72+(1.-uv.y)*.38,0.,1.));
+  col=mix(col,C3,g(f,cB,vec2(.37,.415))*.8);
+  col=mix(col,C2,g(f,cT,vec2(.436,.285))*.72);
+  col=mix(col,C0,g(f,cP,vec2(.249,.324))*.70);
+  col=mix(col,C1,g(f,cY,vec2(.26,.265))*.68);
+  col=mix(col,C2*.72,g(f,vec2(.92,.44),vec2(.24,.465))*.42);
+  // The project reflection wraps the far edge of the screen and the upper ribbon.
+  float rim=sheet(q.y-arc)*(.32+.68*edge);
+  float silk=sheet(q.y-valley)*(.32+.68*edge);
+  col+=mix(vec3(.47,.63,1.),ACC,.52)*rim*.195;
+  col+=mix(vec3(.51,.42,1.),C0,.35)*silk*.18;
+  col+=vec3(.54,.47,.98)*sheet(q.y-valley-.056-.08*drift)*edge*.082;
+  col+=ACC*g(f,vec2(.9,.68+.08*sin(t*2.)),vec2(.165,.39))*.145;
+  col*=1.+lift*.26+K*.115;col+=add;
+  vec2 v=(uv-vec2(.505,.53))*vec2(1.2,1.);
+  col*=mix(1.,.60,smoothstep(.26,.78,length(v)));
+  // Shoulder for white text. Keep the same hue as light builds up.
+  float lum=dot(col,vec3(.2126,.7152,.0722));
+  col/=1.+max(0.,lum-.33)*2.9;
+  // Fixed dither prevents low-contrast gradients banding without temporal shimmer.
+  float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+  col+=(noise-.5)*.016;
   gl_FragColor=vec4(col,1.);
 }`;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
+  gl.useProgram(pr);
   const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-  const U = n => gl.getUniformLocation(pr, n), uR = U('R'), uT = U('T'), uS = U('SC'), uK = U('K'), uW = U('W'), uWC = U('WC'), uC = ['C0', 'C1', 'C2', 'C3', 'BA', 'BB'].map(U);
-  // 색: [분홍, 노랑, 청록, 파랑, 바탕 왼위, 바탕 오른아래]. 구역(data-st 0~4)마다 조금씩 기운다: 0 참고 그림 그대로, 1 노랑이 밝게, 2 분홍과 보라(게임), 3 따뜻한 주황(영화와 책), 4 다 밝게(완성)
+  const U = n => gl.getUniformLocation(pr, n), uR = U('R'), uT = U('T'), uS = U('SC'), uK = U('K'), uAccent = U('ACC'), uW = U('W'), uWC = U('WC'), uC = ['C0', 'C1', 'C2', 'C3', 'BA', 'BB'].map(U);
+  // Peach, amber, sky, violet, midnight blue and ink. Stages follow the reading order.
   const hx = c => [(c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255];
   const PAL = [
-    [0xb4637f, 0xd2c88a, 0x1c6f73, 0x1b3a86, 0x0c1a3e, 0x070d22],
-    [0xb06a86, 0xe0d48c, 0x1f7a78, 0x1b3d8c, 0x0c1b40, 0x070d22],
-    [0xc0558f, 0xd8b98e, 0x2a5f8a, 0x3a2f8e, 0x0f1640, 0x090b24],
-    [0xc8637a, 0xe2b77a, 0x1d6670, 0x24357e, 0x10183a, 0x0a0c20],
-    [0xd06f8e, 0xeed99a, 0x23888a, 0x2a4ea0, 0x0f1f48, 0x081026]].map(p => p.map(hx));
+    [0xb45996, 0xd2a270, 0x467ebd, 0x373b94, 0x141b47, 0x070e23],
+    [0xb06a86, 0xdcb47b, 0x407fac, 0x383b88, 0x0c1b40, 0x070d22],
+    [0xc0558f, 0xd8a67e, 0x466cc3, 0x4d399f, 0x12193e, 0x090b24],
+    [0xc8637a, 0xe2b77a, 0x4e699e, 0x38397e, 0x10183a, 0x0a0c20],
+    [0xc56f8e, 0xe0b69a, 0x4484ad, 0x3d51a0, 0x0f1f48, 0x081026]].map(p => p.map(hx));
   const cur = PAL[0].map(c => c.slice());
   const WV = new Float32Array(NW * 4), WCv = new Float32Array(NW * 3); let wi = 0, t = 0, K = 0;
   const col3 = c => { if (typeof c === 'number') return hx(c); if (Array.isArray(c)) return c; const m = /^#?([0-9a-f]{6})$/i.exec(String(c || '').trim()); return m ? hx(parseInt(m[1], 16)) : [1, .9, .7]; };
+  const kitColours = {cc:0xf78a66,pinball:0xed79cb,golem:0xffae60,axe:0x7bd7ff,qa:0x86e4bd,council:0x689cff};
+  let tint = hx(kitColours[document.body.dataset.kit] || 0xe88774);
+  const reflected = tint.slice();
+  addEventListener('folio:palette', ({detail}) => {
+    const value = detail?.color;
+    if(typeof value !== 'string' || !/^#([a-f\d]{3}|[a-f\d]{6})$/i.test(value))return;
+    tint = col3(value.length === 4 ? value.replace(/[^#]/g, digit => digit + digit) : value);
+    ambient.request();
+  });
   const wave = (x, y, c, s = 1) => {
-    if (root.dataset.motion === 'off') return;
+    if (root.dataset.motion === 'off' || reduced.matches) return;
     const i = wi++ % NW; WV[i * 4] = x / innerWidth; WV[i * 4 + 1] = 1 - y / innerHeight; WV[i * 4 + 2] = t; WV[i * 4 + 3] = Math.max(.1, Math.min(1.6, s));
     const k = col3(c); WCv.set(k.map(v => Math.min(1, v * .9 + .08)), i * 3); K = Math.min(1, K + .25 * s); };
   window.pfAura = {wave};
   addEventListener('pf:wave', e => { const d = e.detail || {}; if (d.x != null) wave(d.x, d.y, d.c, d.s); });
   // 물건을 누르면 그 자리에서(물건 칸, 표지, 역량 카드, 장비 칸)
   addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest('.ob, .cv > *, .sk, #eqw li.f'); if (el) wave(e.clientX, e.clientY, getComputedStyle(root).getPropertyValue('--ga').trim() || 0xd2c88a, .7); }, {passive: true});
-  let w = 0, h = 0; const SCL = .5;
-  const size = () => { const a = Math.max(2, Math.round(innerWidth * SCL)), b = Math.max(2, Math.round(innerHeight * SCL)); if (a !== w || b !== h) { w = a; h = b; cv.width = a; cv.height = b; gl.viewport(0, 0, a, b); } };
-  // 배경 파동의 발생 간격만 늘리고 장면 전환 때 물결이 퍼지는 시간은 유지한다.
+  let w = 0, h = 0;
+  // Spend a little more resolution on phones and cap the cost on ultrawide screens.
+  const size = () => {
+    const scale = Math.min(innerWidth < 760 ? .75 : .54, Math.sqrt(675000/Math.max(1,innerWidth*innerHeight)));
+    const a = Math.max(2, Math.round(innerWidth * scale));
+    const b = Math.max(2, Math.round(innerHeight * scale));
+    if (a !== w || b !== h) {
+      w = a; h = b; cv.width = a; cv.height = b; gl.viewport(0, 0, a, b);
+    }
+  };
+  let scrollPhase = 0, lastScroll = scrollY, lastHeight = innerHeight;
   let nextAmb = 2.5, stP = null;
   const SRC = [[.30, .58, 0], [.52, .54, 1], [.56, .14, 2], [.12, .82, 3]];
-  ambient.add((ms, dt, moving) => {
+  ambient.add((_ms, dt, moving) => {
     if (!root.classList.contains('au')) root.classList.add('au');
-    size(); t = ms / 1000;
-    const st = Math.max(0, Math.min(4, +(root.dataset.st || 0))); if (stP !== null && st > stP) wave(innerWidth * .5, innerHeight * .52, PAL[st][1], 1.5); stP = st;
+    size();
+    t += dt * (reduced.matches ? .44 : 1);
+    if (moving && dt && !reduced.matches && innerHeight===lastHeight)
+      scrollPhase += (scrollY-lastScroll)/Math.max(innerHeight,1);
+    lastHeight=innerHeight; lastScroll=scrollY;
+    if (!moving) { WV.fill(0); K = 0; }
+    for(let i=0;i<3;i++)reflected[i]+=(tint[i]-reflected[i])*(moving ? 1-Math.exp(-2.8*dt) : 1);
+    gl.uniform3fv(uAccent,reflected);
+    const st = Math.max(0, Math.min(4, +(root.dataset.st || 0))); if (stP !== null && st > stP) wave(innerWidth * .5, innerHeight * .52, PAL[st][1], .58); stP = st;
     const mix = moving ? 1 - Math.exp(-1.2 * dt) : 1;
     cur.forEach((c, i) => { for (let j = 0; j < 3; j++) c[j] += (PAL[st][i][j] - c[j]) * mix; });
     const drift = t * ambient.rate;
     if (drift > nextAmb) { nextAmb = drift + 7 + Math.random() * 3; const s = SRC[Math.floor(Math.random() * SRC.length)]; wave(innerWidth * s[0], innerHeight * s[1], cur[s[2]], .45); }
     K = Math.max(0, K - dt * .72);
-    gl.uniform2f(uR, w, h); gl.uniform1f(uT, t); gl.uniform1f(uS, scrollY / Math.max(1, innerHeight)); gl.uniform1f(uK, K);
+    gl.uniform2f(uR, w, h); gl.uniform1f(uT, t); gl.uniform1f(uS, scrollPhase); gl.uniform1f(uK, K);
     uC.forEach((u, i) => gl.uniform3fv(u, cur[i])); gl.uniform4fv(uW, WV); gl.uniform3fv(uWC, WCv);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   });

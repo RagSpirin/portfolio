@@ -62,8 +62,8 @@
 }
 
 /* Keep the current recording or photo in view across a same-origin navigation when supported. */
-@view-transition{navigation:auto}
 @media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
 :root:not([data-motion=off]) :is(#work[data-selected="cc"] .screen,body:has(#scene-header a[aria-current][href*="/cc/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-cc}
 :root:not([data-motion=off]) :is(#work[data-selected="pin"] .screen,body:has(#scene-header a[aria-current][href*="/pinball/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-pin}
 :root:not([data-motion=off]) :is(#work[data-selected="go"] .screen,body:has(#scene-header a[aria-current][href*="/golem/index.html"]) #scene-lead figure[aria-hidden=false] .sl-media){view-transition-name:doc-go}

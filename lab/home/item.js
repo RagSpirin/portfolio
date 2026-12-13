@@ -16,10 +16,12 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
   R.setPixelRatio(Math.min(2,ratio,Math.max(1,Math.sqrt(3400000/(innerWidth*innerHeight)))));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), D = 40; cam.position.set(0, 0, D);
   studioLight(R,scene); // 금속(금화, 도끼 날, 경첩)이 검게 죽지 않게 방 빛을 비춤(12/11)
-  const hemi = new T.HemisphereLight(0xffffff, 0x262a3c, 1.0), key = new T.DirectionalLight(0xffffff, 1.9); key.position.set(-4, 7, 9);
+  R.toneMappingExposure=1.05;
+  const hemi = new T.HemisphereLight(0xf4f6ff, 0x443056, .48), key = new T.DirectionalLight(0xffeddc, 2.65); key.position.set(-6, 7, 5);
   const glow = new T.PointLight(0x4fd2ff, 0, 30), fill = new T.PointLight(0xffffff, 0, 30); scene.add(hemi, key, glow, fill);
   // 윤곽 빛(12/11 18시 "물건이 배경에 가려져 잘 안 보임"): 뒤 위에서 비춰 물건 테두리가 밝게 떠서 어두운 유리 위 어두운 물건, 흰 판 위 흰 물건 모두 모양이 읽힘. 어두운 판(lt 없음)이면 전체 빛도 조금 올림
-  const DKT = !root.classList.contains('lt'), rim = new T.DirectionalLight(0xdcd2ff, DKT ? 2.8 : 1.8); rim.position.set(3, 6, -10); scene.add(rim); hemi.intensity=.68;key.intensity=2.35;key.color.setHex(0xfff0df);rim.intensity=2;
+  const rim = new T.DirectionalLight(0xaed4ff, root.classList.contains('lt') ? 2.2 : 3.1);
+  rim.position.set(5, 2, -5); scene.add(rim);
 
   const rr = (w, h, r) => { const s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
   const ext = (shape, d, bv) => { const g = new T.ExtrudeGeometry(shape, {depth: d, bevelEnabled: bv > 0, bevelThickness: bv, bevelSize: bv, bevelSegments: 4, curveSegments: 22}); g.translate(0, 0, -d / 2); return g; };
@@ -357,7 +359,8 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
     // 오른쪽 캐릭터 자리와 크기(home.css :root.mt #cc 가 --ix, --iy, --is 를 씀). 왼쪽 물건은 없어졌지만 캐릭터 크기와 높이는 그대로 둔다
     const colL = (mainCol && mainCol.getBoundingClientRect().left) || 230, A = [Math.max(100, colL / 2), h * .5 + 6], BS = Math.min(250, colL * .62);
     const ik = Math.round(A[0]) + ',' + Math.round(A[1]) + ',' + Math.round(BS); if (ik !== ikL) { ikL = ik; root.style.setProperty('--ix', Math.round(A[0]) + 'px'); root.style.setProperty('--iy', Math.round(A[1]) + 'px'); root.style.setProperty('--is', Math.round(BS) + 'px'); }
-    items.forEach(it => it.parts.forEach(p => { if (p.fx) p.fx(1, t); }));
+    const still = orbit && (calm.matches || root.dataset.motion === 'off');
+    if (!gallery) items.forEach(it => it.parts.forEach(p => { if (p.fx) p.fx(1, t); }));
     // 위쪽 가림: 머리줄과 지금 붙어 있는 구역 머리줄(.sh) 아래로만 그린다(물건이 글 머리 위로 올라오지 않게)
     let clipTop = 52; document.querySelectorAll('.main .sec > .sh').forEach(sh => { const r = sh.getBoundingClientRect(); if (r.top < 70 && r.bottom > 52) clipTop = Math.max(clipTop, r.bottom); });
     const E = window.pfChar && window.pfChar.entry && window.pfChar.entry(), rc = ccr(), EP = [E ? E.x : rc ? rc.left + rc.width / 2 : w - 140, E ? E.y : h * .4];
@@ -370,12 +373,12 @@ if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 11
         S.visible = true; any = true; S.position.copy(W2(px, py)); S.scale.setScalar(p.fsd * upp * (1 + .25 * Math.sin(u * PI) - .62 * e)); Rt.rotation.set(.15, u * PI * 3, p.sr || 0); trail(S.position, p.it.sec.id, p.qk ? 1 : 3);
         if (u >= 1) { p.f0 = 0; p.eq = 1; S.visible = false; } return; }
       if ((!orbit && p.eq) || !p.a0 || now < p.a0 || r.bottom < clipTop - side || r.top > h + side) { S.visible = false; return; }
-      const ap = orbit && calm.matches ? 1 : cl((now - p.a0) / 520), ae = back(ap), k = p.k0 && !(orbit && calm.matches) ? (now - p.k0) / 1300 : 1, A2 = k < 1 ? (p.model ? pickMotion(p,k) : (ACT[p.gk] || ACT.book)(k)) : {};
+      const ap = still ? 1 : cl((now - p.a0) / 520), ae = back(ap), k = p.k0 && !still ? (now - p.k0) / 1300 : 1, A2 = k < 1 ? (p.model ? pickMotion(p,k) : (ACT[p.gk] || ACT.book)(k)) : {};
       if (k >= 1) p.k0 = 0;
-      const sz = side * upp, bob = orbit && calm.matches ? 0 : Math.sin(t * 1.4 + p.card * .9) * .035;
+      const sz = side * upp, bob = still ? 0 : Math.sin(t * 1.4 + p.card * .9) * .035;
       S.visible = true; any = true; S.position.copy(W2(cx, cy)); S.position.x += (A2.x || 0) * sz; S.position.y += ((A2.y || 0) + bob + p.hv * .08) * sz;
       S.scale.setScalar(Math.max(1e-4, sz * ae * (A2.s || 1) * (1 + p.hv * .06)));
-      Rt.rotation.set(.14 + (A2.rx || 0) + (1 - ap) * .6, (orbit && calm.matches ? 0 : Math.sin(t * .52 + p.card) * (p.model ? .17 : .38)) + (A2.ry || 0) + (1 - ap) * PI * 1.4 + p.hv * .35, (p.sr || 0) + (A2.rz || 0));
+      Rt.rotation.set(.14 + (A2.rx || 0) + (1 - ap) * .6, (still ? 0 : Math.sin(t * .52 + p.card) * (p.model ? .17 : .38)) + (A2.ry || 0) + (1 - ap) * PI * 1.4 + p.hv * .35, (p.sr || 0) + (A2.rz || 0));
       if (A2.fl && A2.fl > flash) { flash = A2.fl; fpos = S.position.clone(); fpos.z += sz * .9; } });
     if (tA > 0) { tA -= dt; for (let i = 0; i < NT; i++) { const f = Math.max(0, tL[i]) / .55; tL[i] -= dt; tCo[i * 4] = tK[i * 3]; tCo[i * 4 + 1] = tK[i * 3 + 1]; tCo[i * 4 + 2] = tK[i * 3 + 2]; tCo[i * 4 + 3] = f * f; } tGe.attributes.position.needsUpdate = true; tGe.attributes.color.needsUpdate = true; any = true; }
     if (!any) { if (!blank) { R.setScissorTest(false); R.clear(); cv.style.visibility = 'hidden'; blank = true; } return; } if (blank) { cv.style.visibility = ''; blank = false; }
