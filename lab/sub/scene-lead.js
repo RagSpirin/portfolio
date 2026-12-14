@@ -168,10 +168,10 @@
   const figures = [...root.querySelectorAll('.sl-stack figure')];
   const articles = [...root.querySelectorAll('.sl-stack article')];
   // Keep the original three scene numbers. The overview is the initial state.
-  const full = root.querySelector('#cc-full');
+  const full = root.querySelector('#cc-full,#pin-full');
   if (full) {
     tabs.push(full);
-    root.querySelectorAll('.cc-thumb i,#cc-full i').forEach(node => node.replaceChildren(icon('play')));
+    root.querySelectorAll('.cc-thumb i,#cc-full i,#pin-full i').forEach(node => node.replaceChildren(icon('play')));
   }
   // Keep project, genre and contribution together, above the selected scene.
   const title = root.querySelector('.sl-kicker');
@@ -283,9 +283,18 @@
   });
   directory.addEventListener('close', () => directory.replaceChildren(directoryTitle));
 
-  // Curtain Call uses a single inline player so the scene and its explanation
-  // stay in view together. Other documents still use the shared media dialog.
-  const reel = root.querySelector('#cc-player');
+  // Both playable projects use one inline player. Picture and movie buttons
+  // can share the same strip without implying that a still is a video.
+  const reel = root.querySelector('#cc-player,#pin-player');
+  const preview = root.querySelector('.sl-left .sl-stack');
+  function revealPreview() {
+    // A choice below the fold can leave the new frame behind the sticky header.
+    const bounds = preview.getBoundingClientRect();
+    const top = Math.max(0, header.getBoundingClientRect().bottom);
+    if (bounds.top < top && bounds.height + 8 <= innerHeight - top) {
+      window.scrollBy({top:bounds.top - top - 8, behavior:'instant'});
+    }
+  }
   let player;
   function stopClip(restoreFocus = false) {
     if (!player) return;
@@ -333,12 +342,7 @@
     figure.append(video, close);
     if (focusPlayer) video.focus({preventScroll:true});
     video.play().catch(() => { /* Native controls remain available if playback needs a second gesture. */ });
-    // If the viewer scrolled down to the clips, keep the player visible.
-    const bounds = reel.getBoundingClientRect();
-    const top = Math.max(0, header.getBoundingClientRect().bottom);
-    if (bounds.top < top && bounds.height <= innerHeight - top) {
-      window.scrollBy({top:bounds.top - top - 8, behavior:'instant'});
-    }
+    revealPreview();
   }
   if (reel) {
     reel.closest('.sl-left').addEventListener('keydown', e => {
@@ -354,7 +358,7 @@
     }).observe(reel);
     window.addEventListener('pagehide', () => player?.pause());
   }
-  function select(i) {
+  function select(i, reveal = true) {
     if (!tabs[i]) return;
     if (player && !figures[i].contains(player)) stopClip();
     tabs.forEach((tab, k) => {
@@ -367,11 +371,23 @@
     const {target, action} = articles[i].dataset;
     jump.href = here(target);
     if (action) jump.replaceChildren(action, icon('down'));
+    if (reveal && !figures[i].querySelector('[data-film]')) revealPreview();
   }
 
+  const activeIndex = () => tabs.findIndex(tab => tab.getAttribute('aria-pressed') === 'true');
+  for (const button of root.querySelectorAll('[data-cycle]')) {
+    const delta = Number(button.dataset.cycle);
+    button.replaceChildren(icon(delta < 0 ? 'back' : 'forward'));
+    button.addEventListener('click', () => select((activeIndex() + delta + tabs.length) % tabs.length));
+  }
   function fromHash() {
     const found = /^#scene-(\d+)$/.exec(location.hash);
-    if (found) select(Number(found[1]) - 1);
+    if (found) {
+      // Older bookmarks use the order before the introduction and event photo moved up.
+      const old = Number(found[1]) - 1;
+      const original = {golem:[1,2,3],council:[1,2,0]};
+      select(original[kit]?.[old] ?? old, false);
+    }
     const fragment = document.getElementById(location.hash.slice(1));
     if (fragment && cover.contains(fragment)) {
       showCover(true);
@@ -381,8 +397,7 @@
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => {
       select(i);
-      if (reel) playClip(i);
-      else history.replaceState(history.state, '', here('scene-' + (i + 1)));
+      if (reel && figures[i].querySelector('[data-film]')) playClip(i);
     });
     tab.addEventListener('keydown', e => {
       const count = full?.getAttribute('aria-pressed') === 'true' ? tabs.length - 1 : tabs.length;
@@ -391,7 +406,7 @@
       if (target === undefined) return;
       e.preventDefault();
       tabs[target].focus({preventScroll:true});
-      if (!reel) tabs[target].click();
+      if (!reel) select(target);
     });
   });
   fromHash();
@@ -401,10 +416,11 @@
   const gallery = document.createElement('nav');
   gallery.className = 'sl-photos';
   gallery.setAttribute('aria-label', '작품 사진 탐색');
+  const photos = kit === 'pinball' ? figures.slice(0, -1) : figures;
   let photoIndex = 0;
   function showPhoto(i) {
-    photoIndex = (i + figures.length) % figures.length;
-    const img = figures[photoIndex].querySelector('img');
+    photoIndex = (i + photos.length) % photos.length;
+    const img = photos[photoIndex].querySelector('img');
     const photo = document.createElement('img');
     photo.alt = caption.textContent = img.alt;
     photo.src = img.src;
@@ -416,11 +432,12 @@
     zoom.textContent = '더 크게';
     for (const [k, b] of [...gallery.children].entries()) b.setAttribute('aria-pressed', String(k === photoIndex));
   }
-  for (const [i, tab] of tabs.entries()) {
+  for (const i of photos.keys()) {
+    const tab = tabs[i];
     const b = document.createElement('button');
     b.type = 'button';
-    if (reel) b.textContent = tab.querySelector('.cc-clip-name')?.textContent || '공연장';
-    else b.append(...[...tab.childNodes].map(n => n.cloneNode(true)));
+    if (kit === 'cc') b.textContent = tab.querySelector('.cc-clip-name')?.textContent || '공연장';
+    else for (const span of tab.querySelectorAll('span')) b.append(span.cloneNode(true));
     b.onclick = () => showPhoto(i);
     gallery.append(b);
   }
@@ -437,7 +454,48 @@
   }
   fitViewer(view, [caption.parentElement, gallery]);
   const notes = document.getElementById('note-view');
-  if (notes) fitViewer(notes, [notes.querySelector('.note-toolbar'), notes.querySelector('.note-prev')]);
+  if (notes) {
+    fitViewer(notes, [notes.querySelector('.note-toolbar'), notes.querySelector('.note-prev')]);
+    const openNotes = root.querySelector('[data-all-notes]');
+    openNotes?.addEventListener('click', () => {
+      // Keep the existing public, redacted six-photo viewer and restore focus to its opener.
+      notes.addEventListener('close', () => openNotes.focus({preventScroll:true}), {once:true});
+      document.querySelector('.note-gallery a').click();
+    });
+  }
+  const compare = root.querySelector('[data-compare]');
+  if (compare) {
+    const sheet = document.createElement('dialog');
+    sheet.id = 'sl-compare';
+    sheet.setAttribute('aria-label', 'PlayStation 공식 전투 가이드 네 장면 비교');
+    const bar = document.createElement('header');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.append('닫기', icon('close'));
+    close.onclick = () => sheet.close();
+    bar.append('공식 전투 가이드 · 네 장면 비교', close);
+    const grid = document.createElement('div');
+    for (const [i, frame] of photos.entries()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const image = frame.querySelector('img').cloneNode();
+      const label = document.createElement('span');
+      const time = tabs[i].querySelector('.sl-time').cloneNode(true);
+      label.append(time, image.alt.split(' · ').at(-1), icon('forward'));
+      image.alt = '';
+      button.append(image, label);
+      button.onclick = () => {
+        sheet.close();
+        select(i);
+        tabs[i].focus({preventScroll:true});
+      };
+      grid.append(button);
+    }
+    sheet.append(bar, grid);
+    sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+    root.append(sheet);
+    compare.addEventListener('click', () => sheet.showModal());
+  }
   view.addEventListener('keydown', e => {
     if (gallery.hidden || e.altKey || e.ctrlKey || e.metaKey || screen.classList.contains('sl-enlarged')) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;

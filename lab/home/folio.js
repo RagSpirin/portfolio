@@ -177,8 +177,7 @@ if(document.documentElement.classList.contains('orbit')){
     }
     read(names[i],parts,'work-page published-work');
   };
-  // The overview links straight to each case study. Retain the inline player,
-  // credits and original deep links for readers who stay on the home page.
+  // Each card opens the full project from the start. Its footer previews the work here.
   const chooser=el('div','work-select'), spotlight=el('div','spotlight');
   const grid=el('div','work-grid');
   const galleryBack=button('네 작품 비교',()=>{
@@ -190,16 +189,18 @@ if(document.documentElement.classList.contains('orbit')){
   const works=[
     ['4인 팀장 · 협동 액션','첫 테스트에서 외줄을 건넌 팀이 없어 리허설을 제안했습니다. 두 번째 테스트에선 12번 중 4번 완주했습니다.',
       'Unity 6 · C# · Jira','담당 업무와 영상','#ffac91'],
-    ['3인 팀 PM · 핀볼 로그라이트','첫 판엔 단추 범퍼만 있어 브로치를 수리할 수 없었습니다. 범퍼 종류 대신 맞힌 위치를 세도록 바꿨습니다.',
-      'Godot · GDScript','담당 업무와 영상','#ffaed7'],
-    ['4인 팀장 · 창업 프로젝트','대학생 53명 중 49명이 공략을 찾느라 창을 오가는 게 불편하다고 했습니다. 게임 안에서 바로 묻는 공략 도우미를 기획했습니다.',
-      'PowerPoint · 한글','기획과 성과','#f3cf93'],
-    ['개인 분석 · 2018년작과 라그나로크','도끼가 돌아오는 순간을 어떻게 알아챌까요? 두 작품의 공식 영상에서 손동작과 카메라 움직임을 비교했습니다.',
+    ['3인 팀 PM · 핀볼 로그라이트','첫 판에는 단추 범퍼만 있어 브로치를 수리할 수 없었습니다. 서로 다른 단추 두 개를 거쳐 브로치로 돌아오면 수리되도록 바꿨습니다.',
+      'Godot · GDScript','13초 영상 재생','#ffaed7'],
+    ['4인 팀장 · 창업 프로젝트','대학생 53명 중 49명이 공략을 찾느라 창을 오가는 게 불편하다고 했습니다. 게임 안에서 바로 질문할 수 있는 대화창을 설계했습니다.',
+      'PowerPoint · 한글','시안과 성과','#f3cf93'],
+    ['개인 분석 · 2018년작과 라그나로크','도끼가 돌아오는 순간을 어떻게 알아챌까요? 공식 영상에서 네 장면을 골라 손동작과 카메라 움직임을 비교했습니다.',
       '공식 영상 · 개발자 강연','분석 범위','#9edaff']
   ];
+  const projectActions=['프로젝트 보기','보드 설계 보기','시안과 설문 보기','장면별 분석 보기'];
   function inspectWork(i){
     showWork(i);remember('#work-'+i);jump(work,true);
-    options[i].focus({preventScroll:true});
+    if(i===1) screenFilm($('.project-image.has-film',spotlight),names[i]+' 플레이 영상');
+    else options[i].focus({preventScroll:true});
   }
   projects.forEach((p,i)=>{
     const [role,story,tools,action,color]=works[i];
@@ -217,10 +218,11 @@ if(document.documentElement.classList.contains('orbit')){
     title.id='work-title-'+i;
     caption.append(el('span','tile-credit',role),title,el('p','',story));
     open.append(scene,caption);
-    open.setAttribute('aria-label',names[i]+(i===3?' 분석서 읽기':i===2?' 창업 기록 보기':' 기획서 보기'));
+    open.setAttribute('aria-label',names[i]+' '+projectActions[i]);
     card.setAttribute('aria-labelledby',title.id);
     const foot=el('footer','tile-foot');
     const inspect=button(action,()=>inspectWork(i),'work-inspect');
+    if(i===1)inspect.classList.add('play-now');
     inspect.setAttribute('aria-label',names[i]+' '+action);
     inspect.setAttribute('aria-controls','selected-work');
     foot.append(el('span','',tools),inspect);
@@ -321,10 +323,14 @@ if(document.documentElement.classList.contains('orbit')){
       photo.onclick=()=>screenFilm(photo,names[i]+' 플레이 영상');
       photo.classList.add('has-film');
       const caption=el('span','',i===0?'전체 영상':'플레이 영상');
-      caption.append(el('time','',i===0?'0:53':'0:13'));
+      const seconds=i===0?53:13;
+      const duration=el('time','','0:'+seconds);
+      duration.dateTime='PT'+seconds+'S';
+      photo.setAttribute('aria-label',names[i]+' '+caption.textContent+' 재생, '+seconds+'초');
+      caption.append(duration);
       photo.append(caption);
-      if(i===1)screen.append(button('이미지 확대',()=>source.click(),'work-zoom'));
-    }else photo.append(el('span','','이미지 확대'));
+      if(i===1)screen.append(button('첫 보드 확대',()=>source.click(),'work-zoom'));
+    }else photo.append(el('span','',i===2?'초기 시안 확대':'게임 화면 확대'));
     const text=el('div','project-copy');
     const spec=$('.project-spec,.analysis-body',projectSources[i]);
     const title=copyOf('h3',spec),subtitle=$('small',title);
@@ -333,9 +339,11 @@ if(document.documentElement.classList.contains('orbit')){
     subtitle.remove();
     const pitch=copyOf('.project-pitch,.analysis-question',spec);
     if(i===0)pitch.textContent='공연으로 돈을 벌고 대기실에서 단서를 찾습니다. 무대에서 익힌 묘기로 서커스를 탈출합니다.';
+    if(i===2)pitch.textContent='게임 화면에서 바로 공략을 묻는 서비스입니다. 대학생 53명 중 49명이 공략을 찾을 때 창을 오가는 게 불편하다고 답했습니다.';
+    if(i===3)pitch.textContent='도끼가 돌아오는 1초 동안 손동작과 화면 구도가 어떻게 달라지는지 살펴봤습니다.';
     text.append(overline,title,pitch);
     const actions=el('div','inline-actions'),docLink=$(':scope > a.bt',p).cloneNode();
-    docLink.className='project-link';docLink.textContent=['프로젝트 보기','프로젝트 보기','창업 기록 보기','분석서 읽기'][i];
+    docLink.className='project-link';docLink.textContent=projectActions[i];
     docLink.setAttribute('aria-label',names[i]+' '+docLink.textContent);
     const facts=all('dl>div',spec);
     const fact=(label,content,style='')=>{
@@ -347,14 +355,14 @@ if(document.documentElement.classList.contains('orbit')){
       fact('내 역할',[
         '4인 팀장 · 외줄타기 규칙 설계, 인간 대포와 탈출로 구현',
         '3인 팀 PM · 수리 부품과 보드 설계, 아트와 사운드 제작',
-        'KeyMix 4인 팀장 · 서비스 기획 총괄'
+        'KeyMix 4인 팀장 · 서비스 기획 총괄, 대화창과 자동 알림 설계'
       ][i],'own-work');
     }else fact($('dt',facts[1]).textContent,$('dd',facts[1]).textContent,'own-work');
     const [key,result]=[
       ['외줄 완주','1차 6회 중 0회 → 2차 12회 중 4회'],
       ['수리 부품','기획한 4종 중 3종을 게임에 적용'],
       ['팀 성과','교내 창업아이디어 대회 입상 · 학생창업유망팀 300 선정'],
-      ['분석 사례','도끼가 손에 돌아오는 1초 동안의 연출']
+      ['분석 사례','공식 영상 네 장면으로 살펴본 투척과 회수 동작']
     ][i];
     fact(key,result,'work-result');
     const details=button(['담당 업무','담당 업무','기획과 성과','분석 범위'][i],()=>{film.pause();showSpec(i)});

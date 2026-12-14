@@ -2,6 +2,11 @@
 .folio #projects {
   --work-accent: color-mix(in srgb,var(--project-hue),white 43%);
 }
+.folio #projects .work-inspect.play-now::after {
+  content: ""; width: 10px; height: 12px; background: var(--accent);
+  clip-path: polygon(0 0,100% 50%,0 100%);
+}
+.folio #projects .work-inspect.play-now .glyph { display: none; }
 .folio .main #projects .work-pick {
   min-width: 0;
   gap: clamp(8px,1vw,14px);
@@ -189,6 +194,9 @@
 }
 @media (max-width: 660px) and (max-height: 760px) {
   .folio #projects .project-screen { height: clamp(120px,16svh,138px); }
+}
+@media (max-width: 365px) {
+  .folio .hero .play-reel .watch time { display: block; align-self: center; line-height: 1; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .folio:not([data-motion=off]) #projects .work-pick:hover img { transform: translateY(-2px); }

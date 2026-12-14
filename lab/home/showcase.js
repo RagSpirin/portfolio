@@ -8,20 +8,20 @@ function mountShowcase({intro,$,el,button,choose,link}){
       art:'../../curtaincall/assets/m3-tightrope-duet.webp',src:header.dataset.v,duration:'0:53',color:'#ed927d',
       url:'../cc/index.html?from=island',action:'기획서 보기'},
     {name:'갓 오브 워',type:'전투 분석',meta:'2018년작 · 라그나로크 비교',subtitle:'전투 분석',
-      evidence:['공식 영상','4개 장면 분석'],
-      copy:'공식 전투 영상에서 도끼를 던지고 받는 네 장면을 골라, 다음 동작을 어떻게 예측할 수 있는지 분석했습니다.',
+      evidence:['공식 영상','캡처 4장'],
+      copy:'도끼가 손에 돌아올 순간을 어떻게 알아챌까요? 공식 영상에서 팔의 움직임과 카메라가 향하는 곳을 장면별로 비교했습니다.',
       art:'../../analysis/leviathan-axe/img/axe-hero.webp',color:'#84c9ff',
-      url:'../sub/axe/index.html?from=island',action:'분석서 읽기'},
+      url:'../sub/axe/index.html?from=island',action:'장면별 분석 보기'},
     {name:'Doll Eye Pinball',type:'핀볼 로그라이트',meta:'3인 팀 PM · 보드 설계',subtitle:'핀볼 로그라이트',
       evidence:['수리 부품','4종 중 3종 적용'],
-      copy:'인형의 눈을 공처럼 튕겨 장난감을 수리하는 게임입니다. 핀볼 보드와 수리 부품을 설계했습니다.',
+      copy:'인형의 유리눈을 공처럼 튕겨 장난감을 수리하는 게임입니다. 보드마다 범퍼를 배치하고 부품별 수리 조건을 정했습니다.',
       art:'../../pinball/wave-one.webp',src:'../../pinball/gameplay.mp4',duration:'0:13',color:'#f39cca',
-      url:'../sub/pinball/index.html?from=island',action:'기획서 보기'},
+      url:'../sub/pinball/index.html?from=island',action:'보드 설계 보기'},
     {name:'펄어비스',type:'QA 근무 기록',meta:'2025.10 – 2026.01',subtitle:'붉은사막 QA 근무 기록',
-      evidence:['손노트','공개본 6장'],
+      evidence:['수기 노트','공개본 6장'],
       copy:'퀘스트가 멈출 때와 정상 진행될 때의 조작을 비교하고, 오류 재현 순서를 Jira에 기록했습니다.',
       art:'../../qa-journal/notes/thumb-02.webp?v=privacy-7',color:'#a7dece',
-      url:'../sub/qa/index.html?from=island',action:'근무일지 읽기'}
+      url:'../sub/qa/index.html?from=island',action:'일지와 노트 보기'}
   ];
   const nav=el('div','feature-nav'),front=el('div','front-label'),meta=el('span','');
   nav.setAttribute('role','group');nav.setAttribute('aria-label','대표작 미리보기 선택');

@@ -18,39 +18,52 @@
 <script defer src="../lab/sub/scene-lead.js"></script>
 <script defer src="../lab/preview/proximity.js"></script>
 <link rel="stylesheet" href="../lab/home/motion.css">
+<link rel="stylesheet" href="../lab/sub/materials.css">
 </head>
 <body class="pin-page" data-page="pinball" data-kit="pinball" data-top=".pin-cover" data-pics=".pin-gallery img, .pin-chapter img" data-wide=".pin-gallery, .pin-chapter"><canvas id="bg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>핀볼</em><b></b><i><u></u></i></p>
 
 <header class="resume-navigation" id="scene-header"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../lab/preview/index.html"><span aria-hidden="true">←</span> 이력서</a><nav class="sl-pages" aria-label="작업과 경험 목록"><a href="../lab/cc/index.html">커튼콜</a><a href="../lab/sub/pinball/index.html" aria-current="page">핀볼</a><a href="../lab/sub/axe/index.html">전투 분석</a><a href="../lab/sub/golem/index.html">G’olem</a><a href="../lab/sub/qa/index.html">QA 일지</a><a href="../lab/sub/council/index.html">학생회</a></nav><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
 <section id="scene-lead" aria-label="DOLL EYE PINBALL 주요 장면">
   <div class="sl-dark"><div class="sl-box">
-    <div class="sl-line"><span class="sl-label">핀볼 로그라이트</span><span>3인 팀 PM · 수리부품 규칙과 보드 설계</span></div>
+    <div class="sl-line"><span class="sl-label">핀볼 로그라이트</span><span>3인 팀 PM · 수리 규칙과 보드 설계</span></div>
     <div class="sl-stage">
       <div class="sl-left">
-        <div class="sl-steps" role="group" aria-label="장면 선택"><button type="button" data-step="0" aria-pressed="true" aria-controls="sl-still-0 sl-copy-0">첫 보드</button><button type="button" data-step="1" aria-pressed="false" aria-controls="sl-still-1 sl-copy-1">부품 배치</button><button type="button" data-step="2" aria-pressed="false" aria-controls="sl-still-2 sl-copy-2">세 번째 판</button><button type="button" data-step="3" aria-pressed="false" aria-controls="sl-still-3 sl-copy-3">보스전</button></div>
-        <div class="sl-stack">
-      <figure id="sl-still-0" aria-hidden="false">
-        <button class="sl-media" type="button" aria-label="웹 제출 버전 · 첫 번째 보드의 단추 범퍼 확대" aria-haspopup="dialog"><img src="../pinball/wave-one.webp" alt="웹 제출 버전 · 첫 번째 보드의 단추 범퍼" fetchpriority="high"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
-        <figcaption><span>웹 제출 버전 · 첫 번째 보드의 단추 범퍼</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+        <div class="sl-stack" id="pin-player">
+      <figure id="sl-still-0" aria-hidden="true" inert>
+        <button class="sl-media" type="button" aria-label="웹 제출 버전 · 첫 번째 보드의 단추 범퍼 확대" aria-haspopup="dialog"><img src="../pinball/wave-one.webp" alt="웹 제출 버전 · 첫 번째 보드의 단추 범퍼" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>웹 제출 버전 · 첫 번째 보드의 단추 범퍼</span><button type="button" data-enlarge aria-haspopup="dialog">크게 보기 ⤢</button></figcaption>
       </figure>
       <figure id="sl-still-1" aria-hidden="true" inert>
         <button class="sl-media" type="button" aria-label="첫 판 준비 · 브로치 위치 선택 확대" aria-haspopup="dialog"><img src="../pinball/place-brooch.webp" alt="첫 판 준비 · 브로치 위치 선택" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
-        <figcaption><span>첫 판 준비 · 브로치 위치 선택</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+        <figcaption><span>첫 판 준비 · 브로치 위치 선택</span><button type="button" data-enlarge aria-haspopup="dialog">크게 보기 ⤢</button></figcaption>
       </figure>
       <figure id="sl-still-2" aria-hidden="true" inert>
         <button class="sl-media" type="button" aria-label="세 번째 보드 · 장난감 북과 태엽 대포 확대" aria-haspopup="dialog"><img src="../pinball/wave-three.webp" alt="세 번째 보드 · 장난감 북과 태엽 대포" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
-        <figcaption><span>세 번째 보드 · 장난감 북과 태엽 대포</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+        <figcaption><span>세 번째 보드 · 장난감 북과 태엽 대포</span><button type="button" data-enlarge aria-haspopup="dialog">크게 보기 ⤢</button></figcaption>
       </figure>
       <figure id="sl-still-3" aria-hidden="true" inert>
         <button class="sl-media" type="button" aria-label="일반 보드 세 판을 마친 뒤 만나는 곰 인형 확대" aria-haspopup="dialog"><img src="../pinball/teddy-boss.webp" alt="일반 보드 세 판을 마친 뒤 만나는 곰 인형" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
-        <figcaption><span>일반 보드 세 판을 마친 뒤 만나는 곰 인형</span><button type="button" data-enlarge aria-haspopup="dialog">사진 확대 ⤢</button></figcaption>
+        <figcaption><span>일반 보드 세 판을 마친 뒤 만나는 곰 인형</span><button type="button" data-enlarge aria-haspopup="dialog">크게 보기 ⤢</button></figcaption>
       </figure>
+      <figure id="sl-still-4" aria-hidden="false">
+        <button class="sl-media" type="button" aria-label="핀볼 플레이 영상 재생, 13초" data-film="gameplay.mp4"><img src="title-screen.webp" alt="Doll Eye Pinball의 타이틀 화면" fetchpriority="high"><span class="sl-play"><i></i>플레이 영상 <time datetime="PT13S">0:13</time></span></button>
+      </figure>
+        </div>
+        <div class="sl-strip">
+          <h3 id="sl-strip-title">보드별 설계</h3>
+          <button id="pin-full" type="button" aria-label="플레이 영상 재생, 13초" aria-controls="pin-player sl-copy-4" aria-pressed="true"><i aria-hidden="true">▶</i>플레이 영상 0:13</button>
+        </div>
+        <div class="sl-steps" role="group" aria-labelledby="sl-strip-title">
+          <button type="button" data-step="0" aria-pressed="false" aria-controls="sl-still-0 sl-copy-0"><img src="../pinball/wave-one.webp" alt=""><span>첫 보드</span></button>
+          <button type="button" data-step="1" aria-pressed="false" aria-controls="sl-still-1 sl-copy-1"><img src="../pinball/place-brooch.webp" alt=""><span>부품 배치</span></button>
+          <button type="button" data-step="2" aria-pressed="false" aria-controls="sl-still-2 sl-copy-2"><img src="../pinball/wave-three.webp" alt=""><span>세 번째 판</span></button>
+          <button type="button" data-step="3" aria-pressed="false" aria-controls="sl-still-3 sl-copy-3"><img src="../pinball/teddy-boss.webp" alt=""><span>보스전</span></button>
         </div>
       </div>
       <div class="sl-right">
-        <div class="sl-kicker">DOLL EYE PINBALL</div>
-        <div class="sl-stack" aria-live="polite">
-      <article id="sl-copy-0" data-target="brooch" data-action="수리 규칙 체험" aria-hidden="false">
+        <div class="sl-kicker">Doll Eye Pinball</div>
+        <div class="sl-stack" aria-live="polite" aria-atomic="true">
+      <article id="sl-copy-0" data-target="brooch" data-action="수리 규칙 체험" aria-hidden="true" inert>
         <h2>첫 판에서는 브로치를 수리할 수 없었습니다</h2>
         <p>공이 브로치를 맞힌 뒤 서로 다른 두 종류의 범퍼를 거쳐 돌아와야 보상을 받는 규칙이었습니다. 그런데 첫 보드에 놓인 범퍼는 전부 단추였습니다.</p>
         <div class="sl-result"><b>단추 두 개를 맞히고 돌아오면 수리 완료</b>제출 버전에서는 부품의 위치를 기준으로 바꿨습니다. 다른 자리에 놓인 단추 두 개는 인정하고, 같은 단추만 두 번 맞히면 한 칸만 채웁니다.</div>
@@ -70,8 +83,13 @@
         <p>마지막 판의 목표는 곰 인형 수리입니다. 인형을 노리면서도 팔에 맞고 튀어나온 공을 어느 쪽 플리퍼로 받을지 살펴야 합니다.</p>
         <div class="sl-result"><b>제출일에 세 명에게 받은 피드백</b>점수를 쌓아야 할지 보스를 잡아야 할지 헷갈렸다는 의견이 있었습니다. 화면 위쪽의 UI 때문에 보스가 잘 안 보인다는 지적도 받았습니다.</div>
       </article>
+      <article id="sl-copy-4" data-target="brooch" data-action="브로치 수리 체험" aria-hidden="false">
+        <h2>인형의 유리눈을 튕겨 장난감을 수리합니다</h2>
+        <p>공을 받아내면서도 다음에 어디를 맞힐지 고를 수 있게 하고 싶었습니다. 그래서 부품마다 수리 조건을 다르게 정하고, 공이 튀는 경로를 보며 보드마다 부품을 놓을 자리를 조정했습니다.</p>
+        <div class="sl-result"><b>기획한 수리부품 4종 중 3종을 웹 빌드에 적용</b>첫 보드에서는 단추 두 개를 거쳐 브로치로 돌아오면 수리가 끝납니다. 같은 단추만 두 번 맞히면 한 번으로 셉니다.</div>
+      </article>
         </div>
-        <div class="sl-actions"><a class="sl-jump" href="../lab/sub/pinball/index.html#brooch">수리 규칙 체험 ↓</a><button type="button" data-film="../pinball/gameplay.mp4" aria-haspopup="dialog">▶ 플레이 영상</button><a href="https://mohodu.github.io/godot-pinball-pjt/" target="_blank" rel="noopener noreferrer">웹 빌드 실행 ↗</a></div>
+        <div class="sl-actions"><a class="sl-jump" href="../lab/sub/pinball/index.html#brooch">브로치 수리 체험 ↓</a><a href="https://mohodu.github.io/godot-pinball-pjt/" target="_blank" rel="noopener noreferrer">웹에서 플레이 ↗</a></div>
       </div>
     </div>
   </div></div>
