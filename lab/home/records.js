@@ -284,7 +284,7 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       const meta=$('.compare',note)?'장면 비교 보기':i===2?'책 정보와 독서 노트':'작품 정보와 감상';
       const openNote=()=>read(title,[pk],'full-note');
       links.append(button(meta,openNote,'read-more open-meta'));
-      if(i===2&&k===4)links.append(button('제가 쓴 QA 손노트',()=>all('#career .bio-link')[1].click()));
+      if(i===2&&k===4)links.append(button('제가 쓴 QA 손노트',()=>$('#career .qa-job .bio-link').click()));
       const proof=$('a.proof-link',note);if(proof)links.append(proof.cloneNode(true));
       // Keep the live heading attached so only the new selection is announced.
       body.replaceChildren(reviewText(copy),links);

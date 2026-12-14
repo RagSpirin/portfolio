@@ -33,6 +33,12 @@ if(document.documentElement.classList.contains('folio')){
   find('.proof-link').prepend(icon('graph'));
   find('.proof-link').append(icon('arrow'));
   find('.top .tbk').prepend(icon('mail'));
+  document.querySelectorAll('.profile-track a').forEach((a,i)=>{
+    a.prepend(icon(['case','pad','person'][i]));
+    a.append(icon('chevron'));
+  });
+  document.querySelectorAll('.work-inspect').forEach(b=>b.append(icon('arrow')));
+  document.querySelectorAll('.work-story').forEach(a=>a.append(icon('arrow')));
   find('.compact-nav').append(icon('chevron'));
   find('.ct a[href^="mailto:"]').prepend(icon('mail'));
   find('.ct a[href^="tel:"]').prepend(icon('phone'));
@@ -104,7 +110,7 @@ if(document.documentElement.classList.contains('folio')){
   const root=document.documentElement;
   const glow=document.createElement('div');
   glow.className='pointer-light';glow.setAttribute('aria-hidden','true');document.body.append(glow);
-  const track='.toc a,.top :is(button,a),.skc .sk,.feature-option,.feature-actions a,.work-pick,.topic,.bio-link,.clip-link,.cv button,.reel-hit,.review-step,.action-link,.read-more,.project-link,.switcher .pick,.ct a,.pdf-links a,.record-more,.work-proof,.reel-toggle,.role-action,.work-zoom,.story-more,.library-launch';
+  const track='.toc a,.top :is(button,a),.skc .sk,.feature-option,.feature-actions a,.work-pick,.topic,.bio-link,.clip-link,.cv button,.reel-hit,.review-step,.action-link,.read-more,.project-link,.switcher .pick,.ct a,.pdf-links a,.record-more,.work-proof,.reel-toggle,.role-action,.work-zoom,.story-more,.library-launch,.profile-track a,.work-story,.work-inspect';
   let current=null,frame=0,x,y,fx,fy,dirty=false;
   const clear=()=>{
     current?.classList.remove('near-pointer');current=null;
@@ -127,7 +133,7 @@ if(document.documentElement.classList.contains('folio')){
     }
     if(current!==target){
       current?.classList.remove('near-pointer');current=target;
-      const accent=target?.style.getPropertyValue('--accent');
+      const accent=target?.style.getPropertyValue('--accent')||target?.closest('.work-tile')?.style.getPropertyValue('--accent');
       if(accent)glow.style.setProperty('--glow',accent);
       else glow.style.removeProperty('--glow');
     }

@@ -48,7 +48,7 @@
   }
   /* Ambient colour belongs to each control. Keep titles and hit boxes still. */
   :root[data-motion=on] .motion-visible :is(.feature-option,.clip-link,.action-link,.proof-link,
-    .topic,.work-pick,.switcher .pick,.skc .sk,.sl-steps button,.bio-link,.record-more){
+    .topic,.work-pick,.switcher .pick,.skc .sk,.sl-steps button,.bio-link,.record-more,.work-inspect,.profile-track a){
     position:relative;
     --light:var(--accent,var(--project-hue,var(--scene-color,var(--work-light,var(--reflection,#acdfff)))));
   }
@@ -58,14 +58,14 @@
 
   /* A narrow travelling reflection on card edges, a wider pool under text tabs. */
   :root[data-motion=on] .motion-visible :where(.feature-option,.clip-link,.action-link,.proof-link,
-    .topic,.work-pick,.switcher .pick,.skc .sk,.sl-steps button,.bio-link,.record-more)::before{
+    .topic,.work-pick,.switcher .pick,.skc .sk,.sl-steps button,.bio-link,.record-more,.work-inspect,.profile-track a)::before{
     content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
     background:radial-gradient(ellipse 25% 100% at 50% 100%,var(--light),transparent);
     background-size:200% 100%;opacity:.1;
     animation:control-drift 4s ease-in-out var(--phase,0s) infinite alternate;
     transition:opacity .28s ease
   }
-  :root[data-motion=on] .motion-visible :is(.topic,.work-pick,.switcher .pick,.skc .sk,.sl-steps button,.bio-link,.record-more):is([aria-pressed=true],.near-pointer,:focus-visible,.near)::before{opacity:.24}
+  :root[data-motion=on] .motion-visible :is(.topic,.work-pick,.switcher .pick,.skc .sk,.sl-steps button,.bio-link,.record-more,.work-inspect,.profile-track a):is([aria-pressed=true],.near-pointer,:focus-visible,.near)::before{opacity:.24}
   :root[data-motion=on] .motion-visible :is(.feature-option,.clip-link,.action-link,.proof-link)::before{
     inset:-1px;padding:1.5px;opacity:.49;
     background-image:linear-gradient(115deg,transparent 29%,var(--light) 44%,#fff 50%,var(--light) 56%,transparent 71%);
@@ -103,6 +103,8 @@
     from{filter:drop-shadow(0 0 1px transparent);scale:1}
     to{filter:drop-shadow(0 0 4px #bfe8ffbb);scale:1.105}
   }
+  :root[data-motion=on] .motion-visible .work-tile:nth-child(even) .work-inspect{--phase:-1.8s}
+  :root[data-motion=on] .motion-visible .work-inspect:not(:hover,:focus-visible,.near-pointer) .glyph,
   :root[data-motion=on] .motion-visible .feature-actions a .glyph:last-child,
   :root[data-motion=on] .motion-visible :is(.action-link,.project-link):after{
     animation:arrow-invite 4s ease-in-out var(--phase,0s) infinite

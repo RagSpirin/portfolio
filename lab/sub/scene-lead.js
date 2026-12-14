@@ -171,7 +171,10 @@
   const figures = [...root.querySelectorAll('.sl-stack figure')];
   const articles = [...root.querySelectorAll('.sl-stack article')];
   // Keep project, genre and contribution together, above the selected scene.
-  root.querySelector('.sl-line').prepend(root.querySelector('.sl-kicker'));
+  const title = root.querySelector('.sl-kicker');
+  title.setAttribute('role', 'heading');
+  title.setAttribute('aria-level', '1');
+  root.querySelector('.sl-line').prepend(title);
   figures.forEach((figure, i) => {
     const img = figure.querySelector('img');
     // Reuse the actual colour frame for light spill. Documents keep a neutral surround.
@@ -184,12 +187,6 @@
     time.textContent = mark[0];
     tabs[i].append(time);
   });
-  // Link the placement example to the board walkthrough and the retest to the dated journal.
-  const related = {pinball: {parts:'overview'}, qa: {'index-title':'lessons-title'}}[kit];
-  for (const article of articles) {
-    const target = related?.[article.dataset.target];
-    if (target && document.getElementById(target)) article.dataset.target = target;
-  }
   const jump = root.querySelector('.sl-jump');
   const view = root.querySelector('#sl-view');
   const screen = view.querySelector('.sl-screen');
@@ -218,6 +215,27 @@
   // Offer chapter navigation once the inline index has left the viewport.
   // Only mount its links while open. They reuse the resolved URL (including ?from=island).
   const index = root.querySelector('.sl-index');
+  index.parentNode.prepend(index);
+
+  // The full document still starts with its original cover in print and without JS.
+  const cover = main.firstElementChild;
+  const original = document.createElement('button');
+  original.type = 'button';
+  original.className = 'sl-original';
+  cover.classList.add('sl-cover');
+  cover.id ||= 'sl-cover';
+  document.body.dataset.top = '#scene-lead';
+  original.setAttribute('aria-controls', cover.id);
+  function showCover(open) {
+    cover.classList.toggle('sl-open', open);
+    original.setAttribute('aria-expanded', String(open));
+    original.replaceChildren(open ? '원본 표지 접기' : '원본 표지 보기', icon(open ? 'up' : 'down'));
+    if (!open) cover.querySelectorAll('video').forEach(video => video.pause());
+  }
+  original.addEventListener('click', () => showCover(!cover.classList.contains('sl-open')));
+  index.parentNode.append(original);
+  showCover(false);
+
   const find = document.createElement('button');
   find.type = 'button';
   find.className = 'sl-find';
@@ -271,12 +289,19 @@
         node.setAttribute('aria-hidden', k !== i);
       }
     });
-    jump.href = here(articles[i].dataset.target);
+    const {target, action} = articles[i].dataset;
+    jump.href = here(target);
+    if (action) jump.replaceChildren(action, icon('down'));
   }
 
   function fromHash() {
     const found = /^#scene-(\d+)$/.exec(location.hash);
     if (found) select(Number(found[1]) - 1);
+    const fragment = document.getElementById(location.hash.slice(1));
+    if (fragment && cover.contains(fragment)) {
+      showCover(true);
+      fragment.scrollIntoView({block:'start'});
+    }
   }
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => {
@@ -352,7 +377,7 @@
     gallery.hidden = Boolean(film);
     zoom.hidden = Boolean(film);
     zoom.textContent = '더 크게';
-    caption.textContent = img?.alt || 'DOLL EYE PINBALL · 게임플레이';
+    caption.textContent = img?.alt || title.textContent + ' · 플레이 영상';
     if (film) {
       const player = document.createElement('video');
       player.controls = true;

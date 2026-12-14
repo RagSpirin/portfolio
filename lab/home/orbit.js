@@ -1,10 +1,12 @@
 if (document.documentElement.classList.contains('orbit')) {
   const find = s => document.querySelector(s);
-  // Show the work before the résumé. Keep the legacy scene and goal section intact.
+  // Move the separator with its section before the desktop and mobile indexes are built.
   const projects=find('#projects').closest('.pj');
   find('.hero').after(projects);
+  const career=find('#career'), skills=find('#skills');
+  skills.before(career,career.nextElementSibling);
   const navWork=find('.nv a[href="#projects"]');
-  if(navWork)find('.nv a[href="#skills"]')?.before(navWork);
+  if(navWork)find('.nv a[href="#skills"]')?.before(navWork,find('.nv a[href="#career"]'));
   const photo = find('.hero .pt');
   photo.insertAdjacentHTML('afterbegin',`<div class="orbit-portrait" aria-hidden="true"><i></i><i></i><i></i></div>`);
   const layout = ()=>{

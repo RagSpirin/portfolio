@@ -76,7 +76,8 @@ if(document.documentElement.classList.contains('orbit')){
   const symbol=$('.design-badge svg',src);
   if(symbol)brand.prepend(symbol.cloneNode(true));
   brand.append(el('span','brand-caption','게임 기획 포트폴리오'));
-  $('.toc a[href="#skills"] span').textContent='역량과 도구';
+  $('.toc a[href="#skills"] span').textContent='기획 역량과 도구';
+  $('#skills .sh h2').textContent='기획 역량과 도구';
 
   // First screen leads with work. Personal interests stay available by choice.
   const hero=$('.hero'),profile=el('div','profile'), intro=el('div','lead-work');
@@ -86,21 +87,27 @@ if(document.documentElement.classList.contains('orbit')){
   interest.addEventListener('click',e=>{if(e.target.closest('button'))dialog.close();},true);
   const about=button('소개 전문',()=>read($('.design-badge',src).textContent,[interest],'interests'));
   $('.hero .role').textContent=$('.hero-heading>p',src).textContent;
-  profile.append($('.role',hero),$('h1',hero),about);
   const link=(title,url)=>{const a=el('a','',title);a.href=url;return a;};
+  const track=el('div','profile-track');
+  for(const [label,path] of [
+    ['펄어비스 · 붉은사막 QA','../sub/qa/index.html?from=island'],
+    ['커튼콜 · 4인 팀장','../cc/index.html?from=island#team-log'],
+    ['한양대 ERICA · 단과대 학생회장','../sub/council/index.html?from=island']
+  ])track.append(link(label,path));
+  profile.append($('.role',hero),$('h1',hero),el('p','profile-focus','시스템 · 콘텐츠 기획'),track,about);
   mountShowcase({intro,$,el,button,choose,link});
   // The unabridged copy remains in 소개 전문. These are short first-person excerpts.
   const stories=[
-    ['외줄을 건너는 것만으로도 재밌을까?',
-      '커튼콜의 첫 외줄은 기본 도형으로 만들었습니다. 팀원들과 번갈아 건너며 보상이 없어도 다시 도전하고 싶은지 확인했습니다.'],
-    ['대포를 쏘고 나면 땅에 남은 친구는 뭘 할까?',
-      '한 명이 날아가는 동안 다른 한 명은 기다리기만 했습니다. 그래서 트램펄린을 들고 달려가 친구를 받게 했습니다.'],
+    ['보상이 없어도 한 번 더 건너고 싶을까?',
+      '커튼콜에서 가장 먼저 만든 건 외줄 하나였습니다. 기본 도형으로 줄을 놓고 팀원들과 번갈아 건너며, 둘이 균형을 잡는 것만으로도 재미있는지 확인했습니다.'],
+    ['한 명이 대포를 타고 날아가는 동안, 남은 친구는 뭘 할까?',
+      '처음엔 착지를 기다릴 수밖에 없었습니다. 그래서 날아간 사람이 봉을 잡아 길을 열면, 동료가 트램펄린을 밀고 달려가 받아 주도록 바꿨습니다.'],
     ['고등학교 축제에서 QR 코드로 보물찾기를 만들었습니다.',
-      '제가 기획하고 운영한 행사에서 친구들이 보물을 찾을 때, 지켜보던 제가 더 신났습니다.']
+      '제가 기획하고 운영한 행사였는데, 친구들이 보물을 찾을 때마다 지켜보던 제가 더 신났습니다.']
   ];
   const topics=el('div','topics');
   const storyMore=button('소개 전문',()=>about.click(),'read-more story-more');
-  const choices=['기획 철학','커튼콜의 시작','나를 만든 경험'].map((s,i)=>button(s,()=>introduce(i),'topic'));
+  const choices=['재미의 기준','협동 설계','첫 기획 경험'].map((s,i)=>button(s,()=>introduce(i),'topic'));
   function introduce(i){
     choose(choices,i);
     introCopy.replaceChildren(el('strong','',stories[i][0]),el('span','',stories[i][1]),storyMore);
@@ -123,7 +130,7 @@ if(document.documentElement.classList.contains('orbit')){
     $('b',li).textContent=$('b',shots[i]).textContent;
     $('img',li).alt=$('img',shots[i]).alt;
   });
-  const navNames={'#career':'경력과 경험','#play':'플레이 기록','#projects':'프로젝트','#goal':'목표와 연락'};
+  const navNames={'#career':'경력과 경험','#play':'플레이 기록','#projects':'프로젝트와 분석','#goal':'목표와 연락'};
   for(const [hash,name] of Object.entries(navNames)){
     for(const node of all('.nv a[href="'+hash+'"],.toc a[href="'+hash+'"] span'))node.textContent=name;
     const title=$(hash+' h2');
@@ -169,12 +176,61 @@ if(document.documentElement.classList.contains('orbit')){
     }
     read(names[i],parts,'work-page published-work');
   };
+  // The overview links straight to each case study. Retain the inline player,
+  // credits and original deep links for readers who stay on the home page.
   const chooser=el('div','work-select'), spotlight=el('div','spotlight');
+  const grid=el('div','work-grid');
+  const galleryBack=button('네 작품 비교',()=>{
+    const origin=Number(work.dataset.feature);
+    compareWorks();remember('#projects');jump(work,true);
+    $('.work-inspect',grid.children[origin]).focus({preventScroll:true});
+  },'read-more gallery-back');
+  header.append(galleryBack);
+  const works=[
+    ['4인 팀장 · 협동 액션','첫 테스트에서 외줄을 건넌 팀이 없어 리허설을 제안했습니다. 두 번째 테스트에선 12번 중 4번 완주했습니다.',
+      'Unity 6 · C# · Jira','담당 업무와 영상','#ffac91'],
+    ['3인 팀 PM · 핀볼 로그라이트','첫 판엔 단추 범퍼만 있어 브로치를 수리할 수 없었습니다. 범퍼 종류 대신 맞힌 위치를 세도록 바꿨습니다.',
+      'Godot · GDScript','담당 업무와 영상','#ffaed7'],
+    ['4인 팀장 · 창업 프로젝트','대학생 53명 중 49명이 공략을 찾느라 창을 오가는 게 불편하다고 했습니다. 게임 안에서 바로 묻는 공략 도우미를 기획했습니다.',
+      'PowerPoint · 한글','기획과 성과','#f3cf93'],
+    ['개인 분석 · 2018년작과 라그나로크','도끼가 돌아오는 순간을 어떻게 알아챌까요? 두 작품의 공식 영상에서 손동작과 카메라 움직임을 비교했습니다.',
+      '공식 영상 · 개발자 강연','분석 범위','#9edaff']
+  ];
+  function inspectWork(i){
+    showWork(i);remember('#work-'+i);jump(work,true);
+    options[i].focus({preventScroll:true});
+  }
+  projects.forEach((p,i)=>{
+    const [role,story,tools,action,color]=works[i];
+    const card=el('article','work-tile'),open=link('',$(':scope > a.bt',p).getAttribute('href'));
+    card.style.setProperty('--accent',color);
+    open.className='work-story';
+    const source=$(':scope>.shot,:scope>.ph .shot',p);
+    const picture=$('img',source).cloneNode();
+    picture.alt='';picture.loading='lazy';
+    const scene=el('span','tile-art');
+    scene.append(picture);
+    if(i<2)open.dataset.preview=i===0?source.dataset.v:'../../pinball/gameplay.mp4';
+    const caption=el('div','tile-caption');
+    const title=el('h3','',names[i]);
+    title.id='work-title-'+i;
+    caption.append(el('span','tile-credit',role),title,el('p','',story));
+    open.append(scene,caption);
+    open.setAttribute('aria-label',names[i]+(i===3?' 분석서 읽기':i===2?' 창업 기록 보기':' 기획서 보기'));
+    card.setAttribute('aria-labelledby',title.id);
+    const foot=el('footer','tile-foot');
+    const inspect=button(action,()=>inspectWork(i),'work-inspect');
+    inspect.setAttribute('aria-label',names[i]+' '+action);
+    inspect.setAttribute('aria-controls','selected-work');
+    foot.append(el('span','',tools),inspect);
+    card.append(open,foot);grid.append(card);
+  });
   chooser.setAttribute('role','group');
   chooser.setAttribute('aria-label','프로젝트 선택');
   spotlight.id='selected-work';
   spotlight.setAttribute('role','region');
   spotlight.setAttribute('aria-labelledby','work-heading');
+  header.after(grid);
   const options=names.map((name,i)=>{
     const b=button(name,()=>{showWork(i);remember('#work-'+i);},'work-pick');
     b.setAttribute('aria-controls',spotlight.id);
@@ -246,6 +302,8 @@ if(document.documentElement.classList.contains('orbit')){
     const previous=work.dataset.feature;
     if(previous===String(i)&&spotlight.childElementCount)return;
     stopWorkFilm();
+    grid.hidden=true;
+    galleryBack.hidden=chooser.hidden=spotlight.hidden=false;
     choose(options,i);
     work.dataset.feature=i;
     work.style.setProperty('--project-hue',['#ff9368','#ff9dd0','#eab87e','#8bd6ff'][i]);
@@ -333,7 +391,16 @@ if(document.documentElement.classList.contains('orbit')){
       spotlight.append(clips);
     }
   }
-  showWork(0);
+  function compareWorks(){
+    stopWorkFilm();
+    delete work.dataset.feature;
+    choose(options,-1);
+    spotlight.replaceChildren();
+    work.style.setProperty('--project-hue','#aacaff');
+    galleryBack.hidden=chooser.hidden=spotlight.hidden=true;
+    grid.hidden=false;
+  }
+  compareWorks();
 
   function remember(hash){
     if(location.hash!==hash)history.pushState(null,'',hash);
@@ -358,7 +425,8 @@ if(document.documentElement.classList.contains('orbit')){
     if(location.hash==='#analysis'){showWork(3);jump(work,true);return;}
     const match=/^#work-([0-3])$/.exec(location.hash);
     if(match){showWork(+match[1]);jump(work,true);return;}
-    if(location.hash==='#projects')showWork(0);
+    if(location.hash==='#projects')compareWorks();
+    if(location.hash==='#curtain'){showWork(0);jump(work,true);return;}
     const sec=target(location.hash);
     if(sec)jump(sec,true);
   }
@@ -391,7 +459,7 @@ if(document.documentElement.classList.contains('orbit')){
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     const sec=target(a.getAttribute('href'));if(!sec)return;
     if(a.hash==='#test')all('.skc .sk')[2].click();
-    if(sec===work)showWork(0);
+    if(sec===work)compareWorks();
     e.preventDefault();e.stopPropagation();remember(a.hash);jump(sec);
     const title=$('h1,h2,.lb',sec);
     if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
@@ -424,7 +492,8 @@ if(document.documentElement.classList.contains('orbit')){
   bar.setAttribute('aria-label','구역 선택');
   const select=el('select','');select.setAttribute('aria-label','이동할 구역');
   const anchors=all('.toc a');
-  anchors.forEach((a,i)=>select.add(new Option($('span',a).textContent,i)));
+  const shortNames={'#projects':'프로젝트','#skills':'역량과 도구'};
+  anchors.forEach((a,i)=>select.add(new Option(shortNames[a.hash]||$('span',a).textContent,i)));
 
   const sync=()=>{select.selectedIndex=Math.max(0,anchors.findIndex(a=>a.hasAttribute('aria-current')));};
   new MutationObserver(sync).observe($('.toc'),{subtree:true,attributes:true,attributeFilter:['aria-current']});

@@ -49,7 +49,7 @@ if(document.documentElement.classList.contains('folio')){
     current=target;
     timer=setTimeout(()=>{
       if(!target.isConnected||!target.dataset.preview||document.querySelector('dialog[open],.project-screen.screening'))return stop();
-      const anchor=target.querySelector('.clip-thumb')||target;
+      const anchor=target.querySelector('.clip-thumb,.tile-art')||target;
       if(player.getAttribute('src')!==target.dataset.preview)player.src=target.dataset.preview;
       anchor.append(player);
       document.dispatchEvent(new CustomEvent('folio:teaser',{detail:true}));

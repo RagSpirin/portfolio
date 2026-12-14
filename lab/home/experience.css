@@ -19,6 +19,23 @@
   font-size:clamp(18px,1.42vw,22px);line-height:1.33;color:#f7faff
 }
 .folio #career .cr .bio-body span{color:#dae4f6;line-height:1.52}
+:root.orbit.folio #career .cr.qa-job{
+  background:linear-gradient(104deg,#85c0ff10,#acd7ff06 66%,transparent);
+  border-bottom-color:#a4cbff49
+}
+.folio #career .cr.qa-job .bio-body strong{
+  font-size:clamp(20px,1.65vw,26px);letter-spacing:-.035em
+}
+.folio #career .qa-archive{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0;
+  color:var(--ice);font-size:clamp(13px,1vw,15px);line-height:1.45;
+  font-variant-numeric:tabular-nums;margin-top:2px
+}
+.folio #career .qa-archive b{font-weight:590}
+.folio #career .qa-archive b:not(:last-child):after{
+  content:"";display:inline-block;vertical-align:middle;
+  width:1px;height:.78em;margin:0 .68em;background:#bcd9ff55
+}
 .folio #career .role-actions:not([hidden]){
   display:flex;flex-wrap:wrap;align-items:center;gap:0 14px
 }
@@ -63,6 +80,8 @@
   .folio #career .cr .bio-body{gap:3px}
   .folio #career .cr .bio-body small{font-size:12px;column-gap:8px}
   .folio #career .cr .bio-body strong{font-size:17px}
+  .folio #career .cr.qa-job .bio-body strong{font-size:19px}
+  .folio #career .qa-archive{font-size:12px}
   .folio #career .cr .bio-body span{font-size:14px;line-height:1.44}
   .folio #career .role-actions .role-action{min-width:116px}
 }

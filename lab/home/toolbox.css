@@ -17,7 +17,7 @@
 }
 .tool-rows{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
 .tool-rows>div{min-width:0}
-.folio .tool-rows h4{font-size:14px;font-weight:650;color:#abeced;margin:0 0 var(--step)}
+.folio .tool-rows h4{font-size:14px;font-weight:650;color:var(--ice);margin:0 0 var(--step);word-break:keep-all}
 .folio .tool-rows ul{display:flex;flex-wrap:wrap;gap:var(--step) 14px;align-items:center;list-style:none;margin:0;padding:0}
 .folio .tool-rows li{display:flex;align-items:center;gap:6px;min-width:0;margin:0;padding:0;white-space:nowrap;font-weight:520}
 .folio .tool-rows img{box-sizing:border-box;background:#f5f7ff;object-fit:contain;padding:2px;width:var(--mark);height:var(--mark);border-radius:5px;flex:none}
@@ -34,11 +34,13 @@
   }
   .tool-rows{grid-template-columns:1fr;gap:calc(var(--step) + 1px)}
   .tool-rows>div+div{border-top:1px solid #c5daff20;padding-top:calc(var(--step) + 1px)}
-  .folio .tool-rows ul{display:grid;grid-template-columns:51% 1fr;column-gap:6px}
+  .folio .tool-rows ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6px}
+  .folio .tool-rows li{white-space:normal;overflow-wrap:anywhere}
   .folio .tool-rows li:last-child:nth-child(odd){grid-column:1/-1}
   .folio #skills .ability-panel{min-height:0}
 }
 @media(min-width:1000px) and (max-width:1250px){
+  .folio #skills .tool-rows li{gap:4px}
   :root.orbit.folio #skills .skc .sk>h3{white-space:normal;word-break:keep-all;text-wrap:balance;font-size:14px;min-height:2.7em;display:grid;place-items:center}
   .folio #skills .ability-panel{column-gap:16px}
   .folio #skills .skill-cases{font-size:14px}
@@ -63,5 +65,5 @@
   .folio .tool-rows li{gap:4px}
 }
 @media(max-width:420px){
-  .folio .tool-rows>div{display:block}
+  .folio #skills .tool-rows li{white-space:normal;overflow-wrap:anywhere}
 }
