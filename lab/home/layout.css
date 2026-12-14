@@ -191,7 +191,7 @@
 }
 .folio .hero .play-reel .watch i:after{content:"";background:#0d1527;clip-path:polygon(5% 0,100% 50%,5% 100%);width:31%;height:33%;margin-left:7%}
 .folio .watch time{color:#d8e3f7;font-size:14px;align-self:start;font-weight:500;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.folio .hero .lead-work .work-role{font-size:clamp(15px,1.18vw,19px);font-weight:520;line-height:1.5;margin:0;word-break:keep-all;text-wrap:pretty;letter-spacing:-.023em;text-align:left;color:#f0f5ff}
+.folio .hero .lead-work .work-intro{font-size:clamp(15px,1.18vw,19px);font-weight:520;line-height:1.5;margin:0;word-break:keep-all;text-wrap:pretty;letter-spacing:-.023em;text-align:left;color:#f0f5ff}
 .folio .main .project-link,.folio .object-view footer button{
   background:#eef5ff;color:#0f1b31;min-height:43px;box-sizing:border-box;border:0;
   padding:0 clamp(16px,1.52vw,24px);box-shadow:0 5px 20px #0a122129;border-radius:7px;font-weight:680
@@ -247,7 +247,7 @@
   .folio .hero .reel-toggle:not([hidden]){inset:9px 10px auto auto;font-size:12px;min-height:32px;padding:5px 8px}
   .folio .play-reel strong{font-size:30px}
   .folio .play-reel small{font-size:13px}
-  .folio .hero .lead-work .work-role{font-size:14.5px;line-height:1.42}
+  .folio .hero .lead-work .work-intro{font-size:14.5px;line-height:1.42}
   .folio .hero .front-label{font-size:13px}
   .folio .story-tabs{grid-template-columns:1fr;padding:0;gap:11px;margin-top:13px;border-top:0}
   .folio .story-tabs .topics{display:flex;justify-content:space-between;gap:4px;border:0;border-bottom:1px solid var(--line);padding:0}

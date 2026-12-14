@@ -14,7 +14,6 @@ if(document.documentElement.classList.contains('folio')){
     download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
     chevron:'m6 9 6 6 6-6',
     page:'M5 3h9l5 5v13H5zM14 3v6h5m-11 4h8m-8 4h6',
-    graph:'M3 18h18M4 13l5-5 4 4 7-8m-6 0h6v6',
     landscape:'M3 6h18v12H3z',portrait:'M6 3h12v18H6z'
   };
   const icon=name=>{
@@ -30,7 +29,6 @@ if(document.documentElement.classList.contains('folio')){
   navigation.forEach(a=>a.prepend(icon(icons[a.hash])));
   find('.feature-open').prepend(icon('page'));
   find('.feature-open').append(icon('arrow'));
-  find('.feature-stat').prepend(icon('graph'));
   find('.top .tbk').prepend(icon('mail'));
   document.querySelectorAll('.profile-track a').forEach((a,i)=>{
     a.prepend(icon(['case','pad','person'][i]));

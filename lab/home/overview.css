@@ -30,10 +30,6 @@
   .folio .profile-track a{min-height:29px;font-size:clamp(12px,3.1vw,14px);gap:4px}
   .folio .profile-track a .glyph:first-child{display:none}
 }
-@media(max-width:420px){
-  .folio .hero .feature-actions .feature-stat{gap:4px;font-size:13px}
-  .folio .hero .feature-actions .feature-stat .glyph:first-child{display:none}
-}
 /* Comparing the four projects and playing a scene share one scroll target. */
 :root.orbit.folio #projects :is(.work-grid,.gallery-back,.work-select,.spotlight)[hidden]{display:none!important}
 :root.orbit.folio .main.col>#projects.sec:not([data-feature]){

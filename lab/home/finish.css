@@ -1,6 +1,7 @@
 /* The image, title and action always describe the same selection. */
 .folio .hero .lead-work{--accent:#ed927d;grid-template-columns:minmax(0,1fr)}
-.folio .feature-info{display:grid;gap:clamp(8px,1.2svh,14px)}
+.folio .feature-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(14px,1.4vw,24px)}
+.folio .work-intro{min-height:3lh;display:grid;align-content:center}
 .folio .lead-work [hidden]{display:none!important}
 .folio .hero .play-reel{cursor:default;box-sizing:border-box}
 .folio .hero .play-reel strong,.folio .hero .play-reel small{max-width:calc(100% - 146px)}
@@ -27,7 +28,7 @@
 .folio .hero .playing .reel-back:not([hidden]){z-index:2;inset:12px auto auto 12px}
 .folio .reel-back:before{content:"";display:block;width:6px;height:6px;border:solid currentColor;border-width:1.7px 0 0 1.7px;transform:rotate(-45deg)}
 :root.orbit.folio .hero .play-reel .reel-progress{transform-origin:left;background:linear-gradient(90deg,var(--accent),#f0f7ff);height:2px}
-.folio .hero .feature-actions{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.folio .hero .feature-actions{display:flex;align-items:center}
 .folio .hero .feature-actions a,.folio .action-link,.folio .main .project-link{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;letter-spacing:-.025em;
   min-height:44px;text-decoration:none;font-size:clamp(14px,1.15vw,17px);font-weight:620;
@@ -39,13 +40,7 @@
   box-shadow:inset 0 1px white,0 3px 15px #060b242b;position:relative
 }
 .folio .feature-actions .feature-open .glyph:last-child{margin-left:7px}
-.folio .hero .feature-actions .feature-stat{
-  display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:3px 8px;
-  color:#d6e4f6;font-weight:540;font-size:clamp(14px,1.06vw,16px);letter-spacing:-.02em;line-height:1.35;word-break:keep-all
-}
 .folio .hero .feature-actions .feature-open{flex-shrink:0}
-.folio .feature-actions .feature-stat b{font-variant-numeric:tabular-nums;font-weight:640;color:#c6e6ff}
-.folio .feature-actions .feature-stat .glyph:first-child{color:#bde0ff}
 .folio .feature-actions .glyph:last-child{transition:transform .24s var(--ease)}
 .folio .feature-actions a:is(:hover,:focus-visible) .glyph:last-child{transform:translateX(4px)}
 .folio .feature-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,.82vw,14px);margin-top:4px}
@@ -112,35 +107,28 @@
   .folio .hero .feature-option small{display:none}
 }
 @media(max-width:900px){
-  .folio .hero .feature-actions{gap:10px}
-  .folio .hero .feature-actions .feature-stat{gap:5px;padding:0 3px}
   .folio .hero .feature-actions .feature-open{gap:5px;padding:0 13px}
 }
 @media(max-width:760px){
   .folio .hero .play-reel strong,.folio .hero .play-reel small{max-width:calc(100% - 92px)}
   .folio .hero .play-reel strong{font-size:clamp(21px,6.4vw,30px)}
   .folio .hero .play-reel small{font-size:clamp(11px,3.1vw,14px)}
-  .folio .hero .lead-work .work-role{min-height:2.84em}
+  .folio .feature-info{grid-template-columns:1fr;gap:10px}
   .folio .hero .feature-nav{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
   .folio .hero .feature-option{gap:7px;padding:4px 6px 4px 4px;border-radius:9px;min-height:44px}
   .folio .hero .feature-option img{width:35px;height:34px}
   .folio .hero .feature-option small{font-size:11px}
   .folio .hero .feature-option>span{gap:1px}
   .folio .hero .feature-option b{font-size:clamp(12px,3.4vw,15px)}
-  .folio .hero .feature-actions{justify-content:space-between}
   .folio .hero .feature-actions a{min-height:40px;font-size:14px}
-  .folio .hero .feature-actions .feature-stat{font-size:13px}
   .folio .hero .feature-actions .feature-open .glyph:last-child{margin:0}
-  .folio .hero .feature-actions .feature-stat .glyph:first-child{display:none}
   .folio .hero .still-arrow{width:35px;height:35px;right:14px;bottom:16px}
 }
 @media(max-width:410px){
   .folio .hero .feature-actions .feature-open{padding-inline:12px}
   .folio .hero .feature-actions .feature-open .glyph:first-child{display:none}
-  .folio .hero .feature-actions .feature-stat{letter-spacing:-.045em;padding:0}
 }
 @media(max-width:355px){
-  .folio .hero .feature-actions .feature-stat .glyph{display:none}
   .folio .hero .feature-actions .feature-open{font-size:13px;padding-inline:8px}
   .folio .hero .feature-option img{width:28px}
   .folio .hero .feature-option small{display:none}

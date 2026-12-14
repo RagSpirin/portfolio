@@ -2,24 +2,20 @@
 function mountShowcase({intro,$,el,button,choose,link}){
   const root=document.documentElement, header=$('.top .tbv');
   const works=[
-    {name:'커튼콜',type:'협동 액션',meta:'Unity 6 · 4인 팀장',subtitle:'2~4인 협동 서커스 탈출 게임',
-      evidence:['외줄 완주','0/6 → 4/12','외줄 완주 기록, 1차 6회 중 0회에서 2차 12회 중 4회'],
-      copy:'외줄타기 규칙을 설계하고 인간 대포와 탈출로를 직접 구현했습니다.',
+    {name:'커튼콜',type:'협동 액션',meta:'PC · Unity 6',subtitle:'2~4인 협동 탈출 게임',
+      copy:'서커스 단원들이 힘을 합쳐 폐공장을 탈출하는 게임입니다. 공연이 끝나면 대기실에서 단서를 찾고, 무대에서 익힌 묘기로 추격자를 따돌립니다.',
       art:'../../curtaincall/assets/m3-tightrope-duet.webp',src:header.dataset.v,duration:'0:53',color:'#ed927d',
-      url:'../cc/index.html?from=island',action:'기획서 보기'},
-    {name:'갓 오브 워',type:'전투 분석',meta:'2018년작 · 라그나로크 비교',subtitle:'전투 분석',
-      evidence:['공식 영상','캡처 4장'],
-      copy:'도끼가 손에 돌아올 순간을 어떻게 알아챌까요? 공식 영상에서 팔의 움직임과 카메라가 향하는 곳을 장면별로 비교했습니다.',
+      url:'../cc/index.html?from=island',action:'프로젝트 보기'},
+    {name:'갓 오브 워',type:'전투 분석',meta:'2018년작 · 라그나로크 비교',subtitle:'리바이어던 도끼 전투 분석',
+      copy:'던진 도끼가 돌아오는 동안 플레이어는 무엇을 보고 다음 행동을 정할까요? 공식 전투 영상에서 적의 반응과 카메라 움직임을 분석했습니다.',
       art:'../../analysis/leviathan-axe/img/axe-hero.webp',color:'#84c9ff',
       url:'../sub/axe/index.html?from=island',action:'장면별 분석 보기'},
-    {name:'Doll Eye Pinball',type:'핀볼 로그라이트',meta:'3인 팀 PM · 보드 설계',subtitle:'핀볼 로그라이트',
-      evidence:['수리 부품','4종 중 3종 적용'],
-      copy:'인형의 유리눈을 공처럼 튕겨 장난감을 수리하는 게임입니다. 보드마다 범퍼를 배치하고 부품별 수리 조건을 정했습니다.',
+    {name:'Doll Eye Pinball',type:'핀볼 로그라이트',meta:'웹 · Godot',subtitle:'핀볼 로그라이트',
+      copy:'인형의 유리눈을 공처럼 튕겨 저주받은 장난감을 고칩니다. 부품마다 수리 조건이 달라 공이 어디로 튈지 생각하며 핀볼판을 직접 꾸밉니다.',
       art:'../../pinball/wave-one.webp',src:'../../pinball/gameplay.mp4',duration:'0:13',color:'#f39cca',
-      url:'../sub/pinball/index.html?from=island',action:'보드 설계 보기'},
+      url:'../sub/pinball/index.html?from=island',action:'프로젝트 보기'},
     {name:'펄어비스',type:'QA 근무 기록',meta:'2025.10 – 2026.01',subtitle:'붉은사막 QA 근무 기록',
-      evidence:['수기 노트','공개본 6장'],
-      copy:'퀘스트가 멈출 때와 정상 진행될 때의 조작을 비교하고, 오류 재현 순서를 Jira에 기록했습니다.',
+      copy:'펄어비스에서 세 달간 《붉은사막》을 테스트하며 쓴 일지와 손노트입니다. 같은 퀘스트에서 어떤 조작을 했을 때 진행이 멈추는지 기록했습니다.',
       art:'../../qa-journal/notes/thumb-02.webp?v=privacy-7',color:'#a7dece',
       url:'../sub/qa/index.html?from=island',action:'일지와 노트 보기'}
   ];
@@ -38,14 +34,11 @@ function mountShowcase({intro,$,el,button,choose,link}){
   const reel=el('div','reel-shell'), view=el('div','play-reel'), matte=el('i','reel-matte');
   reel.id='feature-screen';
   const spill=el('canvas','reel-light'),poster=el('img',''),movie=el('video','reel-preview');
-  const title=el('strong',''),subtitle=el('small',''),role=el('p','work-role');
+  const title=el('strong',''),subtitle=el('small',''),summary=el('p','work-intro');
   const actions=el('div','feature-actions'),direct=link('',''),actionName=el('span','');
   direct.className='feature-open';
   direct.append(actionName);
-  const proof=el('span','feature-stat'), proofLabel=el('span',''), proofNote=el('b','');
-  proof.setAttribute('role','group');
-  proof.append(proofLabel,proofNote);
-  actions.append(direct,proof);
+  actions.append(direct);
   poster.alt='';poster.fetchPriority='high';
   spill.width=32;spill.height=18;spill.setAttribute('aria-hidden','true');
   const light=spill.getContext('2d');
@@ -71,7 +64,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
   reel.append(spill,view,toggle,back);
   const content=el('div','feature-info');
   content.setAttribute('aria-live','polite');content.setAttribute('aria-atomic','true');
-  content.append(role,actions);
+  content.append(summary,actions);
   intro.append(front,reel,content,nav);
   let autoplay=root.dataset.motion==='on'&&!navigator.connection?.saveData,visible=false,teaser=false,full=false,current=-1;
   function previewLabel(playing){
@@ -131,14 +124,11 @@ function mountShowcase({intro,$,el,button,choose,link}){
     spill.classList.remove('lit');
     matte.style.setProperty('--still','url("'+w.art+'")');
     poster.src=w.art;title.textContent=w.name;subtitle.textContent=w.subtitle;
-    meta.textContent=w.meta;role.textContent=w.copy;
+    meta.textContent=w.meta;summary.textContent=w.copy;
     actionName.textContent=w.action;
     direct.href=still.href=w.url;
     direct.setAttribute('aria-label',w.name+' '+w.action);
     still.setAttribute('aria-label',w.name+' '+w.action);
-    const [label,note,description]=w.evidence;
-    proofLabel.textContent=label;proofNote.textContent=note;
-    proof.setAttribute('aria-label',description||label+' '+note);
     watchLabel.textContent=i===0?'전체 영상':'플레이 영상';
     clock.textContent=w.duration||'';
     movie.setAttribute('aria-label',w.name+' 플레이 영상');
