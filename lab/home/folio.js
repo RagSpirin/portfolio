@@ -44,7 +44,8 @@ if(document.documentElement.classList.contains('orbit')){
     for(const [from,to] of Object.entries(articles)) {
       if(href==='../../'+from+'/index.html')href='../'+to+'/index.html';
     }
-    if(/^\.\.\/(cc|sub\/[^/]+)\/index\.html(?:#|$)/.test(href))a.setAttribute('href',href.replace('index.html','index.html?from=island'));
+    const article=href.match(/^(\.\.\/(?:cc|sub\/[^/]+)\/index\.html)(?:[?#]|$)/);
+    if(article)a.setAttribute('href',article[1]+'?from=island');
   }
   const copyOf=(q,scope=src)=>$(q,scope).cloneNode(true);
   const calm=matchMedia('(prefers-reduced-motion: reduce)');
@@ -91,7 +92,7 @@ if(document.documentElement.classList.contains('orbit')){
   const track=el('div','profile-track');
   for(const [label,path] of [
     ['펄어비스 · 붉은사막 QA','../sub/qa/index.html?from=island'],
-    ['커튼콜 · 4인 팀장','../cc/index.html?from=island#team-log'],
+    ['커튼콜 · 4인 팀장','../cc/index.html?from=island'],
     ['한양대 ERICA · 단과대 학생회장','../sub/council/index.html?from=island']
   ])track.append(link(label,path));
   profile.append($('.role',hero),$('h1',hero),el('p','profile-focus','시스템 · 콘텐츠 기획'),track,about);
@@ -349,15 +350,13 @@ if(document.documentElement.classList.contains('orbit')){
         'KeyMix 4인 팀장 · 서비스 기획 총괄'
       ][i],'own-work');
     }else fact($('dt',facts[1]).textContent,$('dd',facts[1]).textContent,'own-work');
-    const [key,result,hash]=[
-      ['외줄 완주','1차 6회 중 0회 → 2차 12회 중 4회','rope-findings'],
-      ['수리 부품','기획한 4종 중 3종을 게임에 적용','parts'],
-      ['팀 성과','교내 창업아이디어 대회 입상 · 학생창업유망팀 300 선정','results'],
-      ['분석 사례','도끼가 손에 돌아오는 1초 동안의 연출','recall']
+    const [key,result]=[
+      ['외줄 완주','1차 6회 중 0회 → 2차 12회 중 4회'],
+      ['수리 부품','기획한 4종 중 3종을 게임에 적용'],
+      ['팀 성과','교내 창업아이디어 대회 입상 · 학생창업유망팀 300 선정'],
+      ['분석 사례','도끼가 손에 돌아오는 1초 동안의 연출']
     ][i];
-    const proof=el('a','work-proof',result);
-    proof.href=docLink.href+'#'+hash;
-    fact(key,proof);
+    fact(key,result,'work-result');
     const details=button(['담당 업무','담당 업무','기획과 성과','분석 범위'][i],()=>{film.pause();showSpec(i)});
     details.setAttribute('aria-haspopup','dialog');
     actions.append(docLink,details);text.append(actions);
@@ -375,6 +374,7 @@ if(document.documentElement.classList.contains('orbit')){
     if(i===0){
       const clips=el('div','clip-list');
       clips.setAttribute('role','group');clips.setAttribute('aria-label','커튼콜 장면별 영상');
+      clips.append(el('h4','','장면별 영상'));
       const labels=all('.clip-choice button',projectSources[0]);
       all('.clip',p).forEach((c,k)=>{
         const clip=labels[k],seconds=[8,9,34][k];
@@ -385,10 +385,13 @@ if(document.documentElement.classList.contains('orbit')){
         b.setAttribute('aria-pressed','false');
         b.setAttribute('aria-label',clip.textContent+' 영상 재생, '+seconds+'초');
         const thumb=el('i','clip-thumb');thumb.append(im);
-        b.append(thumb,el('span','',clip.textContent),el('time','','0:'+String(seconds).padStart(2,'0')));
+        const duration=el('time','','0:'+String(seconds).padStart(2,'0'));
+        duration.dateTime='PT'+seconds+'S';
+        thumb.append(duration);
+        b.append(thumb,el('span','',clip.textContent));
         clips.append(b);
       });
-      spotlight.append(clips);
+      screen.after(clips);
     }
   }
   function compareWorks(){

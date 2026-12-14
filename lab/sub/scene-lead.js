@@ -26,13 +26,11 @@
   brand.replaceChildren(home);
   const workLabel = island ? '포트폴리오' : '이력서';
   const kit = document.body.dataset.kit;
-  const key = {pinball:'pin', golem:'go', council:'co'}[kit] || kit;
-  const footerBack = document.querySelector('#scene-end a[href$="#work"]');
+  const footerBack = document.querySelector('#scene-end .sl-back-home');
   const pages = header.querySelector('.sl-pages');
   pages.setAttribute('aria-label', '작업 목록');
   // The portfolio's project tabs, document switcher and footer follow the same order.
   const workOrder = ['cc','pinball','golem','axe'];
-  const projectIndex = workOrder.indexOf(kit);
   if (island) {
     const links = new Map(Array.from(pages.querySelectorAll('a'), a => [new URL(a.href).pathname.split('/').at(-2), a]));
     const ordered = [...workOrder, 'qa', 'council'].map(id => links.get(id)).filter(Boolean);
@@ -49,7 +47,6 @@
     }
   }
   footerBack.textContent = workLabel;
-  address.hash = island ? (projectIndex >= 0 ? 'work-' + projectIndex : 'career') : 'work-' + key;
   back.href = footerBack.href = address.href;
   // Keep labels accessible. The static document uses text arrows if JS is unavailable.
   const paths = {
@@ -170,6 +167,12 @@
   const tabs = [...root.querySelectorAll('.sl-steps button')];
   const figures = [...root.querySelectorAll('.sl-stack figure')];
   const articles = [...root.querySelectorAll('.sl-stack article')];
+  // Keep the original three scene numbers. The overview is the initial state.
+  const full = root.querySelector('#cc-full');
+  if (full) {
+    tabs.push(full);
+    root.querySelectorAll('.cc-thumb i,#cc-full i').forEach(node => node.replaceChildren(icon('play')));
+  }
   // Keep project, genre and contribution together, above the selected scene.
   const title = root.querySelector('.sl-kicker');
   title.setAttribute('role', 'heading');
@@ -280,8 +283,80 @@
   });
   directory.addEventListener('close', () => directory.replaceChildren(directoryTitle));
 
+  // Curtain Call uses a single inline player so the scene and its explanation
+  // stay in view together. Other documents still use the shared media dialog.
+  const reel = root.querySelector('#cc-player');
+  let player;
+  function stopClip(restoreFocus = false) {
+    if (!player) return;
+    const active = player;
+    const figure = active.parentElement;
+    player = null;
+    active.pause();
+    active.removeAttribute('src');
+    active.load();
+    figure.classList.remove('cc-playing');
+    figure.querySelector('.cc-close').remove();
+    active.remove();
+    if (restoreFocus) figure.querySelector('.sl-media').focus({preventScroll:true});
+  }
+  function playClip(i) {
+    const figure = figures[i];
+    const poster = figure.querySelector('.sl-media');
+    const focusPlayer = document.activeElement === poster || tabs[i] === full;
+    stopClip();
+    reel.querySelector('.cc-file')?.remove();
+    const video = document.createElement('video');
+    player = video;
+    video.controls = video.playsInline = true;
+    video.poster = poster.querySelector('img').src;
+    video.setAttribute('aria-label', poster.getAttribute('aria-label').replace(' 재생,', ','));
+    const close = document.createElement('button');
+    close.className = 'cc-close';
+    close.type = 'button';
+    close.setAttribute('aria-label', '영상 닫기');
+    close.append('닫기', icon('close'));
+    close.addEventListener('click', () => stopClip(true));
+    video.addEventListener('error', () => {
+      if (video !== player) return;
+      const file = document.createElement('a');
+      file.className = 'cc-file';
+      file.href = poster.dataset.film;
+      file.textContent = '재생이 안 되면 영상 파일 열기 ↗';
+      file.target = '_blank';
+      file.rel = 'noopener';
+      stopClip();
+      figure.append(file);
+    }, {once:true});
+    video.src = poster.dataset.film;
+    figure.classList.add('cc-playing');
+    figure.append(video, close);
+    if (focusPlayer) video.focus({preventScroll:true});
+    video.play().catch(() => { /* Native controls remain available if playback needs a second gesture. */ });
+    // If the viewer scrolled down to the clips, keep the player visible.
+    const bounds = reel.getBoundingClientRect();
+    const top = Math.max(0, header.getBoundingClientRect().bottom);
+    if (bounds.top < top && bounds.height <= innerHeight - top) {
+      window.scrollBy({top:bounds.top - top - 8, behavior:'instant'});
+    }
+  }
+  if (reel) {
+    reel.closest('.sl-left').addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !player || document.fullscreenElement) return;
+      stopClip(true);
+    });
+    document.addEventListener('play', e => {
+      if (e.target === player) main.querySelectorAll('video').forEach(v => v.pause());
+      else if (e.target.matches('video')) player?.pause();
+    }, true);
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !document.fullscreenElement) player?.pause();
+    }).observe(reel);
+    window.addEventListener('pagehide', () => player?.pause());
+  }
   function select(i) {
     if (!tabs[i]) return;
+    if (player && !figures[i].contains(player)) stopClip();
     tabs.forEach((tab, k) => {
       tab.setAttribute('aria-pressed', k === i);
       for (const node of [figures[k], articles[k]]) {
@@ -306,15 +381,17 @@
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => {
       select(i);
-      history.replaceState(history.state, '', here('scene-' + (i + 1)));
+      if (reel) playClip(i);
+      else history.replaceState(history.state, '', here('scene-' + (i + 1)));
     });
     tab.addEventListener('keydown', e => {
-      const target = {ArrowLeft:(i + tabs.length - 1) % tabs.length,
-        ArrowRight:(i + 1) % tabs.length, Home:0, End:tabs.length - 1}[e.key];
+      const count = full?.getAttribute('aria-pressed') === 'true' ? tabs.length - 1 : tabs.length;
+      const target = {ArrowLeft:(i + count - 1) % count,
+        ArrowRight:(i + 1) % count, Home:0, End:count - 1}[e.key];
       if (target === undefined) return;
       e.preventDefault();
       tabs[target].focus({preventScroll:true});
-      tabs[target].click();
+      if (!reel) tabs[target].click();
     });
   });
   fromHash();
@@ -342,7 +419,8 @@
   for (const [i, tab] of tabs.entries()) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.append(...[...tab.childNodes].map(n => n.cloneNode(true)));
+    if (reel) b.textContent = tab.querySelector('.cc-clip-name')?.textContent || '공연장';
+    else b.append(...[...tab.childNodes].map(n => n.cloneNode(true)));
     b.onclick = () => showPhoto(i);
     gallery.append(b);
   }
@@ -374,6 +452,11 @@
     if (!trigger) return;
     const img = trigger.closest('figure')?.querySelector('img');
     const film = trigger.dataset.film;
+    if (reel && film && reel.contains(trigger)) {
+      playClip(figures.indexOf(trigger.closest('figure')));
+      return;
+    }
+    player?.pause();
     gallery.hidden = Boolean(film);
     zoom.hidden = Boolean(film);
     zoom.textContent = '더 크게';

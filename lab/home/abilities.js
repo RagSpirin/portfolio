@@ -29,6 +29,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
   }
 
   // Keep the full set of notes and figures in the reader. Each overview follows one decision.
+  const projectURL='../cc/index.html?from=island';
   const examples=[
     {
       name:'레벨 설계', headline:'빛으로 다음 발판을 알려 주는 탈출로',
@@ -36,8 +37,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       notes:[
         '커튼콜의 마지막 탈출로를 설계하고 Unity로 구현했습니다. 공연에서 배운 세 가지 묘기를 연달아 쓰는 구간입니다.',
         '플레이어가 안내 문구 없이 다음 발판을 찾을 수 있도록 벽에 틈을 내고 빛이 들어오게 했습니다.'
-      ],
-      action:'탈출로 설계', url:'../cc/index.html?from=island#case-route'
+      ]
     },
     {
       name:'협동 설계', headline:'인간 대포에서 동료의 착지를 돕는 역할',
@@ -45,8 +45,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       notes:[
         '커튼콜의 인간 대포에서 한 명이 공중을 나는 동안, 지상에 남은 사람은 할 일이 없었습니다.',
         '날아간 사람이 봉을 잡으면 지상의 톱이 멈추도록 규칙을 바꿨습니다. 그사이 동료가 트램펄린을 밀고 관문을 지나 착지할 자리에 놓습니다.'
-      ],
-      action:'인간 대포 설계', url:'../cc/index.html?from=island#case-cannon'
+      ]
     },
     {
       name:'플레이테스트', headline:'외줄타기 전에 둘이 연습하는 리허설',
@@ -54,8 +53,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       notes:[
         '커튼콜 첫 테스트에서 참가자들은 외줄타기에 6번 도전해 모두 떨어졌습니다. 왜 떨어졌는지 모르겠다는 의견을 듣고 짧은 줄에서 연습하는 리허설을 제안했습니다.',
         '담당 팀원이 연습 구간을 구현한 뒤, 두 번째 테스트에서 12회 중 4회 완주했습니다.'
-      ],
-      action:'외줄 수정 과정', url:'../cc/index.html?from=island#rope-findings'
+      ]
     },
     {
       name:'팀 운영', headline:'네 명이 동시에 작업하도록 바꾼 분업 방식',
@@ -63,8 +61,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       notes:[
         '커튼콜에서 기능별로 일을 나누니 외줄타기 개발이 늦어질 때 대기실 담당자까지 기다려야 했습니다.',
         '팀장으로서 공연장과 대기실 등 장면별로 담당자를 정했습니다. 각자 만든 장면을 합친 뒤에는 같은 봉을 잡아도 달랐던 조작을 통일했습니다.'
-      ],
-      action:'팀 운영 기록', url:'../cc/index.html?from=island#team-log'
+      ]
     },
     {
       name:'레퍼런스 응용', headline:'탈출로가 높은 콘크리트 공장이 된 이유',
@@ -72,13 +69,12 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       notes:[
         '튀르키예에서 아야 소피아를 올려다봤을 때의 웅장함을 커튼콜의 탈출 장면에 담고 싶었습니다.',
         '영화 〈브루탈리스트〉에서 본 육중한 콘크리트 건축을 참고해 서커스단이 탈출하는 공장을 구상했습니다.'
-      ],
-      action:'탈출로 설계', url:'../cc/index.html?from=island#case-route'
+      ]
     }
   ];
   const entries=originals.map((item,i)=>{
     const card=cards[i],page=pages[i];
-    const {name,headline,notes,url,cover}=examples[i];
+    const {name,headline,notes,cover}=examples[i];
     const points=$('.skill-cases',item);
     const title=$('h3',card);
     title.textContent=name;
@@ -106,7 +102,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     if(label)label.textContent=headline;
     $('.lg',page).textContent=notes.join(' ');
     const proof=$('a.proof-link',page);
-    if(proof&&i!==3)proof.href=url;
+    if(proof&&i!==3){proof.href=projectURL;proof.textContent='커튼콜 기획서 보기 ↗';}
     const list=points.cloneNode(true);
     list.className='pts';
     const old=$('.pts',page);
@@ -132,7 +128,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
   function show(i){
     if(i===current)return;
     const name=entries[i];
-    const {headline,action,url,notes,cover,details}=examples[i];
+    const {headline,notes,cover,details}=examples[i];
     panel.setAttribute('aria-label',name+' 사례');
     panel.style.setProperty('--origin-x',((i+.5)/entries.length*100)+'%');
     panel.style.setProperty('--enter-x',Math.sign(i-current)*9+'px');
@@ -157,8 +153,8 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       survey.append(el('strong','','첫 설문 12명 중 1명 · 마지막 10명 중 7명'));
       text.append(survey);
     }
-    const actions=el('div','inline-actions'),see=el('a','action-link',action);
-    see.href=url;
+    const actions=el('div','inline-actions'),see=el('a','action-link','커튼콜 기획서');
+    see.href=projectURL;
     actions.append(see,more);text.append(actions);
     art.title=alt+' 확대';
     panel.replaceChildren(intro,art,text);

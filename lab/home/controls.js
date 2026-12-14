@@ -30,8 +30,7 @@ if(document.documentElement.classList.contains('folio')){
   navigation.forEach(a=>a.prepend(icon(icons[a.hash])));
   find('.feature-open').prepend(icon('page'));
   find('.feature-open').append(icon('arrow'));
-  find('.proof-link').prepend(icon('graph'));
-  find('.proof-link').append(icon('arrow'));
+  find('.feature-stat').prepend(icon('graph'));
   find('.top .tbk').prepend(icon('mail'));
   document.querySelectorAll('.profile-track a').forEach((a,i)=>{
     a.prepend(icon(['case','pad','person'][i]));
@@ -110,7 +109,7 @@ if(document.documentElement.classList.contains('folio')){
   const root=document.documentElement;
   const glow=document.createElement('div');
   glow.className='pointer-light';glow.setAttribute('aria-hidden','true');document.body.append(glow);
-  const track='.toc a,.top :is(button,a),.skc .sk,.feature-option,.feature-actions a,.work-pick,.topic,.bio-link,.clip-link,.cv button,.reel-hit,.review-step,.action-link,.read-more,.project-link,.switcher .pick,.ct a,.pdf-links a,.record-more,.work-proof,.reel-toggle,.role-action,.work-zoom,.story-more,.library-launch,.profile-track a,.work-story,.work-inspect';
+  const track='.toc a,.top :is(button,a),.skc .sk,.feature-option,.feature-actions a,.work-pick,.topic,.bio-link,.clip-link,.cv button,.reel-hit,.review-step,.action-link,.read-more,.project-link,.switcher .pick,.ct a,.pdf-links a,.record-more,.reel-toggle,.role-action,.work-zoom,.story-more,.library-launch,.profile-track a,.work-story,.work-inspect';
   let current=null,frame=0,x,y,fx,fy,dirty=false;
   const clear=()=>{
     current?.classList.remove('near-pointer');current=null;

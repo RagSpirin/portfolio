@@ -3,22 +3,22 @@ function mountShowcase({intro,$,el,button,choose,link}){
   const root=document.documentElement, header=$('.top .tbv');
   const works=[
     {name:'커튼콜',type:'협동 액션',meta:'Unity 6 · 4인 팀장',subtitle:'2~4인 협동 서커스 탈출 게임',
-      evidence:['#rope-findings','외줄 완주 기록','0/6 → 4/12','외줄 완주 기록과 개선 과정, 1차 6회 중 0회에서 2차 12회 중 4회'],
+      evidence:['외줄 완주','0/6 → 4/12','외줄 완주 기록, 1차 6회 중 0회에서 2차 12회 중 4회'],
       copy:'외줄타기 규칙을 설계하고 인간 대포와 탈출로를 직접 구현했습니다.',
       art:'../../curtaincall/assets/m3-tightrope-duet.webp',src:header.dataset.v,duration:'0:53',color:'#ed927d',
       url:'../cc/index.html?from=island',action:'기획서 보기'},
     {name:'갓 오브 워',type:'전투 분석',meta:'2018년작 · 라그나로크 비교',subtitle:'전투 분석',
-      evidence:['#recall','도끼 회수','장면별 분석'],
+      evidence:['공식 영상','4개 장면 분석'],
       copy:'공식 전투 영상에서 도끼를 던지고 받는 네 장면을 골라, 다음 동작을 어떻게 예측할 수 있는지 분석했습니다.',
       art:'../../analysis/leviathan-axe/img/axe-hero.webp',color:'#84c9ff',
       url:'../sub/axe/index.html?from=island',action:'분석서 읽기'},
     {name:'Doll Eye Pinball',type:'핀볼 로그라이트',meta:'3인 팀 PM · 보드 설계',subtitle:'핀볼 로그라이트',
-      evidence:['#brooch','첫 판의 수리 규칙','변경 전후'],
+      evidence:['수리 부품','4종 중 3종 적용'],
       copy:'인형의 눈을 공처럼 튕겨 장난감을 수리하는 게임입니다. 핀볼 보드와 수리 부품을 설계했습니다.',
       art:'../../pinball/wave-one.webp',src:'../../pinball/gameplay.mp4',duration:'0:13',color:'#f39cca',
       url:'../sub/pinball/index.html?from=island',action:'기획서 보기'},
     {name:'펄어비스',type:'QA 근무 기록',meta:'2025.10 – 2026.01',subtitle:'붉은사막 QA 근무 기록',
-      evidence:['#notebook-title','수기 노트','공개본'],
+      evidence:['손노트','공개본 6장'],
       copy:'퀘스트가 멈출 때와 정상 진행될 때의 조작을 비교하고, 오류 재현 순서를 Jira에 기록했습니다.',
       art:'../../qa-journal/notes/thumb-02.webp?v=privacy-7',color:'#a7dece',
       url:'../sub/qa/index.html?from=island',action:'근무일지 읽기'}
@@ -42,8 +42,8 @@ function mountShowcase({intro,$,el,button,choose,link}){
   const actions=el('div','feature-actions'),direct=link('',''),actionName=el('span','');
   direct.className='feature-open';
   direct.append(actionName);
-  const proof=link('',''), proofLabel=el('span',''), proofNote=el('b','');
-  proof.className='proof-link';
+  const proof=el('span','feature-stat'), proofLabel=el('span',''), proofNote=el('b','');
+  proof.setAttribute('role','group');
   proof.append(proofLabel,proofNote);
   actions.append(direct,proof);
   poster.alt='';poster.fetchPriority='high';
@@ -136,8 +136,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
     direct.href=still.href=w.url;
     direct.setAttribute('aria-label',w.name+' '+w.action);
     still.setAttribute('aria-label',w.name+' '+w.action);
-    const [hash,label,note,description]=w.evidence;
-    proof.href=w.url+hash;
+    const [label,note,description]=w.evidence;
     proofLabel.textContent=label;proofNote.textContent=note;
     proof.setAttribute('aria-label',description||label+' '+note);
     watchLabel.textContent=i===0?'전체 영상':'플레이 영상';

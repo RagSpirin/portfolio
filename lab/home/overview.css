@@ -31,8 +31,8 @@
   .folio .profile-track a .glyph:first-child{display:none}
 }
 @media(max-width:420px){
-  .folio .hero .feature-actions .proof-link{gap:4px;font-size:13px}
-  .folio .hero .feature-actions .proof-link .glyph:first-child{display:none}
+  .folio .hero .feature-actions .feature-stat{gap:4px;font-size:13px}
+  .folio .hero .feature-actions .feature-stat .glyph:first-child{display:none}
 }
 /* Comparing the four projects and playing a scene share one scroll target. */
 :root.orbit.folio #projects :is(.work-grid,.gallery-back,.work-select,.spotlight)[hidden]{display:none!important}
