@@ -7,25 +7,27 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
   stash.hidden=true;document.body.append(stash);
   const histories=sources.map(()=>el('div','record-history'));
   stash.append(...histories);
-  const openRecord=i=>read(titles[i],[histories[i]],'history-page');
-  $('#play .sh').append(button('플레이 이력',()=>openRecord(0)));
-  const tabs=['영화','책'].map((title,k)=>{
-    const shelf=shelves[k+1],count=all('.cv button',shelf).length;
-    const tab=button(title+' '+count,()=>selectShelf(k+1),'pick');
-    shelf.id=shelf.id||'record-shelf-'+k;
-    tab.setAttribute('aria-controls',shelf.id);
-    return tab;
+  // Films and books are always on display. Each shelf keeps its own current
+  // selection and a full-width reading area directly after it in source order.
+  const hosts=shelves.map((shelf,i)=>{
+    const host=el('div','record-host');
+    shelf.dataset.medium=['games','films','books'][i];
+    shelf.after(host);
+    return host;
   });
-  const switcher=el('div','switcher');
-  switcher.setAttribute('role','group');switcher.setAttribute('aria-label','감상 기록 종류');
-  const record=button('영화 기록',()=>openRecord(shelves[1].hidden?2:1));
-  switcher.append(...tabs);media.append(switcher,record);
-  function selectShelf(i){
-    if(i===0)return;
-    choose(tabs,i-1);
-    shelves[1].hidden=i!==1;shelves[2].hidden=i!==2;
-    record.textContent=i===1?'영화 기록':'독서 기록';
+  function disclosure(i,label,open,cls='read-more'){
+    const trigger=button(label,()=>{
+      if(i)read.reset(hosts[i===1?2:1]);
+      open(trigger,hosts[i]);
+    },cls);
+    read.bind(trigger);
+    return trigger;
   }
+  const playHistory=el('div','record-host');
+  shelves[0].before(playHistory);
+  const historyButton=(i,label,cls)=>disclosure(i,label,(trigger,host)=>
+    read(titles[i],[histories[i]],'history-page',trigger,i===0?playHistory:host),cls);
+  $('#play .sh').append(historyButton(0,'플레이 이력'));
 
   // Put profile and library actions next to the figures even before the reader opens.
   function summary(i,source){
@@ -61,15 +63,25 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     const section=shelf.closest('.sec'),idx=i===2?1:0;
     all('.mh',section)[idx].textContent=name;
     all('.lead',section)[idx].textContent=lead;
-    const hint=el('div','hint');
-    hint.append(el('strong','',name));
     const intro=el('div','record-intro');
-    const opening=el('p','record-opening',lead.split(/(?<=\.)\s/)[0]);
-    const more=button('이어 읽기',()=>openRecord(i),'record-more');
-    more.setAttribute('aria-label',name+' 이어 읽기');
-    more.setAttribute('aria-haspopup','dialog');
-    opening.append(' ',more);intro.append(hint,opening);
-    if(i!==2)intro.append(summary(i,source));
+    const hint=el('div','hint');
+    if(i===0){
+      hint.append(el('strong','',name));
+      const opening=el('p','record-opening',lead.split(/(?<=\.)\s/)[0]);
+      const more=historyButton(i,'이어 읽기','record-more');
+      more.setAttribute('aria-label',name+' 이어 읽기');
+      opening.append(' ',more);intro.append(hint,opening,summary(i,source));
+    }else{
+      const film=i===1;
+      const label=el('h3','shelf-name',film?'영화와 시리즈':'책');
+      label.id='shelf-label-'+i;
+      const count=el('span','shelf-count',picks.length+(film?'편':'권'));
+      hint.append(label,count);
+      shelf.setAttribute('role','group');
+      shelf.setAttribute('aria-labelledby',label.id);
+      intro.append(hint,historyButton(i,film?'감상 목록':'독서 목록','read-more shelf-list'));
+      if(film)media.append(summary(i,source));
+    }
     shelf.prepend(intro);
     history.append(head);
     if(i===0){
@@ -79,19 +91,22 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       history.append($('.record-spread',source));
       document.body.append($('#play-library',source));
     }else if(i===1){
-      const capture=$('.cinema-capture',source),popup=$('#watcha-profile-view',source);
+      const capture=$('.cinema-capture',source),image=$('#watcha-profile-view img',source);
+      const profile=el('div','cinema-record');
       capture.removeAttribute('command');capture.removeAttribute('commandfor');
-      capture.onclick=()=>popup.showModal();
-      popup.onclick=e=>{if(e.target===popup)popup.close();};
-      document.body.append(popup);
-      history.append($('.cinema-record-body',source));
+      read.bind(capture);
+      capture.onclick=()=>read.picture(capture,profile,image.getAttribute('src'),image.alt);
+      profile.append($('.cinema-record-body',source));history.append(profile);
     }
     const list=el('div','record-index');
     picks.forEach((pick,k)=>{
       const b=button('',()=>{
-        const dialog=list.closest('dialog');
-        dialog.addEventListener('close',()=>{covers[k].click();covers[k].focus({preventScroll:true});},{once:true});
-        dialog.close();
+        read.close(i===0?playHistory:hosts[i]);
+        covers[k].click();covers[k].focus({preventScroll:true});
+        const top=$('.top').offsetHeight+12;
+        const first=$('.obr .ob',shelf)||covers[0];
+        const offset=first.getBoundingClientRect().top-top;
+        if(offset<0)window.scrollBy({top:offset,behavior:motion()?'smooth':'instant'});
       },'index-entry');
       b.append($('.pick-cover img',pick).cloneNode(),el('span','',$('h5',pick).textContent),
         el('small','',$('.pick-by',pick)?.textContent||pick.dataset.aspect));
@@ -118,6 +133,9 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     const keyline=el('p','ky');
     keyline.append(...keys.split('|').map(k=>el('span','',k)));
     const copy=$('.pick-note',pick).textContent;
+    // The short personal notes were written for the interactive shelf. Keep
+    // them visible next to the covers and use the published version in full.
+    const lesson=$('.take',note)?.textContent,reflection=lesson&&$('.nt',note)?.textContent;
     const body=el('p','nt');
     // The model viewer reads .take. Share an intact first sentence from the original.
     const opening=copy.split(/(?<=\.)\s/)[0];
@@ -139,7 +157,7 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       frame.append(img);proof.append(frame,el('small','',shotAlt));note.append(proof);
     }
     note.append(...old);
-    return {title,by,aspect,copy};
+    return {title,by,aspect,copy,reflection:reflection||opening,lesson};
   }
 
   // Keep the small covers for navigation. The larger scene has its own
@@ -159,6 +177,7 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     'the-odyssey':{file:'odyssey',color:'#ffd5a0',x:72,y:50,scale:113}
   };
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const motion=()=>!reduced.matches&&document.documentElement.dataset.motion!=='off';
   const sceneOf=img=>scenes[new URL(img.src).pathname.split('/').pop().replace(/\.webp$/,'')];
   const sceneURL=scene=>'stills/'+scene.file+'.webp';
 
@@ -214,7 +233,8 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       // The ambient playback switch is independent of user-driven changes.
       // Even with reduced motion, a short dissolve avoids a flash between stills.
       if(previous){
-        const duration=reduced.matches?200:440;
+        if(!motion()){previous.remove();return;}
+        const duration=440;
         const opacity=Number(getComputedStyle(previous).opacity);
         art.animate({opacity:[0,1]},{duration,easing:'ease-out'});
         const fade=previous.animate({opacity:[opacity,0]},{duration,easing:'ease-in-out',fill:'forwards'});
@@ -260,11 +280,12 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     });
     text.append(heading,body);review.append(nav,text);pk.before(review);
     function render(k){
-      const note=notes[k],{title,by,aspect,copy}=entries[k];
+      const note=notes[k],{title,by,aspect,copy,reflection,lesson}=entries[k];
       choose(covers,k);notes.forEach((n,j)=>n.hidden=j!==k);
       if(k===current)return;
       const changing=current!==undefined;
-      const before=changing&&!reduced.matches?review.offsetHeight:0;
+      const before=changing&&motion()?review.offsetHeight:0;
+      if(changing&&$('.open-meta[aria-expanded=true],.review-jacket[aria-expanded=true]',s))read.reset(hosts[i]);
       resize?.cancel();
       const back=k===adjacent(-1)||(k<current&&k!==adjacent(1));
       review.style.setProperty('--slide',back?'-11px':'11px');
@@ -279,16 +300,28 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       const enlarged=$('.bigc',pk);
       enlarged.src=original.src;enlarged.alt=title+' 표지';
       heading.replaceChildren(el('h3','',title),el('b','overline',aspect));
-      if(by)heading.append(el('span','review-author',by.textContent));
       const links=el('div','inline-actions');
-      const meta=$('.compare',note)?'장면 비교 보기':i===2?'책 정보와 독서 노트':'작품 정보와 감상';
-      const openNote=()=>read(title,[pk],'full-note');
-      links.append(button(meta,openNote,'read-more open-meta'));
-      if(i===2&&k===4)links.append(button('제가 쓴 QA 손노트',()=>$('#career .qa-job .bio-link').click()));
+      const meta=$('.compare',note)?'장면 비교와 감상':i===2?'독서 노트':i===1?'감상 전문':'작품 정보와 감상';
+      const more=disclosure(i,meta,(trigger,host)=>read(title,[pk],'full-note',trigger,host),'read-more open-meta');
+      more.setAttribute('aria-label',title+' '+meta);
+      links.append(more);
+      if(i===2&&k===4){
+        const qa=$('#career .qa-job a[href*="/qa/"]')?.cloneNode(false);
+        if(qa){qa.className='proof-link';qa.textContent='제가 쓴 QA 손노트 ↗';links.append(qa);}
+      }
       const proof=$('a.proof-link',note);if(proof)links.append(proof.cloneNode(true));
       // Keep the live heading attached so only the new selection is announced.
-      body.replaceChildren(reviewText(copy),links);
-      if(changing&&reduced.matches)text.animate({opacity:[.32,1]},{duration:190,easing:'ease-out'});
+      if(i===0)body.replaceChildren(reviewText(copy),links);
+      else {
+        const jacket=disclosure(i,'',(trigger,host)=>read.picture(trigger,host,original.src,title+' 표지'),'review-jacket');
+        jacket.setAttribute('aria-label',title+(i===1?' 포스터':' 표지')+' 확대');
+        jacket.append(original.cloneNode());
+        const lines=el('div','review-lines');
+        if(by)lines.append(el('span','review-author',by.textContent));
+        lines.append(reviewText(reflection));
+        if(lesson)lines.append(el('p','review-lesson',lesson));
+        body.replaceChildren(jacket,lines,links);
+      }
       // Only animate between measured heights. Leave no inline height behind
       // when fonts, breakpoints, the reader or the active title change.
       if(before){
@@ -301,12 +334,12 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     }
     covers.forEach((b,k)=>{
       b.title=entries[k].title;b.setAttribute('aria-label',b.title);
+      b.dataset.take=entries[k].lesson||entries[k].reflection;
       b.setAttribute('aria-controls',review.id);
-      b.addEventListener('click',()=>{selectShelf(i);render(k);});
+      b.addEventListener('click',()=>render(k));
     });
     render([2,3,0][i]);
   });
-  selectShelf(1);
   // The library binds its controls at execution time, after both sets of buttons exist.
   const script=document.createElement('script');script.src='../../play-library.js';
   document.head.append(script);

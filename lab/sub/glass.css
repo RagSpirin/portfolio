@@ -116,10 +116,6 @@ button:is([aria-pressed=true],[aria-selected=true]){background:#e9f2ff!important
   box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 75%,transparent)
 }
 :root[data-tone=glass] main#main :is(button,summary):active{opacity:.78}
-:root[data-tone=glass] #note-view :is(.note-toolbar button,.note-nav){
-  border-radius:7px;background:#101a2eeb!important;min-height:40px;min-width:40px
-}
-:root[data-tone=glass] #note-view :is(.note-toolbar button,.note-nav):is(:hover,.near,:focus-visible){background:#233d5e!important}
 @media(prefers-reduced-motion:no-preference){
   :root[data-tone=glass]:not([data-motion=off]) main#main :is(a,button,summary){
     transition:color .16s,background-color .16s,border-color .16s,box-shadow .16s,opacity .12s
@@ -162,22 +158,3 @@ body[data-kit=axe] main#main .shot + ol.legend{color:var(--sub);overflow-wrap:an
   body[data-kit=axe] main#main .shot .tag span{display:none}
   body[data-kit=axe] main#main .shot + ol.legend{display:block}
 }
-
-/* Keep all notebook text visible at fit-to-screen size. Place navigation outside the paper. */
-#note-view .note-toolbar{flex-wrap:wrap;row-gap:4px}
-#note-view #note-title{min-width:0;overflow-wrap:anywhere;flex:1 1 7em}
-@media(max-width:365px){
-  #note-view #note-title{flex-basis:100%}
-  #note-view .note-toolbar{justify-content:space-between}
-}
-#note-view .note-stage{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1px;
-  --note-limit:max(72px,calc(92dvh - var(--viewer-chrome,110px) - 3px))
-}
-#note-view .note-scroll{grid-column:1/-1;min-width:0;max-height:var(--note-limit);background:#101729}
-#note-view:not(.is-zoomed) .note-scroll img{max-height:var(--note-limit)}
-#note-view .note-stage .note-nav{
-  position:static;margin:0;width:100%;height:42px;border-radius:0;
-  border:0;border-top:1px solid var(--line);box-shadow:none
-}
-#note-view .note-nav svg{height:20px;width:20px}

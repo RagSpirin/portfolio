@@ -11,35 +11,13 @@ if(document.documentElement.classList.contains('orbit')){
     const b=el('button',cls,text);b.type='button';b.onclick=handler;return b;
   };
   const choose=(buttons,i)=>buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
-  const dialog=el('dialog','reader');
-  const head=el('header','reader-head'),label=el('h2','');
-  label.id='reader-title';dialog.setAttribute('aria-labelledby',label.id);
-  const close=button('×',()=>dialog.close(),'dismiss');
-  close.setAttribute('aria-label','상세 닫기');head.append(label,close);
-  const page=el('div','reader-page');dialog.append(head,page);document.body.append(dialog);
-  dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
-  // Move, don't clone, so comparison sliders and media retain state and listeners.
-  function read(title,nodes,group=''){
-    if(dialog.open)return;
-    const marks=nodes.filter(Boolean).map(node=>{
-      const mark=document.createComment('detail');
-      node.before(mark);page.append(node);return [mark,node];
-    });
-    label.textContent=title;page.className='reader-page '+group;
-    dialog.addEventListener('close',()=>{
-      for(const [mark,node] of marks){
-        if(mark.parentNode)mark.replaceWith(node);
-        else node.remove();
-      }
-      root.classList.remove('reading-details');
-    },{once:true});
-    dialog.showModal();root.classList.add('reading-details');dialog.scrollTop=0;
-  }
+  const read=window.folioRead;
   const src=$('#published').content;
   // Keep links in copied reports inside this version of the portfolio.
   const articles={'curtaincall':'cc','pinball':'sub/pinball','golem':'sub/golem',
     'student-council':'sub/council','qa-journal':'sub/qa','analysis/leviathan-axe':'sub/axe'};
   for (const a of [...all('a[href]',src),...all('a[href]')]) {
+    if(a.target==='_blank')a.removeAttribute('target');
     let href=a.getAttribute('href');
     for(const [from,to] of Object.entries(articles)) {
       if(href==='../../'+from+'/index.html')href='../'+to+'/index.html';
@@ -85,8 +63,6 @@ if(document.documentElement.classList.contains('orbit')){
   const introCopy=$('.one',hero);
   const interest=el('div','interest');
   interest.append(copyOf('.intro-copy'),copyOf('.profile-facts'),$('.bdg',hero));
-  interest.addEventListener('click',e=>{if(e.target.closest('button'))dialog.close();},true);
-  const about=button('소개 전문',()=>read($('.design-badge',src).textContent,[interest],'interests'));
   $('.hero .role').textContent=$('.hero-heading>p',src).textContent;
   const link=(title,url)=>{const a=el('a','',title);a.href=url;return a;};
   const track=el('div','profile-track');
@@ -95,7 +71,7 @@ if(document.documentElement.classList.contains('orbit')){
     ['커튼콜 · 4인 팀장','../cc/index.html?from=island'],
     ['한양대 ERICA · 단과대 학생회장','../sub/council/index.html?from=island']
   ])track.append(link(label,path));
-  profile.append($('.role',hero),$('h1',hero),el('p','profile-focus','시스템 · 콘텐츠 기획'),track,about);
+  profile.append($('.role',hero),$('h1',hero),el('p','profile-focus','시스템 · 콘텐츠 기획'),track);
   mountShowcase({intro,$,el,button,choose,link});
   // The unabridged copy remains in 소개 전문. These are short first-person excerpts.
   const stories=[
@@ -107,7 +83,7 @@ if(document.documentElement.classList.contains('orbit')){
       '제가 기획하고 운영한 행사였는데, 친구들이 보물을 찾을 때마다 지켜보던 제가 더 신났습니다.']
   ];
   const topics=el('div','topics');
-  const storyMore=button('소개 전문',()=>about.click(),'read-more story-more');
+  const storyMore=read.bind(button('소개 전문',()=>read('주형락의 게임 기획 이야기',[interest],'interests',storyMore,story),'read-more story-more'));
   const choices=['재미의 기준','협동 설계','첫 기획 경험'].map((s,i)=>button(s,()=>introduce(i),'topic'));
   function introduce(i){
     choose(choices,i);
@@ -122,7 +98,8 @@ if(document.documentElement.classList.contains('orbit')){
   hero.append(profile,intro,story);
   $('.goal').textContent=$('.closing-copy',src).textContent;
   const shortGoal=el('div','short-goal');
-  shortGoal.append(el('span','','제가 만든 게임도 누군가의 올해의 게임이 됐으면 좋겠습니다.'),button('목표 전문',()=>read('앞으로의 목표',[copyOf('.closing-copy')])));
+  const goalMore=read.bind(button('목표 전문',()=>read('앞으로의 목표',[copyOf('.closing-copy')],'goal-page',goalMore,shortGoal)));
+  shortGoal.append(el('span','','제가 만든 게임도 누군가의 올해의 게임이 됐으면 좋겠습니다.'),goalMore);
   $('.goal').after(shortGoal);
   $('.gl').textContent=$('.closing-lead',src).textContent;
   const shots=all('.closing-shots li',src);
@@ -152,7 +129,7 @@ if(document.documentElement.classList.contains('orbit')){
   header.append($('h2',work));work.prepend(header);
   const names=['커튼콜','Doll Eye Pinball','G’olem','갓 오브 워'];
   const projectSources=all('#projects .resume-project,#analysis .analysis-entry',src);
-  const showSpec=i=>{
+  const showSpec=(i,trigger)=>{
     const source=projectSources[i],parts=[copyOf('.project-spec,.analysis-body',source)];
     // Tools are already visible with the selected project.
     $('.project-tools',parts[0])?.parentElement.remove();
@@ -175,7 +152,7 @@ if(document.documentElement.classList.contains('orbit')){
       youtube.href='https://youtu.be/BcirzU4BLig';
       parts.push(youtube);
     }
-    read(names[i],parts,'work-page published-work');
+    read(names[i]+' · '+trigger.textContent,parts,'work-page published-work',trigger,spotlight);
   };
   // Each card opens the full project from the start. Its footer previews the work here.
   const chooser=el('div','work-select'), spotlight=el('div','spotlight');
@@ -304,6 +281,7 @@ if(document.documentElement.classList.contains('orbit')){
   function showWork(i){
     const previous=work.dataset.feature;
     if(previous===String(i)&&spotlight.childElementCount)return;
+    read.reset(spotlight);
     stopWorkFilm();
     grid.hidden=true;
     galleryBack.hidden=chooser.hidden=spotlight.hidden=false;
@@ -314,7 +292,8 @@ if(document.documentElement.classList.contains('orbit')){
     const p=projects[i],source=$(':scope>.shot,:scope>.ph .shot',p);
     const img=$('img',source).cloneNode();img.loading='lazy';
     const screen=el('div','project-screen');
-    const photo=button('',()=>source.click(),'project-image');
+    const zoom=e=>read.picture(e.currentTarget,spotlight,source.getAttribute('href')||img.src,img.alt||names[i]);
+    const photo=button('',zoom,'project-image');
     photo.style.setProperty('--still','url("'+img.src+'")');
     screen.append(photo);
     photo.append(img);
@@ -329,8 +308,8 @@ if(document.documentElement.classList.contains('orbit')){
       photo.setAttribute('aria-label',names[i]+' '+caption.textContent+' 재생, '+seconds+'초');
       caption.append(duration);
       photo.append(caption);
-      if(i===1)screen.append(button('첫 보드 확대',()=>source.click(),'work-zoom'));
-    }else photo.append(el('span','',i===2?'초기 시안 확대':'게임 화면 확대'));
+      if(i===1)screen.append(read.bind(button('첫 보드 확대',zoom,'work-zoom')));
+    }else read.bind(photo).append(el('span','',i===2?'초기 시안 확대':'게임 화면 확대'));
     const text=el('div','project-copy');
     const spec=$('.project-spec,.analysis-body',projectSources[i]);
     const title=copyOf('h3',spec),subtitle=$('small',title);
@@ -365,8 +344,8 @@ if(document.documentElement.classList.contains('orbit')){
       ['분석 사례','공식 영상 네 장면으로 살펴본 투척과 회수 동작']
     ][i];
     fact(key,result,'work-result');
-    const details=button(['담당 업무','담당 업무','기획과 성과','분석 범위'][i],()=>{film.pause();showSpec(i)});
-    details.setAttribute('aria-haspopup','dialog');
+    const details=button(['담당 업무','담당 업무','기획과 성과','분석 범위'][i],()=>{film.pause();showSpec(i,details)});
+    read.bind(details);
     actions.append(docLink,details);text.append(actions);
     const block=el('div','project-feature');block.append(screen,text);
     spotlight.replaceChildren(block);
@@ -403,6 +382,7 @@ if(document.documentElement.classList.contains('orbit')){
     }
   }
   function compareWorks(){
+    read.reset(spotlight);
     stopWorkFilm();
     delete work.dataset.feature;
     choose(options,-1);
@@ -429,8 +409,7 @@ if(document.documentElement.classList.contains('orbit')){
   function route(){
     if(location.hash==='#test')all('.skc .sk')[2].click();
     if(location.hash==='#books'){
-      $('#media .switcher .pick:last-child')?.click();
-      jump($('#media'),true);
+      jump(innerWidth<=900?$('#media .shelf.bk'):$('#media'),true);
       return;
     }
     if(location.hash==='#analysis'){showWork(3);jump(work,true);return;}
@@ -453,8 +432,8 @@ if(document.documentElement.classList.contains('orbit')){
           return;
         }
         // Reveal the new review on a phone without scrolling the selected cover under the header.
-        // Keyboard navigation, swipes and dialog actions retain their reading position.
-        if(!choice.matches('.cv button')||!e.detail||innerWidth>660)return;
+        // Keyboard navigation, swipes and detail actions retain their reading position.
+        if(!choice.matches('.cv button')||!choice.closest('.shelf')||!e.detail||innerWidth>660)return;
         const shelf=choice.closest('.shelf');
         const review=shelf.querySelector('.review').getBoundingClientRect();
         // Keep the grid still if the new heading and opening lines are already visible.
@@ -496,18 +475,29 @@ if(document.documentElement.classList.contains('orbit')){
   addEventListener('resize',()=>{
     const reflow=width!==innerWidth||(innerWidth>760&&height!==innerHeight);
     width=innerWidth;height=innerHeight;
-    if(aligned&&reflow&&!$('dialog[open]'))jump(aligned,true);
+    if(aligned&&reflow)jump(aligned,true);
   });
   root.classList.add('folio');
   const bar=el('nav','compact-nav');
   bar.setAttribute('aria-label','구역 선택');
-  const select=el('select','');select.setAttribute('aria-label','이동할 구역');
+  const select=el('button','section-name');
+  select.type='button';
+  const links=el('div','bar-links');
+  links.id='section-options';
   const anchors=all('.toc a');
   const shortNames={'#projects':'프로젝트','#skills':'역량과 도구'};
-  anchors.forEach((a,i)=>select.add(new Option(shortNames[a.hash]||$('span',a).textContent,i)));
-
-  const sync=()=>{select.selectedIndex=Math.max(0,anchors.findIndex(a=>a.hasAttribute('aria-current')));};
+  const sectionsMenu=anchors.map(a=>button(shortNames[a.hash]||$('span',a).textContent,()=>{
+    select.click();
+    a.click();
+  },'section-link'));
+  links.append(...sectionsMenu);
+  const sync=()=>{
+    const i=Math.max(0,anchors.findIndex(a=>a.hasAttribute('aria-current')));
+    sectionsMenu.forEach((o,j)=>j===i?o.setAttribute('aria-current','location'):o.removeAttribute('aria-current'));
+    select.textContent=sectionsMenu[i].textContent;
+    select.setAttribute('aria-label','구역 선택 · '+select.textContent);
+  };
   new MutationObserver(sync).observe($('.toc'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
-  select.onchange=()=>anchors[select.selectedIndex]?.click();
+  window.headerFold(select,links);
   bar.append(select);$('.top .motion-toggle').before(bar);sync();
 }

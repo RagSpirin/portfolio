@@ -50,7 +50,7 @@ if(document.documentElement.classList.contains('folio')){
   const show=document.createElement('button');
   show.type='button';show.className='download-toggle';show.append(icon('download'),'PDF');
   show.setAttribute('aria-label','포트폴리오 PDF 다운로드');
-  formats.id='download-options';show.setAttribute('aria-controls',formats.id);
+
   holder.append(show,formats);
   for(const group of [formats,find('.fw .pdf-links')]){
     group.querySelectorAll('a').forEach((a,i)=>{
@@ -58,18 +58,10 @@ if(document.documentElement.classList.contains('folio')){
       a.setAttribute('aria-label','포트폴리오 PDF '+a.textContent.trim()+' 다운로드');
     });
   }
-  const setPDF=open=>show.setAttribute('aria-expanded',String(open));
-  setPDF(false);
-  show.onclick=()=>setPDF(show.getAttribute('aria-expanded')!=='true');
-  document.addEventListener('click',e=>{if(!show.contains(e.target))setPDF(false)});
-  holder.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){setPDF(false);show.focus()}
-  });
-  holder.addEventListener('focusout',e=>{if(e.relatedTarget&&!holder.contains(e.relatedTarget))setPDF(false)});
-  const contact=find('.tbc');
-  contact.addEventListener('focusout',e=>{
-    if(e.relatedTarget&&!contact.contains(e.relatedTarget)&&!find('#ctp').hidden)find('.tbk').click();
-  });
+  const compact=formats.cloneNode(true);
+  compact.id='download-options';
+  compact.className='bar-formats';
+  window.headerFold(show,compact);
 
   // Arrow keys keep focus with the actual selection, including the active 3D gallery.
   const sets=['.feature-nav','.topics','.work-select','.switcher','.cv','.skc','.toc'];

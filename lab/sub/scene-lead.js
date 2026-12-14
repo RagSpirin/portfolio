@@ -5,6 +5,7 @@
 
   // Reuse the resolved portfolio URL so the six different base paths also work on mirrors.
   const header = document.getElementById('scene-header');
+  document.querySelectorAll('a[target="_blank"]').forEach(link => link.removeAttribute('target'));
   const back = header.querySelector('.resume-back');
   const brand = header.querySelector('.me');
   const home = document.createElement('a');
@@ -98,13 +99,13 @@
   motion.className = 'sl-motion';
   header.querySelector('.tbx').prepend(motion);
   const layers = new Set();
-  let playing, blocked = false, frame = 0, previous = 0, elapsed = 0, sharedKit;
+  let playing, frame = 0, previous = 0, elapsed = 0, sharedKit;
   function request() {
-    if (!frame && !document.hidden && !blocked) frame = requestAnimationFrame(paint);
+    if (!frame && !document.hidden) frame = requestAnimationFrame(paint);
   }
   function paint(now) {
     frame = 0;
-    if (document.hidden || blocked) return;
+    if (document.hidden) return;
     if (playing) request();
     if (playing && previous && now - previous < 32) return;
     const delta = playing && previous ? Math.min(60, now - previous) : 0;
@@ -142,7 +143,6 @@
     try { localStorage.setItem('portfolio.motion', html.dataset.motion); } catch {}
   };
   function visibility() {
-    blocked = Boolean(document.querySelector('dialog[open]'));
     previous = 0;
     request();
   }
@@ -152,7 +152,6 @@
   window.addEventListener('folio:motion', e => { if (typeof e.detail === 'boolean') setMotion(e.detail); });
   window.addEventListener('pageshow', restoreMotion);
   document.addEventListener('visibilitychange', visibility);
-  new MutationObserver(visibility).observe(document.body, {subtree:true, attributeFilter:['open']});
   window.addEventListener('resize', request);
 
   // Start the article's fixed frosted backing below the lead, not behind it.
@@ -201,7 +200,8 @@
   const scalePhoto = () => {
     const enlarged = screen.classList.toggle('sl-enlarged');
     zoom.textContent = enlarged ? '화면 맞춤' : '더 크게';
-    if (!enlarged) screen.scrollTo(0, 0);
+    zoom.setAttribute('aria-pressed',String(enlarged));
+    screen.scrollTo(0, 0);
   };
   zoom.onclick = scalePhoto;
 
@@ -215,8 +215,35 @@
     if (a.hash && !a.target) a.href = here(a.hash);
   }
 
-  // Offer chapter navigation once the inline index has left the viewport.
-  // Only mount its links while open. They reuse the resolved URL (including ?from=island).
+  // Animate only the changing block. The surrounding page stays interactive.
+  const folds = new WeakMap();
+  function fold(panel, open, done) {
+    const start = panel.getBoundingClientRect().height;
+    folds.get(panel)?.cancel();
+    panel.hidden = false;
+    panel.inert = !open;
+    const end = open ? panel.offsetHeight : 0;
+    const finish = () => {
+      panel.hidden = !open;
+      folds.delete(panel);
+      done?.();
+    };
+    if (!playing || reduced.matches || !panel.animate || start === end) return finish();
+    const motion = panel.animate([
+      {height:start+'px', opacity:open ? 0.16 : 1, overflow:'clip'},
+      {height:end+'px', opacity:open ? 1 : 0, overflow:'clip'}
+    ], {duration:open ? 360 : 240, easing:'cubic-bezier(.22,.8,.3,1)'});
+    folds.set(panel, motion);
+    motion.onfinish = () => { if (folds.get(panel) === motion) finish(); };
+  }
+  function reveal(panel) {
+    const bounds = panel.getBoundingClientRect();
+    if (bounds.top < Math.max(0, header.getBoundingClientRect().bottom) ||
+        bounds.bottom > innerHeight || bounds.top > innerHeight * .55) {
+      panel.scrollIntoView({block:'start', behavior:playing && !reduced.matches ? 'smooth' : 'instant'});
+    }
+  }
+
   const index = root.querySelector('.sl-index');
   index.parentNode.prepend(index);
 
@@ -235,53 +262,32 @@
     original.replaceChildren(open ? '원본 표지 접기' : '원본 표지 보기', icon(open ? 'up' : 'down'));
     if (!open) cover.querySelectorAll('video').forEach(video => video.pause());
   }
-  original.addEventListener('click', () => showCover(!cover.classList.contains('sl-open')));
+  original.addEventListener('click', () => {
+    const open = original.getAttribute('aria-expanded') !== 'true';
+    if (open && !cover.classList.contains('sl-open')) cover.hidden = true;
+    showCover(true);
+    original.setAttribute('aria-expanded',String(open));
+    if (cover.contains(view)) collapse(false);
+    fold(cover,open,() => { cover.hidden = false; cover.inert = false; showCover(open); });
+  });
   index.parentNode.append(original);
   showCover(false);
 
+  // The chapter list is already on the page. Return to it without a second menu.
   const find = document.createElement('button');
   find.type = 'button';
   find.className = 'sl-find';
   find.hidden = true;
-  find.append(icon('index'), '목차');
-  find.setAttribute('aria-haspopup', 'dialog');
-  find.setAttribute('aria-label', '본문 목차 열기');
-  const directory = document.createElement('dialog');
-  directory.id = 'sl-directory';
-  directory.setAttribute('aria-label', '본문 목차');
-  const directoryTitle = document.createElement('div');
-  const dismiss = document.createElement('button');
-  dismiss.type = 'button';
-  dismiss.setAttribute('aria-label', '목차 닫기');
-  dismiss.append(icon('close'));
-  directoryTitle.append(root.querySelector('.sl-kicker').textContent + ' 목차', dismiss);
-  directory.append(directoryTitle);
-  root.append(find, directory);
+  find.append(icon('index'), '목차', icon('up'));
+  find.setAttribute('aria-label', '본문 목차로 돌아가기');
+  root.append(find);
   updateBacking();
   new ResizeObserver(updateBacking).observe(root);
   window.addEventListener('scroll', updateBacking, {passive:true});
   find.addEventListener('click', () => {
-    const chapters = index.cloneNode(true);
-    chapters.className = 'sl-chapters';
-    let active, closest = -Infinity;
-    for (const link of chapters.querySelectorAll('a')) {
-      const target = document.getElementById(link.hash.slice(1));
-      if (!target) continue;
-      const y = target.getBoundingClientRect().top;
-      if (y < innerHeight * .35 && y >= closest) {
-        active = link;
-        closest = y;
-      }
-    }
-    active?.setAttribute('aria-current', 'location');
-    directory.replaceChildren(directoryTitle, chapters);
-    directory.showModal();
-    active?.focus();
+    index.querySelector('a').focus({preventScroll:true});
+    index.scrollIntoView({block:'start', behavior:playing && !reduced.matches ? 'smooth' : 'instant'});
   });
-  directory.addEventListener('click', event => {
-    if (event.target === directory || event.target.closest('a,button')) directory.close();
-  });
-  directory.addEventListener('close', () => directory.replaceChildren(directoryTitle));
 
   // Both playable projects use one inline player. Picture and movie buttons
   // can share the same strip without implying that a still is a video.
@@ -310,6 +316,7 @@
     if (restoreFocus) figure.querySelector('.sl-media').focus({preventScroll:true});
   }
   function playClip(i) {
+    if (root.contains(view) && opener) collapse(false);
     const figure = figures[i];
     const poster = figure.querySelector('.sl-media');
     const focusPlayer = document.activeElement === poster || tabs[i] === full;
@@ -332,7 +339,6 @@
       file.className = 'cc-file';
       file.href = poster.dataset.film;
       file.textContent = '재생이 안 되면 영상 파일 열기 ↗';
-      file.target = '_blank';
       file.rel = 'noopener';
       stopClip();
       figure.append(file);
@@ -350,8 +356,9 @@
       stopClip(true);
     });
     document.addEventListener('play', e => {
-      if (e.target === player) main.querySelectorAll('video').forEach(v => v.pause());
-      else if (e.target.matches('video')) player?.pause();
+      if (!e.target.matches('video')) return;
+      if (e.target !== player) player?.pause();
+      main.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); });
     }, true);
     new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting && !document.fullscreenElement) player?.pause();
@@ -360,6 +367,7 @@
   }
   function select(i, reveal = true) {
     if (!tabs[i]) return;
+    if (opener && root.contains(view)) collapse(false);
     if (player && !figures[i].contains(player)) stopClip();
     tabs.forEach((tab, k) => {
       tab.setAttribute('aria-pressed', k === i);
@@ -409,145 +417,298 @@
       if (!reel) select(target);
     });
   });
-  fromHash();
-  window.addEventListener('hashchange', fromHash);
 
-  // Compare full-size stills directly. Browsing a photo never starts a film.
+  // One inline reader moves alongside the selected gallery or document.
+  const stage = root.querySelector('.sl-stage');
+  const closeView = view.querySelector('[data-close]');
   const gallery = document.createElement('nav');
   gallery.className = 'sl-photos';
-  gallery.setAttribute('aria-label', '작품 사진 탐색');
-  const photos = kit === 'pinball' ? figures.slice(0, -1) : figures;
-  let photoIndex = 0;
-  function showPhoto(i) {
-    photoIndex = (i + photos.length) % photos.length;
-    const img = photos[photoIndex].querySelector('img');
-    const photo = document.createElement('img');
-    photo.alt = caption.textContent = img.alt;
-    photo.src = img.src;
-    photo.title = '눌러서 크기 전환';
-    photo.addEventListener('click', scalePhoto);
-    screen.classList.remove('sl-enlarged');
-    screen.replaceChildren(photo);
-    screen.scrollTo(0,0);
-    zoom.textContent = '더 크게';
-    for (const [k, b] of [...gallery.children].entries()) b.setAttribute('aria-pressed', String(k === photoIndex));
-  }
-  for (const i of photos.keys()) {
-    const tab = tabs[i];
-    const b = document.createElement('button');
-    b.type = 'button';
-    if (kit === 'cc') b.textContent = tab.querySelector('.cc-clip-name')?.textContent || '공연장';
-    else for (const span of tab.querySelectorAll('span')) b.append(span.cloneNode(true));
-    b.onclick = () => showPhoto(i);
-    gallery.append(b);
-  }
+  gallery.setAttribute('aria-label', '자료 탐색');
   caption.setAttribute('aria-live', 'polite');
+  const source = document.createElement('a');
+  source.className = 'sl-source';
+  source.append('원본', icon('external'));
+  zoom.before(source);
   screen.before(gallery);
-  // Reserve the exact control height, even after late font loads or device rotation.
-  function fitViewer(dialog, bars) {
-    const fit = new ResizeObserver(() => {
-      if (!dialog.open) return;
-      const height = bars.reduce((sum, bar) => sum + bar.offsetHeight, 0);
-      dialog.style.setProperty('--viewer-chrome', height + 'px');
-    });
-    bars.forEach(bar => fit.observe(bar));
-  }
-  fitViewer(view, [caption.parentElement, gallery]);
-  const notes = document.getElementById('note-view');
-  if (notes) {
-    fitViewer(notes, [notes.querySelector('.note-toolbar'), notes.querySelector('.note-prev')]);
-    const openNotes = root.querySelector('[data-all-notes]');
-    openNotes?.addEventListener('click', () => {
-      // Keep the existing public, redacted six-photo viewer and restore focus to its opener.
-      notes.addEventListener('close', () => openNotes.focus({preventScroll:true}), {once:true});
-      document.querySelector('.note-gallery a').click();
-    });
-  }
+  let opener, photoIndex, items = [];
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
   const compare = root.querySelector('[data-compare]');
+  const sheet = document.createElement('div');
+
+  function collapse(restore = true) {
+    const trigger = opener;
+    if (!trigger) return;
+    opener = null;
+    trigger.setAttribute('aria-expanded', 'false');
+    screen.querySelector('video')?.pause();
+    fold(view, false, () => screen.replaceChildren());
+    if (restore) {
+      trigger.focus({preventScroll:true});
+      reveal(trigger);
+    }
+  }
+  function setup(trigger, id=view.id) {
+    trigger.setAttribute('aria-expanded','false');
+    trigger.setAttribute('aria-controls',id);
+  }
+  function changePhoto(index) {
+    photoIndex = (index + items.length) % items.length;
+    const item = items[photoIndex];
+    const image = document.createElement('img');
+    image.src = item.src;
+    image.alt = item.alt;
+    image.title = '눌러서 크기 전환';
+    image.onclick = scalePhoto;
+    caption.textContent = item.alt;
+    screen.classList.remove('sl-enlarged');
+    screen.replaceChildren(image);
+    screen.scrollTo(0, 0);
+    zoom.textContent = '더 크게';
+    zoom.setAttribute('aria-pressed','false');
+    gallery.querySelectorAll('[data-photo]').forEach((tab,i) =>
+      tab.setAttribute('aria-pressed', String(i === photoIndex)));
+    if (items === notebook) {
+      gallery.querySelector('output').textContent = (photoIndex + 1) + ' / ' + items.length;
+    }
+    if (playing && !reduced.matches) {
+      image.animate([{opacity:.36,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:235,easing:'ease-out'});
+    }
+  }
+
+  function browse(photos, index) {
+    items = photos;
+    gallery.hidden = photos.length < 2;
+    if (photos === notebook) {
+      for (const next of [false,true]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = next ? 'note-next' : 'note-prev';
+        if (next) gallery.append(document.createElement('output'));
+        if (next) button.append('다음', icon('forward'));
+        else button.append(icon('back'), '이전');
+        button.onclick = () => changePhoto(photoIndex + (next ? 1 : -1));
+        gallery.append(button);
+      }
+    } else if (photos.length > 1) {
+      photos.forEach((photo, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.photo = i;
+        button.textContent = photo.label;
+        button.onclick = () => changePhoto(i);
+        gallery.append(button);
+      });
+    }
+    changePhoto(index);
+  }
+  function expand(trigger, after, draw) {
+    if (opener === trigger) return collapse();
+    if (opener) {
+      opener.setAttribute('aria-expanded','false');
+      screen.querySelector('video')?.pause();
+      view.hidden = true;
+    }
+    if (compare?.getAttribute('aria-expanded') === 'true') toggleCompare(false);
+    player?.pause();
+    opener = trigger;
+    trigger.setAttribute('aria-expanded','true');
+    if (after.matches('.docs-list-rows > li,.notebook,.sl-cover')) after.append(view);
+    else after.after(view);
+    source.hidden = zoom.hidden = gallery.hidden = true;
+    screen.classList.remove('sl-enlarged');
+    screen.replaceChildren();
+    gallery.replaceChildren();
+    items = [];
+    draw();
+    zoom.hidden = items.length === 0;
+    fold(view, true);
+    closeView.focus({preventScroll:true});
+    reveal(view);
+  }
+  closeView.onclick = () => collapse();
+  view.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !document.fullscreenElement) {
+      e.preventDefault();
+      collapse();
+      return;
+    }
+    if (items.length < 2 || e.altKey || e.ctrlKey || e.metaKey || screen.classList.contains('sl-enlarged')) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    changePhoto(photoIndex + (e.key === 'ArrowLeft' ? -1 : 1));
+    gallery.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+  });
+  let touch;
+  screen.addEventListener('touchstart', event => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  screen.addEventListener('touchend', event => {
+    if (!touch || items.length < 2 || screen.classList.contains('sl-enlarged')) return;
+    const dx = event.changedTouches[0].clientX - touch.clientX;
+    const dy = event.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) changePhoto(photoIndex + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+
+  const photos = (kit === 'pinball' ? figures.slice(0,-1) : figures).map((figure,i) => {
+    const img = figure.querySelector('img');
+    const tab = tabs[i];
+    const label = kit === 'cc' ? tab.querySelector('.cc-clip-name')?.textContent || '공연장'
+      : [...tab.querySelectorAll('span')].map(s => s.textContent).join(' ');
+    return {src:img.src,alt:img.alt,label};
+  });
+  root.querySelectorAll('.sl-media:not([data-film]),[data-enlarge]').forEach(trigger => setup(trigger));
+  root.addEventListener('click', event => {
+    const trigger = event.target.closest('.sl-media,[data-enlarge]');
+    if (!trigger) return;
+    const index = figures.indexOf(trigger.closest('figure'));
+    if (trigger.dataset.film) {
+      playClip(index);
+      return;
+    }
+    const anchor = matchMedia('(max-width:760px)').matches ? preview : stage;
+    expand(trigger, anchor, () => browse(photos,index));
+  });
+
+  function toggleCompare(open) {
+    if (open && opener) collapse(false);
+    compare.setAttribute('aria-expanded', String(open));
+    fold(sheet, open);
+    if (open) {
+      sheet.querySelector('button').focus({preventScroll:true});
+      reveal(sheet);
+    } else compare.focus({preventScroll:true});
+  }
   if (compare) {
-    const sheet = document.createElement('dialog');
     sheet.id = 'sl-compare';
-    sheet.setAttribute('aria-label', 'PlayStation 공식 전투 가이드 네 장면 비교');
+    sheet.hidden = true;
+    sheet.setAttribute('role','region');
+    sheet.setAttribute('aria-label','PlayStation 공식 전투 가이드 네 장면 비교');
+    setup(compare, sheet.id);
     const bar = document.createElement('header');
     const close = document.createElement('button');
     close.type = 'button';
-    close.append('닫기', icon('close'));
-    close.onclick = () => sheet.close();
+    close.append('접기', icon('up'));
+    close.onclick = () => { toggleCompare(false); reveal(compare); };
     bar.append('공식 전투 가이드 · 네 장면 비교', close);
     const grid = document.createElement('div');
-    for (const [i, frame] of photos.entries()) {
+    photos.forEach((photo,i) => {
       const button = document.createElement('button');
       button.type = 'button';
-      const image = frame.querySelector('img').cloneNode();
+      const image = document.createElement('img');
+      image.src = photo.src;
+      image.alt = '';
       const label = document.createElement('span');
       const time = tabs[i].querySelector('.sl-time').cloneNode(true);
-      label.append(time, image.alt.split(' · ').at(-1), icon('forward'));
-      image.alt = '';
+      label.append(time, photo.alt.split(' · ').at(-1), icon('forward'));
       button.append(image, label);
       button.onclick = () => {
-        sheet.close();
+        toggleCompare(false);
         select(i);
         tabs[i].focus({preventScroll:true});
       };
       grid.append(button);
-    }
-    sheet.append(bar, grid);
-    sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
-    root.append(sheet);
-    compare.addEventListener('click', () => sheet.showModal());
+    });
+    sheet.append(bar,grid);
+    stage.after(sheet);
+    sheet.addEventListener('keydown', event => { if (event.key === 'Escape') close.click(); });
+    compare.addEventListener('click', () => toggleCompare(compare.getAttribute('aria-expanded') !== 'true'));
   }
-  view.addEventListener('keydown', e => {
-    if (gallery.hidden || e.altKey || e.ctrlKey || e.metaKey || screen.classList.contains('sl-enlarged')) return;
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    showPhoto(photoIndex + (e.key === 'ArrowLeft' ? -1 : 1));
-    gallery.children[photoIndex].focus({preventScroll:true});
-  });
 
-  // Only create a video after the visitor asks to play it. Closing also stops the audio.
-  root.addEventListener('click', e => {
-    const trigger = e.target.closest('.sl-media,[data-film],[data-enlarge]');
-    if (!trigger) return;
-    const img = trigger.closest('figure')?.querySelector('img');
-    const film = trigger.dataset.film;
-    if (reel && film && reel.contains(trigger)) {
-      playClip(figures.indexOf(trigger.closest('figure')));
-      return;
+  const notes = [...main.querySelectorAll('.note-gallery a')];
+  const notebook = notes.map(a => ({src:a.href,alt:a.querySelector('span').textContent}));
+  const allNotes = root.querySelector('[data-all-notes]');
+  if (allNotes) {
+    setup(allNotes);
+    allNotes.onclick = () => expand(allNotes, stage, () => browse(notebook,0));
+  }
+
+  // Insert after the current row, not inside a thumbnail or its caption.
+  function row(link) {
+    return link.closest([
+      '.docs-list-rows > li','.note-gallery','.sequence','.reel-grid','.story-view','.tl-shots',
+      '.case-feature','.archive-grid','.level-plan-body','.route-zones-head','.zone','.pursuer-shots',
+      '.chase-review','.pm-step-shots','.doc-originals','.level-source','.pin-loop-photos',
+      '.pin-board-photos','.examples','.cue-sheet','.sl-cover'
+    ].join(','))
+      || link.closest('figure') || link;
+  }
+  for (const link of main.querySelectorAll('a[href]')) {
+    if (link.closest('video') || !(link.dataset.original || /\.(webp|jpe?g|png|mp4)(\?|$)/i.test(link.href))) continue;
+    setup(link);
+    if (!link.querySelector('img') && link.textContent.trim().endsWith('↗')) {
+      link.replaceChildren(link.textContent.trim().slice(0,-1).trim(), icon('down'));
     }
-    player?.pause();
-    gallery.hidden = Boolean(film);
-    zoom.hidden = Boolean(film);
-    zoom.textContent = '더 크게';
-    caption.textContent = img?.alt || title.textContent + ' · 플레이 영상';
-    if (film) {
-      const player = document.createElement('video');
-      player.controls = true;
-      player.playsInline = true;
-      player.autoplay = true;
-      player.setAttribute('aria-label', caption.textContent);
-      if (img) player.poster = img.src;
-      player.src = film;
-      player.addEventListener('error', () => {
-        const message = document.createElement('p');
-        const link = document.createElement('a');
-        link.href = player.src;
-        link.textContent = '영상 파일 열기 ↗';
-        link.target = '_blank';
-        link.rel = 'noopener';
-        message.append('영상을 재생할 수 없습니다. ', link);
-        player.replaceWith(message);
-      }, {once:true});
-      screen.replaceChildren(player);
-    } else {
-      showPhoto(figures.indexOf(trigger.closest('figure')));
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      expand(link, row(link), () => {
+        if (notes.includes(link)) return browse(notebook,notes.indexOf(link));
+        const label = link.dataset.title || link.querySelector('img')?.alt || link.dataset.description ||
+          link.textContent.replace('↗','').trim();
+        caption.textContent = label;
+        source.href = link.href;
+        source.hidden = false;
+        if (link.dataset.original) {
+          const frame = document.createElement('iframe');
+          frame.src = link.dataset.original;
+          frame.title = label;
+          frame.allowFullscreen = true;
+          screen.append(frame);
+        } else if (/\.mp4(\?|$)/i.test(link.href)) {
+          const video = document.createElement('video');
+          video.controls = video.playsInline = true;
+          video.setAttribute('aria-label',label);
+          video.src = link.href;
+          screen.append(video);
+          video.play().catch(() => {});
+        } else {
+          const alt = link.dataset.description || link.querySelector('img')?.alt || link.closest('figure')?.querySelector('img')?.alt || label;
+          browse([{src:link.href,alt}],0);
+        }
+      });
+    });
+  }
+  // Fold a native details block to its actual summary height before closing it.
+  for (const details of main.querySelectorAll('details')) {
+    const summary = details.querySelector('summary');
+    let animation, closing = false;
+    summary.addEventListener('click', event => {
+      if (!playing || reduced.matches || !details.animate || event.target.closest('a,button')) return;
+      event.preventDefault();
+      const start = details.offsetHeight;
+      animation?.cancel();
+      closing = details.open && !closing;
+      details.open = !closing;
+      const end = details.offsetHeight;
+      details.open = true;
+      animation = details.animate([
+        {height:start+'px',overflow:'clip',boxSizing:'border-box'},
+        {height:end+'px',overflow:'clip',boxSizing:'border-box'}
+      ], {duration:closing ? 240 : 360,easing:'cubic-bezier(.22,.8,.3,1)'});
+      animation.onfinish = () => {
+        if (closing) {
+          if (details.contains(view)) collapse(false);
+          details.open = false;
+        }
+        closing = false;
+      };
+    });
+  }
+  // Keep the existing document categories and animate their inline lists.
+  const cards = [...main.querySelectorAll('.docs-card')];
+  cards.forEach(card => card.addEventListener('click', () => {
+    const opening = card.getAttribute('aria-expanded') !== 'true';
+    for (const option of cards) {
+      const on = opening && option === card;
+      if (on === (option.getAttribute('aria-expanded') === 'true')) continue;
+      const panel = document.getElementById(option.getAttribute('aria-controls'));
+      if (panel.contains(view)) collapse(false);
+      option.setAttribute('aria-expanded',String(on));
+      option.querySelector('.docs-card-toggle').textContent = on ? '접기' : '펼치기';
+      fold(panel,on);
+      if(on)reveal(panel);
     }
-    view.showModal();
-  });
-  view.querySelector('[data-close]').onclick = () => view.close();
-  view.addEventListener('click', e => { if (e.target === view) view.close(); });
-  view.addEventListener('close', () => {
-    screen.querySelector('video')?.pause();
-    screen.replaceChildren();
-    screen.classList.remove('sl-enlarged');
-  });
+  }));
 })();

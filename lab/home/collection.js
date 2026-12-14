@@ -24,10 +24,9 @@ export function attachCollection(entries,loader,scene) {
   };
   entries.forEach(register);
 
-  const viewer=document.createElement('dialog');
-  viewer.className='object-view';viewer.setAttribute('aria-labelledby','object-title');
+  const viewer=document.createElement('div');
+  viewer.className='object-view';
   viewer.innerHTML=`
-    <header><span></span><button type="button" aria-label="소품 닫기">×</button></header>
     <div class="object-stage">
       <canvas tabindex="0" aria-label="소품 회전. 드래그하거나 방향키로 돌릴 수 있습니다."></canvas>
       <button type="button" aria-label="이전 소품">‹</button><button type="button" aria-label="다음 소품">›</button>
@@ -35,13 +34,13 @@ export function attachCollection(entries,loader,scene) {
     <div class="object-tools"><span>드래그해서 돌려보세요</span><button type="button">정면</button></div>
     <div class="object-copy" aria-live="polite"><small></small><h2 id="object-title"></h2><p></p></div>
     <footer><button type="button">관련 기록 보기</button></footer>`;
-  document.body.append(viewer);
+
   const find=q=>viewer.querySelector(q),canvas=find('canvas');
-  const [close,prev,next,reset,visit]=viewer.querySelectorAll('button');
+  const [prev,next,reset,visit]=viewer.querySelectorAll('button');
   let renderer,room,camera,subject,active,grip,yaw=0,pitch=0,requested=0;
   const render=()=>{
     requested=0;
-    if(!viewer.open||!subject)return;
+    if(!viewer.isConnected||!subject)return;
     const width=canvas.clientWidth,height=canvas.clientHeight;
     if(!width||!height)return;
     if(canvas.width!==2*width||canvas.height!==2*height)renderer.setSize(width,height,false);
@@ -75,17 +74,16 @@ export function attachCollection(entries,loader,scene) {
     room.add(new T.HemisphereLight(0xeef4ff,0x71577c,.4),sun,edge);
     new ResizeObserver(draw).observe(canvas);
   };
-  function show(info){
+  let place;
+  function show(info,cycleOnly=false){
     const {p,section,key,name}=info;
     if(!p.model)return;
     prepare();active=info;
     const row=inventory.filter(it=>it.key===key);
     const title=p.host.querySelector('.bio-body strong,h3')?.textContent||p.host.getAttribute('aria-label')||section;
-    const note=p.host.closest('.shelf')?.querySelectorAll('.note')[p.card];
-    const caption=note?.querySelector('.take')?.textContent||p.host.querySelector('.bio-body span')?.textContent||
+    const caption=p.host.dataset.take||p.host.querySelector('.bio-body span')?.textContent||
       ['벽 사이에 틈을 내고 빛을 비춰 다음 발판을 알려 줍니다.','한 사람이 공중에서 봉을 잡는 동안 동료는 지상에서 착지를 준비합니다.','여섯 번 모두 실패한 외줄에 연습 구간을 넣었습니다.','공연과 탈출로에서 같은 조작이 같은 결과를 내도록 규칙을 모았습니다.','좁은 공장을 지나 새벽 하늘이 보이는 장면을 설계했습니다.'][key==='skills'?p.card:-1]||'';
-    find('header span').textContent=section+'　'+(row.indexOf(info)+1)+' / '+row.length;
-    find('small').textContent=name;
+    find('small').textContent=name+'　·　'+(row.indexOf(info)+1)+' / '+row.length;
     find('h2').textContent=title.replace(/↗/g,'').trim();
     find('p').textContent=caption;
     visit.textContent=key==='career'?'이력 보기 →':key==='skills'?'기획 사례 보기 →':'기록 보기 →';
@@ -95,8 +93,17 @@ export function attachCollection(entries,loader,scene) {
     const box=new T.Box3().setFromObject(mesh),sz=box.getSize(new T.Vector3());
     mesh.position.sub(box.getCenter(new T.Vector3()));subject.add(mesh);
     subject.scale.setScalar(2/Math.max(sz.x,sz.y,sz.z,.01));room.add(subject);
-    if(!viewer.open)viewer.showModal();
-    viewer.scrollTop=0;
+    if(!cycleOnly) {
+      const host=key==='career'?p.host.querySelector('.bio'):p.host.closest('.shelf').nextElementSibling;
+      if(key==='film'||key==='read'){
+        for(const other of document.querySelectorAll('#media .record-host')){
+          if(other!==host)window.folioRead.reset(other);
+        }
+      }
+      if(viewer.isConnected && place!==host)window.folioRead.reset(place);
+      place=host;
+      window.folioRead(section+' · 소품 회전',[viewer],'model-page',p.ob,host);
+    }
     const front=['play1','play3'].includes(info.node);
     pitch=front?0:.1;yaw=front?0:-.18;
     if(info.node==='play3')pitch=-.06;
@@ -104,24 +111,23 @@ export function attachCollection(entries,loader,scene) {
   }
   function cycle(step){
     const group=inventory.filter(i=>i.key===active.key&&i.p.model);
-    show(group[(group.indexOf(active)+step+group.length)%group.length]);
+    show(group[(group.indexOf(active)+step+group.length)%group.length],true);
   }
   prev.onclick=()=>cycle(-1);next.onclick=()=>cycle(1);
-  close.onclick=()=>viewer.close();
+
   reset.onclick=()=>{pitch=yaw=0;draw();};
   visit.onclick=()=>{
     const {p,key}=active;
-    viewer.close();
+    window.folioRead.reset(place);
     if(key!=='career')p.host.click();
-    p.it.sec.scrollIntoView({block:'start',behavior:'instant'});
+    p.host.scrollIntoView({block:'center',behavior:'instant'});
     const target=key==='career'?p.host.querySelector('.bio-link'):p.host;
     target?.focus({preventScroll:true});
     if(key==='career')target?.click();
     // Open the full text directly, even when it falls below two rows of covers.
     p.host.closest('.shelf')?.querySelector('.open-meta')?.click();
   };
-  viewer.onclick=e=>{if(e.target===viewer)viewer.close();};
-  viewer.onclose=()=>{grip=null;};
+
   canvas.onpointerdown=e=>{
     canvas.setPointerCapture(e.pointerId);
     grip={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch};
@@ -150,7 +156,7 @@ export function attachCollection(entries,loader,scene) {
       if(key==='skills')continue;
       p.ob.removeAttribute('aria-hidden');
       p.ob.setAttribute('role','button');
-      p.ob.setAttribute('aria-haspopup','dialog');
+      p.ob.setAttribute('aria-expanded','false');
       p.ob.setAttribute('aria-label',p.ob.title);
       p.ob.tabIndex=0;
       p.ob.addEventListener('keydown',e=>{

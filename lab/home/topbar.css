@@ -10,9 +10,43 @@
 .tbk:hover,.tbk[aria-expanded=true]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .tbv:focus-visible,.tbk:focus-visible,.ctp :focus-visible{outline:2px solid var(--ga,#7d9bff);outline-offset:2px}
 .tbc{position:relative}
-.ctp{position:absolute;right:0;top:calc(100% + 11px);min-width:292px;padding:6px;border-radius:6px;box-sizing:border-box;
-  background:color-mix(in srgb,var(--bg,#0a1226) 97%,transparent);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:0 16px 36px #0000004d;
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bar-extra {display:grid;grid-template-rows:0fr;opacity:0;min-width:0;order:99;flex:0 0 100%;width:100%}
+.bar-extra[hidden]{display:none}
+.bar-extra.shown {grid-template-rows:1fr;opacity:1}
+.bar-extra>div {overflow:clip;min-height:0;transform:translateY(-5px)}
+.bar-extra.shown>div {transform:none}
+.bar-extra>div>div {border-top:1px solid #cfdeff24}
+:root.orbit.folio .top:has(>.bar-extra:not([hidden])){flex-wrap:wrap;height:auto;row-gap:0}
+:root.orbit.folio .top:has(>.bar-extra:not([hidden]))>.tbx {min-height:52px}
+#scene-header .bar-extra {max-width:1580px;padding-inline:var(--sl-pad);margin-inline:auto}
+:is(.top,#scene-header,.resume-navigation) .bar-extra #ctp.ctp {
+  display:flex;position:static;justify-content:flex-end;align-items:center;flex-wrap:wrap;
+  gap:4px 16px;min-width:0;width:100%;box-sizing:border-box;padding:7px 0;
+  background:transparent!important;box-shadow:none;border:0;border-top:1px solid #cfdeff24;
+  border-radius:0;backdrop-filter:none;
+}
+.folio .top .bar-formats,.folio .top .bar-links {
+  display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;padding:9px 0;align-items:center;font-size:14px
+}
+.folio .top .bar-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.folio .top .bar-formats a,.folio .top .bar-links button,.folio .compact-nav .section-name {
+  display:inline-flex;gap:6px;align-items:center;justify-content:center;
+  min-height:40px;padding:6px 12px;font:inherit;font-weight:600;color:#ecf4ff;
+  border:0;border-radius:8px;background:#e7f0ff0e;cursor:pointer;text-decoration:none;
+}
+.folio .top .bar-links :is(button:hover,button[aria-current]),.folio .top .bar-formats a:hover {background:#e3f0ff;color:#0c1a2d}
+.folio .compact-nav .section-name {font-size:13px;padding-inline:8px 25px;white-space:nowrap;overflow:hidden}
+.folio .compact-nav .section-name[aria-expanded=true]+.glyph {transform:rotate(180deg)}
+@media(max-width:580px) {
+  :is(.top,#scene-header,.resume-navigation) .bar-extra #ctp.ctp {display:grid;justify-content:stretch}
+  .bar-extra .cte {justify-content:space-between}
+  .folio .top .bar-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .folio .top .bar-links button {padding-inline:3px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) .bar-extra {transition:grid-template-rows .32s cubic-bezier(.22,.74,.22,1),opacity .23s}
+  :root:not([data-motion=off]) .bar-extra>div {transition:transform .32s ease}
+}
 .ctp[hidden]{display:none}
 .ctp a{display:grid;grid-template-columns:50px 1fr;align-items:center;min-height:40px;padding:0 10px;border-radius:4px;color:var(--ink);text-decoration:none;font-size:14px}
 .ctp a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}

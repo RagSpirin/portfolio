@@ -63,7 +63,15 @@ if (document.documentElement.classList.contains('orbit')) {
       for(const [src,desc] of [['m3-cannon-bar-play','비행자가 봉을 잡으면 관문이 열립니다.'],['m3-cannon-ground-play','동료가 관문을 지나 트램펄린을 옮깁니다.']]){
         evidence.insertAdjacentHTML('beforeend',`<figure><a class="zm" href="${ccp+src}.webp"><img loading="lazy" src="${ccp+src}.webp" alt="${desc}"></a><figcaption>${desc}</figcaption></figure>`);
       }
-      const play=button('두 역할을 영상으로 보기 ▶',()=>many('.clips .clip')[1].click());play.className='proof-link'; detail.append(play);
+      const play=button('두 역할을 영상으로 보기',()=>{
+        const video=document.createElement('video');
+        video.src=many('.clips .clip')[1].dataset.v;
+        video.controls=video.playsInline=true;
+        video.setAttribute('aria-label','인간 대포 협동 플레이');
+        window.folioRead('인간 대포 · 두 사람의 역할',[video],'film-page',play,detail);
+        if(video.isConnected)video.play().catch(()=>{});
+      });
+      play.className='proof-link';play.setAttribute('aria-expanded','false');detail.append(play);
       const metrics=document.createElement('div');metrics.className='metrics';
       metrics.innerHTML='<p>다시 하고 싶다고 답한 사람 <small>게임 전체 설문</small></p><div><span>1차</span><strong>3 / 11명</strong></div><div><span>2차</span><strong>11 / 12명</strong></div><div><span>3차</span><strong>8 / 8명</strong></div>';
       pts.lastElementChild.remove();pts.after(metrics);

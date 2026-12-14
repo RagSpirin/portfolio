@@ -74,13 +74,11 @@
 
 /* Compare original guide stills without covering them with annotation. */
 #sl-compare {
-  position:fixed;inset:0;margin:auto;padding:0;max-height:94dvh;
-  width:min(94vw,1300px,138dvh);max-width:none;background:#0b192c;color:white;
-  border:var(--sl-edge);border-radius:14px;overscroll-behavior:contain;overflow:auto
+  margin:0 auto 20px;width:100%;max-width:1220px;scroll-margin-block:16px;
+  background:#0b192c;color:white;border:var(--sl-edge);border-radius:14px;overflow:clip
 }
-#sl-compare::backdrop {background:#020815db;backdrop-filter:blur(9px)}
 #sl-compare header {
-  position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  display:flex;align-items:center;justify-content:space-between;
   padding:6px 14px 6px 18px;background:#102139;font-size:16px;font-weight:700
 }
 #sl-compare header button {padding:8px;gap:4px;min-height:40px;font-size:14px;color:#e8f4ff;flex:none}
@@ -119,7 +117,7 @@
   #scene-lead .sl-stage {align-items:stretch;gap:19px}
   #scene-lead .sl-right h2 {font-size:clamp(23px,6.2vw,30px);line-height:1.28}
   #scene-lead .sl-actions {gap:5px 13px}
-  #sl-compare {width:94vw}
+
   #sl-compare header {font-size:14px;padding:5px 7px 5px 12px}
   #sl-compare>div {gap:7px;padding:8px}
   #sl-compare span {font-size:13px;gap:5px;flex-wrap:wrap;padding:8px}
@@ -134,5 +132,4 @@
 @media(prefers-reduced-motion:no-preference){
   :root[data-motion=on] #scene-lead .sl-steps button img {transition:transform .35s ease,filter .3s ease}
   :root[data-motion=on] #scene-lead .sl-steps button:is(:hover,.near,:focus-visible) img {transform:scale(1.065);filter:brightness(1.12)}
-  :root[data-motion=on] #sl-compare[open] {animation:sl-arrive .2s ease-out}
 }

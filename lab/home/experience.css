@@ -49,12 +49,6 @@
   letter-spacing:-.018em;white-space:nowrap;
   transition:color .2s,background-color .2s
 }
-.folio #career .role-actions .bio-link:after{
-  content:"";flex:none;width:12px;height:12px;
-  background:linear-gradient(currentColor 0 0) center/10px 1.5px no-repeat,
-    linear-gradient(currentColor 0 0) center/1.5px 10px no-repeat;
-  color:var(--ice)
-}
 @media(hover:hover){
   .folio #career .role-actions .bio-link:hover{
     color:white;background:transparent;text-decoration:underline;
@@ -71,9 +65,14 @@
 }
 @media(max-width:760px){
   :root.orbit.folio #career .cr{
-    min-height:0;gap:clamp(8px,2vw,14px);align-items:start
+    --job-icon:clamp(45px,13vw,72px);--job-gap:clamp(8px,2vw,14px);
+    min-height:0;gap:var(--job-gap);align-items:start
   }
-  :root.orbit.folio #career .cr>.ob{margin-top:12px;flex-basis:clamp(45px,13vw,72px);height:64px}
+  :root.orbit.folio #career .cr>.ob{margin-top:12px;flex-basis:var(--job-icon);height:64px}
+  :root.orbit.folio #career .cr .bio>.fold{
+    width:calc(100% + var(--job-icon) + var(--job-gap));
+    margin-left:calc(0px - var(--job-icon) - var(--job-gap));
+  }
   :root.orbit.folio #career .cr .bio{
     grid-template-columns:minmax(0,1fr);gap:8px;padding-block:12px
   }
@@ -86,7 +85,7 @@
   .folio #career .role-actions .role-action{min-width:116px}
 }
 @media(max-width:370px){
-  :root.orbit.folio #career .cr>.ob{flex-basis:38px}
+  :root.orbit.folio #career .cr{--job-icon:38px}
   .folio #career .role-actions:not([hidden]){column-gap:10px}
   .folio #career .role-actions .role-action{min-width:104px}
   .folio #career .role-actions :is(.role-action,.bio-link){font-size:13px}

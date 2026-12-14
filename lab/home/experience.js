@@ -27,8 +27,10 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
   resume.append(copyOf('.profile-facts dl>div:last-child'));
   const award=$('.award-zoom',resume);
   if(award)award.classList.add('zm');
-  const allDetails=button('전체 이력',()=>read('경력과 경험',[resume],'published-bio'));
-  allDetails.setAttribute('aria-haspopup','dialog');
+  const history=el('div','record-host');
+  $('.sh',career).after(history);
+  const allDetails=button('전체 이력',()=>read('경력과 경험',[resume],'published-bio',allDetails,history));
+  read.bind(allDetails);
   $('.sh',career).append(allDetails);
   const jobs=all('.cr',career);
   jobs.forEach((row,i)=>{
@@ -73,12 +75,12 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
       link.setAttribute('href',source.getAttribute('href'));
       if(source.classList.contains('zm')){
         link.classList.add('zm');
-        link.setAttribute('aria-haspopup','dialog');
+        read.bind(link);
       }
       actions.append(link);
     }
-    const details=button(entry.details,()=>i===3?read(name,[copyOf('.profile-facts')],'published-bio'):read(name,[body],'bio-page'),'bio-link');
-    details.setAttribute('aria-haspopup','dialog');
+    const details=button(entry.details,()=>i===3?read(name,[copyOf('.profile-facts')],'published-bio',details,next):read(name,[body],'bio-page',details,next),'bio-link');
+    read.bind(details);
     details.setAttribute('aria-label',entry.title+' '+entry.details);
     actions.append(details);
     next.append(info,actions);row.append(next);

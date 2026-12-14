@@ -127,6 +127,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
   let current=-1;
   function show(i){
     if(i===current)return;
+    read.reset(panel);
     const name=entries[i];
     const {headline,notes,cover,details}=examples[i];
     panel.setAttribute('aria-label',name+' 사례');
@@ -138,12 +139,12 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     image.src=art.href='../../'+file;image.alt=alt;
     const caption=el('span','',alt);
     caption.setAttribute('aria-hidden','true');
-    art.setAttribute('aria-haspopup','dialog');
+    read.bind(art);
     art.append(image,caption);
     const intro=el('div','ability-intro');
     intro.append(el('b','overline',name),el('h3','',headline));
-    const more=button(details,()=>read(name,[detail],'ability-page'));
-    more.setAttribute('aria-haspopup','dialog');
+    const more=button(details,()=>read(name,[detail],'ability-page',more,panel));
+    read.bind(more);
     const text=el('div','case-text');
     const points=el('ul','skill-cases');
     for(const note of notes)points.append(el('li','',note));
