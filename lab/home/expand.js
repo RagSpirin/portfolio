@@ -118,7 +118,7 @@
       reveal(panel,end);
     });
   }
-  function picture(trigger,host,src,alt) {
+  function picture(trigger,host,src,alt,title=alt) {
     const frame=document.createElement('div');
     frame.className='fold-picture';
     const image=new Image();
@@ -139,7 +139,7 @@
     };
     image.onclick=scale.onclick;
     frame.append(image);
-    read(alt||'자료 확대',[scale,frame],'picture-page',trigger,host);
+    read(title||'자료 확대',[scale,frame],'picture-page',trigger,host);
   }
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape'||e.isComposing||e.defaultPrevented||document.fullscreenElement)return;

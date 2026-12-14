@@ -2,11 +2,6 @@
 window.restoreRecords=({src,read,button,el,choose,$,all})=>{
   const shelves=all('.shelf'),media=$('#media .sh');
   const sources=['games','films','books'].map(type=>$('.medium-'+type,src));
-  const titles=sources.map(s=>$('.medium-title',s).textContent);
-  const stash=el('div','record-archive');
-  stash.hidden=true;document.body.append(stash);
-  const histories=sources.map(()=>el('div','record-history'));
-  stash.append(...histories);
   // Films and books are always on display. Each shelf keeps its own current
   // selection and a full-width reading area directly after it in source order.
   const hosts=shelves.map((shelf,i)=>{
@@ -23,85 +18,84 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     read.bind(trigger);
     return trigger;
   }
-  const playHistory=el('div','record-host');
-  shelves[0].before(playHistory);
-  const historyButton=(i,label,cls)=>disclosure(i,label,(trigger,host)=>
-    read(titles[i],[histories[i]],'history-page',trigger,i===0?playHistory:host),cls);
-  $('#play .sh').append(historyButton(0,'플레이 이력'));
-
-  // Put profile and library actions next to the figures even before the reader opens.
-  function summary(i,source){
+  function watchaProfile(source){
     const line=el('div','record-stats');
-    if(i===0){
-      const steam=$('.steam-profile',source).cloneNode(false);
-      steam.append('Steam ',el('strong','',$('.steam-stats .record-total',source).textContent),
-        ' · '+$('.steam-games strong',source).textContent);
-      steam.setAttribute('aria-label',steam.textContent+' · 스팀 프로필 열기');
-      line.append(steam);
-      for(const device of all('.device-summary',source)){
-        const wrap=el('span','device-summary');
-        const b=$('[data-library]',device).cloneNode(false);
-        const total=el('span','record-total');
-        total.append(...$('.record-total',device).cloneNode(true).childNodes);
-        b.append($('h3',device).textContent+' ',total);
-        total.id='total-'+b.dataset.library;
-        b.setAttribute('aria-describedby',total.id);
-        wrap.append(b);line.append(wrap);
-      }
-    }else if(i===1){
-      const watcha=$('.cinema-profile',source).cloneNode(false);
-      watcha.append('왓챠피디아　'+all('.cinema-stats div',source).map(d=>
-        $('dt',d).textContent+' '+$('dd',d).textContent).join(' · '));
-      line.append(watcha);
+    const link=$('.cinema-profile',source);
+    link.textContent='왓챠피디아';
+    const image=$('#watcha-profile-view img',source),title=$('#watcha-view-title',source).textContent;
+    const stats=all('.cinema-stats div',source).map(d=>
+      $('dt',d).textContent+' '+$('dd',d).textContent).join(' · ');
+    const capture=button(stats,()=>read.picture(capture,media,image.getAttribute('src'),image.alt,title));
+    capture.setAttribute('aria-label',stats+' · 왓챠피디아 프로필 캡처');
+    capture.title='왓챠피디아 프로필 캡처';
+    line.append(link,read.bind(capture));
+    media.append(line);
+  }
+
+  function playStats(source){
+    const line=el('div','record-stats');
+    const steam=$('.steam-profile',source).cloneNode(false);
+    steam.append('Steam ',el('strong','',$('.steam-stats .record-total',source).textContent),
+      ' · '+$('.steam-games strong',source).textContent);
+    steam.setAttribute('aria-label',steam.textContent+' · 스팀 프로필 열기');
+    line.append(steam);
+    for(const device of all('.device-summary',source)){
+      const wrap=el('span','device-summary');
+      const b=$('[data-library]',device).cloneNode(false);
+      const total=el('span','record-total');
+      total.append(...$('.record-total',device).cloneNode(true).childNodes);
+      b.append($('h3',device).textContent+' ',total);
+      total.id='total-'+b.dataset.library;
+      b.setAttribute('aria-describedby',total.id);
+      wrap.append(b);line.append(wrap);
     }
     return line;
   }
 
   function mountIntro(i,shelf,source,picks,covers){
-    const history=histories[i],head=$('.medium-head',source);
+    const head=$('.medium-head',source);
     const name=$('h4',head).textContent,lead=$('.medium-lead',head).textContent;
     const section=shelf.closest('.sec'),idx=i===2?1:0;
     all('.mh',section)[idx].textContent=name;
     all('.lead',section)[idx].textContent=lead;
     const intro=el('div','record-intro');
     const hint=el('div','hint');
-    if(i===0){
-      hint.append(el('strong','',name));
-      const opening=el('p','record-opening',lead.split(/(?<=\.)\s/)[0]);
-      const more=historyButton(i,'이어 읽기','record-more');
-      more.setAttribute('aria-label',name+' 이어 읽기');
-      opening.append(' ',more);intro.append(hint,opening,summary(i,source));
-    }else{
+    shelf.prepend(intro);
+    if(i!==0){
       const film=i===1;
       const label=el('h3','shelf-name',film?'영화와 시리즈':'책');
       label.id='shelf-label-'+i;
-      const count=el('span','shelf-count',picks.length+(film?'편':'권'));
-      hint.append(label,count);
+      hint.append(label,el('span','shelf-count',picks.length+(film?'편':'권')));
       shelf.setAttribute('role','group');
       shelf.setAttribute('aria-labelledby',label.id);
-      intro.append(hint,historyButton(i,film?'감상 목록':'독서 목록','read-more shelf-list'));
-      if(film)media.append(summary(i,source));
+      intro.append(hint,$('.medium-lead',head));
+      if(film)watchaProfile(source);
+      return;
     }
-    shelf.prepend(intro);
-    history.append(head);
-    if(i===0){
-      const scene=$('.steam-scene',source),img=$('img',scene);
-      const enlarge=el('a','zm');enlarge.href=img.getAttribute('src');
-      img.before(enlarge);enlarge.append(img);
-      history.append($('.record-spread',source));
-      document.body.append($('#play-library',source));
-    }else if(i===1){
-      const capture=$('.cinema-capture',source),image=$('#watcha-profile-view img',source);
-      const profile=el('div','cinema-record');
-      capture.removeAttribute('command');capture.removeAttribute('commandfor');
-      read.bind(capture);
-      capture.onclick=()=>read.picture(capture,profile,image.getAttribute('src'),image.alt);
-      profile.append($('.cinema-record-body',source));history.append(profile);
-    }
+
+    // Only the game history includes a separate device library and title index.
+    const history=el('div','record-history'),playHistory=el('div','record-host');
+    const stash=el('div','record-archive');
+    stash.hidden=true;stash.append(history);document.body.append(stash);
+    shelf.before(playHistory);
+    const title=$('.medium-title',source).textContent;
+    const historyButton=(label,cls)=>disclosure(i,label,trigger=>
+      read(title,[history],'history-page',trigger,playHistory),cls);
+    $('#play .sh').append(historyButton('플레이 이력'));
+    hint.append(el('strong','',name));
+    const opening=el('p','record-opening',lead.split(/(?<=\.)\s/)[0]);
+    const more=historyButton('이어 읽기','record-more');
+    more.setAttribute('aria-label',name+' 이어 읽기');
+    opening.append(' ',more);intro.append(hint,opening,playStats(source));
+    const scene=$('.steam-scene',source),img=$('img',scene);
+    const enlarge=el('a','zm');enlarge.href=img.getAttribute('src');
+    img.before(enlarge);enlarge.append(img);
+    history.append(head,$('.record-spread',source));
+    document.body.append($('#play-library',source));
     const list=el('div','record-index');
     picks.forEach((pick,k)=>{
       const b=button('',()=>{
-        read.close(i===0?playHistory:hosts[i]);
+        read.close(playHistory);
         covers[k].click();covers[k].focus({preventScroll:true});
         const top=$('.top').offsetHeight+12;
         const first=$('.obr .ob',shelf)||covers[0];

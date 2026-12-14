@@ -60,20 +60,17 @@ html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;bo
 .record-history h4{font-size:clamp(18px,1.6vw,23px);line-height:1.35;letter-spacing:-.035em;margin:0;color:white}
 .record-history .medium-lead{font-size:16px;line-height:1.75;margin:10px 0 0;color:#dfebff}
 .record-history .record-spread{display:grid;gap:12px}
-.record-history :is(.steam-record,.cinema-record-body){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:20px}
-.record-history :is(.steam-scene,.cinema-capture){margin:0;padding:0;color:#c5d4ee;font-size:13px;line-height:1.5;background:none;border:0;text-align:left;cursor:zoom-in}
-.record-history :is(.steam-scene,.cinema-capture) img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:6px}
-.record-history :is(.steam-heading,.cinema-record-head){display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
-.record-history :is(.steam-heading,.cinema-record-head) a{font-size:14px}
-.record-history :is(.steam-heading,.cinema-record-head,.device-summary) h3{font-size:19px;margin:0}
+.record-history .steam-record{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:20px}
+.record-history .steam-scene{margin:0;padding:0;color:#c5d4ee;font-size:13px;line-height:1.5;background:none;border:0;text-align:left;cursor:zoom-in}
+.record-history .steam-scene img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:6px}
+.record-history .steam-heading{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.record-history .steam-heading a{font-size:14px}
+.record-history :is(.steam-heading,.device-summary) h3{font-size:19px;margin:0}
 .record-history .steam-heading img{width:24px;height:24px;filter:brightness(0) invert(1)}
-.record-history :is(.record-total,.cinema-stats dd){font-size:27px;font-weight:750;letter-spacing:-.04em;margin:0;color:#fff}
-.record-history :is(.record-total,.cinema-stats dd) small,.record-history .approx{font-size:15px;margin-inline:4px;color:#cee1fa}
-.record-history :is(.record-basis,.library-generations,.metric-label,.steam-games,.cinema-stats dt){font-size:14px;color:#c1d5f5;margin:6px 0;line-height:1.5}
+.record-history .record-total{font-size:27px;font-weight:750;letter-spacing:-.04em;margin:0;color:#fff}
+.record-history .record-total small,.record-history .approx{font-size:15px;margin-inline:4px;color:#cee1fa}
+.record-history :is(.record-basis,.library-generations,.metric-label,.steam-games){font-size:14px;color:#c1d5f5;margin:6px 0;line-height:1.5}
 .record-history .metric-label{margin-top:16px}
-.record-history .cinema-stats{display:flex;gap:22px}
-.record-history .cinema-distribution{display:grid;height:5px;border-radius:5px;overflow:hidden;background:#8a9ce0}
-.record-history .cinema-distribution span:first-child{background:var(--ice)}
 .record-history .device-records{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;margin:0;list-style:none}
 .record-history .device-records li{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:18px;background:#0c1530;border-radius:12px}
 .record-history .device-art{width:20%;flex:none;display:grid;gap:8px}
@@ -102,7 +99,7 @@ html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;bo
   .folio .review-title{gap:3px 9px}
   .folio .review-title .overline,.folio .review-author{font-size:13px}
   .folio .main .shelf .review-copy .inline-actions>*{font-size:14px}
-  .record-history :is(.steam-record,.cinema-record-body,.device-records,.record-index){grid-template-columns:minmax(0,1fr);gap:10px}
+  .record-history :is(.steam-record,.device-records,.record-index){grid-template-columns:minmax(0,1fr);gap:10px}
   .record-history .device-records li{padding:12px}
   .record-history .medium-lead{font-size:15px}
   .record-history .index-entry{font-size:15px}
@@ -114,8 +111,15 @@ html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;bo
   gap:clamp(10px,1.6svh,20px) clamp(20px,2.3vw,38px);padding-block:clamp(16px,3.5svh,52px)
 }
 .folio #media>.sh{grid-area:1/1/2/-1;flex-wrap:wrap;gap:4px 12px}
-.folio #media .sh .record-stats{margin-left:auto}
-.folio #media .sh .cinema-profile{font-size:clamp(12px,1.02vw,15px)}
+.folio #media .sh .record-stats{margin-left:auto;column-gap:12px}
+.folio #media .sh .record-stats :is(a,button){font-size:clamp(13px,1.02vw,15px)}
+.folio #media .sh .cinema-profile:after{
+  content:"↗";width:auto;height:auto;border:0;margin:0 0 0 2px;line-height:1;transform:none
+}
+.folio #media .sh .record-stats .read-more{padding:0 0 0 12px;position:relative;min-height:36px}
+.folio #media .sh .record-stats .read-more:before{
+  content:"";position:absolute;inset:30% auto 30% 0;border-left:1px solid var(--line)
+}
 :root.orbit.folio .main.col>#media.sec>.shelf{
   grid-column:1;grid-row:2;align-self:stretch;min-width:0;gap:0;
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;
@@ -123,16 +127,21 @@ html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;bo
 }
 :root.orbit.folio .main.col>#media.sec>.shelf.bk{grid-column:2;--scene-color:#efca9e}
 .folio #media .shelf .record-intro{
-  display:flex;justify-content:space-between;align-items:center;margin:0;gap:6px;flex-wrap:wrap
+  display:grid;align-content:start;margin:0 0 10px;gap:6px
 }
 .folio #media .shelf .hint{display:flex;align-items:baseline;gap:8px}
 .folio #media .shelf-name{font-size:clamp(18px,1.45vw,23px);font-weight:700;letter-spacing:-.04em;margin:0;color:#fbfcff}
 .folio #media .shelf-count{font-size:14px;letter-spacing:0;color:var(--scene-color)}
-.folio #media .shelf .shelf-list{
-  display:inline-flex;align-items:center;padding:6px 0;min-height:38px;border:0;aspect-ratio:auto;opacity:1;
-  color:#d6e5ff;background:none;box-shadow:none;overflow:visible;transform:none;font-size:14px
+.folio #media .record-intro .medium-lead{
+  margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.56;color:#dce6f9;
+  letter-spacing:-.02em;text-wrap:pretty
 }
-.folio #media .shelf-list:is(:hover,[aria-expanded=true]){color:var(--scene-color)}
+@media(min-width:901px){
+  /* Align the objects, covers and reviews even when the two introductions wrap differently. */
+  @supports(grid-template-rows:subgrid){
+    :root.orbit.folio .main.col>#media.sec>.shelf{grid-row:2/span 4;grid-template-rows:subgrid}
+  }
+}
 :root.orbit.folio .main #media.sec .shelf :is(.obr,.cv){
   display:grid;grid-column:1/-1;gap:clamp(8px,.88vw,14px);margin:0;position:relative
 }
