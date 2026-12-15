@@ -72,7 +72,7 @@ for (const viewer of document.querySelectorAll('.deck-viewer')) {
     iframe.src = tab.dataset.src;
     iframe.title = tab.dataset.title + ' 원본';
     link.href = tab.dataset.href;
-    link.textContent = tab.dataset.title + ' 새 창에서 열기 ↗';
+    link.textContent = tab.dataset.title + ' 원본 보기 ↗';
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(t));
