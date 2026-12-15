@@ -104,3 +104,8 @@ main .build-picks {flex-wrap:wrap}
 
 #lead .cc-tools {margin:20px 0 0;border-top:1px solid var(--line);padding:15px 0 0;font-size:15px;line-height:1.75}
 #lead .cc-tools b {margin-right:12px}
+
+main .cc-more {margin-block:16px 25px}
+main .cc-more .design-notes {padding-block:12px 18px;line-height:1.7}
+main .cc-more li+li {margin-top:10px}
+main .cc-common {margin-top:26px}
