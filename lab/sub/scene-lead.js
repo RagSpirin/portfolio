@@ -101,7 +101,7 @@
   const layers = new Set();
   let playing, frame = 0, previous = 0, elapsed = 0, sharedKit;
   function request() {
-    if (!frame && !document.hidden) frame = requestAnimationFrame(paint);
+    if (layers.size && !frame && !document.hidden) frame = requestAnimationFrame(paint);
   }
   function paint(now) {
     frame = 0;
@@ -116,7 +116,7 @@
       catch (error) { layers.delete(draw); console.warn('배경 효과를 중단했습니다.', error); }
     }
   }
-  window.pfAmbient = {
+  window.pfAmbient ??= {
     // Slow only idle movement. Input feedback and chapter changes use real time.
     rate: .32,
     add(draw) { layers.add(draw); request(); },
@@ -131,7 +131,7 @@
     motion.setAttribute('aria-label', motion.title);
     motion.replaceChildren(icon(on ? 'pause' : 'play'));
     previous = 0;
-    request();
+    window.pfAmbient.request();
   }
   function restoreMotion() {
     let option;
@@ -627,7 +627,7 @@
   // Insert after the current row, not inside a thumbnail or its caption.
   function row(link) {
     return link.closest([
-      '.docs-list-rows > li','.note-gallery','.sequence','.reel-grid','.story-view','.tl-shots',
+      '.cc-comparison','.docs-list-rows > li','.note-gallery','.sequence','.reel-grid','.story-view','.tl-shots',
       '.case-feature','.archive-grid','.level-plan-body','.route-zones-head','.zone','.pursuer-shots',
       '.chase-review','.pm-step-shots','.doc-originals','.level-source','.pin-loop-photos',
       '.pin-board-photos','.examples','.cue-sheet','.sl-cover'
