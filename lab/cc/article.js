@@ -83,3 +83,56 @@ for (const viewer of document.querySelectorAll('.deck-viewer')) {
     });
   });
 }
+
+(() => {
+  // Each pair shows an actual build capture. Keep comparisons inline, including zoom.
+  const build = document.getElementById('cc-build');
+  const switches = [...build.querySelectorAll('.cc-switch button')];
+  const frames = build.querySelectorAll('.cc-frame');
+  function setZoom(frame, on) {
+    const label = on ? '축소' : '확대';
+    frame.setAttribute('aria-expanded', String(on));
+    frame.setAttribute('aria-label', frame.querySelector('img').alt + ' ' + label);
+    frame.querySelector('.cc-size').textContent = label + (on ? ' ⤡' : ' ⤢');
+    const pan = frame.querySelector('.cc-pan');
+    pan.scrollLeft = on ? (pan.scrollWidth - pan.clientWidth) / 2 : 0;
+  }
+  for (const frame of frames) {
+    frame.addEventListener('click', () => {
+      const zoom = frame.getAttribute('aria-expanded') !== 'true';
+      for (const item of frames) {
+        if (item === frame || item.getAttribute('aria-expanded') === 'true') setZoom(item, item === frame && zoom);
+      }
+      if (zoom && frame.querySelector('.cc-pan').scrollWidth <= frame.clientWidth) {
+        frame.scrollIntoView({block:'center', behavior:'instant'});
+      } else {
+        frame.scrollIntoView({block:'nearest', behavior:'instant'});
+      }
+    });
+    frame.addEventListener('keydown', event => {
+      if (frame.getAttribute('aria-expanded') !== 'true') return;
+      if (event.key === 'Escape') frame.click();
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        frame.querySelector('.cc-pan').scrollLeft += event.key === 'ArrowLeft' ? -80 : 80;
+      }
+    });
+  }
+  switches.forEach((button, i) => {
+    button.addEventListener('click', () => {
+      for (const frame of build.querySelectorAll('.cc-frame[aria-expanded=true]')) setZoom(frame, false);
+      for (const option of switches) {
+        option.setAttribute('aria-pressed', String(option === button));
+        document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
+      }
+    });
+    button.addEventListener('keydown', event => {
+      const to = {ArrowLeft:i - 1, ArrowRight:i + 1, Home:0, End:switches.length - 1}[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      const next = switches[(to + switches.length) % switches.length];
+      next.focus({preventScroll:true});
+      next.click();
+    });
+  });
+})();

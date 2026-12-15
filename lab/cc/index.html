@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><script>if(location.pathname.endsWith('/lab/cc'))history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash)</script><base href="../../curtaincall/"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f6">
-<title>커튼콜, 주형락 게임 기획 포트폴리오</title><meta name="description" content="4인 팀장 주형락의 커튼콜 포트폴리오. 외줄타기 협동 묘기 설계, 인간 대포 협동 재설계와 탈출로의 분기, 합류, 추격 기획 및 구현."><link rel="stylesheet" href="../typography.css"><link rel="stylesheet" href="style.css?v=document-captures"><link rel="stylesheet" href="exhibits.css"><script defer src="exhibits.js"></script><link rel="stylesheet" href="../portfolio-color.css"><link rel="stylesheet" href="../portfolio-finish.css"><link rel="stylesheet" href="../resume-navigation.css"><link rel="stylesheet" href="../claude-polish.css"><link rel="stylesheet" href="../mentor-feedback.css"><link rel="stylesheet" href="docs/section.css">
+<title>커튼콜, 주형락 게임 기획 포트폴리오</title><meta name="description" content="커튼콜은 2~4명의 서커스 단원이 공연에서 익힌 묘기로 공장을 탈출하는 협동 게임입니다. 팀장 주형락이 맡은 기획과 구현, 공모전 시연 영상, 0.9.6 빌드 화면과 플레이테스트 기록을 담았습니다."><link rel="stylesheet" href="../typography.css"><link rel="stylesheet" href="style.css?v=document-captures"><link rel="stylesheet" href="exhibits.css"><script defer src="exhibits.js"></script><link rel="stylesheet" href="../portfolio-color.css"><link rel="stylesheet" href="../portfolio-finish.css"><link rel="stylesheet" href="../resume-navigation.css"><link rel="stylesheet" href="../claude-polish.css"><link rel="stylesheet" href="../mentor-feedback.css"><link rel="stylesheet" href="docs/section.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/cc/light.css"><link rel="stylesheet" href="../lab/home/topbar.css"><link rel="stylesheet" href="../lab/sub/glass.css">
 <link rel="stylesheet" href="../lab/preview/sky.css">
 <link rel="stylesheet" href="../lab/sub/scene-lead.css">
@@ -13,43 +13,43 @@
 <header class="resume-navigation" id="scene-header"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../lab/preview/index.html"><span aria-hidden="true">←</span> 이력서</a><nav class="sl-pages" aria-label="작업과 경험 목록"><a href="../lab/cc/index.html" aria-current="page">커튼콜</a><a href="../lab/sub/pinball/index.html">핀볼</a><a href="../lab/sub/axe/index.html">전투 분석</a><a href="../lab/sub/golem/index.html">G’olem</a><a href="../lab/sub/qa/index.html">QA 일지</a><a href="../lab/sub/council/index.html">학생회</a></nav><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
 <section id="scene-lead" aria-label="커튼콜 주요 장면">
   <div class="sl-dark"><div class="sl-box">
-    <div class="sl-line"><span class="sl-label">PC · 2~4인 협동 탈출 게임</span><span>4인 팀장 · 게임 원안, 묘기 규칙과 탈출로 설계</span></div>
+    <div class="sl-line"><span class="sl-label">Windows PC · 2~4인 협동 탈출 게임</span><span>4인 팀장 · 게임 기획 및 구현 · Unity 6</span></div>
     <div class="sl-stage">
       <div class="sl-left">
         <div class="sl-stack" id="cc-player">
       <figure id="sl-still-0" aria-hidden="true" inert>
-        <button class="sl-media" type="button" aria-label="외줄타기 영상 재생, 8초" data-film="assets/m3-tightrope.mp4"><img src="assets/m3-tightrope.webp" alt="3차 플레이테스트 · 두 단원의 외줄타기"><span class="sl-play"><i></i>외줄타기 <time datetime="PT8S">0:08</time></span></button>
-        <figcaption><span>3차 플레이테스트 · 두 단원의 외줄타기</span><button type="button" data-enlarge>사진 확대 ⤢</button></figcaption>
+        <button class="sl-media" type="button" aria-label="외줄타기 재생, 18초" data-film="../lab/cc/media/balance.mp4"><img src="../lab/cc/media/balance.webp" alt="불 고리와 외줄을 건너는 단원들"><span class="sl-play"><i></i>외줄타기 <time datetime="PT18S">0:18</time></span></button>
+        <figcaption><span>공모전 시연 · 불 고리와 외줄을 건너는 단원들</span><button type="button" data-enlarge>사진 확대 ⤢</button></figcaption>
       </figure>
       <figure id="sl-still-1" aria-hidden="true" inert>
-        <button class="sl-media" type="button" aria-label="인간 대포 영상 재생, 9초" data-film="assets/m3-cannon-catch.mp4"><img src="assets/m3-cannon-catch.webp" alt="3차 플레이테스트 · 트램펄린으로 동료 받기"><span class="sl-play"><i></i>인간 대포 <time datetime="PT9S">0:09</time></span></button>
-        <figcaption><span>3차 플레이테스트 · 트램펄린으로 동료 받기</span><button type="button" data-enlarge>사진 확대 ⤢</button></figcaption>
+        <button class="sl-media" type="button" aria-label="인간 대포 재생, 20초" data-film="../lab/cc/media/flight.mp4"><img src="../lab/cc/media/flight.webp" alt="공연장 위로 날아가는 단원과 지상의 동료"><span class="sl-play"><i></i>인간 대포 <time datetime="PT20S">0:20</time></span></button>
+        <figcaption><span>공모전 시연 · 공연장 위로 날아가는 단원과 지상의 동료</span><button type="button" data-enlarge>사진 확대 ⤢</button></figcaption>
       </figure>
       <figure id="sl-still-2" aria-hidden="true" inert>
-        <button class="sl-media" type="button" aria-label="탈출로 영상 재생, 34초" data-film="assets/m3-escape-cannon-conveyor-chase.mp4"><img src="assets/m3-golem-fork.webp" alt="3차 플레이테스트 · 공장 안 갈림길과 추격자"><span class="sl-play"><i></i>탈출로 <time datetime="PT34S">0:34</time></span></button>
-        <figcaption><span>3차 플레이테스트 · 공장 안 갈림길과 추격자</span><button type="button" data-enlarge>사진 확대 ⤢</button></figcaption>
+        <button class="sl-media" type="button" aria-label="탈출로 재생, 15초" data-film="../lab/cc/media/pursuit.mp4"><img src="../lab/cc/media/pursuit.webp" alt="추격자가 다가오는 공장에서 대포를 타는 단원"><span class="sl-play"><i></i>탈출로 <time datetime="PT15S">0:15</time></span></button>
+        <figcaption><span>공모전 시연 · 추격자가 다가오는 공장에서 대포를 타는 단원</span><button type="button" data-enlarge>사진 확대 ⤢</button></figcaption>
       </figure>
       <figure id="sl-still-all" aria-hidden="false">
-        <button class="sl-media" type="button" aria-label="커튼콜 전체 플레이 영상 재생, 53초" data-film="../lab/preview/curtaincall-gameplay.mp4"><img src="assets/m3-tightrope-duet.webp" alt="커튼콜 3차 플레이테스트 · 두 단원이 공연장에서 외줄을 건너는 장면" fetchpriority="high"><span class="sl-play"><i></i>전체 플레이 영상 <time datetime="PT53S">0:53</time></span></button>
-        <figcaption><span>3차 플레이테스트 · 공연에서 탈출까지</span><button type="button" data-enlarge>사진 확대 ⤢</button></figcaption>
+        <button class="sl-media" type="button" aria-label="공모전 시연 영상 재생, 2분 19초" data-film="../lab/cc/media/demo-095.mp4"><img src="../lab/cc/media/demo-095.webp" alt="두 단원이 목마를 타고 외줄을 건너는 모습" fetchpriority="high"><span class="sl-play"><i></i>공모전 시연 영상 <time datetime="PT2M19S">2:19</time></span></button>
+        <figcaption><span>공모전 시연 · 두 단원이 목마를 타고 외줄을 건너는 모습</span><button type="button" data-enlarge>사진 확대 ⤢</button></figcaption>
       </figure>
         </div>
         <div class="cc-video-bar">
-          <h3 id="cc-clips-title">장면별 플레이 영상</h3>
-          <button id="cc-full" type="button" aria-label="전체 영상 재생, 53초" aria-pressed="true" aria-controls="cc-player sl-copy-all"><i aria-hidden="true">▶</i>전체 영상 <time datetime="PT53S">0:53</time></button>
+          <h3 id="cc-clips-title">장면별 영상 <small>시연 빌드 0.9.5</small></h3>
+          <button id="cc-full" type="button" aria-label="전체 영상 재생, 2분 19초" aria-pressed="true" aria-controls="cc-player sl-copy-all"><i aria-hidden="true">▶</i>전체 영상 <time datetime="PT2M19S">2:19</time></button>
         </div>
         <div class="sl-steps" role="group" aria-labelledby="cc-clips-title">
-          <button type="button" data-step="0" aria-label="외줄타기 재생, 8초" aria-pressed="false" aria-controls="cc-player sl-copy-0">
-            <span class="cc-thumb"><img src="assets/m3-tightrope.webp" alt=""><i aria-hidden="true">▶</i></span>
-            <span class="cc-clip-name">외줄타기</span><time datetime="PT8S">0:08</time>
+          <button type="button" data-step="0" aria-label="외줄타기 재생, 18초" aria-pressed="false" aria-controls="cc-player sl-copy-0">
+            <span class="cc-thumb"><img src="../lab/cc/media/balance.webp" alt=""><i aria-hidden="true">▶</i></span>
+            <span class="cc-clip-name">외줄타기</span><time datetime="PT18S">0:18</time>
           </button>
-          <button type="button" data-step="1" aria-label="인간 대포 재생, 9초" aria-pressed="false" aria-controls="cc-player sl-copy-1">
-            <span class="cc-thumb"><img src="assets/m3-cannon-catch.webp" alt=""><i aria-hidden="true">▶</i></span>
-            <span class="cc-clip-name">인간 대포</span><time datetime="PT9S">0:09</time>
+          <button type="button" data-step="1" aria-label="인간 대포 재생, 20초" aria-pressed="false" aria-controls="cc-player sl-copy-1">
+            <span class="cc-thumb"><img src="../lab/cc/media/flight.webp" alt=""><i aria-hidden="true">▶</i></span>
+            <span class="cc-clip-name">인간 대포</span><time datetime="PT20S">0:20</time>
           </button>
-          <button type="button" data-step="2" aria-label="탈출로 재생, 34초" aria-pressed="false" aria-controls="cc-player sl-copy-2">
-            <span class="cc-thumb"><img src="assets/m3-golem-fork.webp" alt=""><i aria-hidden="true">▶</i></span>
-            <span class="cc-clip-name">탈출로</span><time datetime="PT34S">0:34</time>
+          <button type="button" data-step="2" aria-label="탈출로 재생, 15초" aria-pressed="false" aria-controls="cc-player sl-copy-2">
+            <span class="cc-thumb"><img src="../lab/cc/media/pursuit.webp" alt=""><i aria-hidden="true">▶</i></span>
+            <span class="cc-clip-name">탈출로</span><time datetime="PT15S">0:15</time>
           </button>
         </div>
       </div>
@@ -57,36 +57,128 @@
         <div class="sl-kicker">커튼콜</div>
         <div class="sl-stack" aria-live="polite">
       <article id="sl-copy-0" data-target="rope-findings" data-action="외줄 테스트 기록" aria-hidden="true" inert>
-        <h2>첫 테스트에서는 여섯 번 모두 외줄에서 떨어졌습니다</h2>
+          <h2>두 사람이 한 줄 위에서 균형을 잡습니다</h2>
         <p>동료를 어깨에 태우고 외줄을 걸으면 위에 탄 사람이 기울이는 쪽으로 둘 다 쏠립니다. 첫 공연에서 바로 균형을 맞추기 어려워, 둘이 짧은 줄에서 먼저 연습하는 리허설을 제안했습니다.</p>
-        <div class="sl-result"><b>두 번째 테스트에서 12회 중 4회 완주</b>담당 팀원이 리허설을 구현했습니다. 두 번째 테스트에서는 회전 톱 앞에 추락이 몰려 다음에 손볼 구간을 좁혔습니다.</div>
+          <div class="sl-result"><b>리허설을 도입한 이유</b>첫 테스트에서는 여섯 번 모두 떨어졌습니다. 팀원이 짧은 연습 코스를 구현한 뒤 두 번째 테스트에서는 12번 중 4번 완주했습니다.</div>
       </article>
       <article id="sl-copy-1" data-target="cannon-findings" data-action="역할별 테스트 기록" aria-hidden="true" inert>
         <h2>동료가 봉을 잡은 사이에 트램펄린을 옮깁니다</h2>
         <p>첫 테스트 때는 한 사람이 대포를 타고 날아가면 동료는 기다릴 수밖에 없었습니다. 그래서 공중에 뜬 사람이 봉을 잡고 있는 동안만 지상의 톱이 멈추게 했습니다. 그사이 동료는 트램펄린을 밀고 지나가 날아오는 사람을 받습니다.</p>
-        <div class="sl-result"><b>첫 테스트 2회 모두 실패, 두 번째는 3회 중 2회 성공</b>두 번째 테스트 설문에 응한 10명 모두 자신이 맡은 역할을 이해했다고 답했습니다.</div>
+          <div class="sl-result"><b>두 역할을 나눈 뒤</b>첫 테스트에서는 두 번 모두 실패했습니다. 두 번째 테스트에서는 세 번 중 두 번 성공했고, 설문에 참여한 10명 모두 자기 역할을 이해했다고 답했습니다.</div>
       </article>
       <article id="sl-copy-2" data-target="m3-playtest" data-action="추격 테스트 결과" aria-hidden="true" inert>
-        <h2>탈출로를 세 갈래로 나누고 추격자를 배치했습니다</h2>
+          <h2>쫓기면서도 동료를 기다릴 방법이 필요했습니다</h2>
         <p>하나뿐인 이동봉 앞에 줄이 생겨, 컨베이어 구간을 각자 다른 길로 건넌 뒤 다시 만나도록 설계했습니다. 8분 제한을 없애고 먼저 건넌 사람이 추격자를 유인해 동료에게 시간을 벌어 줄 수 있게 했습니다.</p>
         <div class="sl-result"><b>추격을 즐긴 12명 모두 첫 행동에 대한 안내를 원했습니다</b>다음 테스트에서는 작업등으로 배선을 비추고, 추격자가 나타난 직후 두 사람이 어디로 향하고 어떤 말을 주고받는지 확인할 계획입니다.</div>
       </article>
-      <article id="sl-copy-all" data-target="lead" data-action="맡은 일과 개발 과정" aria-hidden="false">
-        <h2>서커스 무대에서 익힌 묘기로 동료와 함께 탈출합니다</h2>
-        <p>단원들은 공연으로 돈을 모으고 대기실에서 탈출 단서를 찾습니다. 무대에서는 동료를 어깨에 태우고 외줄을 건넙니다. 공장에서는 대포를 타고 날아가 외줄 위에 착지해야 합니다.</p>
-        <div class="sl-result"><b>제가 맡은 기획과 구현</b>외줄 위에서 두 사람의 움직임이 균형에 미치는 영향을 설계했습니다. 인간 대포의 발사와 착지 동작, 공장 탈출로는 Unity로 직접 구현했습니다.</div>
+      <article id="sl-copy-all" data-target="cc-build" data-action="0.9.6 플레이 화면 비교" aria-hidden="false">
+          <h2>서커스에 갇힌 단원들이 공연이 끝나면 탈출을 준비합니다</h2>
+          <p>친구와 외줄을 건너고 인간 대포 묘기를 펼쳐 공연 수익을 모읍니다. 한 번 더 무대에 올라 치료비를 벌지, 지금 가진 장비로 공장을 빠져나갈지 함께 정합니다.</p>
+          <div class="sl-result"><b>제가 맡은 일</b>게임 원안과 외줄타기 규칙을 설계했습니다. 인간 대포는 두 사람이 역할을 나눠 맡도록 다시 기획해 구현했고, 지하 공장의 탈출로와 추격자는 혼자 설계하고 만들었습니다.</div>
       </article>
         </div>
-        <div class="sl-actions"><a class="sl-jump" href="../lab/cc/index.html#lead">맡은 일과 개발 과정 ↓</a><a href="https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG" target="_blank" rel="noopener noreferrer">기획서 원본 ↗</a></div>
+        <div class="sl-actions"><a class="sl-jump" href="../lab/cc/index.html#cc-build">0.9.6 플레이 화면 비교 ↓</a><a href="https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG" target="_blank" rel="noopener noreferrer">기획서 원본 ↗</a></div>
       </div>
     </div>
   </div></div>
   <div class="sl-box">
-    <div class="sl-dip">
-      <div><h3>제가 맡은 기획과 구현</h3><p>게임 원안과 묘기 규칙을 짜고, 인간 대포의 발사와 착지 동작을 구현했습니다. 공장 탈출로는 갈림길부터 추격자의 동선까지 혼자 설계해 Unity로 만들었습니다.</p></div>
-      <div><h3>공연에서 배운 묘기를 탈출에 쓰는 방법</h3><p>공연으로 자금을 모으고 대기실에서 탈출 단서를 찾는 게임입니다. 탈출로 첫 구간에서는 대포로 날아가 외줄에 착지한 뒤, 줄 끝에서 봉을 잡고 다음 발판으로 넘어갑니다.</p></div>
-    </div>
-    <nav class="sl-index" aria-label="상세 문서 목차"><a href="../lab/cc/index.html#main">본문 읽기 ↓</a><a href="../lab/cc/index.html#lead">담당 범위</a><a href="../lab/cc/index.html#origin">기획의 출발</a><a href="../lab/cc/index.html#overview">진행 구조</a><a href="../lab/cc/index.html#stage-wire">플레이 영상</a><a href="../lab/cc/index.html#case-tightrope">외줄타기</a><a href="../lab/cc/index.html#case-cannon">인간 대포</a><a href="../lab/cc/index.html#case-route">탈출로</a><a href="../lab/cc/index.html#team-log">팀 운영</a><a href="../lab/cc/index.html#documents">기획서 원문</a></nav>
+    <section id="cc-build" aria-labelledby="cc-build-title">
+      <div class="cc-heading">
+        <div>
+          <p class="cc-edition">공모전 제출 빌드 0.9.6　·　2026. 12. 15</p>
+          <h2 id="cc-build-title">두 장면으로 보는 플레이 설계</h2>
+        </div>
+        <div class="cc-switch" role="group" aria-label="비교할 장면">
+          <button type="button" aria-pressed="true" aria-controls="cc-pair-0">외줄타기</button>
+          <button type="button" aria-pressed="false" aria-controls="cc-pair-1">인간 대포</button>
+          <button type="button" aria-pressed="false" aria-controls="cc-pair-2">동료 구조</button>
+          <button type="button" aria-pressed="false" aria-controls="cc-pair-3">공간 연출</button>
+        </div>
+      </div>
+      <div id="cc-pair-0" class="cc-pair" role="group" aria-label="외줄타기">
+        <figure>
+          <button class="cc-frame" type="button" aria-expanded="false" aria-label="목마를 타고 불 고리로 향하는 두 단원 확대">
+            <span class="cc-pan"><img src="../lab/cc/media/on-rope.webp" alt="목마를 타고 불 고리로 향하는 두 단원" width="2560" height="1440" loading="lazy" decoding="async"></span>
+            <span class="cc-size" aria-hidden="true">확대 ⤢</span>
+          </button>
+          <figcaption><strong>공연장</strong><span>둘이 한 줄에 올라 관객의 호응을 얻습니다. 위에 탄 단원이 기울면 아래 단원도 균형을 다시 잡아야 합니다.</span></figcaption>
+        </figure>
+        <figure>
+          <button class="cc-frame" type="button" aria-expanded="false" aria-label="공장 안에서 착지한 단원과 나란히 뻗은 외줄 세 가닥 확대">
+            <span class="cc-pan"><img src="../lab/cc/media/landing.webp" alt="공장 안에서 착지한 단원과 나란히 뻗은 외줄 세 가닥" width="2560" height="1440" loading="lazy" decoding="async"></span>
+            <span class="cc-size" aria-hidden="true">확대 ⤢</span>
+          </button>
+          <figcaption><strong>탈출로</strong><span>대포에서 날아온 단원이 좁은 줄에 착지합니다. 착지한 뒤에는 무대에서 익힌 균형 잡기로 다음 봉까지 이동합니다.</span></figcaption>
+        </figure>
+      </div>
+      <div id="cc-pair-1" class="cc-pair" role="group" aria-label="인간 대포" hidden>
+        <figure>
+          <button class="cc-frame" type="button" aria-expanded="false" aria-label="불 고리 너머로 날아가는 단원과 바닥의 착지 지점 확대">
+            <span class="cc-pan"><img src="../lab/cc/media/in-air.webp" alt="불 고리 너머로 날아가는 단원과 바닥의 착지 지점" width="2560" height="1440" loading="lazy" decoding="async"></span>
+            <span class="cc-size" aria-hidden="true">확대 ⤢</span>
+          </button>
+          <figcaption><strong>공연장</strong><span>한 명은 대포로 날아가고 다른 한 명은 트램펄린을 옮깁니다. 공중에 뜬 단원이 봉을 잡으면 바닥의 톱이 멈춰 동료가 지나갈 수 있습니다.</span></figcaption>
+        </figure>
+        <figure>
+          <button class="cc-frame" type="button" aria-expanded="false" aria-label="공장 발판의 대포와 건너편의 외줄 확대">
+            <span class="cc-pan"><img src="../lab/cc/media/launch.webp" alt="공장 발판의 대포와 건너편의 외줄" width="2560" height="1440" loading="lazy" decoding="async"></span>
+            <span class="cc-size" aria-hidden="true">확대 ⤢</span>
+          </button>
+          <figcaption><strong>탈출로</strong><span>추격자가 벽을 부수고 들어옵니다. 대포에 타기 전에 건너편 외줄이 보여야 어디로 날아갈지 결정할 수 있어 발사대와 발판의 위치를 맞췄습니다.</span></figcaption>
+        </figure>
+      </div>
+      <div id="cc-pair-2" class="cc-pair" role="group" aria-label="동료 구조" hidden>
+        <figure>
+          <button class="cc-frame" type="button" aria-expanded="false" aria-label="외줄 아래 매달려 동료의 도움을 기다리는 단원 확대">
+            <span class="cc-pan"><img src="../lab/cc/media/hanging.webp" alt="외줄 아래 매달려 동료의 도움을 기다리는 단원" width="2560" height="1440" loading="lazy" decoding="async"></span>
+            <span class="cc-size" aria-hidden="true">확대 ⤢</span>
+          </button>
+          <figcaption><strong>미끄러진 순간</strong><span>한 명이 줄 아래에 매달렸습니다. 줄 위에 남은 동료는 균형을 잡으며 가까이 다가가야 합니다.</span></figcaption>
+        </figure>
+        <figure>
+          <button class="cc-frame" type="button" aria-expanded="false" aria-label="줄 위에서 동료를 끌어올리는 두 단원과 구조 진행 표시 확대">
+            <span class="cc-pan"><img src="../lab/cc/media/rescue.webp" alt="줄 위에서 동료를 끌어올리는 두 단원과 구조 진행 표시" width="2560" height="1440" loading="lazy" decoding="async"></span>
+            <span class="cc-size" aria-hidden="true">확대 ⤢</span>
+          </button>
+          <figcaption><strong>다시 줄 위로</strong><span>동료를 끌어올리는 동안 진행 표시가 찹니다. 두 사람이 다시 줄에 올라선 뒤에는 서로의 움직임에 맞춰 균형을 잡습니다.</span></figcaption>
+        </figure>
+      </div>
+      <div id="cc-pair-3" class="cc-pair" role="group" aria-label="공간 연출" hidden>
+        <figure>
+          <button class="cc-frame" type="button" aria-expanded="false" aria-label="붉은 천과 불 고리 사이로 나란히 뻗은 외줄 확대">
+            <span class="cc-pan"><img src="../lab/cc/media/stage.webp" alt="붉은 천과 불 고리 사이로 나란히 뻗은 외줄" width="2560" height="1440" loading="lazy" decoding="async"></span>
+            <span class="cc-size" aria-hidden="true">확대 ⤢</span>
+          </button>
+          <figcaption><strong>공연장</strong><span>점무늬 효과를 키웠더니 뒤쪽 외줄이 잘 보이지 않았습니다. 단원의 옷에 명암을 주고 발판을 밝혀 다음에 밟을 곳이 보이게 했습니다.</span></figcaption>
+        </figure>
+        <figure>
+          <button class="cc-frame" type="button" aria-expanded="false" aria-label="대기실의 중앙 천막과 주변 소품 확대">
+            <span class="cc-pan"><img src="../lab/cc/media/backstage.webp" alt="대기실의 중앙 천막과 주변 소품" width="2560" height="1440" loading="lazy" decoding="async"></span>
+            <span class="cc-size" aria-hidden="true">확대 ⤢</span>
+          </button>
+          <figcaption><strong>대기실</strong><span>공연이 끝나면 단서와 물건을 직접 찾아야 합니다. 대기실 소품 35종을 교체하고 겹친 배치를 고쳤습니다. 화면을 흐리게 하던 효과도 걷어냈습니다.</span></figcaption>
+        </figure>
+      </div>
+      <p class="cc-source">사진은 0.9.6에서 직접 촬영했습니다. 목마와 구조는 한 PC에 동료 캐릭터를 추가해 재현했습니다.</p>
+      <article class="cc-perf">
+        <div>
+          <h3>두 다리를 다치면 왜 화면이 끊겼을까?</h3>
+          <p>단원이 외줄을 기어가며 손을 짚을 때마다, 엄지가 줄을 파고들지 않도록 손의 자세를 54가지씩 비교하고 있었습니다. 기어갈 때만 이 계산을 건너뛰고, 매달릴 때는 손이 줄을 감싸도록 보정을 남겼습니다.</p>
+        </div>
+        <div class="cc-readout">
+          <h4>100ms를 넘긴 프레임 수 <span>변경 전 → 변경 후</span></h4>
+          <div><span>호스트</span><span>25 / 245</span> → <strong>0 / 460</strong></div>
+          <div><span>접속자</span><span>26 / 230</span> → <strong>0 / 461</strong></div>
+        </div>
+        <details>
+          <summary>측정 조건과 남은 문제</summary>
+          <p>한 PC에서 게임을 두 번 실행해 두 플레이어를 연결하고, 한 단원이 두 다리를 다친 채 129m부터 144m 직전까지 이동하는 구간을 비교했습니다. 같은 경로를 자동 입력으로 반복했습니다. 표의 숫자는 100ms를 넘긴 횟수와 해당 구간의 전체 프레임 수입니다. 해상도는 960×540, 프레임 상한은 60fps였습니다.</p>
+          <p>인간 대포에서는 리프트에 다가갈 때 안내 문구를 그리느라 화면이 끊겨 글자를 미리 준비했습니다. 첫 발사와 탈락 투표가 뜰 때는 여전히 지연이 남았습니다. 서로 다른 PC 네 대를 연결한 환경에서는 다시 확인해야 합니다.</p>
+        </details>
+      </article>
+      <p class="cc-source">시연 영상은 팀이 0.9.5로 제작했습니다. 음악은 TOP_SUE의 <a href="https://pixabay.com/music/circus-dark-circus-480944/" rel="noopener noreferrer">Dark Circus ↗</a>입니다.</p>
+    </section>
+    <nav class="sl-index" aria-label="상세 문서 목차"><a href="../lab/cc/index.html#cc-build">화면 비교</a><a href="../lab/cc/index.html#lead">담당 범위</a><a href="../lab/cc/index.html#origin">기획의 출발</a><a href="../lab/cc/index.html#overview">진행 구조</a><a href="../lab/cc/index.html#stage-wire">3차 테스트 영상</a><a href="../lab/cc/index.html#case-tightrope">외줄타기</a><a href="../lab/cc/index.html#case-cannon">인간 대포</a><a href="../lab/cc/index.html#case-route">탈출로</a><a href="../lab/cc/index.html#team-log">팀 운영</a><a href="../lab/cc/index.html#documents">기획서 원문</a></nav>
   </div>
   <div id="sl-view" class="sl-reader" role="region" aria-labelledby="sl-caption" hidden>
     <div><span id="sl-caption"></span><button type="button" data-close>접기 ↑</button></div>
@@ -109,13 +201,14 @@
 <section id="lead" class="profile shell" aria-label="담당 범위">
   <dl>
     <div><dt>팀 운영</dt><dd>개발 순서 결정과 플레이테스트 기준 설정</dd></div>
-<div><dt>담당 씬</dt><dd>탈출로 전 구간 단독 설계와 추격자(골렘) 동선, 외줄타기 규칙 설계, 인간 대포 규칙 구상과 재설계</dd></div>
-    <div><dt>협업 범위</dt><dd>대기실과 리허설은 씬 담당자 제작, 멀티플레이와 보상은 개발 총괄과 연동</dd></div>
-    <div><dt>제작 환경</dt><dd>Unity 6, PC</dd></div>
+    <div><dt>기획과 구현</dt><dd>외줄타기 규칙 설계, 인간 대포 재기획과 구현, 공장 탈출로와 추격자 단독 제작</dd></div>
+    <div><dt>화면과 성능</dt><dd>공연장 조명과 단원 모델 적용, 대기실 소품 교체, 외줄과 인간 대포의 끊김 개선</dd></div>
+    <div><dt>협업 범위</dt><dd>팀원이 초기 묘기 기획서, 대기실, 리허설, UI와 멀티플레이 담당. 개발 담당자와 보상 및 부상 규칙 연동</dd></div>
+
   </dl>
 </section>
-<section class="shell chapter origin" id="origin" aria-labelledby="origin-title"><div class="heading"><div><span class="kicker">Concept &amp; worldview</span><h2 id="origin-title">기획의 출발</h2></div><p>게임 원안, 세계관, 규칙 7개를 직접 구상했습니다. 당시 아이디어 발표와 컨셉 발표에 쓴 자료를 원본 그대로 실었습니다.</p></div>
-<dl class="intent" aria-label="어떤 게임인가"><div><dt>한 문장</dt><dd>미지의 존재에게 가축처럼 지배당하는 서커스 단원이 되어, 목숨 건 공연에서 익힌 기술로 친구들과 탈출하는 협동 게임.</dd></div><div><dt>세계관</dt><dd>서커스장으로 꾸며진 거대한 폐공장. 다치며 아등바등하는 인간을 보려고 5일마다 새 단원을 뽑는다.</dd></div><div><dt>영감</dt><dd>리썰 컴퍼니, PEAK, 도나츠와 서커스, 어메이징 디지털 서커스, 태양의 서커스 KOOZA, 포탈 1 마지막 스테이지, 쇼생크 탈출.</dd></div></dl>
+<section class="shell chapter origin" id="origin" aria-labelledby="origin-title"><div class="heading"><div><span class="kicker">Concept &amp; worldview</span><h2 id="origin-title">기획의 출발</h2></div><p>게임 원안과 규칙 7개를 제안했습니다. 팀 투표를 거쳐 인간에게 공연을 강요하는 AI를 주된 적으로 정했습니다. 아래 발표 자료에는 초기 구상이 담겨 있습니다.</p></div>
+<dl class="intent" aria-label="어떤 게임인가"><div><dt>한 문장</dt><dd>AI에게 공연을 강요받는 서커스 단원들이 무대에서 배운 묘기를 써서 함께 탈출하는 게임.</dd></div><div><dt>세계관</dt><dd>서커스장으로 꾸며진 거대한 폐공장. 이전 단원들이 남긴 낙서와 기록이 탈출의 실마리가 된다.</dd></div><div><dt>영감</dt><dd>리썰 컴퍼니, PEAK, 도나츠와 서커스, 어메이징 디지털 서커스, 태양의 서커스 KOOZA, 포탈 1 마지막 스테이지, 쇼생크 탈출.</dd></div></dl>
 <div class="deck-viewer"><div class="deck-tabs" role="tablist" aria-label="발표 자료"><button type="button" role="tab" aria-selected="true" data-title="아이디어 발표" data-src="https://docs.google.com/presentation/d/1OE6gjcAW5We4EiPAlKbE1xquYTV4qqfdQOzR3eXzveA/embed?start=false&amp;loop=false&amp;delayms=60000" data-href="https://docs.google.com/presentation/d/1OE6gjcAW5We4EiPAlKbE1xquYTV4qqfdQOzR3eXzveA/view">아이디어 발표<small>슬라이드 13장</small></button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-title="컨셉 발표" data-src="https://drive.google.com/file/d/10AOijxDmi6k_2I1jJWWniGCM-LggoGzN/preview" data-href="https://drive.google.com/file/d/10AOijxDmi6k_2I1jJWWniGCM-LggoGzN/view">컨셉 발표<small>PDF 17장</small></button></div><div class="deck-frame"><iframe src="https://docs.google.com/presentation/d/1OE6gjcAW5We4EiPAlKbE1xquYTV4qqfdQOzR3eXzveA/embed?start=false&amp;loop=false&amp;delayms=60000" title="아이디어 발표 원본" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div><p class="doc-originals"><a class="doc-link deck-open" href="https://docs.google.com/presentation/d/1OE6gjcAW5We4EiPAlKbE1xquYTV4qqfdQOzR3eXzveA/view" target="_blank" rel="noopener">아이디어 발표 새 창에서 열기 ↗</a></p></div>
 <div class="origin-steps-wrap"><h3>원안이 바뀐 과정</h3><ol class="level-rules origin-steps"><li><b>묘기부터 검증</b><span>개인 미니 프로젝트에서 외줄, 원통, 그네를 그레이박스(그래픽 없이 기본 도형으로 만든 시험판)로 먼저 확인</span></li><li><b>"서커스단을 키운다" → "시설에서 탈출한다"</b><span>게임의 목표를 서커스단 성장에서 탈출로 변경. 묘기를 조작하는 재미와 부상 위험이 클수록 보상이 커지는 규칙은 유지</span></li><li><b>세대와 흔적</b><span>못 나가면 흔적만 남고 다음 단원이 새로 섞인 시설에 다시 도전</span></li><li><b>컨셉 발표</b><span>기한 5일, 낮 공연과 자유시간 5분, 밤 정비로 이어지는 하루, 안내 없는 탈출</span></li><li><b>개발과 플레이테스트</b><span>외줄타기, 인간 대포, 탈출로를 세 번의 플레이테스트(M1, M2, M3)로 다듬어 2~4인 협동 게임으로 완성</span></li></ol></div></section>
 <section class="shell chapter" id="overview"><div class="heading"><div><span class="kicker">Game overview</span><h2>게임 진행 구조</h2></div><ul class="design-notes">
@@ -123,8 +216,10 @@
   <li>단원들은 공연 수익을 모아 부상을 치료하거나 탈출에 필요한 기물을 삽니다.</li>
   <li>한 번 더 공연해 돈을 벌지, 지금 가진 장비로 탈출할지 함께 결정합니다.</li>
 </ul></div><div class="sequence"><figure class="shot"><a data-expand href="assets/m3-rope.webp"><img loading="lazy" src="assets/m3-rope.webp" alt="공연으로 모은 공동 자금"></a><figcaption><b>공연으로 모은 공동 자금</b><span>외줄에서 한 명이 균형을 잃으면 둘 다 떨어질 수 있습니다. 위험한 길로 갈수록 다칠 가능성도, 성공했을 때 받는 보상도 커집니다.</span></figcaption></figure><figure class="shot"><a data-expand href="assets/m3-explore.webp"><img loading="lazy" src="assets/m3-explore.webp" alt="쉬는 시간의 출구 탐색"></a><figcaption><b>쉬는 시간의 출구 탐색</b><span>공연 사이에는 대기실 안쪽에서 탈출 단서를 찾습니다. 밤에는 부상을 치료하고 장비를 정비해 다음 날을 준비합니다.</span></figcaption></figure><figure class="shot"><a data-expand href="assets/m3-route.webp"><img loading="lazy" src="assets/m3-route.webp" alt="무대에서 익힌 묘기로 탈출"></a><figcaption><b>무대에서 익힌 묘기로 탈출</b><span>마지막 탈출로는 공연에서 익힌 묘기로 건넙니다. 기한을 넘기면 새 단원이 되어 1일차부터 다시 시작합니다.</span></figcaption></figure></div><a class="doc-link" href="https://drive.google.com/file/d/1kSnF70bFovhWSt7bgkZG6gKDMSUM5rCb/view" data-original="https://drive.google.com/file/d/1kSnF70bFovhWSt7bgkZG6gKDMSUM5rCb/preview" rel="noopener">컨셉 기획서 원문 ↗</a><dl class="intent" aria-label="기획 의도"><div><dt>출발한 질문</dt><dd>서커스 무대에서 친구들과 떠들썩하게 웃으며 협동하는 게임을 만들면 어떨까?</dd></div><div><dt>의도한 재미</dt><dd>위험한 묘기일수록 환호와 보상이 커지고 그만큼 다칠 위험도 커집니다. 한 번 더 벌지, 지금 나갈지를 동료와 함께 정하는 데서 재미가 나오게 했습니다.</dd></div><div><dt>플레이어의 과제</dt><dd>탈출로에서는 눈앞의 기물을 보고 어떤 묘기로 다음 발판에 갈지 판단합니다. 가령 공연에서 동료와 타이밍을 맞추던 대포를 여기서는 외줄까지 날아갈 때 씁니다. 탈출 직전에 새 조작을 익힐 필요가 없도록 공연에서 쓰던 규칙을 그대로 가져왔습니다.</dd></div></dl><p class="overview-result"><strong>게임 전체를 다시 하고 싶다는 응답</strong><span>첫 번째 테스트(M1) 11명 중 3명</span><span>두 번째(M2) 12명 중 11명</span><span>세 번째(M3) 8명 중 8명</span></p><p class="term-note">이 페이지의 <b>M1, M2, M3</b>는 첫 번째, 두 번째, 세 번째 플레이테스트에 쓴 빌드입니다. <b>골렘</b>은 탈출로에서 단원을 쫓는 추격자, <b>목마</b>는 동료 위에 올라타 함께 움직이는 묘기, <b>기물</b>은 외줄, 대포, 봉처럼 공연의 묘기에 쓰고 탈출에도 다시 쓰는 장치입니다.</p></section>
-<section class="shell chapter reel-chapter" id="stage-wire" aria-labelledby="reel-heading"><div class="heading"><div><span class="kicker">Gameplay</span><h2 id="reel-heading">공연에서 탈출까지</h2></div><p>세 번째 테스트에서 두 사람이 외줄을 건너고 인간 대포를 탄 뒤, 대기실을 거쳐 공장에서 추격자를 피해 달아나는 장면을 모았습니다.</p></div>
-<div class="reel-grid"><figure><video preload="metadata" controls playsinline muted poster="assets/m3-tightrope-duet.webp" aria-label="외줄타기와 인간 대포부터 공장 탈출까지"><source src="../lab/preview/curtaincall-gameplay.mp4" type="video/mp4"></video><figcaption>3차 플레이테스트 편집본 · 53초　<a href="assets/curtaincall-play.mp4" rel="noopener">9초 요약 보기 ↗</a></figcaption></figure><div id="stage-swing"><h3>탈출로에 적용한 묘기</h3><p class="mechanic-lead">공연에서 익힌 세 가지 묘기를 탈출로 첫 구간에서 연달아 씁니다. 조작법은 공연 때와 같습니다.</p><ol class="mechanic-steps"><li><b>대포 발사</b><span>첫 발판에서 건너편 외줄까지 이동</span></li><li><b>외줄 착지</b><span>균형을 잡고 줄 끝의 봉까지 접근</span></li><li><b>공중그네</b><span>봉을 잡고 하강해 다음 발판에 착지</span></li></ol></div></div></section>
+<section class="shell chapter reel-chapter" id="stage-wire" aria-labelledby="reel-heading"><div class="heading"><div><span class="kicker">Gameplay</span><h2 id="reel-heading">3차 테스트에서 본 공연과 탈출</h2></div><p>세 번째 테스트에서 두 사람이 외줄을 건너고 인간 대포를 탄 뒤, 대기실을 거쳐 공장에서 추격자를 피해 달아나는 장면을 모았습니다.</p></div>
+<div class="reel-grid"><figure><video preload="metadata" controls playsinline muted poster="assets/m3-tightrope-duet.webp" aria-label="외줄타기와 인간 대포부터 공장 탈출까지"><source src="../lab/preview/curtaincall-gameplay.mp4" type="video/mp4"></video><figcaption>3차 플레이테스트 편집본 · 53초　<a href="assets/curtaincall-play.mp4" rel="noopener">9초 요약 보기 ↗</a></figcaption></figure><div id="stage-swing"><h3>탈출로에 적용한 묘기</h3><p class="mechanic-lead">공연에서 익힌 세 가지 묘기를 탈출로 첫 구간에서 연달아 씁니다. 조작법은 공연 때와 같습니다.</p><ol class="mechanic-steps"><li><b>대포 발사</b><span>첫 발판에서 건너편 외줄까지 이동</span></li><li><b>외줄 착지</b><span>균형을 잡고 줄 끝의 봉까지 접근</span></li><li><b>공중그네</b><span>봉을 잡고 하강해 다음 발판에 착지</span></li></ol></div></div>
+  <p class="term-note">3차 테스트 원본 클립　<a href="assets/m3-tightrope.mp4">외줄타기 0:08 ▶</a>　<a href="assets/m3-cannon-catch.mp4">인간 대포 0:09 ▶</a>　<a href="assets/m3-escape-cannon-conveyor-chase.mp4">탈출로 0:34 ▶</a></p>
+</section>
 <section class="shell chapter" id="case-tightrope" aria-labelledby="tightrope-heading">
   <div class="heading">
     <div><span class="kicker">Co-op design</span><h2 id="tightrope-heading">외줄타기<span class="serif" lang="en">The Tightrope</span></h2><p class="goal-line">외줄에서 목마를 탔을 때 두 사람이 균형을 잡는 법</p></div>
