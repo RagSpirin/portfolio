@@ -394,7 +394,9 @@
     #main #lead dl>div {padding:14px 0}
     #main #lead .cc-tools {display:block;line-height:1.75}
     #main #lead .cc-tools b {display:block}
-    #main .cc-tools .cc-collab::before {content:"\\A";white-space:pre}
+    #main .cc-tools .cc-collab {display:block}
+    #main .cc-tools .cc-collab::before {content:none}
+    #main .cc-tools .cc-collab + br {display:none}
     #main .cc-terms {display:grid;grid-template-columns:1fr;gap:10px}
     #main .cc-terms div {display:grid;grid-template-columns:58px minmax(0,1fr)}
     #main .cc-key h3 {margin-bottom:15px}
