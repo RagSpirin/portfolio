@@ -17,7 +17,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     [
       ['m1-rope','단색 캐릭터로 먼저 시험한 첫 테스트 빌드의 외줄타기'],
       ['m3-cannon-catch','날아오는 동료를 트램펄린으로 받아 내는 인간 대포'],
-      ['m3-rope','세 차례 테스트를 거친 최종 빌드의 외줄타기']
+      ['m3-rope','3차 테스트 빌드의 외줄타기']
     ].forEach(([file,caption],i)=>{
       const figure=el('figure','prf'),link=el('a','zm'),image=el('img','');
       image.alt=caption;image.loading='lazy';
@@ -35,40 +35,40 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       name:'레벨 설계', headline:'빛으로 다음 발판을 알려 주는 탈출로',
       cover:['curtaincall/assets/escape-final-concept.webp','커튼콜 탈출로 구상도'], details:'구상도와 사례',
       notes:[
-        '커튼콜의 마지막 탈출로를 설계하고 Unity로 구현했습니다. 공연에서 배운 세 가지 묘기를 연달아 쓰는 구간입니다.',
-        '플레이어가 안내 문구 없이 다음 발판을 찾을 수 있도록 벽에 틈을 내고 빛이 들어오게 했습니다.'
+        '커튼콜 탈출로의 대포 발사 → 외줄 착지 → 그네 이동 구간 설계 및 Unity 구현',
+        '다음 발판으로 시선을 유도하는 벽 틈과 조명 배치'
       ]
     },
     {
       name:'협동 설계', headline:'인간 대포에서 동료의 착지를 돕는 역할',
       cover:['curtaincall/assets/m3-cannon-catch.webp','트램펄린으로 동료를 받는 장면'], details:'두 역할 비교',
       notes:[
-        '커튼콜의 인간 대포에서 한 명이 공중을 나는 동안, 지상에 남은 사람은 할 일이 없었습니다.',
-        '날아간 사람이 봉을 잡으면 지상의 톱이 멈추도록 규칙을 바꿨습니다. 그사이 동료가 트램펄린을 밀고 관문을 지나 착지할 자리에 놓습니다.'
+        '커튼콜 인간 대포의 초기 문제 · 비행 중 지상 동료의 긴 대기 시간',
+        '비행자가 봉을 잡은 동안 지상 톱 정지 · 동료의 관문 통과와 트램펄린 착지 지원'
       ]
     },
     {
       name:'플레이테스트', headline:'외줄타기 전에 둘이 연습하는 리허설',
       cover:['curtaincall/assets/played-m2-practice.webp','외줄 리허설 구간'], details:'테스트와 설문',
       notes:[
-        '커튼콜 첫 테스트에서 참가자들은 외줄타기에 6번 도전해 모두 떨어졌습니다. 왜 떨어졌는지 모르겠다는 의견을 듣고 짧은 줄에서 연습하는 리허설을 제안했습니다.',
-        '담당 팀원이 연습 구간을 구현한 뒤, 두 번째 테스트에서 12회 중 4회 완주했습니다.'
+        '커튼콜 첫 외줄 공연 6회 모두 추락 · 실패 원인 파악이 어렵다는 의견에 짧은 줄에서의 리허설 제안',
+        '담당 팀원의 연습 구간 구현 후 두 번째 테스트 12회 중 4회 완주'
       ]
     },
     {
       name:'팀 운영', headline:'네 명이 동시에 작업하도록 바꾼 분업 방식',
       cover:['curtaincall/assets/pm-wbs-roles.webp','커튼콜 장면별 업무표'], details:'팀장과 학생회 경험',
       notes:[
-        '커튼콜에서 기능별로 일을 나누니 외줄타기 개발이 늦어질 때 대기실 담당자까지 기다려야 했습니다.',
-        '팀장으로서 공연장과 대기실 등 장면별로 담당자를 정했습니다. 각자 만든 장면을 합친 뒤에는 같은 봉을 잡아도 달랐던 조작을 통일했습니다.'
+        '커튼콜 초기 기능별 분업의 한계 · 외줄 개발 지연에 따른 대기실 작업 중단',
+        '공연장과 대기실 등 공간별 담당 지정 · 통합 후 봉을 잡는 거리와 매달리는 시간 통일'
       ]
     },
     {
       name:'레퍼런스 응용', headline:'탈출로가 높은 콘크리트 공장이 된 이유',
       cover:['assets/hagia-sophia.webp','아야 소피아 대성당 내부'], details:'참고 자료 비교',
       notes:[
-        '튀르키예에서 아야 소피아를 올려다봤을 때의 웅장함을 커튼콜의 탈출 장면에 담고 싶었습니다.',
-        '영화 〈브루탈리스트〉에서 본 육중한 콘크리트 건축을 참고해 서커스단이 탈출하는 공장을 구상했습니다.'
+        '아야 소피아의 높은 천장을 올려다본 경험에서 출발한 커튼콜 탈출 공간의 규모감',
+        '영화 〈브루탈리스트〉의 육중한 콘크리트 건축을 참고한 지하 공장 구상'
       ]
     }
   ];
@@ -111,12 +111,12 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     if(i===1&&$('.co-op',page))addPlaytests(page);
     if(i===2&&$('.forms',page)){
       const captions=[
-        '왜 떨어졌는지 모르겠다는 의견이 있었습니다.',
-        '제가 짧은 연습 구간을 제안했고, 담당 팀원이 구현했습니다.',
-        '이번에는 회전 톱 앞에서 많이 떨어져 이 구간부터 손보기로 했습니다.'
+        '추락 원인 파악의 어려움',
+        '짧은 연습 구간 제안과 담당 팀원의 구현',
+        '추락이 집중된 회전 톱 구간의 우선 검토'
       ];
       all('.iterations article p',page).forEach((p,j)=>p.textContent=captions[j]);
-      $('.svq',page).textContent='외줄 완주 기록과 별개로, 게임을 하면서 다음 목표를 알 수 있었는지 물었습니다. 두 설문의 문항과 응답 척도는 다릅니다.';
+      $('.svq',page).textContent='다음 목표 인지에 관한 별도 설문 · 두 회차의 문항과 응답 척도 차이에 유의';
       $('.forms summary',page).textContent='다음 목표에 대한 긍정 응답 · 첫 설문 12명 중 1명, 마지막 설문 10명 중 7명　설문 원본 보기';
     }
     // The interactive survey above already includes the same two images and responses.

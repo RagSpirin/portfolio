@@ -60,7 +60,7 @@ const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), ba
 const gaC = new T.Color(0x4fd2ff), readGa = () => { const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga); };
 const GL = new GLTFLoader(), kitUrl = new URL('kits/' + KIT + '.glb', import.meta.url).href; GL.setMeshoptDecoder(MeshoptDecoder);
 let kitScene = null; const kitWait = [];
-if (cfg && innerWidth > 1100) ambient.kit(GL, kitUrl).then(g => {
+if (cfg && innerWidth > (document.body.dataset.kit === 'cc' ? 1520 : 1100)) ambient.kit(GL, kitUrl).then(g => {
   kitScene = g.scene;
   kitWait.forEach(f => f(kitScene));
   ambient.request();
@@ -73,7 +73,7 @@ const prepMats = s => s.traverse(m => { if (!m.isMesh) return; const M = m.mater
 // 왼쪽 아이템(전체 화면 캔버스 #ci, 왼쪽 여백 가운데에 그린다)
 if (cfg && innerWidth > 1100) {
   const cv = document.createElement('canvas'); cv.id = 'ci'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv); root.classList.add('itm');
-  const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.25));
+  const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1, 1600 / Math.max(innerWidth, innerHeight)));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), D = 40; cam.position.set(0, 0, D);
   const hemi = new T.HemisphereLight(0xffffff, 0x262a3c, 1.05), key = new T.DirectionalLight(0xffffff, 2.0); key.position.set(-4, 7, 9);
   const glow = new T.PointLight(0x4fd2ff, 0, 30), fill = new T.PointLight(0xffffff, 0, 30); scene.add(hemi, key, glow, fill);

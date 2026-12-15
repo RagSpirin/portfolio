@@ -3,8 +3,8 @@ function mountShowcase({intro,$,el,button,choose,link}){
   const root=document.documentElement, header=$('.top .tbv');
   const works=[
     {name:'커튼콜',type:'협동 액션',meta:'PC · Unity 6',subtitle:'2~4인 협동 탈출 게임',
-      copy:'서커스 단원들이 힘을 합쳐 폐공장을 탈출하는 게임입니다. 공연이 끝나면 대기실에서 단서를 찾고, 무대에서 익힌 묘기로 추격자를 따돌립니다.',
-      art:'../../curtaincall/assets/m3-tightrope-duet.webp',src:header.dataset.v,duration:'0:53',color:'#ed927d',
+      copy:'AI의 감시 아래 공연을 강요받는 서커스 단원들 · 무대에서 익힌 묘기로 지하 공장을 빠져나가는 2~4인 협동 탈출 게임',
+      art:'../cc/media/demo-095.webp',src:'../cc/media/demo-095.mp4',duration:'2:19',color:'#ed927d',
       url:'../cc/index.html?from=island',action:'프로젝트 보기'},
     {name:'갓 오브 워',type:'전투 분석',meta:'2018년작 · 라그나로크 비교',subtitle:'리바이어던 도끼 전투 분석',
       copy:'던진 도끼가 돌아오는 동안 플레이어는 무엇을 보고 다음 행동을 정할까요? 공식 전투 영상에서 적의 반응과 카메라 움직임을 분석했습니다.',

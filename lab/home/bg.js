@@ -10,7 +10,7 @@ if (cv) {
   const ambient = window.pfAmbient;
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
   // glass.css already softens this layer, so subpixel supersampling is unnecessary.
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, 1));
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, 1, 1600 / Math.max(innerWidth, innerHeight)));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(46, 1, .1, 80); cam.position.set(0, 0, 9);
   // 밝은 테마(:root.lt): 안개는 바탕색으로, 빛은 고르게, 파티클은 진한 색으로(옅은 색은 밝은 바탕에 묻힌다)
   const LT = document.documentElement.classList.contains('lt');
