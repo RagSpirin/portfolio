@@ -3,7 +3,7 @@ import * as T from 'three';
 const root = document.documentElement, cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), $$ = s => [...document.querySelectorAll(s)];
 const SEC = ['skills', 'career', 'play', 'media'], items = [], TOT = [0, 0, 0, 0], CNT = [0, 0, 0, 0], P = [0, 0, 0, 0], PS = [0, 0, 0, 0];
 [['#skills article.sk'], ['#career article.cr'], ['#play .cv button'], ['#media .cv button']].forEach(([q], s) => $$(q).forEach(el => { el.classList.add('it'); items.push({s, k: TOT[s]++, el, used: false, q: false}); }));
-const gates = $$('.gate'), hud = $$('#hud li'), fin = document.getElementById('fin'), reveal = document.getElementById('reveal'), fv = document.getElementById('fv'), stage = document.getElementById('stage');
+const gates = $$('.gate').sort((a, b) => (a.dataset.s ?? 9) - (b.dataset.s ?? 9)) // 구역 순서가 바뀌어도(이력이 역량보다 위) 관문은 data-s 로 제 구역을 찾는다, hud = $$('#hud li'), fin = document.getElementById('fin'), reveal = document.getElementById('reveal'), fv = document.getElementById('fv'), stage = document.getElementById('stage');
 const mat = (c, o = {}) => new T.MeshStandardMaterial({color: c, roughness: .85, metalness: 0, ...o});
 const box = (w, h, d, m) => new T.Mesh(new T.BoxGeometry(w, h, d), m), at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
 function view(id, need) { const cv = document.getElementById(id), R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
@@ -105,7 +105,7 @@ function loop(ms) { requestAnimationFrame(loop); const t = ms / 1000, dt = Math.
 // 플레이 스토리는 구역에 들어서자마자 준비 장면이 나온다. 부품은 항목의 가운데가 화면 정중앙을 지날 때부터(형락 님 12/10 02:02).
 const HEAD = SEC.map(i => document.querySelector('#' + i + ' > .sh')), HT = [0, 0, 0, 0], NOW = () => performance.now();
 function frame() { const vh = innerHeight, ln = vh * .5, c = [0, 0, 0, 0];
-  HEAD.forEach((hd, s) => { if (!hd) return; const on = s === 2 && gates[1] ? gates[1].getBoundingClientRect().top < vh * .62 : hd.getBoundingClientRect().top < vh * .55; if (on && !HT[s]) HT[s] = NOW(); if (!on) HT[s] = 0; hd.classList.toggle('used', on); });
+  HEAD.forEach((hd, s) => { if (!hd) return; const pg = s === 2 && document.getElementById('play')?.previousElementSibling, on = pg && pg.classList.contains('gate') ? pg.getBoundingClientRect().top < vh * .62 : hd.getBoundingClientRect().top < vh * .55; if (on && !HT[s]) HT[s] = NOW(); if (!on) HT[s] = 0; hd.classList.toggle('used', on); });
   // 한 줄에 나란한 항목(역량 카드 다섯, 표지 여섯, 책 여덟)은 줄 가운데가 화면 정중앙을 지날 때 한꺼번에(형락 님 12/10 02:19).
   // 왼쪽 아이템은 이 줄을 덩어리 하나로 보고 부품을 차례로 저절로 모은다(item.js).
   items.forEach(it => { const r = it.el.getBoundingClientRect(), on = r.height > 0 && r.top + r.height / 2 < vh * .5; if (on) c[it.s]++; it.el.classList.toggle('used', on); });
