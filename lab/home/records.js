@@ -295,7 +295,7 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       enlarged.src=original.src;enlarged.alt=title+' 표지';
       heading.replaceChildren(el('h3','',title),el('b','overline',aspect));
       const links=el('div','inline-actions');
-      const meta=$('.compare',note)?'장면 비교와 감상':i===2?'독서 노트':i===1?'감상 전문':'작품 정보와 감상';
+      const meta=$('.compare',note)?'작품 정보와 장면 비교':'작품 정보';
       const more=disclosure(i,meta,(trigger,host)=>read(title,[pk],'full-note',trigger,host),'read-more open-meta');
       more.setAttribute('aria-label',title+' '+meta);
       links.append(more);
@@ -312,8 +312,8 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
         jacket.append(original.cloneNode());
         const lines=el('div','review-lines');
         if(by)lines.append(el('span','review-author',by.textContent));
-        lines.append(reviewText(reflection));
-        if(lesson)lines.append(el('p','review-lesson',lesson));
+        // 감상 전문을 카드에서 바로 보여 준다. 펼치기는 작품 정보와 장면 비교만.
+        lines.append(reviewText(copy));
         body.replaceChildren(jacket,lines,links);
       }
       // Only animate between measured heights. Leave no inline height behind

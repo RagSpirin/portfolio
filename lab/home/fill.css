@@ -29,3 +29,6 @@
 /* 역량 카드 핵심 한 줄 */
 .folio #skills .skc .sk .sk-line{display:block;margin-top:4px;font-size:13px;line-height:1.4;font-weight:500;color:#c9d8f0;text-align:center;word-break:keep-all;padding:0 6px}
 .folio #skills .skc .sk[aria-pressed=true] .sk-line{color:#fff}
+
+/* 감상 전문은 카드에 바로 보이므로 펼친 작품 정보에서는 같은 글을 다시 싣지 않는다 */
+.full-note .pk .note>.nt{display:none}
