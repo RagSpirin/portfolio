@@ -12,7 +12,7 @@
 .folio-num{font:600 15px/1.1 ui-monospace,monospace;color:var(--ice);letter-spacing:.07em}
 .folio .main .sec>.sh .pg,.folio .compact-nav,
 .folio #skills .skd,.folio #skills .skc .sk :is(.tb,.pm,.ln),
-.folio #career .cr>:is(.ck,div:not(.bio)),.folio #play>:is(.mh,.lead,.cap,.rec),.folio #media>:is(.mh,.lead,.cap,.rec),
+.folio #career .cr>:is(.ck,div:not(.bio)),.folio #play>:is(.mh,.lead,.cap,.rec),.folio :is(#media,#books)>:is(.mh,.lead,.cap,.rec),
 .folio .main .shelf>.pk,.folio .main .shelf[hidden],.folio #projects .pin{display:none!important}
 .folio .main .gate{margin:0 auto;padding:0;height:6svh;min-height:0;visibility:hidden}
 .folio :is(.read-more,.clip-link,.project-link,.work-pick,.pick,.bio-link,.dismiss,.project-image){display:inline-flex;align-items:center;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left;letter-spacing:-.025em;text-decoration:none}
@@ -149,7 +149,7 @@ html.reading-details{overflow:hidden}
   .bio-body span{font-size:14px}
   .folio #career .bio-link{gap:0}
   .bio-link i{font-size:15px}
-  .folio .main #media .sh .read-more{order:3}
+  .folio .main :is(#media,#books) .sh .read-more{order:3}
   .folio .switcher{padding:2px}
   .folio .pick{padding:8px;font-size:13px}
   :root.orbit.folio .main .shelf .cv button{height:20vw;border-radius:5px}

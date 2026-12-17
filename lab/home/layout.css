@@ -397,41 +397,41 @@
 .folio .main .project-fact b{color:#bccee7;font-weight:510}
 
 /* Keep the hit targets aligned with the objects, and frame the individual covers. */
-:root.orbit.folio .main.col>:is(#media,#play){
+:root.orbit.folio .main.col>:is(:is(#media,#books),#play){
   justify-content:flex-start;padding-block:clamp(18px,16svh - 94px,136px) 20px;overflow:visible;
   --jacket:clamp(116px,min(21.6svh,16vw),224px)
 }
-:root.orbit.folio .main :is(#media,#play) .shelf .cv button{
+:root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button{
   display:flex;align-items:center;justify-content:center;min-width:0;height:var(--jacket);
   border:0;border-radius:0;box-shadow:none;outline:none;overflow:visible;background:transparent;
   transition:transform .24s var(--ease),opacity .2s;opacity:.84
 }
-:root.orbit.folio .main :is(#media,#play) .shelf .cv button img{
+:root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button img{
   display:block;width:auto;height:auto;max-height:100%;max-width:100%;animation:none;
   object-fit:contain;object-position:center;transform:none;border-radius:5px;
   outline:2px solid transparent;outline-offset:3px;box-shadow:0 6px 15px #03081555;
   transition:outline-color .23s,box-shadow .26s
 }
-:root.orbit.folio .main :is(#media,#play) .shelf .cv button[aria-pressed=true]{opacity:1}
-:root.orbit.folio .main :is(#media,#play) .shelf .cv button[aria-pressed=true] img{
+:root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button[aria-pressed=true]{opacity:1}
+:root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button[aria-pressed=true] img{
   outline-color:var(--ice);box-shadow:0 8px 25px #030716af,0 0 14px #a0d8ff30
 }
 :root.orbit.folio .main .shelf.bk .cv button{--jacket:clamp(110px,min(21svh,13.5vw),202px)}
 :root.orbit.folio .main .shelf .review{overflow:visible;height:auto}
 @media(max-height:760px) and (min-width:661px){
-  :root.orbit.folio .main.col>:is(#media,#play){padding-block:15px;--jacket:clamp(108px,19.5svh,146px)}
+  :root.orbit.folio .main.col>:is(:is(#media,#books),#play){padding-block:15px;--jacket:clamp(108px,19.5svh,146px)}
 }
 @media(min-width:661px) and (orientation:portrait){
-  :root.orbit.folio .main.col>:is(#media,#play){gap:2.4svh;padding-top:8svh}
+  :root.orbit.folio .main.col>:is(:is(#media,#books),#play){gap:2.4svh;padding-top:8svh}
   .folio .main .shelf .review{margin-top:3.2svh;padding-top:2.5svh}
   .folio .main .shelf .review-copy p.pick-note{font-size:17px;line-height:1.72}
   .folio .main .shelf .record-intro{gap:6px;margin-bottom:1.4svh}
 }
 /* On narrow displays pair each row of objects with its row of covers. */
 @media(max-width:660px){
-  :root.orbit.folio .main.col>:is(#media,#play){padding-block:16px;--jacket:clamp(98px,min(31vw,14svh),145px)}
-  :root.orbit.folio .main :is(#media,#play) .shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}
-  :root.orbit.folio .main #media .shelf.bk{grid-template-columns:repeat(4,minmax(0,1fr))}
+  :root.orbit.folio .main.col>:is(:is(#media,#books),#play){padding-block:16px;--jacket:clamp(98px,min(31vw,14svh),145px)}
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}
+  :root.orbit.folio .main :is(#media,#books) .shelf.bk{grid-template-columns:repeat(4,minmax(0,1fr))}
   :root.orbit.folio .main .shelf.bk .cv button{--jacket:clamp(80px,min(23.5vw,13.5svh),133px)}
   :root.orbit.folio .main .shelf :is(.cv,.obr){display:contents}
   .folio .shelf :is(.record-intro,.review){grid-column:1/-1}
@@ -495,7 +495,7 @@
   .folio .main .clip-link span{gap:4px}
   .folio .main .clip-link span:before{width:7px;height:8px}
   .folio .main .record-intro .hint{gap:0 6px}
-  :root.orbit.folio .main :is(#media,#play) .shelf .cv button img{outline-offset:2px;border-radius:4px}
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button img{outline-offset:2px;border-radius:4px}
   .folio #skills .skill-cases li{grid-template-columns:10px 1fr}
   :root.orbit.folio .fin .fw .ct{gap:0 14px}
   .folio .fw .pdf-links{font-size:13px;flex-wrap:wrap}
@@ -572,16 +572,16 @@
   :root.orbit.folio .main #skills .sk:hover,.folio .main .work-pick:hover,
   .folio .main .pick:hover,.folio .topics .topic:hover,.folio .main .bio-link:hover,
   .folio .main .clip-link:hover{background-color:#e1edff10;color:white}
-  :root.orbit.folio .main :is(#media,#play) .shelf .cv button:hover{
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button:hover{
     transform:translateY(-3px);opacity:1
   }
-  :root.orbit.folio .main :is(#media,#play) .shelf .cv button:not([aria-pressed=true]):hover img{
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button:not([aria-pressed=true]):hover img{
     outline-color:#e5edffb5
   }
   :root.orbit.folio .main .model-ready.hv{background:radial-gradient(ellipse at 50% 65%,#81e5fd33,transparent 70%)}
 }
 :root.orbit.folio :is(a,button,.sk,select,[tabindex="0"]):focus-visible,
-:root.orbit.folio .main :is(#media,#play) .shelf .cv button:focus-visible,
+:root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button:focus-visible,
 :root.orbit.folio #skills .skc .sk:focus-visible{
   outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 4px #263450
 }

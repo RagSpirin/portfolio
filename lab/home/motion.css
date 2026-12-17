@@ -85,7 +85,7 @@
     animation:seat-image .48s cubic-bezier(.16,.78,.24,1)
   }
   @keyframes seat-image{from{scale:.92}53%{scale:1.045}to{scale:1}}
-  :root.orbit.folio[data-motion=on] .main :is(#media,#play).motion-visible .shelf .cv button[aria-pressed=true]{
+  :root.orbit.folio[data-motion=on] .main :is(:is(#media,#books),#play).motion-visible .shelf .cv button[aria-pressed=true]{
     animation:cover-light 3s ease-in-out infinite alternate
   }
   @keyframes cover-light{

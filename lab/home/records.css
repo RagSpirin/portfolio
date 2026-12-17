@@ -1,6 +1,6 @@
 /* The shelf grows with the published text. The controls and the models share each cover's column. */
-:root.orbit.folio .main.col>:is(#play,#media){gap:clamp(8px,1.4svh,16px);padding-block:clamp(12px,1.8svh,22px)}
-:root.orbit.folio .main.col>:is(#play,#media)>.sh{padding-bottom:clamp(7px,1svh,12px)}
+:root.orbit.folio .main.col>:is(#play,:is(#media,#books)){gap:clamp(8px,1.4svh,16px);padding-block:clamp(12px,1.8svh,22px)}
+:root.orbit.folio .main.col>:is(#play,:is(#media,#books))>.sh{padding-bottom:clamp(7px,1svh,12px)}
 :root.orbit.folio .main .shelf{grid-template-columns:minmax(0,1fr)}
 .folio .record-intro{display:grid;gap:3px;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
 .folio .record-intro .hint{margin:0;text-align:left;flex-wrap:wrap;color:#f3f5ff}
@@ -106,126 +106,126 @@ html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;bo
 }
 
 /* Two independent shelves share a baseline. Neither category is hidden behind a tab. */
-:root.orbit.folio .main.col>#media.sec{
+:root.orbit.folio .main.col>:is(#media,#books).sec{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;
   gap:clamp(10px,1.6svh,20px) clamp(20px,2.3vw,38px);padding-block:clamp(16px,3.5svh,52px)
 }
-.folio #media>.sh{grid-area:1/1/2/-1;flex-wrap:wrap;gap:4px 12px}
-.folio #media .sh .record-stats{margin-left:auto;column-gap:12px}
-.folio #media .sh .record-stats :is(a,button){font-size:clamp(13px,1.02vw,15px)}
-.folio #media .sh .cinema-profile:after{
+.folio :is(#media,#books)>.sh{grid-area:1/1/2/-1;flex-wrap:wrap;gap:4px 12px}
+.folio :is(#media,#books) .sh .record-stats{margin-left:auto;column-gap:12px}
+.folio :is(#media,#books) .sh .record-stats :is(a,button){font-size:clamp(13px,1.02vw,15px)}
+.folio :is(#media,#books) .sh .cinema-profile:after{
   content:"↗";width:auto;height:auto;border:0;margin:0 0 0 2px;line-height:1;transform:none
 }
-.folio #media .sh .record-stats .read-more{padding:0 0 0 12px;position:relative;min-height:36px}
-.folio #media .sh .record-stats .read-more:before{
+.folio :is(#media,#books) .sh .record-stats .read-more{padding:0 0 0 12px;position:relative;min-height:36px}
+.folio :is(#media,#books) .sh .record-stats .read-more:before{
   content:"";position:absolute;inset:30% auto 30% 0;border-left:1px solid var(--line)
 }
-:root.orbit.folio .main.col>#media.sec>.shelf{
+:root.orbit.folio .main.col>:is(#media,#books).sec>.shelf{
   grid-column:1;grid-row:2;align-self:stretch;min-width:0;gap:0;
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;
   --shelf-height:clamp(66px,min(7vw,13svh),120px)
 }
-:root.orbit.folio .main.col>#media.sec>.shelf.bk{grid-column:2;--scene-color:#efca9e}
-.folio #media .shelf .record-intro{
+:root.orbit.folio .main.col>:is(#media,#books).sec>.shelf.bk{grid-column:2;--scene-color:#efca9e}
+.folio :is(#media,#books) .shelf .record-intro{
   display:grid;align-content:start;margin:0 0 10px;gap:6px
 }
-.folio #media .shelf .hint{display:flex;align-items:baseline;gap:8px}
-.folio #media .shelf-name{font-size:clamp(18px,1.45vw,23px);font-weight:700;letter-spacing:-.04em;margin:0;color:#fbfcff}
-.folio #media .shelf-count{font-size:14px;letter-spacing:0;color:var(--scene-color)}
-.folio #media .record-intro .medium-lead{
+.folio :is(#media,#books) .shelf .hint{display:flex;align-items:baseline;gap:8px}
+.folio :is(#media,#books) .shelf-name{font-size:clamp(18px,1.45vw,23px);font-weight:700;letter-spacing:-.04em;margin:0;color:#fbfcff}
+.folio :is(#media,#books) .shelf-count{font-size:14px;letter-spacing:0;color:var(--scene-color)}
+.folio :is(#media,#books) .record-intro .medium-lead{
   margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.56;color:#dce6f9;
   letter-spacing:-.02em;text-wrap:pretty
 }
 @media(min-width:901px){
   /* Align the objects, covers and reviews even when the two introductions wrap differently. */
   @supports(grid-template-rows:subgrid){
-    :root.orbit.folio .main.col>#media.sec>.shelf{grid-row:2/span 4;grid-template-rows:subgrid}
+    :root.orbit.folio .main.col>:is(#media,#books).sec>.shelf{grid-row:2/span 4;grid-template-rows:subgrid}
   }
 }
-:root.orbit.folio .main #media.sec .shelf :is(.obr,.cv){
+:root.orbit.folio .main :is(#media,#books).sec .shelf :is(.obr,.cv){
   display:grid;grid-column:1/-1;gap:clamp(8px,.88vw,14px);margin:0;position:relative
 }
-:root.orbit.folio .main #media.sec .shelf .obr{height:clamp(44px,8.2svh,80px);margin-bottom:8px}
-:root.orbit.folio .main #media.sec .shelf .obr .ob{grid-row:auto;height:100%;margin:0}
-:root.orbit.folio .main #media.sec .shelf .cv button{grid-row:auto;height:var(--shelf-height)}
-:root.orbit.folio .main #media.sec .shelf.bk .cv button[aria-pressed=true] img{
+:root.orbit.folio .main :is(#media,#books).sec .shelf .obr{height:clamp(44px,8.2svh,80px);margin-bottom:8px}
+:root.orbit.folio .main :is(#media,#books).sec .shelf .obr .ob{grid-row:auto;height:100%;margin:0}
+:root.orbit.folio .main :is(#media,#books).sec .shelf .cv button{grid-row:auto;height:var(--shelf-height)}
+:root.orbit.folio .main :is(#media,#books).sec .shelf.bk .cv button[aria-pressed=true] img{
   outline-color:var(--scene-color);box-shadow:0 6px 17px #0307169e,0 0 19px #efca9e49
 }
-.folio #media .shelf .review{
+.folio :is(#media,#books) .shelf .review{
   --inset:clamp(12px,1.15vw,20px);--top:10px;--step:36px;--spot:var(--cover-x);
   margin-top:clamp(13px,2.2svh,22px);padding:var(--top) var(--inset) 6px
 }
-.folio #media .shelf.bk .review{
+.folio :is(#media,#books) .shelf.bk .review{
   background:radial-gradient(ellipse at 12% 35%,#f6b47b1f,transparent 78%),linear-gradient(110deg,#1a1b32e8,#10162ed6);
   border-color:#efca9e4f
 }
-.folio #media .shelf.bk .review::before{background:var(--scene-color);box-shadow:0 0 12px #efca9eaa,0 4px 24px #efca9e88}
-.folio #media .review-art{
+.folio :is(#media,#books) .shelf.bk .review::before{background:var(--scene-color);box-shadow:0 0 12px #efca9eaa,0 4px 24px #efca9e88}
+.folio :is(#media,#books) .review-art{
   width:86%;height:100%;mask-image:linear-gradient(110deg,transparent 10%,#0003 63%,#0006 100%);
   mask-composite:add;border-radius:0 12px 12px 0
 }
-.folio #media .review-nav{left:auto;right:var(--inset)}
-.folio #media .review-position{width:46px;font-size:13px}
-.folio #media .shelf .review-copy{margin:0;gap:9px}
-.folio #media .shelf .review-title{
+.folio :is(#media,#books) .review-nav{left:auto;right:var(--inset)}
+.folio :is(#media,#books) .review-position{width:46px;font-size:13px}
+.folio :is(#media,#books) .shelf .review-copy{margin:0;gap:9px}
+.folio :is(#media,#books) .shelf .review-title{
   flex-direction:row;align-items:center;padding-right:calc(2 * var(--step) + 56px);
   min-height:var(--step);gap:3px 10px;margin:0
 }
-.folio #media .review-copy .review-title h3{font-size:clamp(18px,1.5vw,23px)}
-.folio #media .review-title .overline{order:0;max-width:100%;min-height:0;color:var(--scene-color);font-size:13px}
-.folio #media .review-body{
+.folio :is(#media,#books) .review-copy .review-title h3{font-size:clamp(18px,1.5vw,23px)}
+.folio :is(#media,#books) .review-title .overline{order:0;max-width:100%;min-height:0;color:var(--scene-color);font-size:13px}
+.folio :is(#media,#books) .review-body{
   display:grid;align-items:start;gap:5px clamp(11px,1.1vw,17px);
   grid-template-columns:clamp(66px,min(7.1vw,13svh),122px) minmax(0,1fr)
 }
-.folio #media .shelf .review-jacket{
+.folio :is(#media,#books) .shelf .review-jacket{
   display:block;position:relative;width:100%;height:auto;aspect-ratio:auto;padding:0;margin:0;
   border:0;background:none;opacity:1;transform:none;box-shadow:none;cursor:zoom-in;overflow:visible
 }
-.folio #media .shelf .review-jacket img{
+.folio :is(#media,#books) .shelf .review-jacket img{
   display:block;width:100%;height:auto;object-fit:contain;border-radius:5px;box-shadow:0 6px 18px #0406186b
 }
-.folio #media .review-jacket::after{
+.folio :is(#media,#books) .review-jacket::after{
   content:"+";display:grid;place-items:center;position:absolute;inset:auto -5px -5px auto;
   width:23px;height:23px;margin:0;border:1px solid #c3dcff69;border-radius:50%;font:20px/1 system-ui;
   background:#091327ed;color:#fff;opacity:1;transform:none
 }
-.folio #media .review-jacket[aria-expanded=true]{cursor:zoom-out}
-.folio #media .review-jacket[aria-expanded=true]::after{content:"−"}
-.folio #media .review-jacket:is(:hover,:focus-visible,[aria-expanded=true])::after{
+.folio :is(#media,#books) .review-jacket[aria-expanded=true]{cursor:zoom-out}
+.folio :is(#media,#books) .review-jacket[aria-expanded=true]::after{content:"−"}
+.folio :is(#media,#books) .review-jacket:is(:hover,:focus-visible,[aria-expanded=true])::after{
   background:var(--scene-color);color:#091327
 }
-.folio #media .review-author{display:block;font-size:13px;margin-bottom:4px}
-.folio #media .review-copy p.pick-note{font-size:clamp(15px,1.04vw,17px);line-height:1.58;color:#f5f7ff}
-.folio #media .review-copy p.review-lesson{
+.folio :is(#media,#books) .review-author{display:block;font-size:13px;margin-bottom:4px}
+.folio :is(#media,#books) .review-copy p.pick-note{font-size:clamp(15px,1.04vw,17px);line-height:1.58;color:#f5f7ff}
+.folio :is(#media,#books) .review-copy p.review-lesson{
   margin:9px 0 0;padding-left:10px;border-left:2px solid var(--scene-color);color:#d9e6ff;
   font-size:clamp(14px,1vw,16px);line-height:1.5
 }
-.folio #media .inline-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+.folio :is(#media,#books) .inline-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
 @media(min-width:901px){
-  .folio #media .shelf .review{align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr)}
-  .folio #media .shelf .review-copy{align-self:stretch;grid-template-rows:auto 1fr}
-  .folio #media .review-body{align-self:stretch;grid-template-rows:1fr auto}
-  .folio #media .inline-actions{align-self:end}
+  .folio :is(#media,#books) .shelf .review{align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr)}
+  .folio :is(#media,#books) .shelf .review-copy{align-self:stretch;grid-template-rows:auto 1fr}
+  .folio :is(#media,#books) .review-body{align-self:stretch;grid-template-rows:1fr auto}
+  .folio :is(#media,#books) .inline-actions{align-self:end}
 }
 @media(min-width:901px) and (max-height:800px){
-  :root.orbit.folio .main.col>#media.sec{padding-block:14px;row-gap:8px}
-  .folio #media .shelf .review{--top:7px;--step:34px;padding-bottom:3px}
-  .folio #media .shelf .review-copy{gap:6px}
+  :root.orbit.folio .main.col>:is(#media,#books).sec{padding-block:14px;row-gap:8px}
+  .folio :is(#media,#books) .shelf .review{--top:7px;--step:34px;padding-bottom:3px}
+  .folio :is(#media,#books) .shelf .review-copy{gap:6px}
 }
 @media(max-width:900px){
-  :root.orbit.folio .main.col>#media.sec{display:flex;flex-direction:column;align-items:stretch;padding-block:16px}
-  :root.orbit.folio .main.col>#media.sec>.shelf{--shelf-height:clamp(58px,19vw,114px)}
-  :root.orbit.folio .main #media.sec .shelf .obr{height:clamp(38px,10.5vw,76px)}
-  .folio #media .shelf.bk{margin-top:10px}
-  .folio #media .shelf .review{--step:40px}
-  .folio #media .review-body{grid-template-columns:clamp(64px,18vw,112px) minmax(0,1fr)}
+  :root.orbit.folio .main.col>:is(#media,#books).sec{display:flex;flex-direction:column;align-items:stretch;padding-block:16px}
+  :root.orbit.folio .main.col>:is(#media,#books).sec>.shelf{--shelf-height:clamp(58px,19vw,114px)}
+  :root.orbit.folio .main :is(#media,#books).sec .shelf .obr{height:clamp(38px,10.5vw,76px)}
+  .folio :is(#media,#books) .shelf.bk{margin-top:10px}
+  .folio :is(#media,#books) .shelf .review{--step:40px}
+  .folio :is(#media,#books) .review-body{grid-template-columns:clamp(64px,18vw,112px) minmax(0,1fr)}
 }
 @media(max-width:500px){
-  :root.orbit.folio .main #media.sec .shelf :is(.obr,.cv){gap:7px}
-  :root.orbit.folio .main.col>#media.sec>.shelf.bk{--shelf-height:clamp(48px,14vw,72px)}
-  .folio #media .shelf .review{--step:36px;--top:8px;margin-top:13px}
-  .folio #media .shelf .review-copy{gap:7px}
-  .folio #media .review-copy p.pick-note{line-height:1.5}
-  .folio #media .review-copy p.review-lesson{margin-top:6px;padding-left:8px}
-  .folio #media .sh .record-stats{margin-left:0}
+  :root.orbit.folio .main :is(#media,#books).sec .shelf :is(.obr,.cv){gap:7px}
+  :root.orbit.folio .main.col>:is(#media,#books).sec>.shelf.bk{--shelf-height:clamp(48px,14vw,72px)}
+  .folio :is(#media,#books) .shelf .review{--step:36px;--top:8px;margin-top:13px}
+  .folio :is(#media,#books) .shelf .review-copy{gap:7px}
+  .folio :is(#media,#books) .review-copy p.pick-note{line-height:1.5}
+  .folio :is(#media,#books) .review-copy p.review-lesson{margin-top:6px;padding-left:8px}
+  .folio :is(#media,#books) .sh .record-stats{margin-left:0}
 }

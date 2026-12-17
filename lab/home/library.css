@@ -85,26 +85,26 @@
     to{opacity:1;transform:translateX(0)}
   }
   @media(min-width:661px){
-    :root.orbit.folio .main :is(#media,#play) .shelf .obr{margin-bottom:11px}
+    :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .obr{margin-bottom:11px}
   }
-  :root.orbit.folio .main :is(#media,#play) .shelf .cv button{
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button{
     transition:transform .36s var(--ease),scale .34s var(--ease),opacity .32s;
     animation:none
   }
-  :root.orbit.folio .main :is(#media,#play) .shelf .cv button img{
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button img{
     transition:transform .42s cubic-bezier(.17,.85,.24,1.18),outline-color .32s,box-shadow .4s
   }
-  :root.orbit.folio .main :is(#media,#play) .shelf .cv button[aria-pressed=true] img{
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button[aria-pressed=true] img{
     transform:scale(1.025)
   }
   :root.orbit.folio .main .shelf .review-step{
     transition:scale .32s var(--ease),background-color .24s,border-color .24s,box-shadow .28s
   }
-  :root.orbit.folio .main :is(#media,#play) .shelf :is(.cv button,.review-step):active{
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf :is(.cv button,.review-step):active{
     scale:.94;transition-duration:.1s
   }
   @media(hover:hover){
-    :root.orbit.folio .main :is(#media,#play) .shelf .cv button:hover{
+    :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button:hover{
       transform:translateY(-2px)
     }
     :root.orbit.folio .main .shelf .review-step:hover{
@@ -117,10 +117,10 @@
 @media(prefers-reduced-motion:reduce){
   /* Keep changes in light and colour, without moving the selected cover. */
   :root.orbit.folio .main .shelf{transition:--scene-color .22s ease!important}
-  :root.orbit.folio .main :is(#media,#play) .shelf .cv button{
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button{
     transform:none;transition:opacity .2s ease!important
   }
-  :root.orbit.folio .main :is(#media,#play) .shelf .cv button img{
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button img{
     transition:outline-color .2s,box-shadow .22s!important
   }
 }
@@ -139,7 +139,7 @@
 .folio .shelf .review[data-scene]::before{
   background:var(--tint);box-shadow:0 0 12px var(--scene-color),0 3px 20px var(--scene-color)
 }
-:root.orbit.folio .main :is(#media,#play) .shelf:not(.bk) .cv button[aria-pressed=true] img{
+:root.orbit.folio .main :is(:is(#media,#books),#play) .shelf:not(.bk) .cv button[aria-pressed=true] img{
   outline-color:color-mix(in srgb,var(--scene-color) 68%,white);
   box-shadow:0 6px 17px #0307169e,0 0 23px color-mix(in srgb,var(--scene-color) 31%,transparent)
 }
@@ -189,24 +189,24 @@
   background:radial-gradient(circle at center,var(--tint) .85px,transparent 1.05px) 0 0/7px 7px;
   opacity:.36;mask-image:linear-gradient(125deg,#000 21%,transparent 54%,transparent 80%,#000)
 }
-.folio #media .review-art::after{
+.folio :is(#media,#books) .review-art::after{
   content:"";position:absolute;right:0;top:0;bottom:0;width:14px;
   background:linear-gradient(#060911ad,#060911ad);
   mask-image:linear-gradient(90deg,black 4px,transparent 4px 10px,black 10px),
     repeating-linear-gradient(transparent 0 5px,black 5px 11px)
 }
 @media(min-width:661px) and (max-height:940px) and (orientation:landscape){
-  :root.orbit.folio .main.col>:is(#media,#play){
+  :root.orbit.folio .main.col>:is(:is(#media,#books),#play){
     --jacket:clamp(106px,min(19svh,16vw),180px);
     padding-block:clamp(12px,18svh - 143px,34px) 12px
   }
 }
 @media(min-width:661px) and (max-height:800px){
   .folio .main .shelf .review[data-scene]{--art-space:20%}
-  :root.orbit.folio .main.col>:is(#media,#play){--jacket:clamp(106px,17.5svh,140px)}
+  :root.orbit.folio .main.col>:is(:is(#media,#books),#play){--jacket:clamp(106px,17.5svh,140px)}
 }
 @media(min-width:661px) and (orientation:portrait){
-  :root.orbit.folio .main.col>:is(#media,#play){gap:1.5svh;padding-top:4svh}
+  :root.orbit.folio .main.col>:is(:is(#media,#books),#play){gap:1.5svh;padding-top:4svh}
   .folio .main .shelf .review[data-scene]{--art-space:21%;margin-top:1.8svh}
   .folio .main .shelf .review[data-scene] p.pick-note{font-size:16px;line-height:1.65}
 }

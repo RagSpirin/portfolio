@@ -1,0 +1,15 @@
+/* 12/17 형락 님 "비어 보인다": 구역 판을 한 화면 높이로 고정하지 않고 내용만큼 */
+:root.orbit.folio .main.col>.sec{min-height:0;justify-content:flex-start;padding-block:clamp(26px,4svh,44px)}
+:root.orbit.folio .fin .fw{min-height:0;padding:clamp(48px,8svh,96px) 0}
+/* 영화와 시리즈, 책을 각각 한 구역으로: 선반이 구역 폭 전체를 쓴다 */
+.folio #media.films-only,.folio #books{grid-template-columns:minmax(0,1fr)!important}
+.folio #media.films-only .shelf,.folio #books .shelf{grid-column:1/-1!important;width:100%}
+/* 경력 줄 근거 그림 */
+.folio #career .bio .bio-shot{flex:none;display:block;width:132px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid #c7dfff2b;box-shadow:0 8px 22px #02082440;align-self:center}
+.folio #career .bio .bio-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s cubic-bezier(.2,.7,.25,1)}
+.folio #career .bio .bio-shot:hover img{transform:scale(1.05)}
+@media(max-width:900px){.folio #career .bio .bio-shot{display:none}}
+.folio #career .bio:has(.bio-shot){grid-template-columns:minmax(0,1fr) auto 132px;column-gap:20px;align-items:center}
+.folio #career .bio:has(.bio-shot)>*{grid-row:1}
+/* 구역 제목과 같은 선반 이름은 숨김 */
+.folio :is(#media.films-only,#books) .shelf-name{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
