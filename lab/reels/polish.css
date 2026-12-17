@@ -24,3 +24,11 @@
 .folio .hero .play-reel:has(.reel-preview.ready)::after{opacity:1}
 /* 프로젝트 카드: 밝은 화면(G'olem 대화창 등) 위에서도 설명 글이 읽히게 아래쪽 어둠막을 조금 더 */
 .folio .tile-art:after{background:linear-gradient(0deg,#060c1af2 0%,#060c1ae0 30%,#060c1a8c 55%,#060c1a00 82%),linear-gradient(48deg,#060b1cbd,transparent 75%)}
+/* 데스크톱 최소 글자 13px(12/17 진단): 프로젝트 탭 부제, 올해의 게임 연도, 영상 시간, 분석서 초 */
+@media(min-width:1191px){.folio .feature-option small{font-size:clamp(13px,.89vw,14px)}}
+@media(min-width:761px){
+  .folio .fw .gw .goty li span{font-size:13px}
+  #scene-lead .sl-play time{font-size:max(.9em,13px)}
+  #scene-lead .sl-steps button .sl-time{font-size:13px}
+  #cc-player .sl-play time,#scene-lead .cc-m4-clips button time{font-size:13px}
+}
