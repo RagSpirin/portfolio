@@ -32,7 +32,7 @@
   font-size: clamp(14px,1vw,16px);
   line-height: 1.4;
   font-weight: 550;
-  color: #edf2ff;
+  color: rgb(var(--k12));
 }
 .folio #projects .work-tools img {
   box-sizing: border-box;
@@ -42,11 +42,11 @@
   padding: 3px;
   object-fit: contain;
   border-radius: 5px;
-  background: #f4f7ff;
+  background: rgb(var(--k05));
 }
 .folio #projects .work-tools small {
   font-size: 13px;
-  color: #c5d1ee;
+  color: rgb(var(--k41));
   word-break: keep-all;
 }
 @media (max-height: 800px) {

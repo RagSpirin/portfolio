@@ -17,7 +17,7 @@
   width: clamp(44px,4vw,68px);
   aspect-ratio: 16/9;
   object-fit: contain;
-  background: #080d1a;
+  background: rgb(var(--k03));
   border-radius: 4px;
   opacity: .72;
   transition: opacity .25s, transform .25s var(--ease), box-shadow .27s;
@@ -28,7 +28,7 @@
 }
 .folio #projects .work-pick:is([aria-pressed=true],:hover,:focus-visible) img {
   opacity: 1;
-  box-shadow: 0 0 0 1px var(--work-accent),0 0 18px #0005;
+  box-shadow: 0 0 0 1px var(--work-accent),0 0 18px rgb(var(--k01) / 0.333);
 }
 .folio #projects .work-select.moving-mark:before {
   box-shadow: 0 0 10px var(--project-hue);
@@ -39,7 +39,7 @@
   height: min(36svh,350px);
   min-height: 200px;
   border-radius: 11px;
-  box-shadow: 0 0 0 1px #eaf4ff26,0 12px 32px #04081b47;
+  box-shadow: 0 0 0 1px rgb(var(--k29) / 0.149),0 12px 32px rgb(var(--k28) / 0.278);
   transition: box-shadow .25s;
 }
 .folio .main #projects .project-image {
@@ -56,7 +56,7 @@
   justify-content: flex-start;
   gap: 9px;
   padding: 32px 14px 12px;
-  background: linear-gradient(transparent,#06081ced);
+  background: linear-gradient(transparent,rgb(var(--k10) / 0.929));
 }
 .folio #projects .has-film > span:before {
   content: "";
@@ -64,12 +64,12 @@
   height: 30px;
   border-radius: 50%;
   background: var(--work-accent) center / 60% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 5Q7 3 9 4L21 11Q22 12 21 13L9 20Q7 21 7 19Z' fill='%23090d1d'/%3E%3C/svg%3E");
-  box-shadow: 0 2px 10px #0005;
+  box-shadow: 0 2px 10px rgb(var(--k01) / 0.333);
   transition: transform .3s var(--ease), background-color .24s;
 }
 .folio .main #projects .project-image.has-film > span:after { display: none; }
 .folio #projects time {
-  color: #eef4ff;
+  color: rgb(var(--k12));
   font-weight: 550;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -82,7 +82,7 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: #060910;
+  background: rgb(var(--k08));
 }
 .folio #projects :is(.work-return,.work-zoom,.film-label) {
   box-sizing: border-box;
@@ -95,9 +95,9 @@
   min-height: 36px;
   padding: 0 12px;
   margin: 0;
-  color: #fff;
-  background: #090e21dd;
-  border: 1px solid #ffffff40;
+  color: rgb(var(--k00));
+  background: rgb(var(--k10) / 0.867);
+  border: 1px solid rgb(var(--k00) / 0.251);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -121,7 +121,7 @@
 }
 .folio #projects :is(.work-return,.work-zoom):is(:hover,:focus-visible) {
   background-color: var(--work-accent);
-  color: #0a1122;
+  color: rgb(var(--k10));
 }
 .folio #projects .project-fact b { min-width: 4.1em; flex-shrink: 0; }
 .folio #projects .work-result > span {
@@ -145,16 +145,16 @@
 }
 .folio .main #projects .clip-link {
   border-radius: 8px;
-  background-color: #dceeff08;
+  background-color: rgb(var(--k16) / 0.031);
   padding: 4px;
-  box-shadow: inset 0 0 0 1px #ccdfff20;
+  box-shadow: inset 0 0 0 1px rgb(var(--k20) / 0.125);
   transition: background-color .22s, box-shadow .22s;
 }
-.folio #projects .clip-thumb { background: #0b1023; isolation: isolate; }
+.folio #projects .clip-thumb { background: rgb(var(--k10)); isolation: isolate; }
 .folio #projects .clip-link .clip-thumb :is(img,.hover-film) { object-fit: cover; }
 .folio #projects .clip-link time {
   position: absolute; right: 3px; bottom: 3px; z-index: 1;
-  padding: 2px 4px; border-radius: 3px; background: #040818dc;
+  padding: 2px 4px; border-radius: 3px; background: rgb(var(--k03) / 0.863);
   color: white; font-size: 11px; font-style: normal; font-variant-numeric: tabular-nums;
   line-height: 1.15; letter-spacing: 0;
 }
@@ -164,11 +164,11 @@
   transform: translate(-50%,-50%); pointer-events: none;
 }
 .folio #projects .clip-thumb:before {
-  width: 26px; height: 26px; border-radius: 50%; background: #fffffff2;
-  box-shadow: 0 2px 12px #0008;
+  width: 26px; height: 26px; border-radius: 50%; background: rgb(var(--k00) / 0.949);
+  box-shadow: 0 2px 12px rgb(var(--k01) / 0.533);
 }
 .folio #projects .clip-thumb:after {
-  width: 9px; height: 11px; margin-left: 1px; background: #101b31;
+  width: 9px; height: 11px; margin-left: 1px; background: rgb(var(--k17));
   clip-path: polygon(0 0,100% 50%,0 100%);
 }
 .folio #projects .clip-link:is(:hover,:focus-visible,[aria-pressed=true]) .clip-thumb:before { background: var(--work-accent); }

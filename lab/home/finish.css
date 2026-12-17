@@ -6,28 +6,28 @@
 .folio .hero .play-reel{cursor:default;box-sizing:border-box}
 .folio .hero .play-reel strong,.folio .hero .play-reel small{max-width:calc(100% - 146px)}
 .folio .hero .play-reel:before{
-  background:linear-gradient(0deg,#040718ee,transparent 56%),linear-gradient(35deg,#0a0b1bcc,transparent 55%)
+  background:linear-gradient(0deg,rgb(var(--k03) / 0.933),transparent 56%),linear-gradient(35deg,rgb(var(--k03) / 0.8),transparent 55%)
 }
 .folio .lead-work .reel-hit{
   position:absolute;inset:0;background:none;border:none;border-radius:inherit;font-family:inherit;
   color:white;text-decoration:none;cursor:pointer;width:100%;padding:0
 }
 .folio .hero .reel-hit:focus-visible{outline-offset:-4px}
-:root.orbit.folio .hero .reel-hit.near-pointer{background:radial-gradient(ellipse 250px 168px at var(--px) var(--py),#daebff22,transparent)}
+:root.orbit.folio .hero .reel-hit.near-pointer{background:radial-gradient(ellipse 250px 168px at var(--px) var(--py),rgb(var(--k09) / 0.133),transparent)}
 .folio .still-arrow{
   display:grid;place-items:center;position:absolute;right:clamp(18px,2vw,32px);bottom:clamp(18px,2vw,32px);
-  width:46px;height:46px;border:1px solid #fff8;border-radius:50%;font-size:23px;background:#0f18364d;
+  width:46px;height:46px;border:1px solid rgb(var(--k00) / 0.533);border-radius:50%;font-size:23px;background:rgb(var(--k37) / 0.302);
   transition:background .25s,transform .25s
 }
-.folio .hero .reel-hit:is(:hover,:focus-visible) .still-arrow{transform:translate(2px,-2px);background:#e5f2ff3b}
-.folio .hero .playing .play-reel{background:#020409;box-shadow:0 12px 48px #06081970}
+.folio .hero .reel-hit:is(:hover,:focus-visible) .still-arrow{transform:translate(2px,-2px);background:rgb(var(--k29) / 0.231)}
+.folio .hero .playing .play-reel{background:rgb(var(--k19));box-shadow:0 12px 48px rgb(var(--k28) / 0.439)}
 .folio .playing .play-reel :is(strong,small,img,.reel-progress),.folio .playing .play-reel:before{visibility:hidden}
 .folio .playing .play-reel .reel-preview{
-  z-index:1;pointer-events:auto;opacity:1;object-fit:contain;border-radius:inherit;background:#01030a77
+  z-index:1;pointer-events:auto;opacity:1;object-fit:contain;border-radius:inherit;background:rgb(var(--k19) / 0.467)
 }
 .folio .hero .playing .reel-back:not([hidden]){z-index:2;inset:12px auto auto 12px}
 .folio .reel-back:before{content:"";display:block;width:6px;height:6px;border:solid currentColor;border-width:1.7px 0 0 1.7px;transform:rotate(-45deg)}
-:root.orbit.folio .hero .play-reel .reel-progress{transform-origin:left;background:linear-gradient(90deg,var(--accent),#f0f7ff);height:2px}
+:root.orbit.folio .hero .play-reel .reel-progress{transform-origin:left;background:linear-gradient(90deg,var(--accent),rgb(var(--k05)));height:2px}
 .folio .hero .feature-actions{display:flex;align-items:center}
 .folio .hero .feature-actions a,.folio .action-link,.folio .main .project-link{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;letter-spacing:-.025em;
@@ -35,9 +35,9 @@
   line-height:1.25;cursor:pointer;box-sizing:border-box
 }
 .folio .hero .feature-actions .feature-open,.folio .main .project-link{
-  padding:0 clamp(16px,1.6vw,24px);border-radius:999px;color:#101b31;
-  background:linear-gradient(155deg,white,#d7e7ff);border:1px solid #fff8;
-  box-shadow:inset 0 1px white,0 3px 15px #060b242b;position:relative
+  padding:0 clamp(16px,1.6vw,24px);border-radius:999px;color:rgb(var(--k17));
+  background:linear-gradient(155deg,white,rgb(var(--k79)));border:1px solid rgb(var(--k00) / 0.533);
+  box-shadow:inset 0 1px white,0 3px 15px rgb(var(--k33) / 0.169);position:relative
 }
 .folio .feature-actions .feature-open .glyph:last-child{margin-left:7px}
 .folio .hero .feature-actions .feature-open{flex-shrink:0}
@@ -47,8 +47,8 @@
 .folio .hero .feature-option{
   display:flex;align-items:center;justify-content:flex-start;gap:clamp(7px,.7vw,13px);
   padding:6px;min-width:0;font-family:inherit;line-height:1.25;cursor:pointer;text-align:left;
-  background:#101d3738;border:1px solid #d6e5ff36;border-radius:11px;position:relative;
-  color:#edf2ff;transition:background-color .24s,transform .25s var(--ease),border-color .23s,box-shadow .25s
+  background:rgb(var(--k07) / 0.22);border:1px solid rgb(var(--k79) / 0.212);border-radius:11px;position:relative;
+  color:rgb(var(--k12));transition:background-color .24s,transform .25s var(--ease),border-color .23s,box-shadow .25s
 }
 .folio .feature-option img{
   width:clamp(38px,3.65vw,60px);height:clamp(40px,6svh,60px);
@@ -58,17 +58,17 @@
 .folio .feature-option b{font-size:clamp(13px,1.02vw,17px);font-weight:660}
 .folio .feature-option small{font-size:clamp(12px,.89vw,14px);color:#ced9ed;font-weight:500}
 .folio .feature-option[aria-pressed=true]{
-  color:white;background-color:color-mix(in srgb,var(--accent) 18%,#141d3c90);
+  color:white;background-color:color-mix(in srgb,var(--accent) 18%,rgb(var(--k37) / 0.565));
   border-color:color-mix(in srgb,var(--accent),white 53%);
-  box-shadow:0 0 0 2px #0c142857,0 0 20px color-mix(in srgb,var(--accent) 21%,transparent)
+  box-shadow:0 0 0 2px rgb(var(--k02) / 0.341),0 0 20px color-mix(in srgb,var(--accent) 21%,transparent)
 }
 .folio .feature-option[aria-pressed=true]:after{
   content:"";position:absolute;inset:auto 30% -2px;height:3px;border-radius:6px;
-  background:#fff;box-shadow:0 0 12px var(--accent)
+  background:rgb(var(--k00));box-shadow:0 0 12px var(--accent)
 }
 .folio .feature-option:is([aria-pressed=true],:hover,:focus-visible) img{opacity:1}
 .folio .action-link{
-  background:#cbdeff10;color:#f2f7ff;border:1px solid #bed8ff52;border-radius:999px;
+  background:rgb(var(--k20) / 0.063);color:rgb(var(--k05));border:1px solid rgb(var(--k46) / 0.322);border-radius:999px;
   padding:0 16px
 }
 .folio .action-link:after,.folio .main .project-link:after{
@@ -78,27 +78,27 @@
 }
 .folio .action-link:is(:hover,:focus-visible):after,.folio .main .project-link:is(:hover,:focus-visible):after{transform:translateX(3px)}
 .folio .main .sh .read-more,.folio .hero .story-more,.folio .main .inline-actions .read-more{
-  padding-inline:10px;border-radius:8px;align-items:center;justify-content:center;color:#d7e9ff
+  padding-inline:10px;border-radius:8px;align-items:center;justify-content:center;color:rgb(var(--k79))
 }
 .folio .hero .story-more{margin-left:-10px;width:max-content}
-.folio .hero .story-tabs .topic[aria-pressed=true]{background:linear-gradient(90deg,#c4ddff1c,transparent)}
+.folio .hero .story-tabs .topic[aria-pressed=true]{background:linear-gradient(90deg,rgb(var(--k38) / 0.11),transparent)}
 .folio .story-tabs p.one>:is(strong,span){animation:enter-copy .32s var(--ease)}
 @keyframes enter-copy{from{opacity:.28;translate:0 5px}}
 .folio .pointer-light{
   --glow:var(--reflection,#ec9a82);position:fixed;left:0;top:0;width:clamp(400px,39vw,720px);aspect-ratio:1;
   z-index:25;pointer-events:none;opacity:0;transition:opacity .45s;mix-blend-mode:screen;
-  background:radial-gradient(ellipse at center,#bfdeff1a,transparent 42%),
+  background:radial-gradient(ellipse at center,rgb(var(--k13) / 0.102),transparent 42%),
              radial-gradient(ellipse at 52% 53%,color-mix(in srgb,var(--glow) 14%,transparent),transparent 68%)
 }
 .folio[data-motion=on] .pointer-light.on{opacity:1;transition-duration:.2s}
 @media(hover:hover) and (pointer:fine){
-  .folio .hero .feature-option:hover{transform:translateY(-3px);color:white;border-color:#e3f3ffbd;background-color:#bddeff1c}
+  .folio .hero .feature-option:hover{transform:translateY(-3px);color:white;border-color:rgb(var(--k78) / 0.741);background-color:rgb(var(--k13) / 0.11)}
   .folio .hero .feature-actions .feature-open:hover,.folio .main .project-link:hover{
-    transform:translateY(-2px);color:#071127;background-color:white;box-shadow:0 0 0 2px #182442,0 0 0 4px #def1ffaf,0 7px 26px #89caff46
+    transform:translateY(-2px);color:rgb(var(--k02));background-color:white;box-shadow:0 0 0 2px rgb(var(--k31)),0 0 0 4px rgb(var(--k78) / 0.686),0 7px 26px rgb(var(--k49) / 0.275)
   }
   .folio .hero .story-more:hover,
   .folio .main .sh .read-more:hover,.folio .main .inline-actions .read-more:hover,.folio .action-link:hover{
-    color:white;background-color:#bddbff21;box-shadow:inset 0 0 0 1px #d4edff66
+    color:white;background-color:rgb(var(--k13) / 0.129);box-shadow:inset 0 0 0 1px rgb(205 237 255 / 0.4)
   }
 }
 @media(min-width:761px) and (max-width:1190px){

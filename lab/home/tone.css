@@ -4,59 +4,59 @@
 :root[data-tone]{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .18 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* A. 앰비언트: 바탕을 한 톤 내린 차가운 회색으로 두고, 양옆과 바닥에 지금 구역의 색(--ga, --gb, 구역마다 바뀜)이 은은한 조명처럼 번진다. 색 덩어리는 천천히 숨 쉬듯 */
-:root.lt[data-tone=amb]{--bg:#e1e4eb}
+:root.lt[data-tone=amb]{--bg:rgb(var(--k35))}
 :root.lt[data-tone=amb] body{background:var(--grain),var(--bg)}
-:root.lt[data-tone=amb] body::after{background:radial-gradient(36% 54% at 4% 30%,color-mix(in srgb,var(--ga) 64%,transparent),transparent 72%),radial-gradient(38% 58% at 97% 66%,color-mix(in srgb,var(--gb) 58%,transparent),transparent 72%),radial-gradient(62% 30% at 50% 106%,color-mix(in srgb,var(--ga) 38%,transparent),transparent 76%),radial-gradient(56% 26% at 50% -6%,#ffffffb3,transparent 76%);animation:tnBr 12s ease-in-out infinite alternate}
+:root.lt[data-tone=amb] body::after{background:radial-gradient(36% 54% at 4% 30%,color-mix(in srgb,var(--ga) 64%,transparent),transparent 72%),radial-gradient(38% 58% at 97% 66%,color-mix(in srgb,var(--gb) 58%,transparent),transparent 72%),radial-gradient(62% 30% at 50% 106%,color-mix(in srgb,var(--ga) 38%,transparent),transparent 76%),radial-gradient(56% 26% at 50% -6%,rgb(var(--k00) / 0.702),transparent 76%);animation:tnBr 12s ease-in-out infinite alternate}
 @keyframes tnBr{from{opacity:.82;transform:scale(1)}to{opacity:1;transform:scale(1.05)}}
-:root.lt[data-tone=amb] .veil{background:linear-gradient(90deg,transparent calc(50% - 610px),#f8f9fbdc calc(50% - 530px),#f8f9fbdc calc(50% + 530px),transparent calc(50% + 610px))}
+:root.lt[data-tone=amb] .veil{background:linear-gradient(90deg,transparent calc(50% - 610px),rgb(var(--k04) / 0.863) calc(50% - 530px),rgb(var(--k04) / 0.863) calc(50% + 530px),transparent calc(50% + 610px))}
 
 /* B. 하루의 흐름: 페이지 전체가 아침 하늘 → 한낮 → 노을 → 밤으로 이어지는 한 장의 긴 그라데이션. 위에서 아래로 읽어 내려가는 모험이 하루가 된다 */
-:root.lt[data-tone=dusk]{background:var(--grain),linear-gradient(180deg,#d3dfee 0%,#e6edf5 16%,#f1eee8 36%,#f1e0d0 56%,#e3c3bd 72%,#9a8fae 86%,#3d4366 95%,#262a44 100%)}
+:root.lt[data-tone=dusk]{background:var(--grain),linear-gradient(180deg,#d3dfee 0%,#e6edf5 16%,rgb(var(--k34)) 36%,#f1e0d0 56%,#e3c3bd 72%,#9a8fae 86%,#3d4366 95%,#262a44 100%)}
 :root.lt[data-tone=dusk] body{background:transparent}
 :root.lt[data-tone=dusk] body::before{background:none}
 :root.lt[data-tone=dusk] body::after{background:radial-gradient(44% 50% at 6% 30%,color-mix(in srgb,var(--ga) 22%,transparent),transparent 70%),radial-gradient(44% 50% at 95% 70%,color-mix(in srgb,var(--gb) 18%,transparent),transparent 70%)}
-:root.lt[data-tone=dusk] .veil{background:linear-gradient(90deg,transparent calc(50% - 610px),#f8f8f9e0 calc(50% - 530px),#f8f8f9e0 calc(50% + 530px),transparent calc(50% + 610px))}
+:root.lt[data-tone=dusk] .veil{background:linear-gradient(90deg,transparent calc(50% - 610px),rgb(var(--k04) / 0.878) calc(50% - 530px),rgb(var(--k04) / 0.878) calc(50% + 530px),transparent calc(50% + 610px))}
 
 /* C. 책상 위 종이: 바깥은 차분한 청회색 책상, 가운데 글 단은 가장자리가 또렷한 흰 종이 한 장(옅은 그림자). 그라데이션 없이 면 대비로 */
 :root.lt[data-tone=desk]{--bg:#c3c9d4}
 :root.lt[data-tone=desk] body{background:var(--grain),var(--bg)}
 :root.lt[data-tone=desk] body::after{background:radial-gradient(60% 70% at 50% 35%,#d4d9e2,transparent 75%),radial-gradient(30% 45% at 6% 32%,color-mix(in srgb,var(--ga) 22%,transparent),transparent 72%),radial-gradient(30% 45% at 95% 70%,color-mix(in srgb,var(--gb) 20%,transparent),transparent 72%)}
-:root.lt[data-tone=desk] .veil{background:linear-gradient(90deg,transparent calc(50% - 574px),#1c26380f calc(50% - 552px),#2a344824 calc(50% - 541px),#fbfbfc calc(50% - 540px),#fbfbfc calc(50% + 540px),#2a344824 calc(50% + 541px),#1c26380f calc(50% + 552px),transparent calc(50% + 574px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root.lt[data-tone=desk] .veil{background:linear-gradient(90deg,transparent calc(50% - 574px),#1c26380f calc(50% - 552px),#2a344824 calc(50% - 541px),rgb(var(--k04)) calc(50% - 540px),rgb(var(--k04)) calc(50% + 540px),#2a344824 calc(50% + 541px),#1c26380f calc(50% + 552px),transparent calc(50% + 574px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 :root.lt[data-tone=desk] .main .sec{background:transparent}
 
 /* D. 어두운 보라 바깥(형락 님 12/11 14:46 "내용 쪽 흰 배경은 놔두고 뒤에 배경을 어두운 색, 은은한 보라색"): 글 단은 흰 종이 그대로(글 대비 그대로),
    그 바깥만 짙은 보랏빛 먹색. 양옆에 보라 조명이 은은하게 번지고 구역 색은 살짝만 섞는다. 바깥에 놓인 글자(머리줄, 왼쪽 이름표)는 밝게 */
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]){--pl:#17131f}
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) body{background:var(--grain),linear-gradient(180deg,#1b1625,#141019 60%,#100d15)}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]){--pl:rgb(var(--k06))}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) body{background:var(--grain),linear-gradient(180deg,rgb(var(--k24)),rgb(var(--k06)) 60%,rgb(var(--k08)))}
 :root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) body::before{background:none}
 :root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) body::after{background:radial-gradient(34% 50% at 3% 30%,color-mix(in srgb,color-mix(in srgb,#7a55d6 78%,var(--ga)) 46%,transparent),transparent 72%),radial-gradient(36% 54% at 98% 68%,color-mix(in srgb,color-mix(in srgb,#a24fc0 78%,var(--gb)) 38%,transparent),transparent 72%),radial-gradient(60% 28% at 50% 108%,#5a3d9a55,transparent 76%);animation:tnBr 12s ease-in-out infinite alternate}
 /* 12/11 15:26 형락 님 "배경 투명도 높여 봐 살짝만": 흰 판을 불투명에서 90%로. 뒤 보라와 떠다니는 물체가 흐리게 비친다(판 안에서만 흐림 6px) */
-:root.lt[data-tone=plum] .veil{background:linear-gradient(90deg,transparent calc(50% - 500px),#f7f7f9e6 calc(50% - 500px),#f7f7f9e6 calc(50% + 500px),transparent calc(50% + 500px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 500px),#000 calc(50% - 500px),#000 calc(50% + 500px),transparent calc(50% + 500px));mask-image:linear-gradient(90deg,transparent calc(50% - 500px),#000 calc(50% - 500px),#000 calc(50% + 500px),transparent calc(50% + 500px));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+:root.lt[data-tone=plum] .veil{background:linear-gradient(90deg,transparent calc(50% - 500px),rgb(var(--k04) / 0.902) calc(50% - 500px),rgb(var(--k04) / 0.902) calc(50% + 500px),transparent calc(50% + 500px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 500px),rgb(var(--k01)) calc(50% - 500px),rgb(var(--k01)) calc(50% + 500px),transparent calc(50% + 500px));mask-image:linear-gradient(90deg,transparent calc(50% - 500px),rgb(var(--k01)) calc(50% - 500px),rgb(var(--k01)) calc(50% + 500px),transparent calc(50% + 500px));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 :root.lt[data-tone=plum] .main .sec{background:transparent}
 :root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) #bg{filter:blur(.8px) saturate(1.1) brightness(1.08)}
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) .top{--ink:#f2eff8;--t3:#b4adc6;color:var(--ink);background:color-mix(in srgb,#17131f 84%,transparent);border-bottom-color:#ffffff14}
-:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) .itl{--ink:#f2eff8;--t3:#b4adc6;--lift:#fff}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) .top{--ink:rgb(var(--k14));--t3:rgb(var(--k25));color:var(--ink);background:color-mix(in srgb,rgb(var(--k06)) 84%,transparent);border-bottom-color:rgb(var(--k00) / 0.078)}
+:root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) .itl{--ink:rgb(var(--k14));--t3:rgb(var(--k25));--lift:rgb(var(--k00))}
 :root:is(.lt[data-tone=plum],.lt[data-tone=sheet],.lt[data-tone=halo],[data-tone=night],[data-tone=glass],.lt[data-tone=frost]) .isp{display:none}
-:root.lt[data-tone=plum] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:#e1e0e5!important}
+:root.lt[data-tone=plum] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:rgb(var(--k35))!important}
 
 /* 12/11 15:35 형락 님 "배경이 어두운 게 좋은데 지금 사이트 레이아웃이랑 내용 배경이 문제": 바깥(어두운 보라, 양옆 조명)은 plum 그대로 두고 글 단만 세 가지로.
    ?tone=sheet(구역마다 종이 한 장) | halo(이어진 종이, 가장자리 빛 번짐) | night(글 단까지 어둡게, 밝은 글자) */
 
 /* E. sheet: 위에서 아래까지 이어진 흰 판 하나 대신 구역마다 종이 한 장. 종이 사이로 어두운 바깥이 보이고, 첫 화면과 끝 목표 문구는 종이 없이 어두운 무대 위 밝은 글자 */
 :root.lt[data-tone=sheet] .veil{display:none}
-:root.lt[data-tone=sheet] .main .sec{--bg:#f4f3f7;--ink:#14161c;--t2:#24272e;--t3:#474c57;--t4:#5f6470;--ph:#e2e1e8;--lift:#0e1016;background:var(--bg)!important;color:var(--ink);padding-top:40px;box-shadow:0 0 0 34px var(--bg),0 46px 100px 20px #05030aa6}
+:root.lt[data-tone=sheet] .main .sec{--bg:rgb(var(--k04));--ink:rgb(var(--k11));--t2:rgb(var(--k60));--t3:rgb(var(--k61));--t4:#5f6470;--ph:rgb(var(--k35));--lift:rgb(var(--k08));background:var(--bg)!important;color:var(--ink);padding-top:40px;box-shadow:0 0 0 34px var(--bg),0 46px 100px 20px rgb(var(--k19) / 0.651)}
 :root.lt[data-tone=sheet] .sh{margin-left:-34px;margin-right:-34px;padding-left:34px;padding-right:34px;background:var(--bg)!important}
-:root.lt[data-tone=sheet] .hero,:root.lt[data-tone=sheet] .fin{--ink:#f2eff8;--t2:#ddd8e8;--t3:#b8b1c9;--t4:#9a93ad;--lift:#fff;--bg:#17131f;--ph:#2a2335;color:var(--ink)}
+:root.lt[data-tone=sheet] .hero,:root.lt[data-tone=sheet] .fin{--ink:rgb(var(--k14));--t2:rgb(var(--k62));--t3:rgb(var(--k25));--t4:#9a93ad;--lift:rgb(var(--k00));--bg:rgb(var(--k06));--ph:rgb(var(--k63));color:var(--ink)}
 
 /* F. halo: 이어진 종이 한 장은 그대로 두되 회색으로 탁해진 반투명 대신 불투명한 연보랏빛 흰 종이. 칼로 자른 가장자리 대신 종이 빛이 바깥 어둠으로 은은하게 번진다 */
-:root.lt[data-tone=halo]{--bg:#f4f2f8}
-:root.lt[data-tone=halo] .veil{background:linear-gradient(90deg,transparent calc(50% - 660px),#8f78cc14 calc(50% - 610px),#b7a6e340 calc(50% - 552px),#e6e0f3c4 calc(50% - 522px),#f4f2f8 calc(50% - 506px),#f4f2f8 calc(50% + 506px),#e6e0f3c4 calc(50% + 522px),#b7a6e340 calc(50% + 552px),#8f78cc14 calc(50% + 610px),transparent calc(50% + 660px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root.lt[data-tone=halo]{--bg:rgb(var(--k14))}
+:root.lt[data-tone=halo] .veil{background:linear-gradient(90deg,transparent calc(50% - 660px),#8f78cc14 calc(50% - 610px),#b7a6e340 calc(50% - 552px),#e6e0f3c4 calc(50% - 522px),rgb(var(--k14)) calc(50% - 506px),rgb(var(--k14)) calc(50% + 506px),#e6e0f3c4 calc(50% + 522px),#b7a6e340 calc(50% + 552px),#8f78cc14 calc(50% + 610px),transparent calc(50% + 660px));-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 :root.lt[data-tone=halo] .main .sec{background:transparent}
 :root.lt[data-tone=halo] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:var(--bg)!important}
 
 /* G. night: 글 단까지 어두운 보라 판, 글자는 밝게(어두운 판 바탕). 12/10 "어두워서 잘 안 읽힌다"의 원인이던 뒤 물체 비침을 막으려고 판은 95% + 흐림 12px */
-:root:is([data-tone=night],[data-tone=glass]){--bg:#1c1727;--ink:#f1edf7;--t2:#dcd6e7;--t3:#b0a8c2;--t4:#928aa6;--ph:#272033}
-:root[data-tone=night] .veil{background:linear-gradient(90deg,transparent calc(50% - 540px),#1c1727f2 calc(50% - 506px),#1c1727f2 calc(50% + 506px),transparent calc(50% + 540px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 540px),#000 calc(50% - 506px),#000 calc(50% + 506px),transparent calc(50% + 540px));mask-image:linear-gradient(90deg,transparent calc(50% - 540px),#000 calc(50% - 506px),#000 calc(50% + 506px),transparent calc(50% + 540px));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+:root:is([data-tone=night],[data-tone=glass]){--bg:rgb(var(--k24));--ink:rgb(var(--k14));--t2:rgb(var(--k62));--t3:rgb(var(--k25));--t4:#928aa6;--ph:rgb(var(--k63))}
+:root[data-tone=night] .veil{background:linear-gradient(90deg,transparent calc(50% - 540px),rgb(var(--k24) / 0.949) calc(50% - 506px),rgb(var(--k24) / 0.949) calc(50% + 506px),transparent calc(50% + 540px));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 540px),rgb(var(--k01)) calc(50% - 506px),rgb(var(--k01)) calc(50% + 506px),transparent calc(50% + 540px));mask-image:linear-gradient(90deg,transparent calc(50% - 540px),rgb(var(--k01)) calc(50% - 506px),rgb(var(--k01)) calc(50% + 506px),transparent calc(50% + 540px));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 :root[data-tone=night] .main .sec{background:transparent!important}
 :root[data-tone=night] .sh{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;background:var(--bg)!important}
 
@@ -64,11 +64,11 @@
    어두운 무대 위 글(첫 화면, 끝 목표) 뒤로 떠다니는 물체가 지나가며 글자와 겹쳤음 → 글 덩어리 뒤에 가장자리가 흐린 어두운 막.
    왼쪽 물건 뒤로도 배경 물체가 겹쳐 보였음 → 물건이 나와 있는 동안 그 자리만 어둡게(종이는 그 위라 영향 없음) */
 :root.lt[data-tone=sheet] .hero,:root.lt[data-tone=sheet] .fw{position:relative}
-:root.lt[data-tone=sheet] .hero::before{content:'';position:absolute;left:50%;top:50%;width:min(1280px,98vw);height:90%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#15111ceb 52%,#15111ca6 76%,transparent)}
-:root.lt[data-tone=sheet] .fw::before{content:'';position:absolute;inset:-80px -220px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#15111ceb 60%,#15111ca6 80%,transparent)}
-:root.lt[data-tone=sheet] .isp,:root[data-tone=night] .isp{display:block;background:radial-gradient(closest-side,#15111c 34%,#15111cc4 58%,#15111c4d 80%,transparent)}
+:root.lt[data-tone=sheet] .hero::before{content:'';position:absolute;left:50%;top:50%;width:min(1280px,98vw);height:90%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgb(var(--k06) / 0.922) 52%,rgb(var(--k06) / 0.651) 76%,transparent)}
+:root.lt[data-tone=sheet] .fw::before{content:'';position:absolute;inset:-80px -220px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgb(var(--k06) / 0.922) 60%,rgb(var(--k06) / 0.651) 80%,transparent)}
+:root.lt[data-tone=sheet] .isp,:root[data-tone=night] .isp{display:block;background:radial-gradient(closest-side,rgb(var(--k06)) 34%,rgb(var(--k06) / 0.769) 58%,rgb(var(--k06) / 0.302) 80%,transparent)}
 :root.lt[data-tone=sheet] .fw{margin-top:120px}
-:root.lt[data-tone=sheet] .dn{color:#f2eff8}
+:root.lt[data-tone=sheet] .dn{color:rgb(var(--k14))}
 
 /* 12/11 18:23 형락 님 "지금 배경 반투명으로 해 주거나 지금 배경에 어울리게 하되 글자랑 내용은 보이게, 물건이 흰 배경에 가려져 잘 안 보이는 것도".
    H. glass(기본): 구역마다 판 한 장은 sheet 그대로, 판을 어두운 보랏빛 유리로. 뒤 물체는 흐림 18px 로 번진 빛만 비치고 글자는 밝게(night 처럼 lt 를 뺀 어두운 판 바탕).
@@ -78,21 +78,21 @@
 /* 구역 판 위 빈 띠(판 위 34px + 머리 위 40px)를 없애 머리 띠가 판 맨 위에 붙게(12/12 점검 5번) */
 :root:is([data-tone=glass],.lt[data-tone=frost]) .main .sec::before{content:'';position:absolute;inset:0 -34px -34px;z-index:-1;pointer-events:none;border-radius:3px;-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
 :root:is([data-tone=glass],.lt[data-tone=frost]) .sh{margin-left:-34px;margin-right:-34px;padding-left:34px;padding-right:34px;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
-:root[data-tone=glass] .main .sec::before{background:linear-gradient(180deg,#221b30b3,#1b1527a8);border:1px solid #ffffff17;box-shadow:inset 0 1px 0 #ffffff12,0 46px 100px 20px #05030a8c}
-:root[data-tone=glass] .sh{background:#201a2ddb!important;border-bottom-color:#ffffff14}
-:root.lt[data-tone=frost] .main .sec{--bg:#f4f3f7;--ink:#14161c;--t2:#24272e;--t3:#434852;--t4:#4f545e;--ph:#e2e1e8;--lift:#0e1016;color:var(--ink)}
-:root.lt[data-tone=frost] .main .sec::before{background:#f4f3f7d6;border:1px solid #ffffff66;box-shadow:0 46px 100px 20px #05030a8c}
-:root.lt[data-tone=frost] .sh{background:#f4f3f7f0!important}
-:root.lt[data-tone=frost] .hero,:root.lt[data-tone=frost] .fin{--ink:#f2eff8;--t2:#ddd8e8;--t3:#b8b1c9;--t4:#9a93ad;--lift:#fff;--bg:#17131f;--ph:#2a2335;color:var(--ink)}
-:root.lt[data-tone=frost] .dn{color:#f2eff8}
+:root[data-tone=glass] .main .sec::before{background:linear-gradient(180deg,rgb(var(--k64) / 0.702),rgb(var(--k24) / 0.659));border:1px solid rgb(var(--k00) / 0.09);box-shadow:inset 0 1px 0 rgb(var(--k00) / 0.071),0 46px 100px 20px rgb(var(--k19) / 0.549)}
+:root[data-tone=glass] .sh{background:rgb(var(--k64) / 0.859)!important;border-bottom-color:rgb(var(--k00) / 0.078)}
+:root.lt[data-tone=frost] .main .sec{--bg:rgb(var(--k04));--ink:rgb(var(--k11));--t2:rgb(var(--k60));--t3:rgb(var(--k61));--t4:#4f545e;--ph:rgb(var(--k35));--lift:rgb(var(--k08));color:var(--ink)}
+:root.lt[data-tone=frost] .main .sec::before{background:rgb(var(--k04) / 0.839);border:1px solid rgb(var(--k00) / 0.4);box-shadow:0 46px 100px 20px rgb(var(--k19) / 0.549)}
+:root.lt[data-tone=frost] .sh{background:rgb(var(--k04) / 0.941)!important}
+:root.lt[data-tone=frost] .hero,:root.lt[data-tone=frost] .fin{--ink:rgb(var(--k14));--t2:rgb(var(--k62));--t3:rgb(var(--k25));--t4:#9a93ad;--lift:rgb(var(--k00));--bg:rgb(var(--k06));--ph:rgb(var(--k63));color:var(--ink)}
+:root.lt[data-tone=frost] .dn{color:rgb(var(--k14))}
 :root:is([data-tone=glass],.lt[data-tone=frost]) .hero,:root:is([data-tone=glass],.lt[data-tone=frost]) .fw{position:relative}
-:root:is([data-tone=glass],.lt[data-tone=frost]) .hero::before{content:'';position:absolute;left:50%;top:50%;width:min(1280px,98vw);height:90%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#15111ceb 52%,#15111ca6 76%,transparent)}
-:root:is([data-tone=glass],.lt[data-tone=frost]) .fw::before{content:'';position:absolute;inset:-80px -220px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#15111ceb 60%,#15111ca6 80%,transparent)}
+:root:is([data-tone=glass],.lt[data-tone=frost]) .hero::before{content:'';position:absolute;left:50%;top:50%;width:min(1280px,98vw);height:90%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgb(var(--k06) / 0.922) 52%,rgb(var(--k06) / 0.651) 76%,transparent)}
+:root:is([data-tone=glass],.lt[data-tone=frost]) .fw::before{content:'';position:absolute;inset:-80px -220px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgb(var(--k06) / 0.922) 60%,rgb(var(--k06) / 0.651) 80%,transparent)}
 :root:is([data-tone=glass],.lt[data-tone=frost]) .fw{margin-top:120px}
 
 /* 물건 뒤 은은한 빛: 어두운 유리 위에서는 어두운 물건(게임패드, 도끼, 총)이 묻히지 않게 밝은 빛, 흰 판 위에서는 흰 물건(말풍선, 얼음벽, 프리즘)이 묻히지 않게 짙은 보랏빛 그늘. 올리면 조금 밝아짐 */
-.ob{background:radial-gradient(closest-side,var(--obc,#2a204226),transparent 78%);transition:filter .3s}
-:root[data-tone=glass] .ob{--obc:color-mix(in srgb,var(--ga,#a593ff) 34%,#ffffff1f)}
+.ob{background:radial-gradient(closest-side,var(--obc,rgb(var(--k26) / 0.149)),transparent 78%);transition:filter .3s}
+:root[data-tone=glass] .ob{--obc:color-mix(in srgb,var(--ga,rgb(var(--k36))) 34%,rgb(var(--k00) / 0.122))}
 :root.lt:is([data-tone=sheet],[data-tone=frost],[data-tone=halo],[data-tone=plum],:not([data-tone])) .ob{--obc:#3a2c5c40}
 .ob:hover,.sk:hover>.ob{filter:brightness(1.35)}
 /* 캐릭터에게 간 자리: 뒤 빛을 작게 줄여 빈자리에 색 덩어리가 남지 않게(점선 고리와 화살만 남김) */
@@ -102,15 +102,15 @@
 
 /* J. 빛 배경(aura.js, 형락 님 12/11 21:40 참고 그림): 바탕은 남색 셰이더 한 장(#au), 그 위 떠다니는 물체(#bg). 보랏빛이던 판과 머리줄을 남색 유리로 바꿔 빛과 어울리게 */
 #au{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
-:root.au[data-tone] body{background:#081128}
+:root.au[data-tone] body{background:rgb(var(--k02))}
 :root.au[data-tone] body::after{display:none}
 :root.au[data-tone] #bg{filter:blur(1.6px) saturate(.95) brightness(.92);opacity:.72}
-:root.au[data-tone] .top{background:color-mix(in srgb,#0a1226 80%,transparent);border-bottom-color:#ffffff14;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-:root.au[data-tone] .main .sec::before{background:linear-gradient(180deg,#0d15309c,#0a122896);border-color:#ffffff1a;box-shadow:inset 0 1px 0 #ffffff14,0 46px 100px 20px #02061280}
-:root.au[data-tone] .sh{background:#0e1630e0!important}
-:root.au[data-tone] .hero::before{background:radial-gradient(closest-side,#0a112682 38%,#0a112642 68%,transparent)}
-:root.au[data-tone] .hero :is(h1,p){text-shadow:0 1px 18px #0a112699}
-:root.au[data-tone] .fw::before{background:radial-gradient(closest-side,#0a1126b3 52%,#0a112666 78%,transparent)}
-:root.au[data-tone]{--t3:#b9c0d6;--t4:#a2aac3}
-:root.au[data-tone] #eqw{background:linear-gradient(180deg,#0f1833e6,#0b1229e0)}
-:root.au[data-tone] #eqcap{background:#0b1229e8}
+:root.au[data-tone] .top{background:color-mix(in srgb,rgb(var(--k02)) 80%,transparent);border-bottom-color:rgb(var(--k00) / 0.078);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:root.au[data-tone] .main .sec::before{background:linear-gradient(180deg,rgb(var(--k30) / 0.612),rgb(var(--k02) / 0.588));border-color:rgb(var(--k00) / 0.102);box-shadow:inset 0 1px 0 rgb(var(--k00) / 0.078),0 46px 100px 20px rgb(var(--k21) / 0.502)}
+:root.au[data-tone] .sh{background:rgb(var(--k30) / 0.878)!important}
+:root.au[data-tone] .hero::before{background:radial-gradient(closest-side,rgb(var(--k02) / 0.51) 38%,rgb(var(--k02) / 0.259) 68%,transparent)}
+:root.au[data-tone] .hero :is(h1,p){text-shadow:0 1px 18px rgb(var(--k02) / 0.6)}
+:root.au[data-tone] .fw::before{background:radial-gradient(closest-side,rgb(var(--k02) / 0.702) 52%,rgb(var(--k02) / 0.4) 78%,transparent)}
+:root.au[data-tone]{--t3:rgb(var(--k59));--t4:#a2aac3}
+:root.au[data-tone] #eqw{background:linear-gradient(180deg,rgb(var(--k07) / 0.902),rgb(var(--k02) / 0.878))}
+:root.au[data-tone] #eqcap{background:rgb(var(--k02) / 0.91)}

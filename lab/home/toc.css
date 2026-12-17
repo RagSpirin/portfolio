@@ -2,8 +2,8 @@
    어두운 바깥(glass, plum, sheet, halo, night, frost) 기준. 바깥이 밝은 판(base, amb, dusk, desk)은 아래에서 흰 판 */
 .toc{position:fixed;left:clamp(16px,2vw,36px);top:50%;transform:translateY(-50%);z-index:5;width:206px;box-sizing:border-box;padding:16px 12px 14px;
   font:500 14px/1.3 'Pretendard Variable',Pretendard,system-ui,sans-serif;letter-spacing:-.01em;color:var(--tk);
-  background:linear-gradient(180deg,#111a38eb,#0c132ce6);border:1px solid #ffffff1f;border-radius:10px;box-shadow:0 26px 60px -20px #020512b3,inset 0 1px 0 #ffffff14;
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .8s;--tk:#f3f5fb;--tm:#b4bdd4;--tn:#8590ae;--ln:#ffffff1c}
+  background:linear-gradient(180deg,rgb(var(--k37) / 0.922),rgb(var(--k30) / 0.902));border:1px solid rgb(var(--k00) / 0.122);border-radius:10px;box-shadow:0 26px 60px -20px rgb(var(--k21) / 0.702),inset 0 1px 0 rgb(var(--k00) / 0.078);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .8s;--tk:rgb(var(--k05));--tm:rgb(var(--k59));--tn:#8590ae;--ln:rgb(var(--k00) / 0.11)}
 .toc.in{opacity:1}
 .toc .tt{margin:0 6px 8px;padding:0 0 10px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;color:var(--tk)}
 .toc .tt::before{content:'';flex:none;width:14px;height:11px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px,linear-gradient(currentColor 0 0) 0 50%/70% 2px,linear-gradient(currentColor 0 0) 0 100%/85% 2px;background-repeat:no-repeat;opacity:.8}
@@ -12,21 +12,21 @@
 .toc a{position:relative;z-index:1;display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:7px;padding:8px 8px 8px 6px;border-radius:6px;color:var(--tm);text-decoration:none;white-space:nowrap;transition:color .25s,background .25s}
 .toc a em{font-style:normal;font-size:12px;font-weight:700;color:var(--tn);text-align:center;font-variant-numeric:tabular-nums;transition:color .4s}
 .toc a small{font-size:11.5px;font-weight:600;color:var(--tn);font-variant-numeric:tabular-nums;transition:color .4s}
-.toc a:hover{color:var(--tk);background:#ffffff0f}
-.toc a:focus-visible{outline:2px solid var(--ga,#9ab8ff);outline-offset:2px}
+.toc a:hover{color:var(--tk);background:rgb(var(--k00) / 0.059)}
+.toc a:focus-visible{outline:2px solid var(--ga,rgb(var(--k15)));outline-offset:2px}
 .toc li.on a{color:var(--tk);font-weight:700}
 .toc li.on a em,.toc li.full a small{color:var(--ga,#d2c88a)}
-.toc .mk{position:absolute;left:0;right:0;top:0;height:35px;border-radius:6px;background:color-mix(in srgb,var(--ga,#9ab8ff) 22%,#ffffff08);box-shadow:inset 3px 0 0 var(--ga,#9ab8ff);transition:transform .5s cubic-bezier(.2,.75,.2,1),height .3s,background .6s;pointer-events:none}
+.toc .mk{position:absolute;left:0;right:0;top:0;height:35px;border-radius:6px;background:color-mix(in srgb,var(--ga,rgb(var(--k15))) 22%,rgb(var(--k00) / 0.031));box-shadow:inset 3px 0 0 var(--ga,rgb(var(--k15)));transition:transform .5s cubic-bezier(.2,.75,.2,1),height .3s,background .6s;pointer-events:none}
 .toc .sum{display:none;margin:10px 6px 0;padding-top:11px;border-top:1px solid var(--ln);grid-template-columns:1fr auto;gap:8px 6px;font-size:12px;color:var(--tm)}
 .toc.has .sum{display:grid}
 .toc .sum b{color:var(--tk);font-weight:700;font-variant-numeric:tabular-nums}
-.toc .sum i{grid-column:1/-1;height:4px;border-radius:2px;background:#ffffff17;overflow:hidden}
+.toc .sum i{grid-column:1/-1;height:4px;border-radius:2px;background:rgb(var(--k00) / 0.09);overflow:hidden}
 .toc .sum u{display:block;height:100%;width:0;background:var(--ga,#d2c88a);transition:width .6s}
 /* 다루는 법: 받은 물건 아래 작은 안내 셋(아이콘은 선 그림). 물건이 있는 판(.has)에서만 */
 .toc .how{display:none;margin:12px 6px 0;padding-top:10px;border-top:1px solid var(--ln);gap:7px;font-size:11.5px;line-height:1.35;color:var(--tm)}
 .toc.has .how{display:grid}
 .toc .how p{margin:0;display:grid;grid-template-columns:18px 1fr;gap:7px;align-items:center;white-space:normal}
-.toc .how i{width:18px;height:18px;border-radius:5px;background:color-mix(in srgb,var(--ga,#9ab8ff) 24%,#ffffff0d);box-shadow:inset 0 0 0 1px #ffffff1f;position:relative}
+.toc .how i{width:18px;height:18px;border-radius:5px;background:color-mix(in srgb,var(--ga,rgb(var(--k15))) 24%,rgb(var(--k00) / 0.051));box-shadow:inset 0 0 0 1px rgb(var(--k00) / 0.122);position:relative}
 .toc .how i::after{content:'';position:absolute;inset:3px;background:var(--tk);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .toc .h-tap{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5a2 2 0 0 1 4 0v5'/%3E%3Cpath d='M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.5 15a1.8 1.8 0 0 1 3-2L9 15'/%3E%3C/svg%3E")}
 .toc .h-go{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='17' r='2.5'/%3E%3Cpath d='M7.5 14.5C10 8 14 6 19 6' stroke-dasharray='2.5 2.5'/%3E%3Cpath d='M15.5 3.5 19 6l-3 3'/%3E%3C/svg%3E")}
@@ -36,6 +36,6 @@
 /* 1320~1599: 본문 판(home.css 가 줄인 폭) 왼쪽 끝에 닿지 않게 목차를 왼쪽으로 붙이고 조금 좁게 */
 @media (min-width:1320px) and (max-width:1599px){.toc{left:16px;width:192px}}
 @media (max-width:1099px){.toc{display:none}}
-:root.lt:is(:not([data-tone]),[data-tone=amb],[data-tone=dusk],[data-tone=desk]) .toc{--tk:#14161c;--tm:#4b515e;--tn:#767c89;--ln:#14161c1a;background:#fffffff2;border-color:#14161c17;box-shadow:0 20px 50px -24px #14161c59}
+:root.lt:is(:not([data-tone]),[data-tone=amb],[data-tone=dusk],[data-tone=desk]) .toc{--tk:rgb(var(--k11));--tm:#4b515e;--tn:#767c89;--ln:rgb(var(--k11) / 0.102);background:rgb(var(--k00) / 0.949);border-color:rgb(var(--k11) / 0.09);box-shadow:0 20px 50px -24px rgb(var(--k11) / 0.349)}
 /* 안내 세 줄은 13px 로 커진 뒤 마지막 낱말 하나만 다음 줄로 떨어지지 않게 줄을 고르게 나눈다(12/12) */
 .toc .how p{text-wrap:balance}

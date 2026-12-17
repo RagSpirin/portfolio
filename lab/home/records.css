@@ -3,9 +3,9 @@
 :root.orbit.folio .main.col>:is(#play,:is(#media,#books))>.sh{padding-bottom:clamp(7px,1svh,12px)}
 :root.orbit.folio .main .shelf{grid-template-columns:minmax(0,1fr)}
 .folio .record-intro{display:grid;gap:3px;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
-.folio .record-intro .hint{margin:0;text-align:left;flex-wrap:wrap;color:#f3f5ff}
+.folio .record-intro .hint{margin:0;text-align:left;flex-wrap:wrap;color:rgb(var(--k05))}
 .folio .record-intro .hint strong{font-size:clamp(16px,1.27vw,21px);font-weight:700;letter-spacing:-.035em}
-.folio .record-opening{font-size:clamp(14px,1.05vw,16px);line-height:1.5;margin:0;color:#cedaf0;letter-spacing:-.02em}
+.folio .record-opening{font-size:clamp(14px,1.05vw,16px);line-height:1.5;margin:0;color:rgb(var(--k23));letter-spacing:-.02em}
 :root.orbit.folio .main .shelf .record-more{display:inline;width:auto;height:auto;min-height:0;aspect-ratio:auto;margin-left:4px;padding:0;opacity:1;overflow:visible;transform:none;box-shadow:none;filter:none;background:none;color:var(--ice);font:inherit;font-size:.92em;font-weight:650;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .folio .shelf .record-more:after{display:none}
 .folio .record-stats{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;font-variant-numeric:tabular-nums}
@@ -16,13 +16,13 @@
   font-size:clamp(13px,1vw,15px);font-weight:650;line-height:1.5;letter-spacing:-.02em;color:var(--ice);text-decoration:none}
 .folio .record-stats small{font-size:inherit}
 .folio .record-stats .library-launch:after{display:none}
-.folio .record-stats :is(a,button):hover,.folio .record-history a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.folio .record-stats :is(a,button):hover,.folio .record-history a:hover{color:rgb(var(--k00));text-decoration:underline;text-underline-offset:4px}
 :root.orbit.folio .main .shelf .obr{height:clamp(56px,9svh,100px);margin:0 0 6px}
 .folio .shelf .review{margin-top:clamp(12px,1.8svh,22px);padding-top:clamp(10px,1.55svh,19px)}
 .folio .main .shelf .review-copy{gap:clamp(5px,.9svh,10px);grid-template-columns:minmax(0,1fr)}
 .folio .review-title{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
 .folio .main .review-copy .review-title h3{margin:0;font-size:clamp(21px,1.65vw,28px)}
-.folio .review-author{color:#c8d4f0;font-size:14px}
+.folio .review-author{color:rgb(var(--k41));font-size:14px}
 .folio .main .review-copy p.pick-note{font-size:clamp(15px,1.1vw,18px);line-height:1.6;letter-spacing:-.019em;margin:0;word-break:keep-all;overflow-wrap:anywhere}
 .folio .review-copy .inline-actions{gap:0 16px}
 .folio .review-copy .thought{display:block;margin-top:.52em}
@@ -40,10 +40,10 @@
 /* Full reviews, comparison evidence and the original photo. */
 .folio .full-note .note{max-width:none;margin:0;padding:0;border:0}
 .folio .full-note .note .kd,.folio .full-note .record-source,.folio .record-history a{color:var(--ice)}
-.folio .full-note .note .ky{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0;color:#c1d5fa;font-size:14px}
-.folio .full-note .note .nt{padding-top:16px;color:#e9eeff;margin:0 0 14px}
+.folio .full-note .note .ky{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0;color:rgb(var(--k18));font-size:14px}
+.folio .full-note .note .nt{padding-top:16px;color:rgb(var(--k40));margin:0 0 14px}
 html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;border:0;color:inherit;font:inherit}
-.folio .full-note .pick-by{margin:0;color:#cbd8f4;font-size:15px}
+.folio .full-note .pick-by{margin:0;color:rgb(var(--k41));font-size:15px}
 .folio .full-note .pick-to{display:flex;align-items:center;gap:14px;color:#b6cae7;margin:18px 0 6px}
 .folio .full-note .pick-to b{color:var(--ice)}
 .folio .full-note .pick-to img{display:inline-block;vertical-align:middle;margin-right:7px;filter:brightness(0) invert(1)}
@@ -58,32 +58,32 @@ html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;bo
 .folio .record-host:empty{display:none}
 .record-history{display:grid;gap:22px}
 .record-history h4{font-size:clamp(18px,1.6vw,23px);line-height:1.35;letter-spacing:-.035em;margin:0;color:white}
-.record-history .medium-lead{font-size:16px;line-height:1.75;margin:10px 0 0;color:#dfebff}
+.record-history .medium-lead{font-size:16px;line-height:1.75;margin:10px 0 0;color:rgb(var(--k09))}
 .record-history .record-spread{display:grid;gap:12px}
 .record-history .steam-record{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:20px}
-.record-history .steam-scene{margin:0;padding:0;color:#c5d4ee;font-size:13px;line-height:1.5;background:none;border:0;text-align:left;cursor:zoom-in}
+.record-history .steam-scene{margin:0;padding:0;color:rgb(var(--k41));font-size:13px;line-height:1.5;background:none;border:0;text-align:left;cursor:zoom-in}
 .record-history .steam-scene img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:6px}
 .record-history .steam-heading{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
 .record-history .steam-heading a{font-size:14px}
 .record-history :is(.steam-heading,.device-summary) h3{font-size:19px;margin:0}
 .record-history .steam-heading img{width:24px;height:24px;filter:brightness(0) invert(1)}
-.record-history .record-total{font-size:27px;font-weight:750;letter-spacing:-.04em;margin:0;color:#fff}
-.record-history .record-total small,.record-history .approx{font-size:15px;margin-inline:4px;color:#cee1fa}
-.record-history :is(.record-basis,.library-generations,.metric-label,.steam-games){font-size:14px;color:#c1d5f5;margin:6px 0;line-height:1.5}
+.record-history .record-total{font-size:27px;font-weight:750;letter-spacing:-.04em;margin:0;color:rgb(var(--k00))}
+.record-history .record-total small,.record-history .approx{font-size:15px;margin-inline:4px;color:rgb(var(--k68))}
+.record-history :is(.record-basis,.library-generations,.metric-label,.steam-games){font-size:14px;color:rgb(var(--k48));margin:6px 0;line-height:1.5}
 .record-history .metric-label{margin-top:16px}
 .record-history .device-records{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;margin:0;list-style:none}
-.record-history .device-records li{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:18px;background:#0c1530;border-radius:12px}
+.record-history .device-records li{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:18px;background:rgb(var(--k30));border-radius:12px}
 .record-history .device-art{width:20%;flex:none;display:grid;gap:8px}
 .record-history .device-art img{display:block;width:100%;height:auto}
 .record-history .ps-family img{filter:brightness(0) invert(1);padding:8px}
 .record-history .device-summary .library-launch{background:#1f394c;color:var(--ice);border-color:#94ead647;font-size:14px;margin-top:6px}
 .record-history .device-summary .library-launch:hover{border-color:var(--ice)}
 .record-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
-.record-index .index-entry{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:3px 14px;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;text-align:left;color:#fff;cursor:pointer}
+.record-index .index-entry{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:3px 14px;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;text-align:left;color:rgb(var(--k00));cursor:pointer}
 .record-index .index-entry:is(:hover,:focus-visible){color:var(--ice)}
 .record-index img{grid-row:span 2;width:42px;height:58px;object-fit:contain;border-radius:3px}
 .record-index span{align-self:end;font-weight:650;line-height:1.4}
-.record-index small{align-self:start;color:#c1d5f5}
+.record-index small{align-self:start;color:rgb(var(--k48))}
 .folio #play-library{color-scheme:light}
 .folio #play-library h2{color:inherit}
 @media(min-width:661px) and (max-height:800px){
@@ -125,15 +125,15 @@ html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;bo
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;
   --shelf-height:clamp(66px,min(7vw,13svh),120px)
 }
-:root.orbit.folio .main.col>:is(#media,#books).sec>.shelf.bk{grid-column:2;--scene-color:#efca9e}
+:root.orbit.folio .main.col>:is(#media,#books).sec>.shelf.bk{grid-column:2;--scene-color:rgb(var(--k42))}
 .folio :is(#media,#books) .shelf .record-intro{
   display:grid;align-content:start;margin:0 0 10px;gap:6px
 }
 .folio :is(#media,#books) .shelf .hint{display:flex;align-items:baseline;gap:8px}
-.folio :is(#media,#books) .shelf-name{font-size:clamp(18px,1.45vw,23px);font-weight:700;letter-spacing:-.04em;margin:0;color:#fbfcff}
+.folio :is(#media,#books) .shelf-name{font-size:clamp(18px,1.45vw,23px);font-weight:700;letter-spacing:-.04em;margin:0;color:rgb(var(--k04))}
 .folio :is(#media,#books) .shelf-count{font-size:14px;letter-spacing:0;color:var(--scene-color)}
 .folio :is(#media,#books) .record-intro .medium-lead{
-  margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.56;color:#dce6f9;
+  margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.56;color:rgb(var(--k27));
   letter-spacing:-.02em;text-wrap:pretty
 }
 @media(min-width:901px){
@@ -149,19 +149,19 @@ html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;bo
 :root.orbit.folio .main :is(#media,#books).sec .shelf .obr .ob{grid-row:auto;height:100%;margin:0}
 :root.orbit.folio .main :is(#media,#books).sec .shelf .cv button{grid-row:auto;height:var(--shelf-height)}
 :root.orbit.folio .main :is(#media,#books).sec .shelf.bk .cv button[aria-pressed=true] img{
-  outline-color:var(--scene-color);box-shadow:0 6px 17px #0307169e,0 0 19px #efca9e49
+  outline-color:var(--scene-color);box-shadow:0 6px 17px rgb(var(--k03) / 0.62),0 0 19px rgb(var(--k42) / 0.286)
 }
 .folio :is(#media,#books) .shelf .review{
   --inset:clamp(12px,1.15vw,20px);--top:10px;--step:36px;--spot:var(--cover-x);
   margin-top:clamp(13px,2.2svh,22px);padding:var(--top) var(--inset) 6px
 }
 .folio :is(#media,#books) .shelf.bk .review{
-  background:radial-gradient(ellipse at 12% 35%,#f6b47b1f,transparent 78%),linear-gradient(110deg,#1a1b32e8,#10162ed6);
-  border-color:#efca9e4f
+  background:radial-gradient(ellipse at 12% 35%,rgb(242 180 120 / 0.122),transparent 78%),linear-gradient(110deg,#1a1b32e8,rgb(var(--k73) / 0.839));
+  border-color:rgb(var(--k42) / 0.31)
 }
-.folio :is(#media,#books) .shelf.bk .review::before{background:var(--scene-color);box-shadow:0 0 12px #efca9eaa,0 4px 24px #efca9e88}
+.folio :is(#media,#books) .shelf.bk .review::before{background:var(--scene-color);box-shadow:0 0 12px rgb(var(--k42) / 0.667),0 4px 24px rgb(var(--k42) / 0.533)}
 .folio :is(#media,#books) .review-art{
-  width:86%;height:100%;mask-image:linear-gradient(110deg,transparent 10%,#0003 63%,#0006 100%);
+  width:86%;height:100%;mask-image:linear-gradient(110deg,transparent 10%,rgb(var(--k01) / 0.2) 63%,rgb(var(--k01) / 0.4) 100%);
   mask-composite:add;border-radius:0 12px 12px 0
 }
 .folio :is(#media,#books) .review-nav{left:auto;right:var(--inset)}
@@ -182,22 +182,22 @@ html.orbit.folio .full-note .note .nt .take{display:inline;margin:0;padding:0;bo
   border:0;background:none;opacity:1;transform:none;box-shadow:none;cursor:zoom-in;overflow:visible
 }
 .folio :is(#media,#books) .shelf .review-jacket img{
-  display:block;width:100%;height:auto;object-fit:contain;border-radius:5px;box-shadow:0 6px 18px #0406186b
+  display:block;width:100%;height:auto;object-fit:contain;border-radius:5px;box-shadow:0 6px 18px rgb(var(--k28) / 0.42)
 }
 .folio :is(#media,#books) .review-jacket::after{
   content:"+";display:grid;place-items:center;position:absolute;inset:auto -5px -5px auto;
-  width:23px;height:23px;margin:0;border:1px solid #c3dcff69;border-radius:50%;font:20px/1 system-ui;
-  background:#091327ed;color:#fff;opacity:1;transform:none
+  width:23px;height:23px;margin:0;border:1px solid rgb(var(--k18) / 0.412);border-radius:50%;font:20px/1 system-ui;
+  background:rgb(var(--k02) / 0.929);color:rgb(var(--k00));opacity:1;transform:none
 }
 .folio :is(#media,#books) .review-jacket[aria-expanded=true]{cursor:zoom-out}
 .folio :is(#media,#books) .review-jacket[aria-expanded=true]::after{content:"−"}
 .folio :is(#media,#books) .review-jacket:is(:hover,:focus-visible,[aria-expanded=true])::after{
-  background:var(--scene-color);color:#091327
+  background:var(--scene-color);color:rgb(var(--k02))
 }
 .folio :is(#media,#books) .review-author{display:block;font-size:13px;margin-bottom:4px}
-.folio :is(#media,#books) .review-copy p.pick-note{font-size:clamp(15px,1.04vw,17px);line-height:1.58;color:#f5f7ff}
+.folio :is(#media,#books) .review-copy p.pick-note{font-size:clamp(15px,1.04vw,17px);line-height:1.58;color:rgb(var(--k05))}
 .folio :is(#media,#books) .review-copy p.review-lesson{
-  margin:9px 0 0;padding-left:10px;border-left:2px solid var(--scene-color);color:#d9e6ff;
+  margin:9px 0 0;padding-left:10px;border-left:2px solid var(--scene-color);color:rgb(var(--k32));
   font-size:clamp(14px,1vw,16px);line-height:1.5
 }
 .folio :is(#media,#books) .inline-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}

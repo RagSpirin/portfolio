@@ -4,20 +4,20 @@
   overflow-wrap:anywhere;text-wrap:balance
 }
 :root.orbit.folio .main #skills .skc .sk[aria-pressed=true]{
-  background:radial-gradient(ellipse at 50% 100%,#85c7ff36,transparent 80%),#a5c8ff0d;
-  box-shadow:inset 0 0 0 1px #b1d7ff3b,inset 0 -12px 30px -18px #63bcff8f
+  background:radial-gradient(ellipse at 50% 100%,rgb(var(--k49) / 0.212),transparent 80%),#a5c8ff0d;
+  box-shadow:inset 0 0 0 1px rgb(var(--k72) / 0.231),inset 0 -12px 30px -18px #63bcff8f
 }
 :root.orbit.folio .main #skills .skc.moving-mark:before{
-  background:linear-gradient(90deg,#8bcaff66,#e6f7ff 45%,#8bcaff66);
+  background:linear-gradient(90deg,rgb(var(--k49) / 0.4),#e6f7ff 45%,rgb(var(--k49) / 0.4));
   box-shadow:0 2px 12px #6abaff96
 }
 .folio #skills .ability-panel{
   --pane-pad:clamp(14px,1.38vw,24px);
   position:relative;isolation:isolate;
   box-sizing:border-box;align-self:stretch;
-  border:1px solid #b4d8ff40;border-radius:16px;
-  background:linear-gradient(115deg,#749ee017 0%,#0c152f70 58%,#121b36a6);
-  box-shadow:inset 0 1px #fff1,0 10px 32px #03082422;
+  border:1px solid rgb(var(--k72) / 0.251);border-radius:16px;
+  background:linear-gradient(115deg,#749ee017 0%,rgb(var(--k30) / 0.439) 58%,rgb(var(--k07) / 0.651));
+  box-shadow:inset 0 1px rgb(var(--k00) / 0.067),0 10px 32px rgb(var(--k22) / 0.133);
   padding:var(--pane-pad);
   grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);
   grid-template-rows:auto auto;
@@ -27,7 +27,7 @@
 .folio #skills .ability-panel:before{
   content:"";position:absolute;z-index:-1;pointer-events:none;
   left:var(--origin-x);top:-1px;transform:translateX(-50%);width:18%;height:1px;
-  background:linear-gradient(90deg,transparent,#d3ecff,transparent);
+  background:linear-gradient(90deg,transparent,rgb(var(--k57)),transparent);
   box-shadow:0 6px 32px 8px #79baff2e
 }
 .folio #skills .ability-intro{word-break:keep-all;overflow-wrap:anywhere;text-align:left;min-width:0}
@@ -36,12 +36,12 @@
   font-size:clamp(18px,1.41vw,23px);font-weight:690;letter-spacing:-.035em;
   line-height:1.36;text-wrap:balance;color:white;margin:4px 0 0
 }
-.folio #skills .ability-panel .case-art{height:auto;aspect-ratio:16/9;border:1px solid #c5dcff24;cursor:zoom-in}
+.folio #skills .ability-panel .case-art{height:auto;aspect-ratio:16/9;border:1px solid rgb(var(--k18) / 0.141);cursor:zoom-in}
 .folio #skills .ability-panel .case-art span{padding:30px 12px 10px;font-size:13px}
 .folio #skills .ability-panel .case-text{grid-area:1/2/3/3;gap:10px}
 .folio #skills .skill-cases{
   list-style:none;margin:0;padding:0;display:grid;gap:clamp(7px,1.3svh,14px);
-  color:#e8edfc;font-size:clamp(15px,1.08vw,17px)
+  color:rgb(var(--k40));font-size:clamp(15px,1.08vw,17px)
 }
 .folio #skills .skill-cases li{
   display:grid;gap:4px;margin:0;padding:0;

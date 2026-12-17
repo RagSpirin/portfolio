@@ -5,7 +5,7 @@
 .folio #media.films-only,.folio #books{grid-template-columns:minmax(0,1fr)!important}
 .folio #media.films-only .shelf,.folio #books .shelf{grid-column:1/-1!important;width:100%}
 /* 경력 줄 근거 그림 */
-.folio #career .bio .bio-shot{flex:none;display:block;width:132px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid #c7dfff2b;box-shadow:0 8px 22px #02082440;align-self:center}
+.folio #career .bio .bio-shot{flex:none;display:block;width:132px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid rgb(var(--k38) / 0.169);box-shadow:0 8px 22px rgb(var(--k22) / 0.251);align-self:center}
 .folio #career .bio .bio-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s cubic-bezier(.2,.7,.25,1)}
 .folio #career .bio .bio-shot:hover img{transform:scale(1.05)}
 @media(max-width:900px){.folio #career .bio .bio-shot{display:none}}
@@ -23,12 +23,12 @@
   .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-caption p:not(.tile-result){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
   .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-foot{font-size:13px}
 }
-.folio #projects .tile-caption p.tile-result{display:flex;gap:8px;align-items:baseline;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff2b;font-size:14px;line-height:1.45;color:#fff}
+.folio #projects .tile-caption p.tile-result{display:flex;gap:8px;align-items:baseline;margin-top:10px;padding-top:9px;border-top:1px solid rgb(var(--k00) / 0.169);font-size:14px;line-height:1.45;color:rgb(var(--k00))}
 .folio #projects .tile-result b{flex:none;font-size:13px;font-weight:700;color:var(--accent)}
 .folio #projects .tile-result span{font-weight:600}
 /* 역량 카드 핵심 한 줄 */
-.folio #skills .skc .sk .sk-line{display:block;margin-top:4px;font-size:13px;line-height:1.4;font-weight:500;color:#c9d8f0;text-align:center;word-break:keep-all;padding:0 6px}
-.folio #skills .skc .sk[aria-pressed=true] .sk-line{color:#fff}
+.folio #skills .skc .sk .sk-line{display:block;margin-top:4px;font-size:13px;line-height:1.4;font-weight:500;color:rgb(var(--k77));text-align:center;word-break:keep-all;padding:0 6px}
+.folio #skills .skc .sk[aria-pressed=true] .sk-line{color:rgb(var(--k00))}
 
 /* 감상 전문은 카드에 바로 보이므로 펼친 작품 정보에서는 같은 글을 다시 싣지 않는다 */
 .full-note .pk .note>.nt{display:none}

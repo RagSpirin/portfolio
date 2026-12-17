@@ -10,12 +10,12 @@
   margin:14px 0 8px;
   overflow-anchor:none;
   text-align:left;
-  color:#e9efff;
+  color:rgb(var(--k40));
   font-size:16px;
   line-height:1.68;
-  background:linear-gradient(125deg,#20345680,transparent 60%),#090f20a8;
+  background:linear-gradient(125deg,rgb(35 51 86 / 0.502),transparent 60%),rgb(var(--k10) / 0.659);
   border-radius:4px 4px 14px 14px;
-  box-shadow:0 1px 0 #b0dfff27 inset,0 -1px 0 #badfff15 inset;
+  box-shadow:0 1px 0 rgb(var(--k43) / 0.153) inset,0 -1px 0 rgb(var(--k51) / 0.082) inset;
 }
 .folio .fold::before {
   content:"";position:absolute;inset:0 0 auto;height:2px;
@@ -29,22 +29,22 @@
 }
 .folio .fold .reader-head h3 {
   font-size:clamp(17px,1.35vw,21px);margin:0;line-height:1.4;
-  color:#f5f8ff;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;
+  color:rgb(var(--k05));letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;
 }
 .folio .fold .reader-page {
   display:flow-root;padding:var(--inset);color:inherit;
   line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;
 }
-.folio .fold .fold {--inset:12px;background:#070e1e69}
+.folio .fold .fold {--inset:12px;background:rgb(var(--k10) / 0.412)}
 .folio .fold .dismiss,.folio .picture-page>button {
   display:inline-flex;align-items:center;justify-content:center;
   gap:10px;min-height:38px;width:auto;padding:0 12px;
   font-weight:600;font-family:inherit;font-size:14px;line-height:1.4;
-  color:#deebff;cursor:pointer;border-radius:8px;
-  border:1px solid #c6dcff26;background:#bcd6ff08;
+  color:rgb(var(--k09));cursor:pointer;border-radius:8px;
+  border:1px solid rgb(var(--k18) / 0.149);background:rgb(var(--k46) / 0.031);
   transition:color .18s,background-color .18s;
 }
-.folio .fold .dismiss:hover,.folio .picture-page>button:hover {background:#bcd6ff20;color:white}
+.folio .fold .dismiss:hover,.folio .picture-page>button:hover {background:rgb(var(--k46) / 0.125);color:white}
 .folio .fold :focus-visible {outline:2px solid var(--ice);outline-offset:3px}
 .folio button.fold-trigger[aria-expanded=true]{color:var(--ice)}
 .folio .fold .dismiss::after,
@@ -84,11 +84,11 @@
   padding:0;margin:0;background:none;border:0;
 }
 :root.orbit.folio #career .cr:has(.fold)>.ob {align-self:flex-start}
-.folio .fold .film-page video {display:block;width:100%;max-height:64svh;background:#050711;border-radius:8px}
+.folio .fold .film-page video {display:block;width:100%;max-height:64svh;background:rgb(var(--k21));border-radius:8px}
 .folio .fold .picture-page {padding-top:12px}
 .folio .fold .fold-picture {
   overflow:auto;grid-template-columns:minmax(0,1fr);max-height:68svh;margin-top:12px;border-radius:8px;
-  background:#04091c75;min-height:min(50svh,66vw);display:grid;align-items:center;text-align:center;
+  background:rgb(var(--k10) / 0.459);min-height:min(50svh,66vw);display:grid;align-items:center;text-align:center;
 }
 :root.folio .main .fold .fold-picture img {
   display:block;object-fit:contain;width:100%;min-width:0;max-width:none;height:auto;
@@ -114,18 +114,18 @@
 
 .folio #play-library.library-shell {
   position:relative;inset:auto;max-height:none;width:100%;color-scheme:dark;
-  background:none;color:#edf4ff;box-shadow:none;padding:0;border:0;
+  background:none;color:rgb(var(--k12));box-shadow:none;padding:0;border:0;
   overscroll-behavior:auto;max-width:48rem;
 }
 .folio #play-library :is(#library-search,button) {
-  border-color:#d0e0ff35;background:#a3deff0a;color:#e3edff;min-height:38px;
+  border-color:rgb(var(--k20) / 0.208);background:#a3deff0a;color:rgb(var(--k09));min-height:38px;
 }
 .folio #play-library button:hover {background:#a3deff22}
 .folio #play-library #library-search {margin-top:0}
-.folio #play-library #library-search::placeholder {color:#bbcae4}
-.folio #play-library #library-filters button[aria-pressed=true] {background:#dcefff;color:#0c192e}
-.folio #play-library :is(#library-titles,li) {border-color:#d0e0ff25}
-.folio #play-library :is(small,.library-footer,#library-empty) {color:#bfceea}
+.folio #play-library #library-search::placeholder {color:rgb(var(--k74))}
+.folio #play-library #library-filters button[aria-pressed=true] {background:rgb(var(--k16));color:rgb(var(--k17))}
+.folio #play-library :is(#library-titles,li) {border-color:rgb(var(--k20) / 0.145)}
+.folio #play-library :is(small,.library-footer,#library-empty) {color:rgb(var(--k74))}
 .folio #play-library .library-footer {padding:0;background:none;flex-wrap:wrap}
 .folio #play-library .library-footer button {padding-inline:12px}
 @media(max-width:660px) {

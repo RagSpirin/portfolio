@@ -2,7 +2,7 @@
 .folio .toolbox{
   --mark:clamp(19px,2.55svh,23px);
   --step:clamp(4px,.7svh,8px);
-  box-sizing:border-box;color:#edf3ff;letter-spacing:-.02em;text-align:left;
+  box-sizing:border-box;color:rgb(var(--k12));letter-spacing:-.02em;text-align:left;
   font-size:clamp(13.5px,1vw,15px);line-height:1.3;min-width:0;
   padding-top:16px;border-top:1px solid var(--line)
 }
@@ -12,15 +12,15 @@
 }
 .folio .toolbox>h3::before{
   content:"";width:16px;height:16px;flex:none;border-radius:3px;
-  background:linear-gradient(135deg,#9ffae8,#a2cbff);
-  mask:linear-gradient(#000 0 0) 0 0/7px 7px space
+  background:linear-gradient(135deg,#9ffae8,rgb(var(--k50)));
+  mask:linear-gradient(rgb(var(--k01)) 0 0) 0 0/7px 7px space
 }
 .tool-rows{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
 .tool-rows>div{min-width:0}
 .folio .tool-rows h4{font-size:14px;font-weight:650;color:var(--ice);margin:0 0 var(--step);word-break:keep-all}
 .folio .tool-rows ul{display:flex;flex-wrap:wrap;gap:var(--step) 14px;align-items:center;list-style:none;margin:0;padding:0}
 .folio .tool-rows li{display:flex;align-items:center;gap:6px;min-width:0;margin:0;padding:0;white-space:nowrap;font-weight:520}
-.folio .tool-rows img{box-sizing:border-box;background:#f5f7ff;object-fit:contain;padding:2px;width:var(--mark);height:var(--mark);border-radius:5px;flex:none}
+.folio .tool-rows img{box-sizing:border-box;background:rgb(var(--k05));object-fit:contain;padding:2px;width:var(--mark);height:var(--mark);border-radius:5px;flex:none}
 @media(min-width:1000px){
   :root.orbit.folio .main.col>#skills{
     display:grid;grid-template-columns:minmax(0,1fr) clamp(248px,18.7vw,296px);
@@ -33,7 +33,7 @@
     border:0;border-left:1px solid var(--line);padding:0 0 0 clamp(18px,1.65vw,28px)
   }
   .tool-rows{grid-template-columns:1fr;gap:calc(var(--step) + 1px)}
-  .tool-rows>div+div{border-top:1px solid #c5daff20;padding-top:calc(var(--step) + 1px)}
+  .tool-rows>div+div{border-top:1px solid rgb(var(--k18) / 0.125);padding-top:calc(var(--step) + 1px)}
   .folio .tool-rows ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6px}
   .folio .tool-rows li{white-space:normal;overflow-wrap:anywhere}
   .folio .tool-rows li:last-child:nth-child(odd){grid-column:1/-1}
