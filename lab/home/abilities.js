@@ -43,15 +43,15 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       name:'협동 설계', headline:'인간 대포에서 동료의 착지를 돕는 역할',
       cover:['curtaincall/assets/m3-cannon-catch.webp','트램펄린으로 동료를 받는 장면'], details:'두 역할 비교',
       notes:[
-        '커튼콜 인간 대포의 초기 문제 · 비행 중 지상 동료의 긴 대기 시간',
-        '비행자가 봉을 잡은 동안 지상 톱 정지 · 동료의 관문 통과와 트램펄린 착지 지원'
+        '커튼콜 인간 대포의 초기 문제, 비행 중 지상 동료의 긴 대기 시간',
+        '비행자가 봉을 잡은 동안 지상 톱 정지, 동료의 관문 통과와 트램펄린 착지 지원'
       ]
     },
     {
       name:'플레이테스트', headline:'외줄타기 전에 둘이 연습하는 리허설',
       cover:['curtaincall/assets/played-m2-practice.webp','외줄 리허설 구간'], details:'테스트와 설문',
       notes:[
-        '커튼콜 첫 외줄 공연 6회 모두 추락 · 실패 원인 파악이 어렵다는 의견에 짧은 줄에서의 리허설 제안',
+        '커튼콜 첫 외줄 공연 6회 모두 추락, 실패 원인 파악이 어렵다는 의견에 짧은 줄에서의 리허설 제안',
         '담당 팀원의 연습 구간 구현 후 두 번째 테스트 12회 중 4회 완주'
       ]
     },
@@ -59,8 +59,8 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       name:'팀 운영', headline:'네 명이 동시에 작업하도록 바꾼 분업 방식',
       cover:['curtaincall/assets/pm-wbs-roles.webp','커튼콜 장면별 업무표'], details:'팀장과 학생회 경험',
       notes:[
-        '커튼콜 초기 기능별 분업의 한계 · 외줄 개발 지연에 따른 대기실 작업 중단',
-        '공연장과 대기실 등 공간별 담당 지정 · 통합 후 봉을 잡는 거리와 매달리는 시간 통일'
+        '커튼콜 초기 기능별 분업의 한계, 외줄 개발 지연에 따른 대기실 작업 중단',
+        '공연장과 대기실 등 공간별 담당 지정, 통합 후 봉을 잡는 거리와 매달리는 시간 통일'
       ]
     },
     {
@@ -86,7 +86,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     $('.tb img',card).src='../../'+cover[0];
     $('.ln',card).textContent=headline;
     card.setAttribute('aria-controls',panel.id);
-    card.setAttribute('aria-label',name+' · '+headline);
+    card.setAttribute('aria-label',name+', '+headline);
     // Preserve the original evidence and its caption alongside the interactive examples.
     const original=$('.skill-figure',item).cloneNode(true);
     original.classList.add('original-evidence');
@@ -116,8 +116,8 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
         '추락이 집중된 회전 톱 구간의 우선 검토'
       ];
       all('.iterations article p',page).forEach((p,j)=>p.textContent=captions[j]);
-      $('.svq',page).textContent='다음 목표 인지에 관한 별도 설문 · 두 회차의 문항과 응답 척도 차이에 유의';
-      $('.forms summary',page).textContent='다음 목표에 대한 긍정 응답 · 첫 설문 12명 중 1명, 마지막 설문 10명 중 7명　설문 원본 보기';
+      $('.svq',page).textContent='다음 목표 인지에 관한 별도 설문, 두 회차의 문항과 응답 척도 차이에 유의';
+      $('.forms summary',page).textContent='다음 목표에 대한 긍정 응답, 첫 설문 12명 중 1명, 마지막 설문 10명 중 7명　설문 원본 보기';
     }
     // The interactive survey above already includes the same two images and responses.
     if(i!==2)$('.pts',page).after(original);
@@ -150,8 +150,8 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     for(const note of notes)points.append(el('li','',note));
     text.append(points);
     if(i===2){
-      const survey=el('p','ability-survey','별도 설문 · 다음 목표를 알 수 있었다');
-      survey.append(el('strong','','첫 설문 12명 중 1명 · 마지막 10명 중 7명'));
+      const survey=el('p','ability-survey','별도 설문, 다음 목표를 알 수 있었다');
+      survey.append(el('strong','','첫 설문 12명 중 1명, 마지막 10명 중 7명'));
       text.append(survey);
     }
     const actions=el('div','inline-actions'),see=el('a','action-link','커튼콜 기획서');

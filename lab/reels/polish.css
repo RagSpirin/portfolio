@@ -1,0 +1,26 @@
+/* Reels polish (12/17): emil 원칙의 눌림 반응과 Hallmark 바닥 규칙. 기존 transform 은 건드리지 않도록 scale 속성만 쓴다. */
+:root {--rp-ease:cubic-bezier(.23,1,.32,1)}
+
+:where(a,button,summary,[role=button]):not([disabled]):active {scale:.97; transition:scale .1s var(--rp-ease)}
+/* 초점 고리는 바로 보이게 (Hallmark 15) */
+:where(a,button,summary,[role=button],[tabindex]):focus-visible {transition-duration:0s!important}
+/* 구역 제목 Mask Reveal: 스크립트가 켜졌을 때만 (lab/reels/motion.js) */
+.rp-on .rp-title {clip-path:inset(0 0 100% 0); translate:0 .3em; transition:clip-path .7s var(--rp-ease),translate .7s var(--rp-ease)}
+.rp-on .rp-title.rp-in {clip-path:inset(-.2em -.2em -.3em -.2em); translate:0 0}
+/* 사진 Stagger: 같은 줄 사진이 차례로 */
+.rp-on .rp-item {opacity:0; translate:0 14px; transition:opacity .55s var(--rp-ease),translate .55s var(--rp-ease); transition-delay:calc(var(--rp-i,0) * 80ms)}
+.rp-on .rp-item.rp-in {opacity:1; translate:0 0}
+@media (prefers-reduced-motion:reduce) {
+  .rp-on .rp-title,.rp-on .rp-title.rp-in {clip-path:none; translate:none}
+  .rp-on .rp-title {opacity:0; transition:opacity .4s} .rp-on .rp-title.rp-in {opacity:1}
+  .rp-on .rp-item,.rp-on .rp-item.rp-in {translate:none}
+}
+@media print {.rp-on .rp-title,.rp-on .rp-item {opacity:1!important; clip-path:none!important; translate:none!important}}
+
+/* 홈: 글이 그림 속 글자와 겹치지 않게 (impeccable critique: 대비와 읽힘) */
+/* 첫 화면 영상 미리보기가 켜지면 아래쪽 어둠막이 영상 뒤로 숨던 것을 영상 위, 글 아래에 다시 깐다 */
+.folio .hero .play-reel::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(0deg,#040718e6 0%,#040718b3 22%,transparent 50%);opacity:0;transition:opacity .3s}
+.folio .hero .play-reel:has(.reel-preview.ready)::after{opacity:1}
+/* 프로젝트 카드: 밝은 화면(G'olem 대화창 등) 위에서도 설명 글이 읽히게 아래쪽 어둠막을 조금 더 */
+.folio .tile-art:after{background:linear-gradient(0deg,#060c1af2 0%,#060c1ae0 30%,#060c1a8c 55%,#060c1a00 82%),linear-gradient(48deg,#060b1cbd,transparent 75%)}

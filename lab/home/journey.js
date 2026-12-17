@@ -109,7 +109,7 @@ export function createTour(anchor) {
   const stops=chapters.map(([place,title],i)=>{
     const b=document.createElement('button');
     b.innerHTML='<i></i>'+['기획','이력','게임','영화','책'][i];
-    b.title=place+' · '+title;
+    b.title=place+', '+title;
     b.onclick=()=>select(i);
     find('.stops').append(b);
     return b;

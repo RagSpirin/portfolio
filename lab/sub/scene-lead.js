@@ -591,7 +591,7 @@
     close.type = 'button';
     close.append('접기', icon('up'));
     close.onclick = () => { toggleCompare(false); reveal(compare); };
-    bar.append('공식 전투 가이드 · 네 장면 비교', close);
+    bar.append('공식 전투 가이드, 네 장면 비교', close);
     const grid = document.createElement('div');
     photos.forEach((photo,i) => {
       const button = document.createElement('button');
@@ -601,7 +601,7 @@
       image.alt = '';
       const label = document.createElement('span');
       const time = tabs[i].querySelector('.sl-time').cloneNode(true);
-      label.append(time, photo.alt.split(' · ').at(-1), icon('forward'));
+      label.append(time, photo.alt.split(', ').at(-1), icon('forward'));
       button.append(image, label);
       button.onclick = () => {
         toggleCompare(false);

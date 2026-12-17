@@ -7,7 +7,7 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
       details:'팀 프로젝트', link:'공로상 보기'
     },
     {
-      title:'펄어비스 · 붉은사막 QA',
+      title:'펄어비스, 붉은사막 QA',
       summary:'퀘스트가 멈췄을 때와 정상 진행됐을 때의 조작을 비교하고, 오류를 재현하는 순서를 Jira에 기록했습니다.',
       details:'업무와 손노트', link:'QA 기록 보기'
     },
@@ -40,9 +40,9 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
     const name=original?$('.career-heading span',original).textContent.trim():'해병대 만기전역';
     if(i===1){
       row.classList.add('qa-job');
-      $('.cw',body).textContent='붉은사막 QA 아르바이트 · 3개월, 계약 기간 만료';
+      $('.cw',body).textContent='붉은사막 QA 아르바이트, 3개월, 계약 기간 만료';
       const proof=el('div','qa-record');
-      proof.append(el('h3','','노션 일지 53편 · 손노트 100쪽 이상'),
+      proof.append(el('h3','','노션 일지 53편, 손노트 100쪽 이상'),
         el('p','','진행이 멈춘 장면에서 입력을 바꿔 본 결과를 손노트에 적었습니다. 여러 번 다시 시작한 뒤에야 진행된 경우도 따로 표시했습니다.'),
         el('p','','12월 18일에는 제가 여러 번 재현한 오류를 담당자가 더 짧은 경로로 보여 주셨습니다. 저는 이슈를 Jira에 등록하면서, 동료가 같은 현상을 확인하려면 어떤 단계가 꼭 필요한지 배웠습니다.'));
       const gallery=el('div','qa-gallery');
@@ -53,12 +53,12 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
         photo.append(im,el('span','',caption+'　⤢'));gallery.append(photo);
       }
       const journal=$('.lk',body);
-      journal.replaceChildren('QA 근무 기록 보기 ↗',el('small','','공개 자료　일지 목록 19편 · 사례 5건 · 업무 정보를 가린 사진 6장'));
+      journal.replaceChildren('QA 근무 기록 보기 ↗',el('small','','공개 자료　일지 목록 19편, 사례 5건, 업무 정보를 가린 사진 6장'));
       proof.append(gallery,journal);
       $('.cw',body).after(proof);
     }
     const info=el('div','bio-body'),meta=el('small','');
-    const category=i===1?'실무 경력 · 아르바이트':i===2?'학생회 활동 · ICT융합학부':$('.ck b',row).textContent;
+    const category=i===1?'실무 경력, 아르바이트':i===2?'학생회 활동, ICT융합학부':$('.ck b',row).textContent;
     meta.append(el('b','',category),date);
     info.append(meta,el('strong','',entry.title));
     if(entry.summary)info.append(el('span','',entry.summary));

@@ -83,7 +83,7 @@ export function attachCollection(entries,loader,scene) {
     const title=p.host.querySelector('.bio-body strong,h3')?.textContent||p.host.getAttribute('aria-label')||section;
     const caption=p.host.dataset.take||p.host.querySelector('.bio-body span')?.textContent||
       ['벽 사이에 틈을 내고 빛을 비춰 다음 발판을 알려 줍니다.','한 사람이 공중에서 봉을 잡는 동안 동료는 지상에서 착지를 준비합니다.','여섯 번 모두 실패한 외줄에 연습 구간을 넣었습니다.','공연과 탈출로에서 같은 조작이 같은 결과를 내도록 규칙을 모았습니다.','좁은 공장을 지나 새벽 하늘이 보이는 장면을 설계했습니다.'][key==='skills'?p.card:-1]||'';
-    find('small').textContent=name+'　·　'+(row.indexOf(info)+1)+' / '+row.length;
+    find('small').textContent=name+', '+(row.indexOf(info)+1)+' / '+row.length;
     find('h2').textContent=title.replace(/↗/g,'').trim();
     find('p').textContent=caption;
     visit.textContent=key==='career'?'이력 보기 →':key==='skills'?'기획 사례 보기 →':'기록 보기 →';
@@ -102,7 +102,7 @@ export function attachCollection(entries,loader,scene) {
       }
       if(viewer.isConnected && place!==host)window.folioRead.reset(place);
       place=host;
-      window.folioRead(section+' · 소품 회전',[viewer],'model-page',p.ob,host);
+      window.folioRead(section+', 소품 회전',[viewer],'model-page',p.ob,host);
     }
     const front=['play1','play3'].includes(info.node);
     pitch=front?0:.1;yaw=front?0:-.18;
@@ -150,7 +150,7 @@ export function attachCollection(entries,loader,scene) {
     if(!group.length)return;
     for(const info of group){
       const {p,name}=info;
-      p.ob.title=key==='skills'?name+' · 기획 사례 선택':name+' · 크게 보기';
+      p.ob.title=key==='skills'?name+', 기획 사례 선택':name+', 크게 보기';
       p.ob.classList.add('model-ready');
       // On skills the entire card is already a single interactive control.
       if(key==='skills')continue;

@@ -24,9 +24,9 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     link.textContent='왓챠피디아';
     const image=$('#watcha-profile-view img',source),title=$('#watcha-view-title',source).textContent;
     const stats=all('.cinema-stats div',source).map(d=>
-      $('dt',d).textContent+' '+$('dd',d).textContent).join(' · ');
+      $('dt',d).textContent+' '+$('dd',d).textContent).join(', ');
     const capture=button(stats,()=>read.picture(capture,media,image.getAttribute('src'),image.alt,title));
-    capture.setAttribute('aria-label',stats+' · 왓챠피디아 프로필 캡처');
+    capture.setAttribute('aria-label',stats+', 왓챠피디아 프로필 캡처');
     capture.title='왓챠피디아 프로필 캡처';
     line.append(link,read.bind(capture));
     media.append(line);
@@ -36,8 +36,8 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     const line=el('div','record-stats');
     const steam=$('.steam-profile',source).cloneNode(false);
     steam.append('Steam ',el('strong','',$('.steam-stats .record-total',source).textContent),
-      ' · '+$('.steam-games strong',source).textContent);
-    steam.setAttribute('aria-label',steam.textContent+' · 스팀 프로필 열기');
+      ', '+$('.steam-games strong',source).textContent);
+    steam.setAttribute('aria-label',steam.textContent+', 스팀 프로필 열기');
     line.append(steam);
     for(const device of all('.device-summary',source)){
       const wrap=el('span','device-summary');

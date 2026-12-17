@@ -22,7 +22,7 @@ if (document.documentElement.classList.contains('orbit')) {
   many('.bdg li').forEach((li,i)=>{
     const b=button('',targets[i]);b.append(...li.childNodes);li.append(b);
     b.title=['플레이 스토리','영화와 시리즈','읽은 책','상상력 사전과 내 노트','팀 운영 사례','창업 프로젝트'][i]+' 보기';
-    b.setAttribute('aria-label',b.textContent+' · '+b.title);
+    b.setAttribute('aria-label',b.textContent+', '+b.title);
   });
   const proof=(el,label,url)=>{
     const a=document.createElement('a');a.className='proof-link';a.href=url;a.textContent=label+' ↗';el.append(a);
@@ -68,7 +68,7 @@ if (document.documentElement.classList.contains('orbit')) {
         video.src=many('.clips .clip')[1].dataset.v;
         video.controls=video.playsInline=true;
         video.setAttribute('aria-label','인간 대포 협동 플레이');
-        window.folioRead('인간 대포 · 두 사람의 역할',[video],'film-page',play,detail);
+        window.folioRead('인간 대포, 두 사람의 역할',[video],'film-page',play,detail);
         if(video.isConnected)video.play().catch(()=>{});
       });
       play.className='proof-link';play.setAttribute('aria-expanded','false');detail.append(play);
@@ -80,7 +80,7 @@ if (document.documentElement.classList.contains('orbit')) {
       const box=document.createElement('div');box.className='iterations';
       [['1차 테스트','0 / 6회 완주','m1-rope'],['변경','리허설 추가','played-m2-practice'],['2차 테스트','4 / 12회 완주','m2-rope']].forEach(([k,n,img],j)=>{
         const li=pts.children[j];
-        box.insertAdjacentHTML('beforeend',`<article><a class="zm" href="${ccp+img}.webp"><img loading="lazy" alt="${k} · ${n}" src="${ccp+img}.webp"></a><small>${k}</small><b>${n}</b><p>${li.textContent}</p></article>`);
+        box.insertAdjacentHTML('beforeend',`<article><a class="zm" href="${ccp+img}.webp"><img loading="lazy" alt="${k}, ${n}" src="${ccp+img}.webp"></a><small>${k}</small><b>${n}</b><p>${li.textContent}</p></article>`);
       });
       pts.replaceWith(box);
       const extra=document.createElement('details');extra.className='forms';
@@ -109,7 +109,7 @@ if (document.documentElement.classList.contains('orbit')) {
   }
   const tests=document.createElement('details');tests.className='forms tests';
   tests.innerHTML='<summary>첫 외줄과 최종 외줄을 나란히 보기</summary>';
-  compare(tests,[ccp+'m1-rope.webp','1차 · 첫 외줄'],[ccp+'m3-rope.webp','3차 · 최종 외줄'],'입력을 보여 주는 자리','슬라이더로 두 빌드를 비교해 보세요. 위의 완주 기록은 1차와 2차 결과입니다.');
+  compare(tests,[ccp+'m1-rope.webp','1차, 첫 외줄'],[ccp+'m3-rope.webp','3차, 최종 외줄'],'입력을 보여 주는 자리','슬라이더로 두 빌드를 비교해 보세요. 위의 완주 기록은 1차와 2차 결과입니다.');
   get('.iterations').after(tests);
   const clips=many('.clip b');
   ['두 사람의 균형과 점프 타이밍을 맞춰 불타는 링을 통과합니다.','한 명이 봉을 잡아 길을 열면 다른 한 명이 트램펄린을 밀어 착지를 돕습니다.','추격자를 피해 갈림길에서 흩어졌다가 마지막 작업장에서 다시 만납니다.'].forEach((line,i)=>clips[i].textContent=line);

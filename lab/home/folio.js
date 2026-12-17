@@ -67,18 +67,18 @@ if(document.documentElement.classList.contains('orbit')){
   const link=(title,url)=>{const a=el('a','',title);a.href=url;return a;};
   const track=el('div','profile-track');
   for(const [label,path] of [
-    ['펄어비스 · 붉은사막 QA','../sub/qa/index.html?from=island'],
-    ['커튼콜 · 4인 팀장','../cc/index.html?from=island'],
-    ['한양대 ERICA · 단과대 학생회장','../sub/council/index.html?from=island']
+    ['펄어비스, 붉은사막 QA','../sub/qa/index.html?from=island'],
+    ['커튼콜, 4인 팀장','../cc/index.html?from=island'],
+    ['한양대 ERICA, 단과대 학생회장','../sub/council/index.html?from=island']
   ])track.append(link(label,path));
-  profile.append($('.role',hero),$('h1',hero),el('p','profile-focus','시스템 · 콘텐츠 기획'),track);
+  profile.append($('.role',hero),$('h1',hero),el('p','profile-focus','시스템, 콘텐츠 기획'),track);
   mountShowcase({intro,$,el,button,choose,link});
   // The unabridged copy remains in 소개 전문. These are short first-person excerpts.
   const stories=[
     ['플레이어가 어디서 웃고 언제 손을 멈추는지 봅니다.',
       '〈커튼콜〉 무대 제작 전, 팀원들과 기본 도형 위에서 시험한 2인 외줄타기와 균형 조절'],
     ['둘이 하는 게임인데 한 명은 기다리기만 했습니다.',
-      '〈커튼콜〉 인간 대포의 역할 분담 · 공중에서 봉을 잡아 통로를 여는 단원과 트램펄린으로 착지를 돕는 동료'],
+      '〈커튼콜〉 인간 대포의 역할 분담, 공중에서 봉을 잡아 통로를 여는 단원과 트램펄린으로 착지를 돕는 동료'],
     ['고등학교 축제에서 QR 코드로 보물찾기를 만들었습니다.',
       '제가 기획하고 운영한 행사였는데, 친구들이 보물을 찾을 때마다 지켜보던 제가 더 신났습니다.']
   ];
@@ -152,7 +152,7 @@ if(document.documentElement.classList.contains('orbit')){
       youtube.href='https://youtu.be/BcirzU4BLig';
       parts.push(youtube);
     }
-    read(names[i]+' · '+trigger.textContent,parts,'work-page published-work',trigger,spotlight);
+    read(names[i]+', '+trigger.textContent,parts,'work-page published-work',trigger,spotlight);
   };
   // Each card opens the full project from the start. Its footer previews the work here.
   const chooser=el('div','work-select'), spotlight=el('div','spotlight');
@@ -164,14 +164,14 @@ if(document.documentElement.classList.contains('orbit')){
   },'read-more gallery-back');
   header.append(galleryBack);
   const works=[
-    ['4인 팀장 · 협동 액션','AI의 감시 아래 공연을 강요받는 서커스 단원들 · 외줄타기와 인간 대포 묘기로 지하 공장을 빠져나가는 2~4인 협동 탈출 게임',
-      'Unity 6 · C# · Jira','담당 업무와 영상','#ffac91'],
-    ['3인 팀 PM · 핀볼 로그라이트','인형의 유리눈을 튕겨 장난감을 고치는 핀볼 게임입니다. 단추 두 개를 맞힌 공이 브로치로 돌아오도록 핀볼판에 부품을 직접 배치합니다.',
-      'Godot · GDScript','13초 영상 재생','#ffaed7'],
-    ['4인 팀장 · 창업 프로젝트','게임 화면을 떠나지 않고 공략을 물어볼 수 있는 AI 도우미 기획안입니다. 예를 들어 지금 가진 재료로 만들 수 있는 아이템을 알려 줍니다.',
-      'PowerPoint · 한글','시안과 성과','#f3cf93'],
-    ['개인 분석 · 2018년작과 라그나로크','도끼가 돌아오는 순간을 어떻게 알아챌까요? 공식 영상에서 네 장면을 골라 손동작과 카메라 움직임을 비교했습니다.',
-      '공식 영상 · 개발자 강연','분석 범위','#9edaff']
+    ['4인 팀장, 협동 액션','AI의 감시 아래 공연을 강요받는 서커스 단원들, 외줄타기와 인간 대포 묘기로 지하 공장을 빠져나가는 2~4인 협동 탈출 게임',
+      'Unity 6, C#, Jira','담당 업무와 영상','#ffac91'],
+    ['3인 팀 PM, 핀볼 로그라이트','인형의 유리눈을 튕겨 장난감을 고치는 핀볼 게임입니다. 단추 두 개를 맞힌 공이 브로치로 돌아오도록 핀볼판에 부품을 직접 배치합니다.',
+      'Godot, GDScript','13초 영상 재생','#ffaed7'],
+    ['4인 팀장, 창업 프로젝트','게임 화면을 떠나지 않고 공략을 물어볼 수 있는 AI 도우미 기획안입니다. 예를 들어 지금 가진 재료로 만들 수 있는 아이템을 알려 줍니다.',
+      'PowerPoint, 한글','시안과 성과','#f3cf93'],
+    ['개인 분석, 2018년작과 라그나로크','도끼가 돌아오는 순간을 어떻게 알아챌까요? 공식 영상에서 네 장면을 골라 손동작과 카메라 움직임을 비교했습니다.',
+      '공식 영상, 개발자 강연','분석 범위','#9edaff']
   ];
   const projectActions=['프로젝트 보기','보드 설계 보기','시안과 설문 보기','장면별 분석 보기'];
   function inspectWork(i){
@@ -314,10 +314,10 @@ if(document.documentElement.classList.contains('orbit')){
     const spec=$('.project-spec,.analysis-body',projectSources[i]);
     const title=copyOf('h3',spec),subtitle=$('small',title);
     title.id='work-heading';
-    const overline=el('b','overline',['PC · 2~4인 · ','웹 · ','학생 창업 · ',''][i]+subtitle.textContent);
+    const overline=el('b','overline',['PC, 2~4인, ','웹, ','학생 창업, ',''][i]+subtitle.textContent);
     subtitle.remove();
     const pitch=copyOf('.project-pitch,.analysis-question',spec);
-    if(i===0)pitch.textContent='공연 수익으로 치료비와 장비 마련 · 대기실에서 단서를 찾고 무대에서 익힌 묘기로 폐공장을 탈출하는 협동 게임';
+    if(i===0)pitch.textContent='공연 수익으로 치료비와 장비 마련, 대기실에서 단서를 찾고 무대에서 익힌 묘기로 폐공장을 탈출하는 협동 게임';
     if(i===2)pitch.textContent='게임 화면에서 바로 공략을 묻는 서비스입니다. 대학생 53명 중 49명이 공략을 찾을 때 창을 오가는 게 불편하다고 답했습니다.';
     if(i===3)pitch.textContent='도끼가 돌아오는 1초 동안 손동작과 화면 구도가 어떻게 달라지는지 살펴봤습니다.';
     text.append(overline,title,pitch);
@@ -332,15 +332,15 @@ if(document.documentElement.classList.contains('orbit')){
     if(i<3){
       fact($('dt',facts[0]).textContent,$('dd',facts[0]).textContent);
       fact('내 역할',[
-        '4인 팀장 · 외줄타기 규칙 설계, 인간 대포와 탈출로 구현',
-        '3인 팀 PM · 수리 부품과 보드 설계, 아트와 사운드 제작',
-        'KeyMix 4인 팀장 · 서비스 기획 총괄, 대화창과 자동 알림 설계'
+        '4인 팀장, 외줄타기 규칙 설계, 인간 대포와 탈출로 구현',
+        '3인 팀 PM, 수리 부품과 보드 설계, 아트와 사운드 제작',
+        'KeyMix 4인 팀장, 서비스 기획 총괄, 대화창과 자동 알림 설계'
       ][i],'own-work');
     }else fact($('dt',facts[1]).textContent,$('dd',facts[1]).textContent,'own-work');
     const [key,result]=[
-      ['외줄타기 테스트','첫 공연 6회 모두 추락 · 리허설 제안 후 두 번째 테스트에서 12회 중 4회 완주'],
+      ['외줄타기 테스트','첫 공연 6회 모두 추락, 리허설 제안 후 두 번째 테스트에서 12회 중 4회 완주'],
       ['수리 부품','기획한 4종 중 3종을 게임에 적용'],
-      ['팀 성과','교내 창업아이디어 대회 입상 · 학생창업유망팀 300 선정'],
+      ['팀 성과','교내 창업아이디어 대회 입상, 학생창업유망팀 300 선정'],
       ['분석 사례','공식 영상 네 장면으로 살펴본 투척과 회수 동작']
     ][i];
     fact(key,result,'work-result');
@@ -365,7 +365,7 @@ if(document.documentElement.classList.contains('orbit')){
       const labels=all('.clip-choice button',projectSources[0]);
       all('.clip',p).forEach((c,k)=>{
         const clip=labels[k],seconds=[8,9,34][k];
-        const b=button('',()=>screenFilm(b,'커튼콜 · '+clip.textContent),'clip-link');
+        const b=button('',()=>screenFilm(b,'커튼콜, '+clip.textContent),'clip-link');
         const im=$('img',c).cloneNode();im.alt='';
         b.title=clip.dataset.caption;
         b.dataset.preview=c.dataset.v;
@@ -495,7 +495,7 @@ if(document.documentElement.classList.contains('orbit')){
     const i=Math.max(0,anchors.findIndex(a=>a.hasAttribute('aria-current')));
     sectionsMenu.forEach((o,j)=>j===i?o.setAttribute('aria-current','location'):o.removeAttribute('aria-current'));
     select.textContent=sectionsMenu[i].textContent;
-    select.setAttribute('aria-label','구역 선택 · '+select.textContent);
+    select.setAttribute('aria-label','구역 선택, '+select.textContent);
   };
   new MutationObserver(sync).observe($('.toc'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
   window.headerFold(select,links);

@@ -184,7 +184,7 @@
         media.controls = true;
         media.setAttribute('aria-label',title+' '+name);
         media.poster = base + ({'m3-tightrope':'m3-tightrope-duet','m3-escape-cannon-conveyor-chase':'m3-escape-cannon-wire-swing',gameplay:'wave-one'}[asset]||asset)+'.webp';
-      } else media.alt = name+', '+description;
+      } else media.alt = name+' · '+description;
       media.src = base+asset+(isVideo?'.mp4':'.webp');
       slot.append(media);
       if (isVideo) media.play().catch(()=>{});

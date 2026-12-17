@@ -49,7 +49,7 @@ button,a,summary {-webkit-tap-highlight-color:transparent;touch-action:manipulat
 .welcome {position:relative;isolation:isolate;background:linear-gradient(110deg,#f9fbff 0%,#f2f5ff 50%,#e7edff);overflow:clip}
 .atmosphere,.atmosphere::before,.ribbon,.welcome::after {pointer-events:none;position:absolute;z-index:-1;inset:0}
 .atmosphere {background:radial-gradient(ellipse at 20% 33%,#fff 0%,#ffffffbf 22%,transparent 60%),radial-gradient(ellipse at 68% 103%,#c6cdff,transparent 55%)}
-.atmosphere::before {content:"";background:radial-gradient(ellipse at 84% 6%,var(--tint-2) 0%,transparent 40%),radial-gradient(ellipse at 99% 75%,var(--tint-1),transparent 37%);animation:haze 30s ease-in-out infinite alternate}
+.atmosphere::before {content:"";background:radial-gradient(ellipse at 84% 6%,#d0caff 0%,transparent 40%),radial-gradient(ellipse at 23% 99%,#ffdce8ad,transparent 36%),radial-gradient(ellipse at 99% 75%,#96dbff8a,transparent 37%);animation:haze 30s ease-in-out infinite alternate}
 .ribbon {inset:-6%;background:url(assets/wave.svg) 50%/100% 100% no-repeat;animation:flow 25s ease-in-out infinite alternate}
 .welcome::after {content:"";background:linear-gradient(transparent 79%,#ffffff70 91%,#fff)}
 @keyframes haze {to{transform:scale(1.25,1.3) translate(-6%,-4%);opacity:.67}}
@@ -333,7 +333,7 @@ details[open]>summary .ui-icon {transform:rotate(45deg)}
  .feature figcaption>div+div {gap:4px}
  .feature .cta .ui-icon {display:none}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.12s!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after {transition:none!important;animation:none!important}}
 html[data-cp-motion=off] *, html[data-cp-motion=off] *::before,html[data-cp-motion=off] *::after {animation:none!important;transition:none!important}
 @media print {
  .site-head,.hero-actions,.control-bar,.head-actions,.atmosphere,.feature figcaption>div+div,.site-credit,.scene-slot,dialog {display:none!important}

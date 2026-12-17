@@ -2,15 +2,15 @@
 function mountShowcase({intro,$,el,button,choose,link}){
   const root=document.documentElement, header=$('.top .tbv');
   const works=[
-    {name:'커튼콜',type:'협동 액션',meta:'PC · Unity 6',subtitle:'2~4인 협동 탈출 게임',
-      copy:'AI의 감시 아래 공연을 강요받는 서커스 단원들 · 무대에서 익힌 묘기로 지하 공장을 빠져나가는 2~4인 협동 탈출 게임',
+    {name:'커튼콜',type:'협동 액션',meta:'PC, Unity 6',subtitle:'2~4인 협동 탈출 게임',
+      copy:'AI의 감시 아래 공연을 강요받는 서커스 단원들, 무대에서 익힌 묘기로 지하 공장을 빠져나가는 2~4인 협동 탈출 게임',
       art:'../cc/media/demo-095.webp',src:'../cc/media/demo-095.mp4',duration:'2:19',color:'#ed927d',
       url:'../cc/index.html?from=island',action:'프로젝트 보기'},
-    {name:'갓 오브 워',type:'전투 분석',meta:'2018년작 · 라그나로크 비교',subtitle:'리바이어던 도끼 전투 분석',
+    {name:'갓 오브 워',type:'전투 분석',meta:'2018년작, 라그나로크 비교',subtitle:'리바이어던 도끼 전투 분석',
       copy:'던진 도끼가 돌아오는 동안 플레이어는 무엇을 보고 다음 행동을 정할까요? 공식 전투 영상에서 적의 반응과 카메라 움직임을 분석했습니다.',
       art:'../../analysis/leviathan-axe/img/axe-hero.webp',color:'#84c9ff',
       url:'../sub/axe/index.html?from=island',action:'장면별 분석 보기'},
-    {name:'Doll Eye Pinball',type:'핀볼 로그라이트',meta:'웹 · Godot',subtitle:'핀볼 로그라이트',
+    {name:'Doll Eye Pinball',type:'핀볼 로그라이트',meta:'웹, Godot',subtitle:'핀볼 로그라이트',
       copy:'인형의 유리눈을 공처럼 튕겨 저주받은 장난감을 고칩니다. 부품마다 수리 조건이 달라 공이 어디로 튈지 생각하며 핀볼판을 직접 꾸밉니다.',
       art:'../../pinball/wave-one.webp',src:'../../pinball/gameplay.mp4',duration:'0:13',color:'#f39cca',
       url:'../sub/pinball/index.html?from=island',action:'프로젝트 보기'},
