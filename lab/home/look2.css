@@ -34,3 +34,18 @@
 /* 프로젝트 그림이 색을 맡음: 글 뒤에만 어둠막, 나머지는 그림 그대로 */
 :root.l2 .work-tile .tile-art::after{background:linear-gradient(0deg,rgb(10 16 33 / .95) 0%,rgb(10 16 33 / .84) 42%,rgb(10 16 33 / 0) 82%)!important}
 :root.l2 .work-grid.lead-first>.work-tile:first-child .tile-art::after{background:linear-gradient(90deg,rgb(10 16 33 / .93) 0%,rgb(10 16 33 / .8) 30%,rgb(10 16 33 / 0) 64%)!important}
+
+/* 검사기(Hallmark sloplint 2a, 63)가 잡은 것: 보라에서 파랑으로 가는 그라데이션은 한 색으로, 글자에 붙은 화살표는 숨김 */
+:root.l2 .hero .pt::before{background:radial-gradient(ellipse at 48% 43%,rgb(159 208 255 / .16) 0,transparent 66%)!important}
+:root.l2 .hero .pt::after{background:linear-gradient(90deg,transparent,var(--l2-accent),transparent)!important;opacity:.5!important}
+:root.l2 .toc .mk{background:var(--l2-raised)!important;box-shadow:inset 3px 0 var(--l2-accent)!important}
+:root.l2 #skills .ability-panel{background:var(--l2-surface)!important}
+:root.l2 :is(.pick,.work-pick)[aria-pressed=true]{background:var(--l2-raised)!important;color:var(--l2-accent)!important;box-shadow:0 0 0 1px var(--l2-line-strong) inset!important}
+:root.l2 .object-stage{background:var(--l2-surface)!important}
+:root.l2 .career-card .card-arrow,:root.l2 a>svg+span+span[aria-hidden=true]{display:none!important}
+/* 단추 테두리를 도는 빛은 끔(멈춘 화면에서 끊긴 선으로 보임). 구역마다 다르던 강조색은 하나로 */
+:root.l2 :is(.feature-option,.clip-link,.action-link,.proof-link)::before{display:none!important}
+:root.l2 .proof-link{color:var(--l2-accent)!important}
+:root.l2 :is(#media,#books) :is(.shelf-count,.overline){color:var(--l2-accent)!important}
+:root.l2 :is(#media,#books) .pk img{outline-color:var(--l2-accent)!important}
+:root.l2 :is(#media,#books) .review::before{background-color:var(--l2-accent)!important;box-shadow:none!important}
