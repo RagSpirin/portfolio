@@ -13,3 +13,19 @@
 .folio #career .bio:has(.bio-shot)>*{grid-row:1}
 /* 구역 제목과 같은 선반 이름은 숨김 */
 .folio :is(#media.films-only,#books) .shelf-name{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 프로젝트: 커튼콜을 넓게, 나머지 셋은 한 줄. 카드마다 결과 한 줄 */
+@media(min-width:901px){
+  .folio #projects .work-grid.lead-first{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .folio #projects .work-grid.lead-first>.work-tile:first-child{grid-column:1/-1}
+  .folio #projects .work-grid.lead-first>.work-tile:first-child .work-story{min-height:clamp(260px,40svh,400px)}
+  .folio #projects .work-grid.lead-first>.work-tile:first-child .tile-caption p{max-width:60ch}
+  .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-caption h3{font-size:clamp(21px,1.6vw,26px)}
+  .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-caption p:not(.tile-result){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+  .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-foot{font-size:13px}
+}
+.folio #projects .tile-caption p.tile-result{display:flex;gap:8px;align-items:baseline;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff2b;font-size:14px;line-height:1.45;color:#fff}
+.folio #projects .tile-result b{flex:none;font-size:13px;font-weight:700;color:var(--accent)}
+.folio #projects .tile-result span{font-weight:600}
+/* 역량 카드 핵심 한 줄 */
+.folio #skills .skc .sk .sk-line{display:block;margin-top:4px;font-size:13px;line-height:1.4;font-weight:500;color:#c9d8f0;text-align:center;word-break:keep-all;padding:0 6px}
+.folio #skills .skc .sk[aria-pressed=true] .sk-line{color:#fff}

@@ -57,6 +57,29 @@
     };
     addEventListener('scroll', () => requestAnimationFrame(sync), {passive: true}); sync();
   }
-  const run = () => { careerShots(); splitBooks(); };
+
+  // 프로젝트 카드마다 결과 한 줄(각 상세 쪽에 적힌 숫자 그대로)
+  const RESULTS = {
+    '커튼콜': ['플레이테스트', '다시 하고 싶다는 응답 11명 중 3명 → 12명 중 11명'],
+    'Doll Eye Pinball': ['웹 빌드', '기획한 수리부품 4종 중 3종을 적용해 제출'],
+    'G’olem': ['이용자 설문', '대학생 53명 중 49명이 창 전환을 불편하다고 답한 문제에서 출발, 대회 입상과 U300 선정'],
+    '갓 오브 워': ['분석 범위', '공식 전투 영상을 1.4초부터 2.7초까지 네 장면으로 나눠 투척과 회수를 분석']
+  };
+  function projectResults() {
+    all('#projects .work-tile').forEach(t => {
+      const cap = $('.tile-caption', t), name = ($('h3', t) || {}).textContent || '';
+      const k = Object.keys(RESULTS).find(n => name.includes(n.replace('’', "'")) || name.includes(n));
+      if (!cap || !k || $('.tile-result', cap)) return;
+      const p = el('p', 'tile-result'); p.append(el('b', '', RESULTS[k][0]), el('span', '', RESULTS[k][1])); cap.append(p);
+    });
+    const grid = $('#projects .work-grid'); if (grid) grid.classList.add('lead-first');
+  }
+  // 역량 카드 다섯 장에 핵심 한 줄씩: 하나를 누르지 않아도 다섯 개를 훑을 수 있게
+  const LINES = {'레벨 설계': '빛으로 다음 발판을 알려 주는 탈출로', '협동 설계': '인간 대포에서 동료의 착지를 돕는 역할', '플레이테스트': '외줄타기 전에 둘이 연습하는 리허설', '팀 운영': '네 명이 동시에 작업하도록 바꾼 분업 방식', '레퍼런스 응용': '탈출로가 높은 콘크리트 공장이 된 이유'};
+  function skillLines() {
+    all('#skills .skc .sk').forEach(c => { const h = $('h3', c); if (!h || $('.sk-line', c)) return;
+      const k = Object.keys(LINES).find(n => h.textContent.trim() === n); if (k) h.after(el('span', 'sk-line', LINES[k])); });
+  }
+  const run = () => { careerShots(); splitBooks(); projectResults(); skillLines(); };
   if (document.readyState === 'complete') run(); else addEventListener('load', run, {once: true});
 })();
