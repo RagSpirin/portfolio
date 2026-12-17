@@ -3,7 +3,8 @@ import * as T from 'three';
 const root = document.documentElement, cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), $$ = s => [...document.querySelectorAll(s)];
 const SEC = ['skills', 'career', 'play', 'media'], items = [], TOT = [0, 0, 0, 0], CNT = [0, 0, 0, 0], P = [0, 0, 0, 0], PS = [0, 0, 0, 0];
 [['#skills article.sk'], ['#career article.cr'], ['#play .cv button'], ['#media .cv button']].forEach(([q], s) => $$(q).forEach(el => { el.classList.add('it'); items.push({s, k: TOT[s]++, el, used: false, q: false}); }));
-const gates = $$('.gate').sort((a, b) => (a.dataset.s ?? 9) - (b.dataset.s ?? 9)) // 구역 순서가 바뀌어도(이력이 역량보다 위) 관문은 data-s 로 제 구역을 찾는다, hud = $$('#hud li'), fin = document.getElementById('fin'), reveal = document.getElementById('reveal'), fv = document.getElementById('fv'), stage = document.getElementById('stage');
+// 구역 순서가 바뀌어도(이력이 역량보다 위) 관문은 data-s 로 제 구역을 찾는다
+const gates = $$('.gate').sort((a, b) => (a.dataset.s ?? 9) - (b.dataset.s ?? 9)), hud = $$('#hud li'), fin = document.getElementById('fin'), reveal = document.getElementById('reveal'), fv = document.getElementById('fv'), stage = document.getElementById('stage');
 const mat = (c, o = {}) => new T.MeshStandardMaterial({color: c, roughness: .85, metalness: 0, ...o});
 const box = (w, h, d, m) => new T.Mesh(new T.BoxGeometry(w, h, d), m), at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
 function view(id, need) { const cv = document.getElementById(id), R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
