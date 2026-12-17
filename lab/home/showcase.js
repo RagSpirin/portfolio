@@ -4,7 +4,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
   const works=[
     {name:'커튼콜',type:'협동 액션',meta:'PC, Unity 6',subtitle:'2~4인 협동 탈출 게임',
       copy:'AI의 감시 아래 공연을 강요받는 서커스 단원들, 무대에서 익힌 묘기로 지하 공장을 빠져나가는 2~4인 협동 탈출 게임',
-      art:'../cc/media/demo-095.webp',src:'../cc/media/demo-095.mp4',duration:'2:19',color:'#ed927d',
+      art:'../cc/media/demo-095.webp',src:'../cc/media/demo-095.mp4',preview:'../cc/media/demo-095-preview.mp4',duration:'2:19',color:'#ed927d',
       url:'../cc/index.html?from=island',action:'프로젝트 보기'},
     {name:'갓 오브 워',type:'전투 분석',meta:'2018년작, 라그나로크 비교',subtitle:'리바이어던 도끼 전투 분석',
       copy:'던진 도끼가 돌아오는 동안 플레이어는 무엇을 보고 다음 행동을 정할까요? 공식 전투 영상에서 적의 반응과 카메라 움직임을 분석했습니다.',
@@ -73,6 +73,9 @@ function mountShowcase({intro,$,el,button,choose,link}){
     const d=playing?'M6 4h4v16H6zm8 0h4v16h-4z':'M6 3v18l15-9z';
     toggle.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg><span>미리보기</span>';
   }
+  function use(url){
+    if(movie.getAttribute('src')!==url)movie.src=url;
+  }
   function sync(){
     const w=works[current];
     if(!w?.src)return;
@@ -81,7 +84,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
     }
     if(full)return;
     if(!autoplay){movie.pause();previewLabel(false);return;}
-    if(!movie.hasAttribute('src'))movie.src=w.src;
+    use(w.preview||w.src); // The muted loop uses a light copy; the full film keeps sound and detail.
     movie.play().catch(error=>{
       if(error.name==='NotAllowedError'&&!full){autoplay=false;previewLabel(false);}
     });
@@ -99,7 +102,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
   function openPlayer(){
     const w=works[current];
     if(!w.src)return;
-    if(!movie.hasAttribute('src'))movie.src=w.src;
+    use(w.src);
     playerState(true);
     if(movie.currentTime)movie.currentTime=0;
     movie.play().catch(()=>{}); // Native controls remain available if playback is blocked.
