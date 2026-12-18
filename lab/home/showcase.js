@@ -5,19 +5,23 @@ function mountShowcase({intro,$,el,button,choose,link}){
     {name:'커튼콜',type:'협동 액션',meta:'PC, Unity 6',subtitle:'2~4인 협동 탈출 게임',
       copy:'AI의 감시 아래 공연을 강요받는 서커스 단원들, 무대에서 익힌 묘기로 지하 공장을 빠져나가는 2~4인 협동 탈출 게임',
       art:'../cc/media/demo-095.webp',src:'../cc/media/demo-095.mp4',preview:'../cc/media/demo-095-preview.mp4',duration:'2:19',color:'#ed927d',
-      url:'../cc/index.html?from=island',action:'프로젝트 보기'},
+      url:'../cc/index.html?from=island',action:'프로젝트 보기',
+      facts:[['역할','4인 팀 팀장, 게임 기획 및 구현'],['맡은 일','게임 원안과 외줄타기 규칙 설계, 공장 탈출로와 추격자 단독 제작'],['결과','다시 하고 싶다는 응답 11명 중 3명에서 12명 중 11명']]},
     {name:'갓 오브 워',type:'전투 분석',meta:'2018년작, 라그나로크 비교',subtitle:'리바이어던 도끼 전투 분석',
       copy:'던진 도끼가 돌아오는 동안 플레이어는 무엇을 보고 다음 행동을 정할까요? 공식 전투 영상에서 적의 반응과 카메라 움직임을 분석했습니다.',
       art:'../../analysis/leviathan-axe/img/axe-hero.webp',color:'#84c9ff',
-      url:'../sub/axe/index.html?from=island',action:'장면별 분석 보기'},
+      url:'../sub/axe/index.html?from=island',action:'장면별 분석 보기',
+      facts:[['형식','개인 분석, 2018년작과 라그나로크 비교'],['한 일','공식 전투 영상 네 장면에서 도끼 투척과 회수의 손동작과 카메라 움직임 비교'],['정리','도끼를 여덟 부품으로 나눈 구조와 아홉 단계 구현 순서']]},
     {name:'Doll Eye Pinball',type:'핀볼 로그라이트',meta:'웹, Godot',subtitle:'핀볼 로그라이트',
       copy:'인형의 유리눈을 공처럼 튕겨 저주받은 장난감을 고칩니다. 부품마다 수리 조건이 달라 공이 어디로 튈지 생각하며 핀볼판을 직접 꾸밉니다.',
       art:'../../pinball/wave-one.webp',src:'../../pinball/gameplay.mp4',duration:'0:13',color:'#f39cca',
-      url:'../sub/pinball/index.html?from=island',action:'프로젝트 보기'},
+      url:'../sub/pinball/index.html?from=island',action:'프로젝트 보기',
+      facts:[['역할','3인 팀 PM, 시스템과 레벨 기획'],['맡은 일','수리부품의 발동 조건과 판마다 부품을 놓을 자리 설계'],['결과','기획한 수리부품 4종 중 3종을 웹 빌드에 적용해 제출']]},
     {name:'펄어비스',type:'QA 근무 기록',meta:'2025.10 – 2026.01',subtitle:'붉은사막 QA 근무 기록',
       copy:'펄어비스에서 세 달간 《붉은사막》을 테스트하며 쓴 일지와 손노트입니다. 같은 퀘스트에서 어떤 조작을 했을 때 진행이 멈추는지 기록했습니다.',
       art:'../../qa-journal/notes/thumb-02.webp?v=privacy-7',color:'#a7dece',
-      url:'../sub/qa/index.html?from=island',action:'일지와 노트 보기'}
+      url:'../sub/qa/index.html?from=island',action:'일지와 노트 보기',
+      facts:[['역할','붉은사막 QA 아르바이트, 세 달'],['맡은 일','챕터 검수, 진행 오류 재현과 Jira 등록'],['기록','노션 일지 53편, 손노트 100쪽 이상']]}
   ];
   const nav=el('div','feature-nav'),front=el('div','front-label'),meta=el('span','');
   nav.setAttribute('role','group');nav.setAttribute('aria-label','대표작 미리보기 선택');
@@ -34,7 +38,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
   const reel=el('div','reel-shell'), view=el('div','play-reel'), matte=el('i','reel-matte');
   reel.id='feature-screen';
   const spill=el('canvas','reel-light'),poster=el('img',''),movie=el('video','reel-preview');
-  const title=el('strong',''),subtitle=el('small',''),summary=el('p','work-intro');
+  const title=el('strong',''),subtitle=el('small',''),summary=el('dl','work-intro work-facts');
   const actions=el('div','feature-actions'),direct=link('',''),actionName=el('span','');
   direct.className='feature-open';
   direct.append(actionName);
@@ -127,7 +131,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
     spill.classList.remove('lit');
     matte.style.setProperty('--still','url("'+w.art+'")');
     poster.src=w.art;title.textContent=w.name;subtitle.textContent=w.subtitle;
-    meta.textContent=w.meta;summary.textContent=w.copy;
+    meta.textContent=w.meta;summary.replaceChildren(...w.facts.flatMap(([k,v])=>[el('dt','',k),el('dd','',v)]));summary.setAttribute('aria-label',w.name+' 요약');
     actionName.textContent=w.action;
     direct.href=still.href=w.url;
     direct.setAttribute('aria-label',w.name+' '+w.action);

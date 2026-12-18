@@ -61,8 +61,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       cover:['curtaincall/assets/pm-wbs-roles.webp','커튼콜 장면별 업무표'], details:'팀장과 학생회 경험',
       notes:[
         '커튼콜 초기 기능별 분업의 한계, 외줄 개발 지연에 따른 대기실 작업 중단',
-        '공연장과 대기실 등 공간별 담당 지정, 통합 후 봉을 잡는 거리와 매달리는 시간 통일',
-        '한양대 ERICA 단과대 학생회장으로 1,800명 규모 새내기 배움터 총괄, 2박 3일 일정을 65개 항목 진행표로 정리'
+        '공연장과 대기실 등 공간별 담당 지정, 통합 후 봉을 잡는 거리와 매달리는 시간 통일'
       ]
     },
     {

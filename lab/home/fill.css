@@ -32,3 +32,10 @@
 
 /* 감상 전문은 카드에 바로 보이므로 펼친 작품 정보에서는 같은 글을 다시 싣지 않는다 */
 .full-note .pk .note>.nt{display:none}
+
+/* 첫 화면 대표작 요약: 역할, 맡은 일, 결과를 같은 꼴로 */
+.folio .hero .lead-work .work-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:center;min-height:0;margin:0;font-size:clamp(14px,1.04vw,16px);font-weight:500;line-height:1.45}
+.folio .hero .lead-work .work-facts dt{color:rgb(var(--k05) / .62);white-space:nowrap}
+.folio .hero .lead-work .work-facts dd{margin:0;color:rgb(var(--k05))}
+/* 사진을 15% 줄임(자리는 그대로 두고 아래 기준으로) */
+:root.orbit.folio .hero .pt{scale:.85;transform-origin:50% 100%}
