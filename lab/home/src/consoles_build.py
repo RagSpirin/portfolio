@@ -1,7 +1,7 @@
-"""Blender 5.3   |   home / background hardware miniatures
+"""Blender 5.3   |   home / background: real game hardware, modeled by hand
 
 blender -b --factory-startup --python src/consoles_build.py -- /path/to/preview.png
-The preview argument is optional. Hardware has no texture or logo dependencies.
+The preview argument is optional. Shapes and colors follow the real machines. No logos, no text, no textures.
 Meshes are painted in vertex color and batched by shell / illuminated screen.
 """
 from math import cos, sin, pi, tau
@@ -124,220 +124,306 @@ def knob(x, y, z, radius, color):
             normals.append(True)
 
 
-def cross(x, y, z, r=.2, col=snow):
-    key(x, y, z, r*1.18, ink, .047, 18)
+# Colors of the real hardware
+gb, gb_bezel, gb_lcd, gb_key = 'c6c5bf', '6b6d7e', '8b9a3c', '9c2460'
+black, coal, slate, rubber = '1b1c21', '26272e', '3b3c45', '77767c'
+gba, gba_key = '5547a6', 'cdc9e2'
+cream, maroon, gold = 'efe7d2', '8c1d2d', 'c8a55e'
+nes, nes_bar, nes_red = 'cdcbc5', '9b9997', 'c8102e'
+sfc, sfc_dark = 'c8c8cf', 'a6a6b1'
+ps_white, ps_blue = 'f1f2f5', '4a8dff'
+joy_blue, joy_red = '0ab9e6', 'ff3c28'
+ds_white, ds_key = 'f3f3f1', 'dadad8'
+
+
+def smooth(points, rounds=2):
+    """Chaikin corner cutting for hand-drawn outlines."""
+    for _ in range(rounds):
+        out = []
+        for i, (ax, ay) in enumerate(points):
+            bx, by = points[(i+1) % len(points)]
+            out += [(ax*.75+bx*.25, ay*.75+by*.25), (ax*.25+bx*.75, ay*.25+by*.75)]
+        points = out
+    return points
+
+
+def shell4(x, y, z, w, h, d, radii, color, panel=False, bevel=.03):
+    """Rounded box with one radius per corner: top right, top left, bottom left, bottom right."""
+    contour = [(a*(w*.5-r)+r*cos((i+k/4)*pi/2), b*(h*.5-r)+r*sin((i+k/4)*pi/2))
+               for i, ((a, b), r) in enumerate(zip([(1, 1), (-1, 1), (-1, -1), (1, -1)], radii))
+               for k in range(5)]
+    form(x, y, z, contour, d, color, bevel, panel=panel)
+
+
+def cross(x, y, z, r=.2, col=coal, base=None):
+    if base:
+        key(x, y, z, r*1.18, base, .047, 18)
     for a in [0, pi/2]:
         shell(x, y, z+.059, 2*r, .693*r, .099, .028, col, a)
 
 
-def keys(x, y, z, r=.177):
-    key(x, y, z, r*1.76, night, .042, 18)
-    for i, col in enumerate([red, yellow, aqua, mint]):
-        key(x+r*cos(i*pi/2), y+r*sin(i*pi/2), z+.054, r*.517, col, .083)
+def keys(x, y, z, r, cols, base=None, size=.5, caps=None):
+    """Four face buttons: right, top, left, bottom."""
+    if base:
+        key(x, y, z, r*1.76, base, .042, 18)
+    for i, col in enumerate(cols):
+        px, py = x+r*cos(i*pi/2), y+r*sin(i*pi/2)
+        key(px, py, z+.054, r*size, col, .083)
+        if caps:
+            key(px, py, z+.1, r*size*.5, caps[i], .012, 10)
 
 
-def thumb(x, y, z, r=.137):
-    key(x, y, z, 1.21*r, denim, .054)
-    key(x, y, z+.057, r, night, .111)
-    key(x, y, z+.115, r*.753, ink, .034)
+def thumb(x, y, z, r=.137, ring=slate, cap=black):
+    key(x, y, z, 1.21*r, ring, .054)
+    key(x, y, z+.057, r, coal, .111)
+    key(x, y, z+.115, r*.753, cap, .034)
 
 
-def display(x, y, z, w, h, mode=0):
-    # Miniature sunrise, ridge and evening sky. Visible even when scaled down.
-    shell(x, y, z, w+.143, h+.135, .089, .112, night)
-    low, ridge, peak = [(blue, '78d8ff', iris), ('fd797a', 'faaf59', '7439bd'),
-                        ('26cfa4', 'a4e88a', '22548d')][mode]
-    shell(x, y, z+.048, w, h, .027, .058, low, panel=True)
-    key(x+w*.198, y+h*.123, z+.069, h*.213, yellow, .012, 18, True)
-    for i, (c, path) in enumerate([(ridge, [(-.494, -.01), (-.276, .309),
-                                            (-.006, -.121), (.241, .023), (.493, -.11)]),
-                                    (peak, [(-.494, -.221), (-.322, -.001),
-                                            (-.101, -.236), (.072, .166), (.493, -.29)])]):
-        pts = [(-.453, -.486), (.453, -.486), (.495, -.438)] + path[::-1] + [(-.495, -.432)]
-        form(x, y, z+.078+.011*i, [(a*w, b*h) for a, b in pts], .007, c, 0, panel=True)
-    shell(x-w*.31, y+h*.311, z+.096, w*.186, h*.092, .011, .026, snow, panel=True)
+def lcd(x, y, z, w, h, color, tiles=()):
+    """A lit screen. Optional row of small tiles, like a home menu."""
+    shell(x, y, z, w, h, .02, .02, color, panel=True)
+    n = len(tiles)
+    for i, c in enumerate(tiles):
+        s = w*.72/n
+        shell(x+(i-(n-1)/2)*s, y, z+.012, s*.84, s*.84, .008, s*.08, c, panel=True)
 
 
-def speakers(x, y, z, count=4, color=ink):
+def slits(x, y, z, count, gap, w, h, color, turn=0):
     for i in range(count):
-        shell(x+(i-(count-1)/2)*.071, y, z, .034, .161, .032, .016, color, -.248)
+        shell(x+(i-(count-1)/2)*gap*cos(turn+pi/2*0), y+(i-(count-1)/2)*gap*sin(0), z, w, h, .03, min(w, h)*.4, color, turn)
 
 
-# c0   Vanilla pocket console with a glazed turquoise screen
+# c0   Game Boy (1989): gray body, olive screen, magenta A and B
 begin()
-shell(0, 0, 0, 1.29, 2.017, .364, .223, oat)
-shell(0, 0, -.104, 1.296, 1.997, .159, .198, poppy)
-display(0, .431, .193, .912, .702, 2)
-cross(-.329, -.274, .192, .209)
-for x, y, c in [(.171, -.39, red), (.421, -.191, red)]:
-    key(x, y, .198, .139, night)
-    key(x, y, .253, .103, c)
+shell4(0, 0, 0, 1.29, 2.05, .36, (.07, .07, .07, .3), gb, bevel=.04)
+shell(0, .915, .176, 1.27, .014, .02, .005, 'a3a29c')
+shell4(0, .42, .176, 1.1, .86, .03, (.05, .05, .05, .2), gb_bezel, bevel=.015)
+shell(-.08, .79, .194, .5, .012, .006, .004, gb_key)
+shell(-.08, .765, .194, .5, .012, .006, .004, '2c3f91')
+lcd(0, .4, .193, .66, .6, gb_lcd)
+key(-.44, .45, .194, .028, nes_red, .012, 10)
+cross(-.33, -.28, .15, .2, black)
+for bx, by in [(.2, -.36), (.45, -.24)]:
+    key(bx, by, .2, .112, gb_key, .09)
 for i in range(2):
-    shell(-.293+.214*i, -.725, .192, .161, .065, .059, .026, denim, .38)
-speakers(.309, -.726, .188)
+    shell(-.13+.23*i, -.68, .186, .19, .062, .04, .028, rubber, .45)
+for i in range(6):
+    shell(.2+.072*i, -.8, .176, .03, .26, .02, .013, 'a3a29c', -.5)
 end()
 
-# c1   Berry oval handheld
+# c1   Game Boy Advance (2001), indigo
 begin()
-shell(0, 0, 0, 2.637, 1.211, .345, .587, iris)
-shell(0, .047, .152, 2.552, 1.101, .147, .538, lilac)
-display(0, .027, .241, 1.05, .713, 1)
-cross(-.937, .035, .232, .185)
-for sign in (-1, 1):
-    shell(sign*.772, .564, -.015, .568, .142, .211, .069, snow, -.15*sign)
-    key(.934+sign*.132, .027+sign*.089, .235, .124, ink)
-    key(.934+sign*.132, .027+sign*.089, .303, .088, aqua if sign==1 else yellow)
-end()
-
-# c2   Top-loading cartridge station
-begin()
-shell(0, 0, 0, 2.397, .856, 1.865, .21, oat)
-shell(0, -.194, 0, 2.412, .339, 1.893, .157, red)
-shell(.217, .612, -.063, 1.32, .814, .206, .13, red)
-shell(.217, .729, .049, 1.098, .388, .046, .072, yellow)
-for i in range(3):
-    shell(.021+.188*i, .719, .082, .127, .245, .033, .04, red, -.481)
-for side in (-1, 1):
-    shell(.563*side, -.181, .953, .59, .157, .063, .076, ink)
-key(-.842, .192, .949, .089, mint)
-pose((0, .413, 0), -pi/2)
-shell(.212, .063, 0, 1.609, .381, .109, .109, ink)
-for i in range(5):
-    shell(-.851, .471-i*.216, .021, .29, .096, .071, .039, red)
-end()
-
-# c3   Rectangular picnic gamepad with tangerine keys
-begin()
-shell(0, 0, 0, 2.023, .916, .235, .116, snow)
-shell(0, 0, .124, 1.899, .772, .072, .081, ink)
-cross(-.603, 0, .178, .197, mint)
-for i in range(3):
-    shell(-.036, .259-i*.123, .169, .476, .066, .036, .03, denim)
+shell(0, 0, 0, 2.6, 1.3, .32, .52, gba)
 for s in (-1, 1):
-    key(.584+s*.149, -.083+s*.062, .194, .13, red if s==1 else poppy)
-    shell(-.049+s*.114, -.224, .199, .171, .082, .077, .031, snow)
-end()
-
-# c4   Twin pod controller
-begin()
-shell(0, 0, 0, 1.612, .739, .273, .307, teal)
-for sign in [-1, 1]:
-    key(sign*.662, -.053, 0, .52, mint, .304, 24)
-    shell(sign*.581, .439, -.025, .47, .128, .215, .043, ink)
-    shell(sign*.119, -.055, .142, .181, .076, .082, .033, snow, .365)
-cross(-.663, -.036, .158, .251)
-keys(.664, -.036, .154, .2)
-end()
-
-# c5   Compact disc player with concentric pearl rings
-begin()
-shell(0, 0, 0, 2.525, .59, 1.921, .178, snow)
-shell(0, -.072, 0, 2.546, .081, 1.933, .035, denim)
+    shell(s*.9, .6, -.03, .62, .16, .2, .07, 'b5b2c6', -.2*s)
+shell(0, .04, .165, 1.34, .94, .03, .12, black)
+lcd(0, .04, .185, 1.04, .7, '8fd0ea')
+shell(0, -.16, .192, 1.04, .3, .008, .02, '57b26a', panel=True)
+key(.3, .2, .192, .09, 'fff3b0', .008, 14, True)
+cross(-.98, .1, .12, .17, coal)
+key(.88, .0, .19, .105, gba_key, .08)
+key(1.1, .14, .19, .105, gba_key, .08)
 for i in range(2):
-    shell(-.812+.438*i, .111, .974, .346, .138, .046, .038, ink)
-shell(.598, .106, .98, .794, .049, .043, .026, blue)
-pose((0, .297, 0), -pi/2)
-for i, (r, tint) in enumerate([(.791, ink), (.72, lilac), (.6, iris), (.491, blue),
-                                (.219, mint), (.096, night)]):
-    key(.264, 0, .03*i, r, tint, .046, 28)
+    shell(-.86, -.26-.13*i, .17, .15, .06, .04, .028, gba_key)
 for i in range(5):
-    shell(-.91+.088*i, .375, .011, .039, .496, .043, .016, denim)
-key(-.817, -.4, 0, .173, iris)
+    shell(.84+.07*i, -.38, .162, .03, .2, .02, .013, '3d3380', -.4)
 end()
 
-# c6   Staggered analog pads with soft two-piece grips
+# c2   Famicom (1983): cream shell, maroon panel, two pads stored at the sides
+begin()
+shell(0, 0, 0, 2.4, .56, 1.87, .09, cream)
+shell(0, -.18, 0, 2.415, .16, 1.885, .06, maroon)
+for s in (-1, 1):
+    shell(.5*s, .02, .94, .36, .12, .03, .03, maroon)
+pose((0, .28, 0), -pi/2)
+shell(0, .08, .02, 1.5, 1.2, .06, .05, maroon)
+shell(0, .34, .055, 1.2, .2, .03, .03, black)
+shell(0, -.02, .07, .42, .16, .1, .03, '6e1522')
+for s in (-1, 1):
+    shell(.5*s, -.34, .06, .22, .12, .05, .03, 'a8a9ae')
+    shell(1.0*s, .02, .03, .32, 1.3, .12, .05, maroon)
+    shell(1.0*s, .02, .095, .24, 1.16, .014, .03, gold)
+    pose((1.0*s, .28, 0), -pi/2)
+    cross(0, .36, .09, .075, black)
+    for i in range(2):
+        key(0, -.2-.2*i, .1, .06, black, .04)
+    pose((0, .28, 0), -pi/2)
+end()
+
+# c3   NES controller (1985)
+begin()
+shell(0, 0, 0, 2.02, .9, .2, .04, nes)
+shell(0, -.03, .105, 1.88, .68, .02, .025, black)
+for i in range(2):
+    shell(-.05, .21-.13*i, .12, .56, .08, .012, .02, nes_bar)
+shell(-.05, -.15, .12, .56, .22, .012, .04, nes)
+for s in (-1, 1):
+    shell(-.05+s*.13, -.15, .135, .17, .062, .03, .028, coal)
+cross(-.66, -.04, .08, .19, coal)
+for bx in (.47, .78):
+    shell(bx, -.14, .12, .27, .27, .012, .03, nes)
+    key(bx, -.14, .15, .1, nes_red, .06)
+end()
+
+# c4   Super Famicom controller (1990): gray, four colored buttons
+begin()
+shell(0, .03, 0, 1.5, .72, .26, .2, sfc)
+for s in (-1, 1):
+    key(s*.68, -.03, 0, .53, sfc, .29, 28)
+    shell(s*.62, .45, -.03, .5, .12, .2, .045, sfc_dark)
+key(.68, -.03, .14, .43, sfc_dark, .03, 28)
+key(-.68, -.03, .14, .3, 'b6b6bf', .03, 24)
+cross(-.68, -.03, .11, .2, slate)
+keys(.68, -.03, .12, .2, ['c81e2e', '2a4bb8', '1f9a4c', 'edc21f'], size=.56)
+for s in (-1, 1):
+    shell(s*.12-.01, -.1, .14, .2, .07, .04, .03, slate, .5)
+end()
+
+# c5   PlayStation 2 (2000): black ribbed slab lying flat
+begin()
+shell(0, .08, 0, 2.55, .4, 1.9, .035, black)
+shell(0, -.2, 0, 2.3, .2, 1.72, .03, coal)
+shell(.52, .1, .955, 1.12, .1, .02, .02, slate)
+shell(.52, .1, .962, 1.02, .016, .012, .006, '0f1014')
+key(1.16, .17, .957, .028, ps_blue, .012, 10, True)
+key(1.16, .03, .957, .028, '37dd6a', .012, 10, True)
+for i in range(2):
+    shell(-.98+.44*i, .15, .955, .36, .1, .02, .04, '0f1014')
+    shell(-.98+.44*i, .0, .955, .3, .05, .02, .015, '0f1014')
+pose((0, .28, 0), -pi/2)
+for i in range(15):
+    shell(-1.19+.17*i, 0, .012, .06, 1.86, .03, .012, coal)
+shell(.98, -.72, .035, .2, .2, .012, .03, '2f55c8', panel=True)
+end()
+
+# c6   DualShock 2: black, two sticks, split d-pad
 begin()
 for s in (-1, 1):
-    shell(.784*s, -.239, 0, .522, 1.114, .469, .26, teal, .283*s)
-    shell(.581*s, .457, -.051, .527, .185, .359, .073, mint)
-shell(0, .114, 0, 2.048, .866, .48, .409, ink)
-cross(-.618, .152, .246, .191, mint)
-keys(.618, .152, .243)
+    shell(.78*s, -.3, 0, .5, 1.15, .44, .25, black, .28*s)
+    shell(.6*s, .5, -.05, .5, .18, .34, .07, coal)
+shell(0, .14, 0, 2.05, .8, .46, .36, black)
+key(-.62, .17, .235, .31, coal, .03, 24)
+for i in range(4):
+    a = i*pi/2
+    shell(-.62+.15*cos(a), .17+.15*sin(a), .27, .15, .12, .06, .03, slate, a)
+keys(.62, .17, .225, .18, [slate]*4, coal, .5, ['e0483f', '35b56a', 'e77fb0', '5a8be0'])
 for s in (-1, 1):
-    thumb(s*.253, -.187, .224)
-shell(0, .276, .25, .482, .197, .063, .062, teal)
+    thumb(s*.27, -.17, .22, .15)
+    shell(s*.13, .16, .245, .13, .05, .03, .022, slate)
+key(0, .02, .245, .035, nes_red, .02, 10)
 end()
 
-# c7   Arcade stick with a raised shaft, ball top and six arcade buttons
+# c7   Mega Drive (1988): black body, round raised top with the cartridge slot
 begin()
-shell(0, 0, 0, 2.447, .531, 1.58, .161, ink)
-shell(0, .087, 0, 2.471, .142, 1.609, .068, poppy)
-shell(.361, -.12, .8, 1.033, .085, .042, .036, teal)
-pose((0, .278, 0), -pi/2)
-shell(0, 0, 0, 2.302, 1.444, .089, .185, red)
-key(-.622, 0, .04, .326, ink)
-key(-.622, 0, .357, .071, snow, .691)
-for j in range(2):
-    for i in range(3):
-        key(.114+.346*i, .205-.418*j+.055*i, .109, .147, yellow if j else mint, .142)
-knob(-.622, 0, .804, .269, yellow)
-end()
-
-# c8   Cabinet with lit marquee, screen, two speakers and coin slot
-begin()
-shell(0, -.197, 0, 1.559, 2.345, 1.194, .113, ink)
-shell(0, .997, .12, 1.69, .48, 1.416, .115, red)
+shell(0, 0, 0, 2.45, .46, 1.6, .16, black)
 for s in (-1, 1):
-    shell(s*.793, -.092, 0, .128, 2.399, 1.232, .053, teal)
-    speakers(.531*s, 1.012, .838, color=oat)
-display(0, .287, .621, 1.12, .73, 1)
-shell(0, -.336, .726, 1.717, .244, .633, .097, yellow)
-shell(0, -.881, .628, .468, .573, .108, .079, denim)
-shell(0, -.806, .701, .281, .084, .047, .029, night)
-for i in range(3):
-    shell(-.173+.173*i, .988, .84, .123, .26, .067, .045, snow, -.396)
-    key(.176+.212*i, -.345, 1.047, .077, red if i else teal)
-key(-.452, -.345, 1.043, .111, ink)
+    shell(.5*s, -.02, .805, .5, .18, .02, .05, '0e0e11')
+pose((0, .23, 0), -pi/2)
+key(-.32, .08, .0, .7, '8e9099', .04, 32)
+key(-.32, .08, .025, .66, coal, .06, 32)
+key(-.32, .08, .06, .5, black, .03, 32)
+shell(-.32, .12, .085, .98, .2, .03, .03, '0b0b0d')
+shell(-.32, -.5, .02, .7, .05, .02, .02, nes_red)
+shell(-.98, -.52, .03, .3, .1, .05, .03, slate)
+key(-.98, -.36, .02, .03, nes_red, .02, 10, True)
+shell(-1.06, .1, .03, .1, .4, .05, .03, slate)
+shell(.92, -.5, .03, .22, .13, .05, .03, '9a9ca6')
+for i in range(6):
+    shell(.72+.1*i, .2, .01, .04, .7, .03, .015, '0b0b0d')
 end()
 
-# c9   Wide landscape handheld with removable grips
+# c8   PlayStation 5 (2020): two white plates around a black core, seen from the side
 begin()
-shell(0, 0, 0, 1.955, 1.135, .26, .09, night)
-display(0, 0, .141, 1.617, .883)
+plate = smooth([(-.70, -1.32), (.70, -1.32), (.74, -.5), (.80, .6), (.88, 1.38), (.3, 1.31),
+                (-.5, 1.25), (-.84, 1.22), (-.77, .3), (-.72, -.6)])
+form(0, -.03, 0, [(u*.93, v*.95) for u, v in plate], .46, black, .02)
 for s in (-1, 1):
-    shell(s*1.182, 0, .014, .521, 1.14, .36, .218, red if s>0 else aqua)
-    thumb(s*1.182, -s*.218, .191, .119)
-    shell(s*.939, 0, .171, .038, 1.074, .033, .014, ink)
-cross(-1.183, -.19, .189, .146)
-keys(1.188, .18, .188, .112)
+    form(0, 0, s*.275, plate, .09, ps_white, .025)
+    form(0, 0, s*.222, [(u*.965, v*.975) for u, v in plate], .02, ps_blue, 0, panel=True)
+shell(0, -1.36, 0, .95, .07, .8, .03, black)
+shell(.74, -.2, 0, .03, .5, .2, .01, '0b0b0d')
 end()
 
-# c10   Folding dual-screen console
+# c9   Nintendo Switch (2017): neon blue and neon red
+begin()
+shell(0, 0, 0, 1.96, 1.14, .24, .05, coal)
+shell(0, 0, .125, 1.88, 1.06, .012, .04, black)
+lcd(0, 0, .135, 1.6, .9, '1f2f66', ['e8503f', 'f2c230', '45b36b', '4a8dff', 'e9e9ee'])
+for s, col in ((-1, joy_blue), (1, joy_red)):
+    shell4(s*1.215, 0, .0, .48, 1.14, .3, (.2, .05, .05, .2) if s > 0 else (.05, .2, .2, .05), col)
+thumb(-1.215, .25, .15, .105)
+keys(-1.215, -.15, .15, .095, [slate]*4, size=.46)
+thumb(1.215, -.15, .15, .105)
+keys(1.215, .25, .15, .095, [slate]*4, size=.46)
+shell(-1.09, .47, .16, .08, .022, .02, .01, slate)
+shell(1.09, .47, .16, .08, .022, .02, .01, slate)
+shell(1.09, .47, .16, .022, .08, .02, .01, slate)
+shell(-1.14, -.42, .16, .075, .075, .02, .015, slate)
+key(1.14, -.42, .16, .045, slate, .02, 12)
+end()
+
+# c10   Nintendo DS Lite (2006), white, opened
 begin()
 for sign in (-1, 1):
-    pose(angle=.567 if sign<0 else -.131)
-    shell(0, sign*.513, 0, 1.673, .996, .169, .105, 'ffbaac')
-    display(0, sign*.513, .109, .849 if sign<0 else 1.238, .634, 2 if sign<0 else 0)
-pose(angle=.567)
-cross(-.65, -.481, .097, .125)
-keys(.65, -.481, .097, .09)
+    pose(angle=.567 if sign < 0 else -.131)
+    shell(0, sign*.513, 0, 1.673, .996, .15, .09, ds_white)
+    if sign > 0:
+        shell(0, .513, .08, 1.5, .84, .012, .05, 'e4e4e2')
+        shell(0, .513, .088, 1.02, .76, .012, .02, black)
+        lcd(0, .513, .096, .92, .68, '2b4fa8', ['e9e9ee', 'f2c230', '45b36b'])
+        for s in (-1, 1):
+            for i in range(3):
+                key(s*.64, .513+(i-1)*.07, .09, .017, 'b9b9b6', .01, 8)
+    else:
+        shell(0, -.513, .08, 1.0, .76, .012, .02, black)
+        lcd(0, -.513, .09, .9, .66, '3f72c9')
+        cross(-.64, -.45, .04, .11, ds_key)
+        keys(.64, -.45, .04, .085, [ds_key]*4, size=.5)
+        for i in range(2):
+            key(.56, -.76-.07*i, .085, .022, ds_key, .02, 10)
+        key(-.72, -.16, .085, .024, '37dd6a', .012, 8, True)
 pose()
-shell(0, 0, .012, 1.647, .135, .215, .068, red)
+shell(0, 0, .0, 1.4, .13, .2, .06, ds_white)
+shell(0, 0, .0, 1.673, .1, .17, .05, 'e4e4e2')
 end()
 
-# c11   White wireless gamepad
+# c11   DualSense (2020): white shell, black center, touch pad with light bars
 begin()
 for s in (-1, 1):
-    shell(.779*s, -.212, 0, .608, 1.185, .456, .304, snow, .378*s)
-    shell(.677*s, .466, -.034, .408, .173, .272, .061, night)
-shell(0, .087, 0, 2.017, .898, .491, .418, snow)
-thumb(-.645, .168, .254, .17)
-thumb(.28, -.159, .254)
-cross(-.26, -.159, .254, .148)
-keys(.622, .166, .251)
-key(0, .296, .26, .1, ink)
-key(0, .296, .322, .062, aqua)
+    shell(.8*s, -.25, 0, .56, 1.2, .44, .28, ps_white, .36*s)
+    shell(.66*s, .5, -.04, .46, .17, .3, .06, ps_white)
+shell(0, .12, 0, 2.05, .86, .46, .4, ps_white)
+shell(0, -.1, .2, .98, .56, .09, .26, black)
+shell(0, .24, .235, .8, .44, .03, .1, 'e3e5ea')
+for s in (-1, 1):
+    shell(s*.425, .24, .236, .026, .4, .03, .012, ps_blue, panel=True)
+    thumb(s*.3, -.16, .235, .15, slate, black)
+    shell(s*.5, .44, .24, .028, .09, .02, .012, 'c9ccd3')
+for i in range(4):
+    a = i*pi/2
+    shell(-.66+.14*cos(a), .17+.14*sin(a), .26, .14, .1, .04, .03, 'd3d6dc', a)
+keys(.66, .17, .215, .16, ['d3d6dc']*4, size=.5)
+key(0, -.3, .25, .045, coal, .02, 12)
 end()
 
-# c12   Three-prong controller with center lever
+# c12   Wii Remote (2006)
 begin()
-for s in (-1, 0, 1):
-    shell(s*.692, -.316, 0, .448, 1.015, .402, .22, iris, s*.142)
-shell(0, .052, 0, 2.161, .731, .414, .36, lilac)
-cross(-.671, .073, .224, .164)
-keys(.669, .073, .224, .156)
-thumb(0, -.115, .218, .192)
-key(0, .249, .221, .092, red)
+shell(0, 0, 0, .62, 2.5, .42, .1, ps_white)
+key(-.18, 1.08, .215, .05, nes_red, .03, 12)
+key(0, .78, .2, .2, 'e2e3e6', .03, 20)
+cross(0, .78, .17, .16, 'f6f7f8')
+key(0, .33, .2, .17, 'cfd1d6', .03, 20)
+key(0, .33, .23, .145, 'f6f7f8', .05, 20)
+for i in range(3):
+    key(-.18+.18*i, -.07, .215, .048, 'e2e3e6' if i != 1 else '8fb6ea', .03, 12)
+for i in range(3):
+    for j in range(3):
+        key(-.07+.07*i, -.33-.07*j, .21, .018, 'a9abb1', .01, 8)
+for i in range(2):
+    key(0, -.72-.25*i, .22, .09, 'f6f7f8', .04, 16)
+    key(0, -.72-.25*i, .2, .11, 'e2e3e6', .02, 16)
+for i in range(4):
+    shell(-.18+.12*i, -1.16, .212, .05, .05, .01, .01, ps_blue if i == 0 else 'd0d2d7', panel=(i == 0))
 end()
 
 out = root/'items'/'consoles.glb'

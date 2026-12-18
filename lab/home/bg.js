@@ -74,8 +74,8 @@ if (cv) {
     const side = i % 2 ? 1 : -1, x = side * (4.4 + rnd() * 7.5), y = (rnd() - .5) * 15, z = -2.5 - rnd() * 14; o.position.set(x, y, z); o.rotation.set((rnd() - .5) * .5, (rnd() - .5) * 1.1 - side * .35, (rnd() - .5) * .35); o.scale.setScalar(.62 + rnd() * .28);
     scene.add(o); objs.push({o, y, x, ph: rnd() * 6, sp: .1 + rnd() * .16, rx: 0, ry: (rnd() - .5) * .12, r0: o.rotation.y}); });
   // 표지 사이로 게임기와 물체가 날아다닌다: 기기마다 한 번만 배치하고 표지는 양쪽으로 나눈다
-  // 직접 만든 게임기와 패드 13종(items/consoles.glb 의 c0 ~ c12, src/consoles_build.py): 번호 100 + i. 오기 전에는 같은 크기의 보이지 않는 상자.
-  const CON = [[1.2, 2, .3], [2.5, 1.2, .3], [2.41, 1.45, 1.9], [1.9, .82, .2], [2.2, 1, .3], [2.6, .55, 1.9], [2.1, 1.2, .4], [2.47, 1.62, 1.6], [1.6, 2.7, 1.6], [2.8, 1.06, .22], [1.5, 2.1, .3], [2.2, 1.3, .45], [2.2, 1.1, .4]];
+  // 실제 게임기 13종을 직접 모델링(items/consoles.glb 의 c0 ~ c12, src/consoles_build.py): 게임보이, GBA, 패미컴, NES 패드, 슈퍼 패미컴 패드, PS2, 듀얼쇼크 2, 메가드라이브, PS5, 스위치, DS Lite, 듀얼센스, Wii 리모컨. 번호 100 + i. 오기 전에는 같은 크기의 보이지 않는 상자.
+  const CON = [[1.29, 2.05, .36], [2.6, 1.3, .34], [2.4, .75, 1.87], [2.02, .9, .22], [2.4, 1.1, .3], [2.55, .6, 1.9], [2.1, 1.5, .46], [2.45, .6, 1.6], [1.75, 2.8, .65], [2.9, 1.14, .3], [1.7, 2, .6], [2.2, 1.5, .46], [.62, 2.5, .42]];
   const FLAT = new Set([102, 105, 107]), HID = new T.MeshBasicMaterial({visible: false});
   CON.forEach(([w, h, d], i) => mk[100 + i] = () => new T.Mesh(new T.BoxGeometry(w, h, d), HID));
   const FIG = new URLSearchParams(location.search).get('fig') !== '0';
