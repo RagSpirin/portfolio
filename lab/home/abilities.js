@@ -35,42 +35,43 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       name:'레벨 설계', headline:'빛으로 다음 발판을 알려 주는 탈출로',
       cover:['curtaincall/assets/escape-final-concept.webp','커튼콜 탈출로 구상도'], details:'구상도와 사례',
       notes:[
-        '커튼콜 탈출로의 대포 발사 → 외줄 착지 → 그네 이동 구간 설계 및 Unity 구현',
-        '다음 발판으로 시선을 유도하는 벽 틈과 조명 배치'
+        ['만든 것','커튼콜 탈출로의 대포 발사, 외줄 착지, 그네 이동으로 이어지는 구간 설계와 Unity 구현'],
+        ['방법','안내 문구 대신 벽 틈과 조명으로 다음 발판에 시선 유도']
       ]
     },
     {
       name:'협동 설계', headline:'인간 대포에서 동료의 착지를 돕는 역할',
       cover:['curtaincall/assets/m3-cannon-catch.webp','트램펄린으로 동료를 받는 장면'], details:'두 역할 비교',
       notes:[
-        '커튼콜 인간 대포의 초기 문제, 비행 중 지상 동료의 긴 대기 시간',
-        '비행자가 봉을 잡은 동안 지상 톱 정지, 동료의 관문 통과와 트램펄린 착지 지원'
+        ['문제','커튼콜 인간 대포 첫 테스트 2회 모두 실패, 동료가 날아가는 동안 지상 단원은 기다리기만 함'],
+        ['바꾼 것','비행자가 봉을 잡으면 지상의 톱이 멈추고, 그 틈에 동료가 관문을 지나 트램펄린으로 받는 규칙'],
+        ['결과','두 번째 테스트 3회 중 2회 성공, 설문 10명 전원이 본인 역할 이해']
       ]
     },
     {
       name:'플레이테스트', headline:'외줄타기 전에 둘이 연습하는 리허설',
       cover:['curtaincall/assets/played-m2-practice.webp','외줄 리허설 구간'], details:'테스트와 설문',
       notes:[
-        '커튼콜 첫 외줄 공연 6회 모두 추락, 실패 원인 파악이 어렵다는 의견에 짧은 줄에서의 리허설 제안',
-        '담당 팀원의 연습 구간 구현 후 두 번째 테스트 12회 중 4회 완주',
-        '붉은사막 QA에서 퀘스트가 멈췄을 때와 정상 진행됐을 때의 조작을 비교해 오류 재현 순서를 Jira에 기록'
+        ['문제','커튼콜 첫 외줄 공연 6회 모두 추락, 실패 원인을 알기 어렵다는 의견'],
+        ['바꾼 것','본 공연 전에 짧은 줄에서 둘이 연습하는 리허설 제안, 담당 팀원이 구현'],
+        ['결과','두 번째 테스트 12회 중 4회 완주']
       ]
     },
     {
       name:'팀 운영', headline:'네 명이 동시에 작업하도록 바꾼 분업 방식',
       cover:['curtaincall/assets/pm-wbs-roles.webp','커튼콜 장면별 업무표'], details:'팀장과 학생회 경험',
       notes:[
-        '커튼콜 초기 기능별 분업의 한계, 외줄 개발 지연에 따른 대기실 작업 중단',
-        '공연장과 대기실 등 공간별 담당 지정, 통합 후 봉을 잡는 거리와 매달리는 시간 통일'
+        ['문제','기능별로 일을 나누자 외줄 개발이 늦어지는 동안 대기실 작업이 멈춤'],
+        ['바꾼 것','공연장과 대기실 등 공간별로 담당 지정, 합친 뒤 봉을 잡는 거리와 매달리는 시간 통일']
       ]
     },
     {
       name:'레퍼런스 응용', headline:'탈출로가 높은 콘크리트 공장이 된 이유',
       cover:['assets/hagia-sophia.webp','아야 소피아 대성당 내부'], details:'참고 자료 비교',
       notes:[
-        '아야 소피아의 높은 천장을 올려다본 경험에서 출발한 커튼콜 탈출 공간의 규모감',
-        '영화 〈브루탈리스트〉의 육중한 콘크리트 건축을 참고한 지하 공장 구상',
-        '갓 오브 워 공식 전투 영상을 네 장면으로 나눠 도끼 투척과 회수의 손동작과 카메라 움직임 분석'
+        ['참고','아야 소피아의 높은 천장을 올려다본 경험, 영화 〈브루탈리스트〉의 육중한 콘크리트 건축'],
+        ['반영','커튼콜 탈출 공간의 규모감과 지하 공장 구상'],
+        ['분석','갓 오브 워 공식 전투 영상을 네 장면으로 나눠 도끼 투척과 회수의 손동작과 카메라 움직임 비교']
       ]
     }
   ];
@@ -102,7 +103,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     });
     const label=$('.case-no',page);
     if(label)label.textContent=headline;
-    $('.lg',page).textContent=notes.join(' ');
+    $('.lg',page).textContent=notes.map(n=>n[1]).join(' ');
     const proof=$('a.proof-link',page);
     if(proof&&i!==3){proof.href=projectURL;proof.textContent='커튼콜 기획서 보기 ↗';}
     const list=points.cloneNode(true);
@@ -149,7 +150,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     read.bind(more);
     const text=el('div','case-text');
     const points=el('ul','skill-cases');
-    for(const note of notes)points.append(el('li','',note));
+    for(const [k,v] of notes){const li=el('li',''),row=el('span','note-row');row.append(el('b','',k),v);li.append(row);points.append(li);}
     text.append(points);
     if(i===2){
       const survey=el('p','ability-survey','별도 설문, 다음 목표를 알 수 있었다');
