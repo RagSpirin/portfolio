@@ -52,7 +52,8 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       cover:['curtaincall/assets/played-m2-practice.webp','외줄 리허설 구간'], details:'테스트와 설문',
       notes:[
         '커튼콜 첫 외줄 공연 6회 모두 추락, 실패 원인 파악이 어렵다는 의견에 짧은 줄에서의 리허설 제안',
-        '담당 팀원의 연습 구간 구현 후 두 번째 테스트 12회 중 4회 완주'
+        '담당 팀원의 연습 구간 구현 후 두 번째 테스트 12회 중 4회 완주',
+        '붉은사막 QA에서 퀘스트가 멈췄을 때와 정상 진행됐을 때의 조작을 비교해 오류 재현 순서를 Jira에 기록'
       ]
     },
     {
@@ -60,7 +61,8 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       cover:['curtaincall/assets/pm-wbs-roles.webp','커튼콜 장면별 업무표'], details:'팀장과 학생회 경험',
       notes:[
         '커튼콜 초기 기능별 분업의 한계, 외줄 개발 지연에 따른 대기실 작업 중단',
-        '공연장과 대기실 등 공간별 담당 지정, 통합 후 봉을 잡는 거리와 매달리는 시간 통일'
+        '공연장과 대기실 등 공간별 담당 지정, 통합 후 봉을 잡는 거리와 매달리는 시간 통일',
+        '한양대 ERICA 단과대 학생회장으로 1,800명 규모 새내기 배움터 총괄, 2박 3일 일정을 65개 항목 진행표로 정리'
       ]
     },
     {
@@ -68,7 +70,8 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
       cover:['assets/hagia-sophia.webp','아야 소피아 대성당 내부'], details:'참고 자료 비교',
       notes:[
         '아야 소피아의 높은 천장을 올려다본 경험에서 출발한 커튼콜 탈출 공간의 규모감',
-        '영화 〈브루탈리스트〉의 육중한 콘크리트 건축을 참고한 지하 공장 구상'
+        '영화 〈브루탈리스트〉의 육중한 콘크리트 건축을 참고한 지하 공장 구상',
+        '갓 오브 워 공식 전투 영상을 네 장면으로 나눠 도끼 투척과 회수의 손동작과 카메라 움직임 분석'
       ]
     }
   ];
