@@ -80,6 +80,14 @@
     all('#skills .skc .sk').forEach(c => { const h = $('h3', c); if (!h || $('.sk-line', c)) return;
       const k = Object.keys(LINES).find(n => h.textContent.trim() === n); if (k) h.after(el('span', 'sk-line', LINES[k])); });
   }
-  const run = () => { careerShots(); splitBooks(); projectResults(); skillLines(); };
+  // 플레이 이력(스팀)과 왓챠피디아 프로필은 펼치지 않아도 늘 보이게: 구역 머리의 펼침을 열어 두고 여닫는 단추는 숨김
+  function openProfiles() {
+    const by = window.scrollBy, into = Element.prototype.scrollIntoView;
+    window.scrollBy = () => {}; Element.prototype.scrollIntoView = () => {};
+    ['#play', '#media'].forEach(id => { const sec = $(id), t = sec && $('.sh .fold-trigger', sec);
+      if (!t || t.getAttribute('aria-expanded') === 'true') return; t.click(); sec.classList.add('profile-open'); });
+    setTimeout(() => { window.scrollBy = by; Element.prototype.scrollIntoView = into; }, 900);
+  }
+  const run = () => { careerShots(); splitBooks(); projectResults(); skillLines(); setTimeout(openProfiles, 400); };
   if (document.readyState === 'complete') run(); else addEventListener('load', run, {once: true});
 })();

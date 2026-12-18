@@ -42,3 +42,7 @@
 
 /* 역량 사례: 문제, 바꾼 것, 결과 이름표를 줄 앞에 */
 :root .note-row>b{display:inline-block;margin-right:10px!important;font-weight:600!important;color:rgb(var(--k05) / .62)!important}
+
+/* 스팀과 왓챠 프로필을 늘 펼쳐 둠: 여닫는 단추와 판 머리줄은 숨기고, 캡처는 원본 크기까지만 */
+.folio .profile-open>.sh .fold-trigger,.folio .profile-open>.sh .cinema-profile+*,.folio .profile-open .reader.fold>.reader-head .dismiss{display:none!important}
+.folio #media.profile-open .reader.fold img[src*="watchapedia-profile"]{width:auto;max-width:min(100%,560px);height:auto}
