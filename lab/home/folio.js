@@ -65,13 +65,7 @@ if(document.documentElement.classList.contains('orbit')){
   interest.append(copyOf('.intro-copy'),copyOf('.profile-facts'),$('.bdg',hero));
   $('.hero .role').textContent=$('.hero-heading>p',src).textContent;
   const link=(title,url)=>{const a=el('a','',title);a.href=url;return a;};
-  const track=el('div','profile-track');
-  for(const [label,path] of [
-    ['펄어비스, 붉은사막 QA','../sub/qa/index.html?from=island'],
-    ['커튼콜, 4인 팀장','../cc/index.html?from=island'],
-    ['한양대 ERICA, 단과대 학생회장','../sub/council/index.html?from=island']
-  ])track.append(link(label,path));
-  profile.append($('.role',hero),$('h1',hero),el('p','profile-focus','시스템, 콘텐츠 기획'),track);
+  profile.append($('.role',hero),$('h1',hero),el('p','profile-focus','시스템, 콘텐츠 기획'));
   mountShowcase({intro,$,el,button,choose,link});
   // The unabridged copy remains in 소개 전문. These are short first-person excerpts.
   const stories=[
@@ -96,6 +90,27 @@ if(document.documentElement.classList.contains('orbit')){
   story.append(topics,introCopy);
   $('.how',hero).remove();
   hero.append(profile,intro,story);
+  // 첫 화면 이름과 직무 바로 아래에 다룰 수 있는 도구를 늘 보이게 둔다(기획 역량 구역의 전체 목록과 같은 출처).
+  // 경력과 프로젝트를 되풀이하던 세 줄(펄어비스, 커튼콜, 학생회장)은 아래 구역에 그대로 있어 뺐다.
+  const toolSource=$('.career-tool-groups',src);
+  if(toolSource){
+    const tools=el('section','hero-tools');
+    tools.setAttribute('aria-labelledby','hero-tools-title');
+    const title=el('h2','','활용 가능한 도구');title.id='hero-tools-title';
+    const grid=el('div','hero-tool-grid');
+    const short={'게임 개발':'게임 구현','기획과 문서':'기획 문서','일정, 이슈, 소통':'협업','버전 관리':'버전 관리','아트와 사운드':'아트, 사운드','AI 개발 보조':'AI 활용'};
+    for(const group of toolSource.children){
+      const key=group.firstElementChild.textContent.trim();
+      const list=document.createElement('ul');
+      for(const item of group.querySelectorAll('li')){
+        const name=item.textContent.trim(),li=document.createElement('li'),img=item.querySelector('img').cloneNode();
+        img.alt=name;li.dataset.name=name;li.title=name;li.append(img);list.append(li);
+      }
+      grid.append(el('h3','',short[key]||key),list);
+    }
+    tools.append(title,grid);
+    profile.append(tools);
+  }
   $('.goal').textContent=$('.closing-copy',src).textContent;
   const shortGoal=el('div','short-goal');
   const goalMore=read.bind(button('목표 전문',()=>read('앞으로의 목표',[copyOf('.closing-copy')],'goal-page',goalMore,shortGoal)));

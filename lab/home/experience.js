@@ -85,6 +85,5 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
     actions.append(details);
     next.append(info,actions);row.append(next);
   });
-  // item.js binds models by source index. Move the complete row after those bindings.
-  document.addEventListener('DOMContentLoaded',()=>jobs[0].before(jobs[1]),{once:true});
+  // 최신순(팀장님 피드백): 디벨로켓(2026.03~12), 펄어비스(2025.10~2026.01), 학생회(2026.02 졸업), 병역 순서 그대로 둔다.
 }
