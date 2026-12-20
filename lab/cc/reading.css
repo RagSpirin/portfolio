@@ -151,7 +151,7 @@
   #main #lead dt, #main .cc-tools b {color:var(--warm)!important;font-weight:680}
   #main #lead dd {font-weight:460}
   #main #lead .cc-tools {border:0;border-top:1px solid var(--edge);margin:0;padding-top:17px;display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;font-size:16px;line-height:1.7}
-  #main .cc-tools .cc-collab::before {content:" · "}
+  #main .cc-tools .cc-collab::before {content:", "}
   #main .cc-key {margin:0 auto;background:var(--tint);border-radius:12px;padding:18px var(--pad);box-sizing:border-box}
   #main .cc-key h3 {font-size:16px;margin-bottom:10px}
   #main .cc-terms {display:grid;grid-template-columns:1fr 1fr 0.8fr;gap:8px 24px;margin:0}
