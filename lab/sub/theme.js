@@ -24,6 +24,8 @@ const PCH = CH.map((c, i) => i).filter(i => !/^(출처|참고)/.test(CH[i][1]));
 const NP = cfg ? cfg[1].length : 0, pOf = [];
 PCH.forEach((ci, j) => { for (let k = Math.floor(j * NP / PCH.length); k < Math.floor((j + 1) * NP / PCH.length); k++) pOf[k] = ci; });
 const lab = document.querySelector('.chp'), lE = lab.querySelector('em'), lB = lab.querySelector('b'), lU = lab.querySelector('u');
+// 장 진행 카드는 3D 장식의 이름표라 본문 글로 읽히지 않게 함
+lab.setAttribute('aria-hidden', 'true');
 if (cfg) lE.textContent = cfg[0];
 let cur = -1, used = 0, endOn = false;
 window.pfStage = () => cur < 0 ? 0 : Math.min(4, Math.floor(used / CH.length * 4.999));

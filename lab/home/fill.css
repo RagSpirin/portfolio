@@ -46,3 +46,6 @@
 /* 스팀과 왓챠 프로필을 늘 펼쳐 둠: 여닫는 단추와 판 머리줄은 숨기고, 캡처는 원본 크기까지만 */
 .folio .profile-open>.sh .fold-trigger,.folio .profile-open>.sh .cinema-profile+*,.folio .profile-open .reader.fold>.reader-head .dismiss{display:none!important}
 .folio #media.profile-open .reader.fold img[src*="watchapedia-profile"]{width:auto;max-width:min(100%,560px);height:auto}
+
+/* 왓챠 프로필 캡처는 흰 화면이라 어두운 페이지에서 가장 밝게 튐: 폭을 줄이고 밝기를 낮춰 주변 판과 맞춤 */
+.folio #media.profile-open .reader.fold img[src*="watchapedia-profile"]{max-width:min(100%,440px);filter:brightness(.8) contrast(.96);border-radius:6px}

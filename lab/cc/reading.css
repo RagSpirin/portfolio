@@ -427,3 +427,14 @@
   }
 }
 @media print { .cc-guide {display:none} }
+
+/* 첫머리 핵심 결정 세 가지 */
+#cc-key{padding:clamp(26px,3.5vw,48px) 0 clamp(8px,1.5vw,20px)}
+#cc-key h2{font-size:clamp(25px,2.3vw,38px);margin:6px 0 22px}
+#cc-key .key-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+#cc-key .key-list li{border-top:2px solid color-mix(in srgb,var(--sl-ice,#9fd3ff) 70%,transparent);padding-top:14px}
+#cc-key h3{font-size:clamp(18px,1.4vw,21px);margin:0 0 10px}
+#cc-key dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:15px;line-height:1.6}
+#cc-key dt{font-weight:700;color:var(--sl-ice,#9fd3ff);white-space:nowrap}
+#cc-key dd{margin:0;color:inherit;text-wrap:pretty}
+@media(max-width:900px){#cc-key .key-list{grid-template-columns:1fr}}

@@ -219,15 +219,19 @@ if (cv) {
     });
     // Keep the consoles inside the space on either side of the content column.
     const column = document.getElementById('skills');
-    let leftSpace, rightSpace, scrollbar;
+    let leftSpace, rightSpace, scrollbar, tocBox=null;
     function measure() {
       const col=column?.getBoundingClientRect(),width=document.documentElement.clientWidth;
+      // The left table of contents shares the left gutter; consoles shrink while they pass behind it.
+      const t=document.querySelector('nav.toc')?.getBoundingClientRect();
+      tocBox=t&&t.width>0&&t.height>0?{top:t.top,bottom:t.bottom,right:t.right}:null;
       const pad=Math.min(34,innerWidth*.02);
       scrollbar=innerWidth-width;
       leftSpace=Math.max(0,(col?.left??width*.15)-pad);
       rightSpace=Math.max(0,width-(col?.right??width*.85)-pad);
     }
     measure();
+    setTimeout(measure,1200);
     if(column) new ResizeObserver(measure).observe(column);
     addEventListener('resize', measure);
     return (time,scroll,kick,amount)=>{
@@ -265,7 +269,13 @@ if (cv) {
         const x = w*.5-inset;
         const depth = b.depth + .46*Math.sin(phase*.76+row)*amount;
         const unit = 2*depth*half/h;
-        model.scale.setScalar(unit*size*(near ? 1 : .74)*(b.depth/depth)/b.span);
+        let shrink=1;
+        if(side<0&&tocBox&&w*.5-x<tocBox.right+size*.5){
+          const gap=Math.max(tocBox.top-top-size*.5,top-size*.5-tocBox.bottom,0);
+          const f=Math.min(1,gap/(size*.6));
+          shrink=.32+.68*f*f*(3-2*f);
+        }
+        model.scale.setScalar(unit*size*(near ? 1 : .74)*(b.depth/depth)/b.span*shrink);
         model.position.set(side*x*unit, (h*.5-top)*unit, -depth);
         model.position.applyQuaternion(cam.quaternion).add(cam.position);
         model.rotation.x = (FLAT.has(b.k) ? .68 : .14) + .14*bob;
