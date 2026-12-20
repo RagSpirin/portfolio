@@ -66,3 +66,8 @@
 :root.orbit.folio .main :is(#play,#media,#books) .shelf .cv button::before{content:'+';position:absolute;right:-7px;bottom:-7px;z-index:2;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0d1226;color:#fff;font:700 17px/1 system-ui,sans-serif;box-shadow:0 0 0 1.5px rgb(255 255 255 / .55),0 3px 10px rgb(0 0 0 / .45);transition-property:opacity,transform;transition-duration:.18s;pointer-events:none}
 :root.orbit.folio .main :is(#play,#media,#books) .shelf .cv button[aria-pressed=true]::before{opacity:0;transform:scale(.6)}
 :root.orbit.folio .main :is(#play,#media,#books) .shelf .cv button:is(:hover,:focus-visible)::before{background:var(--ice);color:#0d1226;transform:scale(1.08)}
+
+/* 앞으로의 목표는 한 줄(팀장님 피드백, 형락 님 12/7). 다섯 문장 전문은 "목표 전문"으로 연다 */
+:root.orbit.folio .fin .fw .goal{display:none}
+:root.orbit.folio .fin .fw .short-goal{display:block;max-width:100%;margin:0 auto;text-align:center;text-wrap:balance;word-break:keep-all;font-size:clamp(21px,1.8vw,31px);line-height:1.55;font-weight:560;color:rgb(var(--k05))}
+:root.orbit.folio .fin .fw .short-goal .read-more{display:inline-flex;margin-left:12px;font-size:15px;font-weight:580;color:var(--ice);vertical-align:middle;white-space:nowrap}
