@@ -60,3 +60,9 @@
 .folio .profile .hero-tool-grid img{width:18px;height:18px;object-fit:contain}
 .folio .profile .hero-tool-grid li::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);padding:4px 8px;border-radius:6px;background:#0d1226;color:#fff;font-size:13px;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none;transition-property:opacity,transform;transition-duration:.15s;z-index:3}
 .folio .profile .hero-tool-grid li:hover::after{opacity:1;transform:translate(-50%,0)}
+
+/* 게임, 영화, 책 표지가 눌린다는 표시: 고르지 않은 표지 귀퉁이에 작은 더하기 단추(12/2 고른 "귀퉁이 펼침 단추" 방식) */
+:root.orbit.folio .main :is(#play,#media,#books) .shelf .cv button{position:relative}
+:root.orbit.folio .main :is(#play,#media,#books) .shelf .cv button::before{content:'+';position:absolute;right:-7px;bottom:-7px;z-index:2;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0d1226;color:#fff;font:700 17px/1 system-ui,sans-serif;box-shadow:0 0 0 1.5px rgb(255 255 255 / .55),0 3px 10px rgb(0 0 0 / .45);transition-property:opacity,transform;transition-duration:.18s;pointer-events:none}
+:root.orbit.folio .main :is(#play,#media,#books) .shelf .cv button[aria-pressed=true]::before{opacity:0;transform:scale(.6)}
+:root.orbit.folio .main :is(#play,#media,#books) .shelf .cv button:is(:hover,:focus-visible)::before{background:var(--ice);color:#0d1226;transform:scale(1.08)}
