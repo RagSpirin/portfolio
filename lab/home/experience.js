@@ -16,14 +16,17 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
       summary:'1,800명 규모의 새내기 배움터를 총괄하며 2박 3일 일정을 65개 항목의 진행표로 정리했습니다.',
       details:'학력과 수상', link:'학생회 활동'
     },
-    {title:'해병대 만기전역',details:'학력과 병역'}
+    {title:'해병대 만기전역',details:'병역'}
   ];
   const career=$('#career');
   const careers=all('#career .career-entry',src);
   const resume=copyOf('#career>dl');
   $('.career-tools',resume)?.remove();
   const [school,training]=all('.career-group',resume);
-  school.parentElement.before(training.parentElement);
+  // 전체 이력도 위 줄과 같은 최신순: 교육과 그 기간의 프로젝트, 실무 경력, 학력, 병역
+  const work=resume.firstElementChild;
+  resume.prepend(training.parentElement);
+  school.parentElement.before(work);
   resume.append(copyOf('.profile-facts dl>div:last-child'));
   const award=$('.award-zoom',resume);
   if(award)award.classList.add('zm');
@@ -79,7 +82,7 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
       }
       actions.append(link);
     }
-    const details=button(entry.details,()=>i===3?read(name,[copyOf('.profile-facts')],'published-bio',details,next):read(name,[body],'bio-page',details,next),'bio-link');
+    const details=button(entry.details,()=>i===3?read(name,[copyOf('.profile-facts dl>div:last-child')],'published-bio',details,next):read(name,[body],'bio-page',details,next),'bio-link');
     read.bind(details);
     details.setAttribute('aria-label',entry.title+' '+entry.details);
     actions.append(details);
