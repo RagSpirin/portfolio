@@ -539,3 +539,16 @@ body[data-kit=council] #scene-lead .sl-media.sl-paper{background:#edf2fc}
   :root[data-tone=glass] #scene-lead>.sl-box>.sl-dip{border-bottom:1px solid var(--sl-line)}
   :root[data-tone=glass] #scene-lead .sl-dark{box-shadow:0 18px 44px -18px #02061acc}
 }
+
+/* 12/22 형락 님 "뭔가 아쉽다": 넓은 창(1700px 이상)에서 본문 묶음(왼쪽 소품과 유리 판)이 첫 화면과
+   머리줄의 안쪽 선보다 왼쪽으로 90px, 오른쪽으로는 23px 덜 나와 가장자리가 세 군데서 어긋났다.
+   소품의 왼쪽 끝과 유리 판의 오른쪽 끝을 첫 화면 안쪽 선(가운데 1430px)에 맞춘다.
+   소품 자리(250) + 틈(27) + 판 안쪽 여백(34 + 34) = 345 */
+@media(min-width:1700px){
+  :root[data-tone=glass] main#main,
+  :root[data-tone=glass] #scene-lead>.sl-box{
+    --lead-left:calc((100% - 1430px) / 2);
+    --read-width:1085px;--read-left:calc(var(--lead-left) + 311px)
+  }
+  :root[data-tone=glass] #scene-lead>.sl-box{margin:0 auto 0 var(--read-left)!important}
+}

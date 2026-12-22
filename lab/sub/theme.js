@@ -121,7 +121,10 @@ if (cfg && innerWidth > 1100) {
   let colL = article.getBoundingClientRect().left;
   addEventListener('resize', () => { colL = article.getBoundingClientRect().left; });
   const margin = () => root.dataset.tone === 'glass' ? colL : (w - Math.min(1040, w - 460)) / 2;
-  const place = () => { const m = margin(), px = Math.min(250, m * .68), ax = Math.max(m / 2, px / 2 + 8), ay = h * .4;
+  // 넓은 창에서는 소품을 여백 한가운데가 아니라 본문 판 바로 왼쪽에 붙여, 왼쪽 끝이 첫 화면 안쪽 선과 맞게 한다(scene-lead.css 1700px 규칙과 짝).
+  const wide = matchMedia('(min-width:1700px)');
+  const place = () => { const m = margin(), px = Math.min(250, m * .68),
+    ax = wide.matches && root.dataset.tone === 'glass' ? m - 99 - px / 2 : Math.max(m / 2, px / 2 + 8), ay = h * .4;
     lab.style.left = Math.max(16, ax - 88) + 'px'; lab.style.top = (ay + px * .72 + 10) + 'px';
     return [ax, ay, px]; };
   addEventListener('resize', () => { w = 0; });
