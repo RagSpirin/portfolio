@@ -544,13 +544,14 @@ body[data-kit=council] #scene-lead .sl-media.sl-paper{background:#edf2fc}
    머리줄의 안쪽 선보다 왼쪽으로 90px, 오른쪽으로는 23px 덜 나와 가장자리가 세 군데서 어긋났다.
    소품의 왼쪽 끝과 유리 판의 오른쪽 끝을 첫 화면 안쪽 선(가운데 1430px)에 맞춘다.
    소품 자리(250) + 틈(27) + 판 안쪽 여백(34 + 34) = 345 */
-@media(min-width:1700px){
-  :root[data-tone=glass] main#main,
-  :root[data-tone=glass] #scene-lead>.sl-box{
+/* 배율이 걸리면 창 폭이 아니라 배치 폭(창 / 배율)으로 넓은 창을 가린다: lab/scale.js 의 data-span */
+@media(min-width:1101px){
+  :root[data-span=wide][data-tone=glass] main#main,
+  :root[data-span=wide][data-tone=glass] #scene-lead>.sl-box{
     --lead-left:calc((100% - 1430px) / 2);
     --read-width:1085px;--read-left:calc(var(--lead-left) + 311px)
   }
-  :root[data-tone=glass] #scene-lead>.sl-box{margin:0 auto 0 var(--read-left)!important}
+  :root[data-span=wide][data-tone=glass] #scene-lead>.sl-box{margin:0 auto 0 var(--read-left)!important}
 }
 
 /* 12/22 형락 님 "약한 곳 싹 다": ECC frontend-design-direction 점검표로 본 하위 쪽의 약한 곳 */
@@ -570,3 +571,8 @@ body[data-kit=council] #scene-lead .sl-media.sl-paper{background:#edf2fc}
 }
 /* 5) 첫 화면에서 본문으로 색이 선 없이 뚝 바뀌던 경계: 본문 판 테두리와 같은 옅은 선 하나로 끝을 맺는다 */
 :root[data-tone=glass] #scene-lead .sl-dark{border-bottom:1px solid #d4e5ff24}
+
+/* 화면 전체 배율: lab/scale.js 가 창 폭에 맞춰 정한다(홈과 같은 값) */
+body{zoom:var(--page-zoom,1)}
+/* 화면을 덮는 배경과 소품 캔버스는 배율을 받지 않는다(받으면 화면의 일부만 덮는다) */
+:is(#au,#bg,#ci){zoom:calc(1 / var(--page-zoom,1))}

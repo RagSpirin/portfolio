@@ -104,3 +104,82 @@
 .folio #media .always-open .fold .fold-picture{min-height:0;padding-block:18px}
 /* 4) 한 줄에 70자가 넘던 소개 문단: 읽는 폭을 60자 안팎으로 */
 .folio :is(#play,#media,#books) .medium-lead{max-width:60em}
+
+/* ───────── 12/22 저녁 형락 님: 공개 사이트처럼 한 줄에 글, 그림, 숫자 세 칸. 하나하나를 화면 폭 전체로 키우지 않는다 ───────── */
+/* 경력과 경험 머리: 소개 전문, 전체 이력 */
+.folio #career>.sh .sh-actions{display:flex;align-items:center;gap:4px 18px;margin-left:auto}
+
+/* 프로필 줄 공통(영화, 책) */
+.folio :is(#media,#books) .profile-row{grid-column:1/-1;display:grid;gap:20px 40px;align-items:start;min-width:0;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.folio .profile-row .medium-head h4{font-size:clamp(18px,1.6vw,23px);line-height:1.35;letter-spacing:-.035em;margin:0;color:white}
+.folio :is(.profile-row,.record-history) .medium-head .medium-name{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ice);margin-bottom:4px}
+.folio :is(.profile-row,.record-history) .medium-head .medium-lead{font-size:15px;line-height:1.75;margin:10px 0 0;color:rgb(var(--k09));max-width:none;word-break:keep-all}
+.folio #books .book-row .medium-head{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:8px 40px;align-items:start}
+.folio #books .book-row .medium-head .medium-lead{margin:0}
+/* 영화: 글 | 왓챠 프로필 캡처 | 감상 편수 */
+.folio #media .cinema-row{grid-template-columns:minmax(0,1fr) minmax(0,.72fr) minmax(0,1fr)}
+.folio #media .cinema-shot{display:block;align-self:start;border-radius:8px;overflow:hidden;border:1px solid rgb(var(--k38) / .17)}
+.folio #media .cinema-shot img{display:block;width:100%;height:auto;filter:brightness(.84) contrast(.96)}
+.folio #media .cinema-record-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.folio #media .cinema-record-head h3{font-size:17px;margin:0;color:white;letter-spacing:-.03em}
+.folio #media .cinema-record-head a{font-size:14px;color:var(--ice)}
+.folio #media .cinema-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0 10px}
+.folio #media .cinema-stats div{margin:0}
+.folio #media .cinema-stats dt{font-size:14px;color:rgb(var(--k48))}
+.folio #media .cinema-stats dd{margin:2px 0 0;font-size:30px;font-weight:750;letter-spacing:-.04em;color:rgb(var(--k00));line-height:1.2}
+.folio #media .cinema-stats dd small{font-size:15px;margin-left:4px;color:rgb(var(--k68))}
+.folio #media .cinema-distribution{display:grid;height:4px;border-radius:2px;overflow:hidden;gap:2px}
+.folio #media .cinema-distribution span{background:var(--ice)}
+.folio #media .cinema-distribution span+span{background:#e6b566}
+
+@media(min-width:1101px){
+  /* 플레이 기록: 글 | 스팀 장면과 시간 | 기기 두 칸(공개 사이트와 같은 순서) */
+  .folio #play .record-history{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.86fr);gap:20px 36px;align-items:start}
+  .folio #play .record-history>.record-spread{display:contents}
+  .folio #play .record-history>.medium-head{grid-column:1}
+  .folio #play .record-history .steam-record{grid-column:2;display:block}
+  .folio #play .record-history .steam-shelf{margin-top:12px}
+  .folio #play .record-history .steam-stats{display:flex;align-items:end;justify-content:space-between;gap:12px}
+  .folio #play .record-history .steam-stats .metric-label{margin-top:8px}
+  .folio #play .record-history .device-records{grid-column:3;grid-template-columns:minmax(0,1fr);gap:10px}
+  .folio #play .record-history .device-records li{padding:14px}
+  .folio #play .record-history>h4{grid-column:1/-1;margin-top:6px}
+}
+/* 늘 펼친 프로필은 판 안의 판으로 보이지 않게: 머리줄과 테두리를 걷고 구역 판에 바로 놓는다 */
+.folio #play .always-open>.reader.fold{border:0;background:none;box-shadow:none;border-radius:0}
+.folio #play .always-open>.reader.fold::before{display:none}
+.folio #play .always-open>.reader.fold>.reader-head{display:none}
+.folio #play .always-open>.reader.fold>.reader-page{padding:0}
+.folio #play .always-open>.reader.fold .record-history{padding:4px 0 0}
+
+/* 작품 정보는 감상 옆에 늘 같이(펼침 단추 없음) */
+.folio .shelf .review-info{display:grid;align-content:start;gap:8px;min-width:0;font-size:14px;line-height:1.55;color:rgb(var(--k18))}
+.folio .shelf .review-info .ky{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+.folio .shelf .review-info .ky span{font-size:13px;padding:2px 8px;border:1px solid rgb(var(--k38) / .28);border-radius:4px;color:rgb(var(--k09))}
+.folio .shelf .review-info .ab{margin:0;font-size:14px;line-height:1.6;color:rgb(var(--k23))}
+.folio .shelf .review-info .pick-to{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:2px 0 0;font-size:14px;color:rgb(var(--k41))}
+.folio .shelf .review-info .pick-to b{color:var(--scene-color,var(--ice));font-weight:650}
+.folio .shelf .review-info .pick-to img{display:inline-block;vertical-align:-2px;margin-right:6px;filter:brightness(0) invert(1)}
+.folio .shelf .review-info :is(.record-source,.proof-link){font-size:14px;color:var(--scene-color,var(--ice));width:max-content;max-width:100%}
+.folio .shelf .review-info .inline-actions{display:grid;gap:2px;margin:0}
+.folio .shelf .review-info .review-author{margin:0;font-size:14px;color:rgb(var(--k23))}
+@media(min-width:1101px){
+  .folio #play .shelf .review-body{grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:8px 32px;align-items:start}
+  .folio :is(#media,#books) .shelf .review-body{grid-template-columns:104px minmax(0,250px) minmax(0,1fr);grid-template-rows:auto;gap:8px 26px;align-items:start}
+  .folio .shelf .review-body>.review-info{padding-right:26px;border-right:1px solid var(--line);align-self:stretch}
+  .folio .main .shelf .review-copy p.pick-note{font-size:15.5px;line-height:1.72;max-width:46em}
+}
+/* 프로필 줄은 구역 제목 바로 아래, 선반은 그 다음(선반은 구역 격자의 줄을 빌려 쓰지 않고 자기 줄을 가진다) */
+:root.orbit.folio .main.col>:is(#media,#books).sec{grid-template-rows:none}
+:root.orbit.folio .main.col>:is(#media,#books).sec>.profile-row{grid-row:auto}
+:root.orbit.folio .main.col>:is(#media,#books).sec>.shelf{grid-row:auto;grid-template-rows:auto auto auto auto}
+:root.orbit.folio .main.col>:is(#media,#books).sec>.record-host{grid-row:auto}
+/* 소개 전문: 왼쪽에 붙여 읽기 좋은 폭으로(가운데 띄우지 않음) */
+.folio #career .fold .interest{max-width:46em;margin-inline:0}
+.folio #career .fold .interest .intro-copy{font-size:16px;line-height:1.8}
+
+/* 화면 전체 배율: lab/scale.js 가 창 폭에 맞춰 정한다(공개 사이트와 같은 비율로 보이게) */
+body{zoom:var(--page-zoom,1)}
+/* 배율이 걸린 화면에서는 브라우저의 스크롤 고정이 펼친 칸 아래쪽을 붙잡아, 소품 보기처럼 늦게 커지는 칸에서 화면이 칸 높이만큼 튄다.
+   누른 단추 위치는 expand.js 의 pin() 이 지키므로 홈에서는 스크롤 고정을 끈다. */
+:root.folio{overflow-anchor:none}

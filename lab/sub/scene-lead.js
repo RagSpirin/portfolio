@@ -183,7 +183,9 @@
   function updateBacking() {
     // 12/22: 요약 띠(첫 화면 아래 칸)도 본문과 같은 단이라, 유리 판은 그 띠 위에서부터 깐다.
     const band = innerWidth > 1100 ? root.querySelector(':scope > .sl-box') : null;
-    const top = Math.round(Math.max(0, (band || main).getBoundingClientRect().top)) + 'px';
+    // 화면 배율(lab/scale.js)이 걸리면 화면 px 을 배치 px 로 바꿔 넘긴다.
+    const zoom = parseFloat(getComputedStyle(document.body).zoom) || 1;
+    const top = Math.round(Math.max(0, (band || main).getBoundingClientRect().top) / zoom) + 'px';
     if (main.style.getPropertyValue('--sl-start') !== top) main.style.setProperty('--sl-start', top);
     const hideIndex = Math.round(Math.max(0, main.getBoundingClientRect().top)) !== 0 || innerHeight + scrollY >= document.documentElement.scrollHeight - 95;
     if (find.hidden !== hideIndex) find.hidden = hideIndex;

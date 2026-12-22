@@ -28,7 +28,8 @@
     const sec = el('section', 'sec'); sec.id = 'books';
     const head = el('header', 'sh'); head.append(el('h2', '', '책')); sec.append(head);
     // 책 선반과 그 아래 읽기 칸만 옮긴다(숨은 소개 두 줄은 #media 에 둠). 선반 CSS 는 :is(#media,#books) 로 같이 받는다
-    [shelf, shelf.nextElementSibling && shelf.nextElementSibling.matches('.record-host') ? shelf.nextElementSibling : null]
+    [shelf.previousElementSibling && shelf.previousElementSibling.matches('.book-row') ? shelf.previousElementSibling : null,
+      shelf, shelf.nextElementSibling && shelf.nextElementSibling.matches('.record-host') ? shelf.nextElementSibling : null]
       .filter(Boolean).forEach(n => sec.append(n));
     media.after(sec);
     media.classList.add('films-only');

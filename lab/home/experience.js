@@ -1,5 +1,5 @@
 // Career summaries and evidence links share one source with the full record.
-function mountExperience({src,read,button,el,copyOf,$,all}){
+function mountExperience({src,read,button,el,copyOf,$,all,interest}){
   const entries=[
     {
       title:'디벨로켓 게임기획자과정 38기',
@@ -34,7 +34,12 @@ function mountExperience({src,read,button,el,copyOf,$,all}){
   $('.sh',career).after(history);
   const allDetails=button('전체 이력',()=>read('경력과 경험',[resume],'published-bio',allDetails,history));
   read.bind(allDetails);
-  $('.sh',career).append(allDetails);
+  // 소개 전문은 첫 화면에서 빼고 여기서 연다(전체 이력과 같은 자리에 펼쳐짐).
+  const about=button('소개 전문',()=>read('주형락의 게임 기획 이야기',[interest],'interests',about,history));
+  read.bind(about);
+  const tools=el('div','sh-actions');
+  tools.append(about,allDetails);
+  $('.sh',career).append(tools);
   const jobs=all('.cr',career);
   jobs.forEach((row,i)=>{
     const body=$(':scope > div',row), date=$('.ck span',row).textContent;

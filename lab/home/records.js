@@ -18,20 +18,6 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
     read.bind(trigger);
     return trigger;
   }
-  function watchaProfile(source){
-    const line=el('div','record-stats');
-    const link=$('.cinema-profile',source);
-    link.textContent='왓챠피디아';
-    const image=$('#watcha-profile-view img',source),title=$('#watcha-view-title',source).textContent;
-    const stats=all('.cinema-stats div',source).map(d=>
-      $('dt',d).textContent+' '+$('dd',d).textContent).join(', ');
-    const capture=button(stats,()=>read.picture(capture,media,image.getAttribute('src'),image.alt,title));
-    capture.setAttribute('aria-label',stats+', 왓챠피디아 프로필 캡처');
-    capture.title='왓챠피디아 프로필 캡처';
-    line.append(link,read.bind(capture));
-    media.append(line);
-  }
-
   function playStats(source){
     const line=el('div','record-stats');
     const steam=$('.steam-profile',source).cloneNode(false);
@@ -68,8 +54,23 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       hint.append(label,el('span','shelf-count',picks.length+(film?'편':'권')));
       shelf.setAttribute('role','group');
       shelf.setAttribute('aria-labelledby',label.id);
-      intro.append(hint,$('.medium-lead',head));
-      if(film)watchaProfile(source);
+      if(film){
+        // 12/22 형락 님: 왓챠 프로필은 공개 사이트처럼 글, 캡처, 감상 편수를 한 줄에 놓는다(큰 상자 하나에 캡처만 두지 않음).
+        const row=el('div','profile-row cinema-row');
+        const image=$('.cinema-capture img',source);
+        const shot=el('a','zm cinema-shot');
+        shot.href=image.getAttribute('src');
+        shot.setAttribute('aria-label','왓챠피디아 프로필 캡처 크게 보기');
+        image.removeAttribute('loading');shot.append(image);
+        row.append(head,shot,$('.cinema-overview',source));
+        shelf.before(row);
+        intro.append(hint);
+        return;
+      }
+      // 책은 제목과 소개 글 두 칸
+      const row=el('div','profile-row book-row');
+      row.append(head);shelf.before(row);
+      intro.append(hint);
       return;
     }
 
@@ -294,27 +295,28 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       const enlarged=$('.bigc',pk);
       enlarged.src=original.src;enlarged.alt=title+' 표지';
       heading.replaceChildren(el('h3','',title),el('b','overline',aspect));
+      // 12/22 형락 님: 작품 정보는 펼치지 않고 감상 옆에 같이 보여 준다("작품 정보와 장면 비교" 단추는 없앰).
+      const info=el('div','review-info');
+      if(by)info.append(el('span','review-author',by.textContent));
+      for(const part of ['.ky','.ab','.pick-to','.record-source']){
+        const node=$(part,note);if(node)info.append(node.cloneNode(true));
+      }
       const links=el('div','inline-actions');
-      const meta=$('.compare',note)?'작품 정보와 장면 비교':'작품 정보';
-      const more=disclosure(i,meta,(trigger,host)=>read(title,[pk],'full-note',trigger,host),'read-more open-meta');
-      more.setAttribute('aria-label',title+' '+meta);
-      links.append(more);
       if(i===2&&k===4){
         const qa=$('#career .qa-job a[href*="/qa/"]')?.cloneNode(false);
         if(qa){qa.className='proof-link';qa.textContent='제가 쓴 QA 손노트 ↗';links.append(qa);}
       }
       const proof=$('a.proof-link',note);if(proof)links.append(proof.cloneNode(true));
+      if(links.childElementCount)info.append(links);
       // Keep the live heading attached so only the new selection is announced.
-      if(i===0)body.replaceChildren(reviewText(copy),links);
+      if(i===0)body.replaceChildren(info,reviewText(copy));
       else {
         const jacket=disclosure(i,'',(trigger,host)=>read.picture(trigger,host,original.src,title+' 표지'),'review-jacket');
         jacket.setAttribute('aria-label',title+(i===1?' 포스터':' 표지')+' 확대');
         jacket.append(original.cloneNode());
         const lines=el('div','review-lines');
-        if(by)lines.append(el('span','review-author',by.textContent));
-        // 감상 전문을 카드에서 바로 보여 준다. 펼치기는 작품 정보와 장면 비교만.
         lines.append(reviewText(copy));
-        body.replaceChildren(jacket,lines,links);
+        body.replaceChildren(jacket,info,lines);
       }
       // Only animate between measured heights. Leave no inline height behind
       // when fonts, breakpoints, the reader or the active title change.

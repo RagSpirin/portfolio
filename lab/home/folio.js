@@ -67,29 +67,10 @@ if(document.documentElement.classList.contains('orbit')){
   const link=(title,url)=>{const a=el('a','',title);a.href=url;return a;};
   profile.append($('.role',hero),$('h1',hero),el('p','profile-focus','시스템, 콘텐츠 기획'));
   mountShowcase({intro,$,el,button,choose,link});
-  // The unabridged copy remains in 소개 전문. These are short first-person excerpts.
-  const stories=[
-    ['플레이어가 어디서 웃고 언제 손을 멈추는지 봅니다.',
-      '〈커튼콜〉 무대 제작 전, 팀원들과 기본 도형 위에서 시험한 2인 외줄타기와 균형 조절'],
-    ['둘이 하는 게임인데 한 명은 기다리기만 했습니다.',
-      '〈커튼콜〉 인간 대포의 역할 분담, 공중에서 봉을 잡아 통로를 여는 단원과 트램펄린으로 착지를 돕는 동료'],
-    ['고등학교 축제에서 QR 코드로 보물찾기를 만들었습니다.',
-      '제가 기획하고 운영한 행사였는데, 친구들이 보물을 찾을 때마다 지켜보던 제가 더 신났습니다.']
-  ];
-  const topics=el('div','topics');
-  const storyMore=read.bind(button('소개 전문',()=>read('주형락의 게임 기획 이야기',[interest],'interests',storyMore,story),'read-more story-more'));
-  const choices=['재미의 기준','협동 설계','첫 기획 경험'].map((s,i)=>button(s,()=>introduce(i),'topic'));
-  function introduce(i){
-    choose(choices,i);
-    introCopy.replaceChildren(el('strong','',stories[i][0]),el('span','',stories[i][1]),storyMore);
-  }
-  topics.append(...choices);
-  introCopy.setAttribute('aria-live','polite');
-  introduce(0);
-  const story=el('div','story-tabs');
-  story.append(topics,introCopy);
+  // 12/22 형락 님: 첫 화면의 소개 발췌 줄(주제 셋과 한 줄)은 없앤다. 소개 전문은 경력과 경험 머리에서 연다.
+  introCopy.remove();
   $('.how',hero).remove();
-  hero.append(profile,intro,story);
+  hero.append(profile,intro);
   // 도구는 첫 화면 소개 바로 아래 한 곳에만 둔다(12/22 형락 님: 두 번 나오고 로고만 있어 안 읽힘).
   // 묶음 여섯을 한 줄로 놓고 로고 옆에 이름을 늘 보여 준다.
   const toolSource=$('.career-tool-groups',src);
@@ -119,7 +100,7 @@ if(document.documentElement.classList.contains('orbit')){
     move('게임 개발','게임 개발','C#',1);
     move('기획과 문서','일정, 이슈, 소통','스프레드시트');
     tools.append(title,grid);
-    story.before(tools);
+    hero.append(tools);
   }
   $('.goal').textContent=$('.closing-copy',src).textContent;
   const shortGoal=el('div','short-goal');
@@ -146,7 +127,7 @@ if(document.documentElement.classList.contains('orbit')){
   $('.fw').append(pdf);
   window.restoreAbilities({src,read,button,el,choose,$,all});
 
-  mountExperience({src,read,button,el,copyOf,$,all});
+  mountExperience({src,read,button,el,copyOf,$,all,interest});
   window.restoreRecords({src,read,button,el,choose,$,all});
 
   const work=$('#projects'), projects=all('.ft',work);
