@@ -2,8 +2,23 @@
 document.addEventListener('click', e => {
   const link=e.target.closest('a.zm, .skp .ev .shot img');
   if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const holder=link.closest('.qa-record,.bio,.reader-page,.ability-panel,.ft,.sec');
-  if(!holder)return;
+  // 크게 보기는 누른 그림 바로 아래에서 연다. 줄 단위 격자(경력 줄, 역량 판)는 그 줄 끝에 그대로.
+  let holder=link.closest('.qa-record,.bio,.ability-panel');
+  if(!holder){
+    const limit=link.closest('.reader-page,.ft,.sec');
+    if(!limit)return;
+    // 그림이 여러 칸짜리 줄 안에 있으면 그 줄 전체의 아래에 둔다(옆 칸을 밀어내지 않게).
+    const beside=el=>{const c=getComputedStyle(el);
+      return c.display.includes('grid')?c.gridTemplateColumns.split(' ').length>1
+        :c.display.includes('flex')&&!c.flexDirection.startsWith('column');};
+    let block=link.closest('figure,.shot')||link;
+    while(block.parentElement!==limit&&beside(block.parentElement))block=block.parentElement;
+    if(beside(block.parentElement))holder=limit;
+    else{
+      holder=block.nextElementSibling?.classList.contains('zoom-host')?block.nextElementSibling:null;
+      if(!holder){holder=document.createElement('div');holder.className='zoom-host';block.after(holder);}
+    }
+  }
   e.preventDefault();
   const img=link.matches('img')?link:link.querySelector('img');
   const caption=img?.alt||link.closest('figure')?.querySelector('figcaption')?.textContent||link.textContent.trim();

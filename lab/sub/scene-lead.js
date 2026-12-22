@@ -181,9 +181,11 @@
   // Start the article's fixed frosted backing below the lead, not behind it.
   const main = document.querySelector('main');
   function updateBacking() {
-    const top = Math.round(Math.max(0, main.getBoundingClientRect().top)) + 'px';
+    // 12/22: 요약 띠(첫 화면 아래 칸)도 본문과 같은 단이라, 유리 판은 그 띠 위에서부터 깐다.
+    const band = innerWidth > 1100 ? root.querySelector(':scope > .sl-box') : null;
+    const top = Math.round(Math.max(0, (band || main).getBoundingClientRect().top)) + 'px';
     if (main.style.getPropertyValue('--sl-start') !== top) main.style.setProperty('--sl-start', top);
-    const hideIndex = top !== '0px' || innerHeight + scrollY >= document.documentElement.scrollHeight - 95;
+    const hideIndex = Math.round(Math.max(0, main.getBoundingClientRect().top)) !== 0 || innerHeight + scrollY >= document.documentElement.scrollHeight - 95;
     if (find.hidden !== hideIndex) find.hidden = hideIndex;
   }
 
@@ -239,9 +241,48 @@
     if (a.hash && !a.target) a.href = here(a.hash);
   }
 
+  // 12/22 형락 님: 누른 단추는 화면의 그 자리에 그대로 있어야 한다. 여닫는 동안 브라우저의 스크롤 고정을 끄고
+  // (켜 두면 아래 내용을 붙잡느라 화면이 튄다) 누른 단추의 화면 위치를 붙잡아 둔다.
+  const topOf = el => {
+    const move = getComputedStyle(el).transform;
+    return el.getBoundingClientRect().top - (move === 'none' ? 0 : new DOMMatrix(move).m42);
+  };
+  let pressed = null, pinned = null, held = 0;
+  document.addEventListener('click', e => {
+    const el = e.target.closest?.('button,a,summary,[role=button]');
+    pressed = el ? {el, top:topOf(el), time:performance.now()} : null;
+  }, true);
+  const release = () => { pinned = null; };
+  addEventListener('wheel', release, {passive:true});
+  addEventListener('touchmove', release, {passive:true});
+  function pin() {
+    const page = document.documentElement;
+    page.style.overflowAnchor = 'none';
+    clearTimeout(held);
+    held = setTimeout(() => { page.style.overflowAnchor = ''; }, 800);
+    if (!pressed || performance.now() - pressed.time > 500 || !pressed.el.getClientRects().length) return;
+    const anchor = pressed.el;
+    const state = pinned = {want:pressed.top, until:performance.now() + 600, shift:null};
+    const tick = () => {
+      if (pinned !== state || !anchor.getClientRects().length) return;
+      const now = performance.now();
+      let want = state.want;
+      if (state.shift) {
+        const t = Math.min(1, (now - state.shift.from) / state.shift.time);
+        want -= state.shift.by * (1 - (1 - t) ** 3);
+      }
+      const off = topOf(anchor) - want;
+      if (Math.abs(off) > (state.shift ? .75 : 24)) window.scrollBy({top:off, behavior:'instant'});
+      if (now < state.until) requestAnimationFrame(tick);
+      else pinned = null;
+    };
+    tick();
+  }
+
   // Animate only the changing block. The surrounding page stays interactive.
   const folds = new WeakMap();
   function fold(panel, open, done) {
+    pin();
     const start = panel.getBoundingClientRect().height;
     folds.get(panel)?.cancel();
     panel.hidden = false;
@@ -260,12 +301,21 @@
     folds.set(panel, motion);
     motion.onfinish = () => { if (folds.get(panel) === motion) finish(); };
   }
+  // 12/22 형락 님: 펼친 칸과 크게 보기는 누른 곳 바로 아래에서 열고 화면은 옮기지 않는다.
+  // 머리줄에 가렸거나 화면 아래로 거의 다 빠졌을 때만, 보일 만큼만 살짝 옮긴다.
   function reveal(panel) {
     const bounds = panel.getBoundingClientRect();
-    if (bounds.top < Math.max(0, header.getBoundingClientRect().bottom) ||
-        bounds.bottom > innerHeight || bounds.top > innerHeight * .55) {
-      panel.scrollIntoView({block:'start', behavior:playing && !reduced.matches ? 'smooth' : 'instant'});
-    }
+    const top = Math.max(0, header.getBoundingClientRect().bottom);
+    let delta = 0;
+    if (bounds.top < top) delta = bounds.top - top - 12;
+    else if (innerHeight - bounds.top < 120) delta = 220 - (innerHeight - bounds.top);
+    if (Math.abs(delta) < 5) return;
+    const moving = playing && !reduced.matches;
+    if (pinned) {
+      const time = moving ? 280 : 1;
+      pinned.shift = {by:delta, from:performance.now(), time};
+      pinned.until = Math.max(pinned.until, performance.now() + time + 40);
+    } else window.scrollBy({top:delta, behavior:moving ? 'smooth' : 'instant'});
   }
 
   const index = root.querySelector('.sl-index');
@@ -537,7 +587,7 @@
     player?.pause();
     opener = trigger;
     trigger.setAttribute('aria-expanded','true');
-    if (after.matches('.docs-list-rows > li,.notebook,.sl-cover')) after.append(view);
+    if (inside.has(after) || after.matches('.docs-list-rows > li,.notebook,.sl-cover')) after.append(view);
     else after.after(view);
     source.hidden = zoom.hidden = gallery.hidden = true;
     screen.classList.remove('sl-enlarged');
@@ -649,7 +699,7 @@
   }
 
   // Insert after the current row, not inside a thumbnail or its caption.
-  function row(link) {
+  function wideRow(link) {
     return link.closest([
       '.cc-comparison','.docs-list-rows > li','.note-gallery','.sequence','.reel-grid','.story-view','.tl-shots',
       '.case-feature','.archive-grid','.level-plan-body','.route-zones-head','.zone','.pursuer-shots',
@@ -657,6 +707,43 @@
       '.pin-board-photos','.examples','.cue-sheet','.sl-cover'
     ].join(','))
       || link.closest('figure') || link;
+  }
+  // 12/22 형락 님: 크게 보기는 누른 그림 바로 아래에서 연다. 구역 전체의 끝이 아니라, 누른 그림이
+  // 놓인 가로줄(본문 폭을 거의 다 쓰는 가장 가까운 묶음)의 바로 아래가 자리다.
+  const beside = el => {
+    const c = getComputedStyle(el);
+    return c.display.includes('grid') ? c.gridTemplateColumns.split(' ').length > 1
+      : c.display.includes('flex') && !c.flexDirection.startsWith('column');
+  };
+  const inside = new WeakSet();
+  function row(link) {
+    const wide = wideRow(link);
+    if (wide === link || wide.matches('.docs-list-rows > li,.notebook,.sl-cover')) return wide;
+    const full = wide.getBoundingClientRect().width * .7;
+    let block = link.closest('figure') || link;
+    if (!wide.contains(block)) return wide;
+    while (block !== wide) {
+      const parent = block.parentElement;
+      const flow = getComputedStyle(block).display;
+      if (!flow.startsWith('inline') && block.getBoundingClientRect().width >= full && !beside(parent)) break;
+      // 여러 줄짜리 격자 안이면 격자 끝이 아니라 누른 그림이 있는 줄의 끝에 둔다(크게 보기는 한 줄을 통째로 씀).
+      if (getComputedStyle(parent).display.includes('grid') && beside(parent)) {
+        const cells = [...parent.children].filter(cell => cell !== view && cell.getClientRects().length);
+        if (cells.every(cell => getComputedStyle(cell).gridRowStart === 'auto')) {
+          const floor = block.getBoundingClientRect().bottom - 2;
+          const last = cells.filter(cell => cell.getBoundingClientRect().top < floor).pop();
+          if (last && last !== cells.at(-1)) return last;
+        }
+      }
+      // 옆 칸이 훨씬 길어 줄 끝이 멀면, 그림 칸이 충분히 넓을 때 그 칸 안(그림 바로 아래)에서 연다.
+      if (beside(parent) && !flow.startsWith('inline') && block.getBoundingClientRect().width >= 600 &&
+          parent.getBoundingClientRect().bottom - block.getBoundingClientRect().bottom > 150) {
+        inside.add(block);
+        return block;
+      }
+      block = parent;
+    }
+    return block;
   }
   for (const link of main.querySelectorAll('a[href]')) {
     if (link.closest('video') || !(link.dataset.original || /\.(webp|jpe?g|png|mp4)(\?|$)/i.test(link.href))) continue;

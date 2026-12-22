@@ -17,22 +17,60 @@
     clearTimeout(held);
     held = setTimeout(() => { root.style.overflowAnchor = ''; }, 800);
   }
+  // 12/22 형락 님: 누른 단추는 화면의 그 자리에 그대로 있어야 한다. 위쪽의 다른 칸이 같이 접히거나
+  // 그림이 늦게 불려 와 높이가 바뀌어도, 여닫는 동안 누른 단추의 화면 위치를 붙잡아 둔다.
+  const topOf = el => {
+    const move = getComputedStyle(el).transform;
+    return el.getBoundingClientRect().top - (move === 'none' ? 0 : new DOMMatrix(move).m42);
+  };
+  let pressed = null, pinned = null;
+  document.addEventListener('click', e => {
+    const el = e.target.closest?.('button,a,summary,[role=button]');
+    pressed = el ? {el, top:topOf(el), time:performance.now()} : null;
+  }, true);
+  const release = () => { pinned = null; };
+  addEventListener('wheel', release, {passive:true});
+  addEventListener('touchmove', release, {passive:true});
+  function pin(button) {
+    const fresh = pressed && performance.now() - pressed.time < 500 && pressed.el.isConnected;
+    const anchor = fresh ? pressed.el : button;
+    const state = pinned = {anchor, want:fresh ? pressed.top : topOf(anchor), until:performance.now() + 640, shift:null};
+    const tick = () => {
+      if (pinned !== state || !anchor.getClientRects().length) return;
+      const now = performance.now();
+      let want = state.want;
+      if (state.shift) {
+        const t = Math.min(1, (now - state.shift.from) / state.shift.time);
+        want -= state.shift.by * (1 - (1 - t) ** 3);
+      }
+      const off = topOf(anchor) - want;
+      // 다가갈 때 살짝 뜨는 소품처럼 단추 스스로 움직이는 몇 px 는 따라가지 않는다.
+      if (Math.abs(off) > (state.shift ? .75 : 24)) window.scrollBy({top:off, behavior:'instant'});
+      if (now < state.until) requestAnimationFrame(tick);
+      else pinned = null;
+    };
+    tick();
+  }
   function bind(button) {
     button.removeAttribute('aria-haspopup');
     button.setAttribute('aria-expanded','false');
     button.classList.add('fold-trigger');
     return button;
   }
-  function reveal(panel,height) {
+  // 12/22 형락 님: 펼친 칸은 단추 바로 아래에서 열고 화면은 옮기지 않는다.
+  // 칸이 머리줄에 가렸거나 화면 아래로 거의 다 빠져 아무것도 안 보일 때만, 보일 만큼만 살짝 옮긴다.
+  function reveal(panel) {
     const header = document.querySelector('.top').offsetHeight;
     const rect = panel.getBoundingClientRect();
-    const room = innerHeight - header - 76;
-    const visible = Math.min(height, room, 390);
-    const distance = Math.min(rect.top-header-62, rect.top+height-innerHeight+15);
-    if (rect.top < header || rect.top + visible > innerHeight - 12) {
-      const delta = rect.top < header ? rect.top-header-16 : Math.max(0,distance);
-      if (Math.abs(delta)>4) window.scrollBy({top:delta,behavior:animate()?'smooth':'instant'});
-    }
+    let delta = 0;
+    if (rect.top < header) delta = rect.top - header - 12;
+    else if (innerHeight - rect.top < 120) delta = 220 - (innerHeight - rect.top);
+    if (Math.abs(delta) < 5) return;
+    if (pinned) {
+      const time = animate() ? 280 : 1;
+      pinned.shift = {by:delta, from:performance.now(), time};
+      pinned.until = Math.max(pinned.until, performance.now() + time + 40);
+    } else window.scrollBy({top:delta,behavior:animate()?'smooth':'instant'});
   }
   function reset(host) {
     const entry = open.get(host);
@@ -79,6 +117,7 @@
     const existing=open.get(host);
     if(existing?.button===button && !existing.closing) { close(host);return; }
     hold();
+    pin(button);
     const start=existing?.panel.offsetHeight||0;
     reset(host);
     const id='fold-'+(++count);
@@ -126,7 +165,7 @@
     }
     requestAnimationFrame(()=>{
       if(open.get(host)!==entry||entry.closing)return;
-      reveal(panel,end);
+      reveal(panel);
     });
   }
   function picture(trigger,host,src,alt,title=alt) {

@@ -149,7 +149,10 @@
       search.value = '';
       selectGroup('');
       if (inline) {
-        const host=button.closest('.record-history,.record-intro');
+        // 목록은 누른 단추가 있는 줄(기기 줄, 요약 줄) 바로 아래에서 연다.
+        const row=button.closest('.device-records,.record-stats')||button.closest('.device-summary');
+        let host=row.nextElementSibling?.classList.contains('library-host')?row.nextElementSibling:null;
+        if(!host){host=document.createElement('div');host.className='library-host';row.after(host);}
         if(shell.isConnected && host!==place)inline.reset(place);
         place=host;
         inline(library.title,[shell],'device-page',button,host);

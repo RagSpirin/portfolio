@@ -94,7 +94,14 @@ export function attachCollection(entries,loader,scene) {
     mesh.position.sub(box.getCenter(new T.Vector3()));subject.add(mesh);
     subject.scale.setScalar(2/Math.max(sz.x,sz.y,sz.z,.01));room.add(subject);
     if(!cycleOnly) {
-      const host=key==='career'?p.host.querySelector('.bio'):p.host.closest('.shelf').nextElementSibling;
+      // 선반의 소품 보기는 소품 줄 바로 아래에서 연다(전에는 선반 맨 아래라 400px 넘게 떨어져 열림).
+      const shelfHost=()=>{
+        const shelf=p.host.closest('.shelf'),row=p.ob.closest('.obr')||p.ob;
+        let h=shelf.querySelector('.model-host');
+        if(!h){h=document.createElement('div');h.className='record-host model-host';row.after(h);}
+        return h;
+      };
+      const host=key==='career'?p.host.querySelector('.bio'):shelfHost();
       if(key==='film'||key==='read'){
         for(const other of document.querySelectorAll('#media .record-host')){
           if(other!==host)window.folioRead.reset(other);

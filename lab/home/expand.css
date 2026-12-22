@@ -163,3 +163,12 @@
 .folio .fold:has(>.fold-end){display:block}
 /* 소개 전문은 소개 글 바로 아래 같은 단에 */
 @media(min-width:900px){:root.orbit.folio .hero .story-tabs>.fold{grid-column:2/-1}}
+
+/* 12/22: 누른 곳 바로 아래에 두는 자리(그림 크게 보기, 게임 목록, 소품 보기). 비어 있을 때는 자리를 안 차지한다 */
+.folio :is(.zoom-host,.library-host,.model-host){grid-column:1/-1;flex:0 0 100%;min-width:0;width:100%}
+.folio :is(.zoom-host,.library-host,.model-host):empty{display:none}
+/* 프로필이 늘 열려 있어 "이어 읽기"는 같은 칸을 다시 여는 단추가 됨: 숨긴다 */
+.folio #play.profile-open .record-more{display:none}
+/* 선반 표지 단추용 규칙(.shelf button: 2:3 비율, 흐림)이 선반 안에서 연 칸의 단추까지 물들이지 않게 */
+.folio .shelf :is(.reader,.library-host,.model-host,.zoom-host) button{aspect-ratio:auto;opacity:1;overflow:visible;outline-offset:2px}
+.folio .shelf #play-library button[aria-disabled=true]{opacity:.45}

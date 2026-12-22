@@ -525,3 +525,17 @@ body[data-kit=council] #scene-lead .sl-media.sl-paper{background:#edf2fc}
   #scene-header .tbk{padding:0 14px;font-weight:600;letter-spacing:-.02em}
 }
 #scene-header .me .sl-brand{flex:none}
+
+/* 12/22 형락 님 "접합부 이상": 첫 화면 아래 요약 띠가 화면 끝까지 깔리고 선은 가운데만 그어져,
+   그 아래 좁은 본문 단과 폭이 세 가지로 어긋났다. 띠를 본문과 같은 단(같은 왼쪽, 같은 폭)에 넣고
+   바탕은 본문의 유리 판 하나로 잇는다. */
+@media(min-width:1101px){
+  :root[data-tone=glass] #scene-lead>.sl-box{
+    --read-width:min(1140px,100% - 304px);
+    width:var(--read-width)!important;max-width:none!important;
+    margin:0 auto 0 calc((100% - var(--read-width)) / 2 + 88px)!important;padding-inline:0!important;
+    background:none;box-shadow:none;clip-path:none;border-block:0
+  }
+  :root[data-tone=glass] #scene-lead>.sl-box>.sl-dip{border-bottom:1px solid var(--sl-line)}
+  :root[data-tone=glass] #scene-lead .sl-dark{box-shadow:0 18px 44px -18px #02061acc}
+}

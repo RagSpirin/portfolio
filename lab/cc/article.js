@@ -100,14 +100,16 @@ for (const viewer of document.querySelectorAll('.deck-viewer')) {
   for (const frame of frames) {
     frame.addEventListener('click', () => {
       const zoom = frame.getAttribute('aria-expanded') !== 'true';
+      // 12/22 형락 님: 누른 그림은 화면의 그 자리에서 커지고 줄어든다. 화면을 옮기지 않는다.
+      const page = document.documentElement;
+      const before = frame.getBoundingClientRect().top;
+      page.style.overflowAnchor = 'none';
       for (const item of frames) {
         if (item === frame || item.getAttribute('aria-expanded') === 'true') setZoom(item, item === frame && zoom);
       }
-      if (zoom && frame.querySelector('.cc-pan').scrollWidth <= frame.clientWidth) {
-        frame.scrollIntoView({block:'center', behavior:'instant'});
-      } else {
-        frame.scrollIntoView({block:'nearest', behavior:'instant'});
-      }
+      const moved = frame.getBoundingClientRect().top - before;
+      if (Math.abs(moved) > 1) window.scrollBy({top:moved, behavior:'instant'});
+      requestAnimationFrame(() => { page.style.overflowAnchor = ''; });
     });
     frame.addEventListener('keydown', event => {
       if (frame.getAttribute('aria-expanded') !== 'true') return;
