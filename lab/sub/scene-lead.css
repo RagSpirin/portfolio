@@ -576,3 +576,40 @@ body[data-kit=council] #scene-lead .sl-media.sl-paper{background:#edf2fc}
 body{zoom:var(--page-zoom,1)}
 /* 화면을 덮는 배경과 소품 캔버스는 배율을 받지 않는다(받으면 화면의 일부만 덮는다) */
 :is(#au,#bg,#ci){zoom:calc(1 / var(--page-zoom,1))}
+
+/* 12/23 형락 님 "하위 쪽이 메인과 다르게 이상하게 나눠져 있다" (web-review 의 일관성, ECC frontend-design-direction 의 면 처리):
+   첫 화면 띠, 창 높이에 붙박인 각진 유리 기둥, 그 오른쪽에 남는 띠가 각진 채 만나 화면이 세 조각으로 보였다.
+   홈과 같은 방식으로 바꾼다: 바탕은 하나, 구역마다 둥근 유리 판(홈 .sec::before 와 같은 모서리, 테두리, 그림자)을 띄운다. */
+@media(min-width:1101px){
+  :root[data-tone=glass] main#main::before{content:none}
+  :root[data-tone=glass] :is(#scene-lead>.sl-box,main#main>:not(.wrap),main#main>.wrap>*){position:relative;isolation:isolate}
+  :root[data-tone=glass] :is(#scene-lead>.sl-box,main#main>:not(.wrap),main#main>.wrap>*)::before{
+    content:"";position:absolute;inset:0 -34px;z-index:-1;pointer-events:none;border-radius:14px;
+    background:linear-gradient(115deg,color-mix(in srgb,var(--work-night,#0a142a) 82%,transparent),#0a142adc 78%);
+    border:1px solid #dceeff1c;box-shadow:0 14px 54px #05082126;
+    -webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)
+  }
+  /* 판 사이 틈은 홈과 같은 16px */
+  :root[data-tone=glass] #scene-lead>.sl-box{margin-top:16px!important}
+  :root[data-tone=glass] main#main{margin-top:16px!important;margin-bottom:30px!important}
+  :root[data-tone=glass] main#main>.wrap{padding-block:0!important}
+  :root[data-tone=glass] :is(main#main>:not(.wrap),main#main>.wrap>*)+*{margin-top:16px!important}
+  :root[data-tone=glass] #scene-lead>.sl-box>.sl-dip{border-bottom:0}
+  /* 첫 화면 띠는 각진 선으로 끊지 않고 아래로 옅어지며 바탕에 녹는다(홈 첫 화면처럼) */
+  :root[data-tone=glass] #scene-lead .sl-dark{border-bottom:0;box-shadow:none;padding-bottom:36px;
+    -webkit-mask-image:linear-gradient(#000 calc(100% - 64px),#0000);mask-image:linear-gradient(#000 calc(100% - 64px),#0000)}
+  /* 한 기둥일 때 구역을 가르던 가로줄은 판의 가장자리와 겹치므로 지우고, 판 안쪽 위아래 여백을 한 값으로 맞춘다 */
+  :root[data-tone=glass] :is(main#main>:not(.wrap),main#main>.wrap>*){border-block:0!important}
+  :root[data-tone=glass] :is(main#main>:is(section,div):not(.wrap,.route-section,.other-events),main#main>.wrap>section){padding-block:40px 44px!important}
+  :root[data-tone=glass] main#main>.route-section>.shell.chapter{padding-block:40px 44px!important;border-bottom:0!important}
+  :root[data-tone=glass] main#main>.retreat{padding-bottom:44px!important}
+  :root[data-tone=glass] main#main>.retreat>.retreat-head{border-top:0!important}
+  :root[data-tone=glass] main#main>.other-events{padding-block:18px 44px!important}
+  :root[data-tone=glass] main#main>.other-events>h2{border-top:0!important}
+  /* 판 안에 한 겹 더 깔려 있던 옅은 바탕(상자 안 상자)은 뺀다 */
+  :root[data-tone=glass] main#main>:is(.reflection,aside.cc-key){background:none!important}
+  :root[data-tone=glass] #scene-lead>.sl-box{padding-block:8px 10px!important}
+  :root[data-tone=glass] body[data-kit=cc] #scene-lead>.sl-box{padding-block:0 30px!important}
+  /* 맨 아래 이동 줄도 화면 폭 띠가 아니라 바탕 위에 둔다 */
+  :root[data-tone=glass] #scene-end.resume-end{background:none!important;border-top:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}

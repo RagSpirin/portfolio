@@ -11,9 +11,11 @@ document.addEventListener('click', e => {
     const beside=el=>{const c=getComputedStyle(el);
       return c.display.includes('grid')?c.gridTemplateColumns.split(' ').length>1
         :c.display.includes('flex')&&!c.flexDirection.startsWith('column');};
-    let block=link.closest('figure,.shot')||link;
-    while(block.parentElement!==limit&&beside(block.parentElement))block=block.parentElement;
-    if(beside(block.parentElement))holder=limit;
+    // 플레이 기록의 스팀 캡처는 세 칸 줄의 가운데 칸 안쪽에 있다: 칸 안(폭 340px)이 아니라 그 줄 바로 아래에서 연다.
+    const spread=link.closest('.record-history>.record-spread');
+    let block=spread||link.closest('figure,.shot')||link;
+    while(!spread&&block.parentElement!==limit&&beside(block.parentElement))block=block.parentElement;
+    if(!spread&&beside(block.parentElement))holder=limit;
     else{
       holder=block.nextElementSibling?.classList.contains('zoom-host')?block.nextElementSibling:null;
       if(!holder){holder=document.createElement('div');holder.className='zoom-host';block.after(holder);}
