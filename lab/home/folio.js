@@ -55,8 +55,8 @@ if(document.documentElement.classList.contains('orbit')){
   const symbol=$('.design-badge svg',src);
   if(symbol)brand.prepend(symbol.cloneNode(true));
   brand.append(el('span','brand-caption','게임 기획 포트폴리오'));
-  $('.toc a[href="#skills"] span').textContent='기획 역량과 도구';
-  $('#skills .sh h2').textContent='기획 역량과 도구';
+  $('.toc a[href="#skills"] span').textContent='기획 역량';
+  $('#skills .sh h2').textContent='기획 역량';
 
   // First screen leads with work. Personal interests stay available by choice.
   const hero=$('.hero'),profile=el('div','profile'), intro=el('div','lead-work');
@@ -90,26 +90,36 @@ if(document.documentElement.classList.contains('orbit')){
   story.append(topics,introCopy);
   $('.how',hero).remove();
   hero.append(profile,intro,story);
-  // 첫 화면 이름과 직무 바로 아래에 다룰 수 있는 도구를 늘 보이게 둔다(기획 역량 구역의 전체 목록과 같은 출처).
-  // 경력과 프로젝트를 되풀이하던 세 줄(펄어비스, 커튼콜, 학생회장)은 아래 구역에 그대로 있어 뺐다.
+  // 도구는 첫 화면 소개 바로 아래 한 곳에만 둔다(12/22 형락 님: 두 번 나오고 로고만 있어 안 읽힘).
+  // 묶음 여섯을 한 줄로 놓고 로고 옆에 이름을 늘 보여 준다.
   const toolSource=$('.career-tool-groups',src);
   if(toolSource){
     const tools=el('section','hero-tools');
     tools.setAttribute('aria-labelledby','hero-tools-title');
     const title=el('h2','','활용 가능한 도구');title.id='hero-tools-title';
     const grid=el('div','hero-tool-grid');
-    const short={'게임 개발':'게임 구현','기획과 문서':'기획 문서','일정, 이슈, 소통':'협업','버전 관리':'버전 관리','아트와 사운드':'아트, 사운드','AI 개발 보조':'AI 활용'};
+    const labels={'게임 개발':'게임 구현','기획과 문서':'기획서와 발표 자료','일정, 이슈, 소통':'일정 관리와 이슈 공유','버전 관리':'버전 관리','아트와 사운드':'이미지와 음성 제작','AI 개발 보조':'AI 개발 보조'};
+    const lists=new Map();
     for(const group of toolSource.children){
       const key=group.firstElementChild.textContent.trim();
       const list=document.createElement('ul');
       for(const item of group.querySelectorAll('li')){
-        const name=item.textContent.trim(),li=document.createElement('li'),img=item.querySelector('img').cloneNode();
-        img.alt=name;li.dataset.name=name;li.title=name;li.append(img);list.append(li);
+        const li=document.createElement('li'),img=item.querySelector('img').cloneNode();
+        img.alt='';li.append(img,el('span','',item.textContent.trim()));list.append(li);
       }
-      grid.append(el('h3','',short[key]||key),list);
+      lists.set(key,list);
+      const box=el('div','hero-tool-group');
+      box.append(el('h3','',labels[key]||key),list);
+      grid.append(box);
     }
+    const move=(from,to,name,index)=>{
+      const tool=[...lists.get(from)?.children||[]].find(item=>item.textContent.trim()===name);
+      if(tool&&lists.get(to))lists.get(to).insertBefore(tool,lists.get(to).children[index]||null);
+    };
+    move('게임 개발','게임 개발','C#',1);
+    move('기획과 문서','일정, 이슈, 소통','스프레드시트');
     tools.append(title,grid);
-    profile.append(tools);
+    story.before(tools);
   }
   $('.goal').textContent=$('.closing-copy',src).textContent;
   const shortGoal=el('div','short-goal');

@@ -8,6 +8,15 @@
   const ease = 'cubic-bezier(.22,.77,.21,1)';
   let count = 0;
 
+  // 여닫는 동안에는 브라우저의 스크롤 고정(scroll anchoring)을 끈다. 켜 두면 아래쪽 내용을 붙잡느라
+  // 화면이 펼친 칸 높이만큼 튀어 올라 단추와 방금 편 글이 화면 밖으로 나간다(12/22).
+  let held = 0;
+  function hold() {
+    const root = document.documentElement;
+    root.style.overflowAnchor = 'none';
+    clearTimeout(held);
+    held = setTimeout(() => { root.style.overflowAnchor = ''; }, 800);
+  }
   function bind(button) {
     button.removeAttribute('aria-haspopup');
     button.setAttribute('aria-expanded','false');
@@ -49,6 +58,7 @@
     const entry=open.get(host);
     if (!entry || entry.closing) return;
     entry.closing=true;
+    hold();
     const {button,panel}=entry;
     button.setAttribute('aria-expanded','false');
     if (panel.contains(document.activeElement)) button.focus({preventScroll:true});
@@ -68,6 +78,7 @@
   function read(title,nodes,group='',button,host) {
     const existing=open.get(host);
     if(existing?.button===button && !existing.closing) { close(host);return; }
+    hold();
     const start=existing?.panel.offsetHeight||0;
     reset(host);
     const id='fold-'+(++count);

@@ -25,7 +25,19 @@
   home.textContent = brand.textContent;
   home.setAttribute('aria-label', brand.textContent + (island ? ' 포트폴리오 처음으로' : ' 이력서 처음으로'));
   brand.replaceChildren(home);
+  // 홈 머리줄과 같은 표식을 이름 앞에 둔다. 쪽을 오갈 때 머리줄이 달라 보이지 않게(12/22).
+  home.insertAdjacentHTML('afterbegin','<svg class="sl-brand" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20 4.6 13a5.1 5.1 0 0 1 7.4-7 5.1 5.1 0 0 1 7.4 7Z"/><path d="m10.5 8.7 4.2 2.8-4.2 2.8Z"/></svg>');
   const workLabel = island ? '포트폴리오' : '이력서';
+  // 홈에서 바로 들어온 경우 "포트폴리오"는 뒤로 가기로 처리해 보던 자리로 돌아간다(새로 열면 맨 위로 가서 불편).
+  let cameFromHome = false;
+  try { cameFromHome = !!document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname === address.pathname && history.length > 1; } catch (error) {}
+  if (cameFromHome) for (const link of document.querySelectorAll('#scene-header a.resume-back, #scene-end .sl-back-home')) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.back();
+    });
+  }
   const kit = document.body.dataset.kit;
   const footerBack = document.querySelector('#scene-end .sl-back-home');
   const pages = header.querySelector('.sl-pages');
@@ -80,6 +92,18 @@
     if (text.startsWith(mark)) link.replaceChildren(icon(arrows[mark]), label);
     else link.replaceChildren(label, icon(arrows[mark]));
   }
+  // 12/22 형락 님: 같은 쪽 안에서 아래로 뛰는 단추와 목차 줄은 뺀다. 바깥 자료와 화면을 여는 단추만 남긴다.
+  const samePage = link => link.tagName === 'A' && link.hash && link.pathname === location.pathname;
+  const actionRow = root.querySelector('.sl-actions');
+  if (actionRow) {
+    for (const item of actionRow.children) if (samePage(item)) item.hidden = true;
+    const kept = [...actionRow.children].filter(item => !item.hidden);
+    if (!kept.length) actionRow.hidden = true;
+    else kept[0].classList.add('sl-main-action');
+  }
+  for (const link of document.querySelectorAll('#scene-end nav a')) if (samePage(link)) link.hidden = true;
+  const jumpStrip = root.querySelector('.sl-index');
+  if (jumpStrip && !jumpStrip.closest('.cc-guide')) jumpStrip.hidden = true;
   back.replaceChildren(icon('back'), workLabel);
   header.querySelector('.tbk').prepend(icon('mail'));
   root.querySelectorAll('.sl-play i').forEach(node => node.replaceChildren(icon('play')));

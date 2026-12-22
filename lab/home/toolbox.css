@@ -23,7 +23,7 @@
 .folio .tool-rows img{box-sizing:border-box;background:rgb(var(--k05));object-fit:contain;padding:2px;width:var(--mark);height:var(--mark);border-radius:5px;flex:none}
 @media(min-width:1000px){
   :root.orbit.folio .main.col>#skills{
-    display:grid;grid-template-columns:minmax(0,1fr) clamp(248px,18.7vw,296px);
+    display:grid;grid-template-columns:minmax(0,1fr);
     grid-template-rows:auto auto auto;column-gap:clamp(20px,2vw,34px);align-content:center;
     align-items:center;padding-block:14px
   }

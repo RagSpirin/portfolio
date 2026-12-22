@@ -506,3 +506,22 @@ body[data-kit=council] #scene-lead .sl-media.sl-paper{background:#edf2fc}
   position:absolute;inset:40% auto auto 50%;transform:translate(-50%,-50%);z-index:3;
   padding:8px 14px;background:#130c18ee;color:#fff;border-radius:6px;white-space:nowrap
 }
+
+/* 12/22: 쪽 안 이동 단추와 목차 줄을 뺀 뒤 남은 단추. 첫 단추가 주 행동 */
+#scene-lead [hidden],#scene-end [hidden]{display:none!important}
+#scene-lead .sl-actions :is(a,button).sl-main-action{
+  padding:9px 16px;border-radius:7px;color:var(--sl-ink);font-weight:690;
+  background:var(--sl-paper);box-shadow:0 3px 12px #080d1c30;gap:10px
+}
+#scene-lead .sl-actions :is(a,button).sl-main-action:is(:hover,.near,:focus-visible){background:#fff;color:#0c1733;box-shadow:0 0 0 3px #badfff3b}
+@media screen{:is(#scene-lead,main) .sl-original{display:none!important}}
+
+/* 12/22: 머리줄을 홈과 같은 높이, 같은 이름 표식, 같은 단추 크기로. 쪽을 오갈 때 위쪽이 들썩이지 않게 */
+@media(min-width:901px){
+  #scene-header .resume-navigation-inner{min-height:51px!important;padding-block:6px!important}
+  #scene-header .me{font-size:17px!important;font-weight:800;letter-spacing:-.03em}
+  #scene-header .me a{gap:10px}
+  #scene-header .sl-motion,#scene-header .tbk{height:36px;min-width:36px;border-radius:7px}
+  #scene-header .tbk{padding:0 14px;font-weight:600;letter-spacing:-.02em}
+}
+#scene-header .me .sl-brand{flex:none}

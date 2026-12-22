@@ -146,3 +146,20 @@
     :root.folio:not([data-motion=off]) details.forms[open]::details-content {block-size:auto}
   }
 }
+
+/* 12/22 형락 님: 펼치면 화면을 다 가림. 펼친 칸은 화면 높이의 절반 남짓까지만 차지하고, 긴 글은 칸 안에서 넘긴다.
+   머리줄(제목과 접기)은 늘 보이고, 그림, 영상, 3D 보기처럼 제 크기 규칙이 있는 칸은 그대로 둔다. */
+.folio .fold{margin:10px 0 6px}
+.folio .fold .reader-head{padding:8px var(--inset) 7px}
+.folio .fold .reader-head h3{font-size:15px;font-weight:650;color:rgb(var(--k09))}
+.folio .fold .dismiss{min-height:32px;font-size:13px;padding:0 10px}
+.folio .fold>.reader-page:not(.picture-page,.film-page,.model-page){
+  max-height:min(56svh,520px);overflow-y:auto;overscroll-behavior:auto;
+  scrollbar-width:thin;scrollbar-color:rgb(var(--k18) / .45) transparent;
+  padding-block:clamp(14px,1.6vw,22px)
+}
+.folio .fold .fold>.reader-page,.folio .always-open>.fold>.reader-page{max-height:none;overflow:visible}
+.folio .fold>.fold-end{display:none}
+.folio .fold:has(>.fold-end){display:block}
+/* 소개 전문은 소개 글 바로 아래 같은 단에 */
+@media(min-width:900px){:root.orbit.folio .hero .story-tabs>.fold{grid-column:2/-1}}

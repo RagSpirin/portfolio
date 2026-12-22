@@ -438,3 +438,9 @@
 #cc-key dt{font-weight:700;color:var(--sl-ice,#9fd3ff);white-space:nowrap}
 #cc-key dd{margin:0;color:inherit;text-wrap:pretty}
 @media(max-width:900px){#cc-key .key-list{grid-template-columns:1fr}}
+
+/* 12/22: 장 이동 줄은 첫 화면에서는 숨기고, 본문을 읽는 동안에만 위에 붙는 위치 표시로 쓴다 */
+@media screen {
+  #scene-lead .cc-guide {height:0}
+  #scene-lead .cc-guide:not(.pinned) .sl-index {visibility:hidden;pointer-events:none}
+}

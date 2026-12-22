@@ -85,7 +85,8 @@
     const by = window.scrollBy, into = Element.prototype.scrollIntoView;
     window.scrollBy = () => {}; Element.prototype.scrollIntoView = () => {};
     ['#play', '#media'].forEach(id => { const sec = $(id), t = sec && $('.sh .fold-trigger', sec);
-      if (!t || t.getAttribute('aria-expanded') === 'true') return; t.click(); sec.classList.add('profile-open'); });
+      if (!t || t.getAttribute('aria-expanded') === 'true') return; t.click(); sec.classList.add('profile-open');
+      document.getElementById(t.getAttribute('aria-controls'))?.parentElement.classList.add('always-open'); });
     setTimeout(() => { window.scrollBy = by; Element.prototype.scrollIntoView = into; }, 900);
   }
   const run = () => { careerShots(); splitBooks(); projectResults(); skillLines(); setTimeout(openProfiles, 400); };
