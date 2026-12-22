@@ -90,3 +90,17 @@
 :root.orbit.folio .fin .fw .goal{display:none}
 :root.orbit.folio .fin .fw .short-goal{display:block;max-width:100%;margin:0 auto;text-align:center;text-wrap:balance;word-break:keep-all;font-size:clamp(21px,1.8vw,31px);line-height:1.55;font-weight:560;color:rgb(var(--k05))}
 :root.orbit.folio .fin .fw .short-goal .read-more{display:inline-flex;margin-left:12px;font-size:15px;font-weight:580;color:var(--ice);vertical-align:middle;white-space:nowrap}
+
+/* 12/22 형락 님 "약한 곳 싹 다": ECC frontend-design-direction 점검표로 본 홈의 약한 곳 */
+/* 1) 머리줄 안쪽 폭이 하위 쪽(가운데 1430px)과 달라 쪽을 오갈 때 이름과 단추가 160px 씩 튀었다 */
+@media(min-width:1101px){
+  :root.orbit.folio .top{padding-inline:max(clamp(20px,4vw,75px),calc((100% - 1430px) / 2))}
+}
+/* 2) 플레이 기록: 프로필이 늘 열려 있어 그 아래 접힌 요약(같은 제목, 같은 첫 문장, 같은 시간과 목록 단추)과
+      표지 여섯 장을 고르는 이름 목록(바로 아래 선반과 같은 여섯 편)이 한 화면에 두 번씩 나왔다 */
+.folio #play.profile-open .shelf>.record-intro,
+.folio #play.profile-open .record-history>.record-index{display:none}
+/* 3) 왓챠 프로필 캡처(폭 440)가 화면 절반 높이의 빈 상자 한가운데 떠 있었다: 상자를 그림 높이에 맞춘다 */
+.folio #media .always-open .fold .fold-picture{min-height:0;padding-block:18px}
+/* 4) 한 줄에 70자가 넘던 소개 문단: 읽는 폭을 60자 안팎으로 */
+.folio :is(#play,#media,#books) .medium-lead{max-width:60em}

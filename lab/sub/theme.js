@@ -50,7 +50,7 @@ const readCh = () => {
 // 원본 CSS 가 밝은 바탕을 직접 칠한 판(정리 글 상자 등)은 어둡게 덮는다. 그림과 영상은 그대로.
 const lum = c => { const m = c.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) return 0; return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; };
 // 밝은 테마(:root.lt)에서는 덮지 않는다(밝은 판이 그대로 어울림)
-if (!root.classList.contains('lt')) document.querySelectorAll('main *:not(img):not(video):not(canvas):not(svg *)').forEach(e => { if (e.closest('button, [role=tab], .primary, .docs-jump')) return; const cs = getComputedStyle(e);
+if (!root.classList.contains('lt')) document.querySelectorAll('main *:not(img):not(video):not(canvas):not(svg *)').forEach(e => { if (e.closest('button, [role=tab], .primary, .docs-jump, .pin-actions a')) return; const cs = getComputedStyle(e);
   if (lum(cs.backgroundColor) > .72 || /gradient\(/.test(cs.backgroundImage) && !/url\(/.test(cs.backgroundImage) && e.closest('.reflection')) e.style.setProperty('background', '#ffffff0a', 'important'); });
 // 밝은 테마: 원본이 어둡게 칠한 판(핀볼, G'olem, 분석서 첫 화면, 발표 자료 틀)은 그 안의 글자만 밝게(.ondk, cc/light.css)
 if (root.classList.contains('lt')) document.querySelectorAll('main *:not(img):not(video):not(canvas):not(svg *)').forEach(e => { if (e.closest('figure, .shot, button')) return; const cs = getComputedStyle(e);
