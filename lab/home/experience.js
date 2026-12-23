@@ -51,8 +51,8 @@ function mountExperience({src,read,button,el,copyOf,$,all,interest}){
       $('.cw',body).textContent='붉은사막 QA 아르바이트, 3개월, 계약 기간 만료';
       const proof=el('div','qa-record');
       proof.append(el('h3','','노션 일지 53편, 손노트 100쪽 이상'),
-        el('p','','진행이 멈춘 장면에서 입력을 바꿔 본 결과를 손노트에 적었습니다. 여러 번 다시 시작한 뒤에야 진행된 경우도 따로 표시했습니다.'),
-        el('p','','12월 18일에는 제가 여러 번 재현한 오류를 담당자가 더 짧은 경로로 보여 주셨습니다. 저는 이슈를 Jira에 등록하면서, 동료가 같은 현상을 확인하려면 어떤 단계가 꼭 필요한지 배웠습니다.'));
+        el('p','','진행이 멈춘 장면에서 입력을 바꿔 가며 확인한 결과를 손노트에 기록했습니다. 여러 차례 재시작한 뒤에야 진행된 경우도 따로 표시했습니다.'),
+        el('p','','12월 18일에는 제가 여러 번 재현한 오류를 담당자가 더 짧은 경로로 시연해 주셨습니다. 저는 이슈를 Jira에 등록하면서, 동료가 같은 현상을 확인하려면 어떤 단계가 반드시 필요한지 배웠습니다.'));
       const gallery=el('div','qa-gallery');
       for(const [id,caption] of [['02','퀘스트 재현과 재검증'],['04','Jira 이슈 등록과 확인']]){
         const base='../../qa-journal/notes/',file=id+'.webp?v=privacy-7';
