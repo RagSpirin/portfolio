@@ -110,6 +110,16 @@
     updateList();
   }
 
+  // The portfolio embeds this same archive inline. Standalone pages keep their own control.
+  const inline=window.folioRead;
+  const shell=dialog.querySelector('.library-shell');
+  let place;
+  if(inline){
+    dialog.remove();
+    shell.remove();
+    shell.id='play-library';
+    shell.querySelector('.library-head').remove();
+  }
   for (const button of document.querySelectorAll('[data-library]')) {
     const library = archive[button.dataset.library];
     const titles = new Map();
@@ -122,6 +132,7 @@
     const countBand = Math.floor(titles.size / 10) * 10;
     button.closest('.device-summary').querySelector('[data-library-count]').textContent = countBand;
     button.hidden = false;
+    inline?.bind(button);
     button.addEventListener('click', () => {
       records = [...titles];
       title.textContent = library.title;
@@ -137,8 +148,18 @@
       opener = button;
       search.value = '';
       selectGroup('');
-      dialog.showModal();
-      title.focus({preventScroll: true});
+      if (inline) {
+        // 목록은 누른 단추가 있는 줄(기기 줄, 요약 줄) 바로 아래에서 연다.
+        const row=button.closest('.device-records,.record-stats')||button.closest('.device-summary');
+        let host=row.nextElementSibling?.classList.contains('library-host')?row.nextElementSibling:null;
+        if(!host){host=document.createElement('div');host.className='library-host';row.after(host);}
+        if(shell.isConnected && host!==place)inline.reset(place);
+        place=host;
+        inline(library.title,[shell],'device-page',button,host);
+      } else {
+        dialog.showModal();
+        title.focus({preventScroll: true});
+      }
     });
   }
 
@@ -147,7 +168,7 @@
     updateList();
   });
   search.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !event.isComposing) {
+    if (!inline && event.key === 'Escape' && !event.isComposing) {
       event.preventDefault();
       dialog.close();
     }

@@ -1,0 +1,246 @@
+/* The lit edge follows the selected cover, including the two-row mobile shelves. */
+.folio .main .shelf .review{
+  --spot:var(--cover-x);
+  --step:40px;
+  --inset:clamp(16px,1.6vw,26px);
+  --top:clamp(9px,1.5svh,17px);
+  position:relative;isolation:isolate;min-width:0;box-sizing:border-box;overflow-clip-margin:8px;
+  padding:var(--top) var(--inset) 8px;
+  border:1px solid rgb(var(--k69) / 0.141);border-top-color:rgb(var(--k13) / 0.267);border-radius:13px;
+  background:linear-gradient(145deg,rgb(170 191 255 / 0.071),rgb(var(--k15) / 0.012) 60%),rgb(var(--k02) / 0.361)
+}
+.folio .shelf .review::before{
+  content:"";position:absolute;pointer-events:none;top:-1px;left:var(--spot);
+  width:min(7.5%,76px);height:2px;transform:translateX(-50%);border-radius:2px;
+  background:var(--ice);box-shadow:0 0 12px rgb(143 208 255 / 0.729),0 4px 24px rgb(143 186 255 / 0.58)
+}
+.folio .main .shelf .review-copy{animation:none}
+.folio .review-body{display:grid;grid-template-columns:minmax(0,1fr);gap:inherit}
+.folio .main .shelf .review-title{
+  min-height:var(--step);padding-right:calc(2 * var(--step) + 74px);align-items:center
+}
+.folio .main .shelf .review-copy .review-title h3{line-height:1.28;letter-spacing:-.035em}
+.folio .shelf .review-nav{
+  position:absolute;top:var(--top);right:var(--inset);z-index:1;
+  display:flex;align-items:center;justify-content:center
+}
+.folio .shelf .review-position{
+  text-align:center;width:56px;font-size:14px;line-height:1;font-weight:500;
+  font-variant-numeric:tabular-nums;color:rgb(var(--k53));white-space:pre;letter-spacing:0
+}
+.folio .shelf .review-position strong{font-weight:700;color:rgb(var(--k00))}
+:root.orbit.folio .main .shelf .review-step{
+  display:grid;place-items:center;width:var(--step);height:var(--step);min-height:0;
+  aspect-ratio:auto;cursor:pointer;opacity:1;overflow:visible;filter:none;transform:none;
+  padding:0;margin:0;color:rgb(var(--k29));background:#c8e6ff0f;
+  border:1px solid rgb(var(--k13) / 0.302);border-radius:50%;box-shadow:inset 0 1px 0 rgb(var(--k00) / 0.067);
+  transition:background-color .2s,border-color .2s,box-shadow .2s
+}
+.folio .shelf .review-step::after{display:none}
+.folio .shelf .review-step::before{
+  content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;
+  transform:translateX(-1.5px) rotate(45deg)
+}
+.folio .shelf .review-step:first-child::before{transform:translateX(1.5px) rotate(-135deg)}
+:root.orbit.folio .main .shelf .review-step:focus-visible{
+  outline:2px solid white;outline-offset:3px;background:#3a5476
+}
+@media(hover:hover){
+  :root.orbit.folio .main .shelf .review-step:hover{
+    color:rgb(var(--k00));background:rgb(var(--k50) / 0.196);border-color:rgb(var(--k75) / 0.804);box-shadow:0 0 16px rgb(133 192 255 / 0.239)
+  }
+}
+@media(max-height:790px) and (min-width:661px){
+  .folio .main .shelf .review{--step:34px;--top:7px;--inset:14px;padding-bottom:4px}
+  .folio .main .shelf .review-copy{gap:4px}
+}
+@media(max-width:660px), (pointer:coarse){
+  .folio .main .shelf .review{--step:44px}
+}
+@media(max-width:660px){
+  .folio .main .shelf .review{--spot:var(--cover-x-small);--inset:clamp(10px,3.6vw,16px);--top:10px}
+  .folio .shelf .review::before{width:14%}
+  .folio .main .shelf .review-title{padding:0;flex-direction:column;align-items:flex-start;gap:5px}
+  .folio .shelf .review-title .overline{
+    order:-1;display:flex;align-items:center;min-height:var(--step);
+    max-width:calc(100% - 154px);text-wrap:balance
+  }
+  .folio .main .shelf .review-copy{gap:9px}
+}
+/* Animate the palette, the selected jacket and the reading surface together. */
+@property --scene-color{
+  syntax:"<color>";inherits:true;initial-value:rgb(var(--k43))
+}
+@media(prefers-reduced-motion:no-preference){
+  .folio .shelf{transition:--scene-color .48s ease}
+  .folio .shelf .review::before{transition:left .46s var(--ease)}
+  .folio .shelf .review-title>*,
+  .folio .shelf .review-body>*{
+    animation:review-arrive .34s var(--ease) backwards
+  }
+  .folio .shelf .review-body>.pick-note{animation-delay:35ms}
+  .folio .shelf .review-body>.inline-actions{animation-delay:65ms}
+  @keyframes review-arrive{
+    from{opacity:0;transform:translateX(var(--slide,0))}
+    to{opacity:1;transform:translateX(0)}
+  }
+  @media(min-width:661px){
+    :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .obr{margin-bottom:11px}
+  }
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button{
+    transition:transform .36s var(--ease),scale .34s var(--ease),opacity .32s;
+    animation:none
+  }
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button img{
+    transition:transform .42s cubic-bezier(.17,.85,.24,1.18),outline-color .32s,box-shadow .4s
+  }
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button[aria-pressed=true] img{
+    transform:scale(1.025)
+  }
+  :root.orbit.folio .main .shelf .review-step{
+    transition:scale .32s var(--ease),background-color .24s,border-color .24s,box-shadow .28s
+  }
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf :is(.cv button,.review-step):active{
+    scale:.94;transition-duration:.1s
+  }
+  @media(hover:hover){
+    :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button:hover{
+      transform:translateY(-2px)
+    }
+    :root.orbit.folio .main .shelf .review-step:hover{
+      scale:1.07;background:color-mix(in srgb,var(--scene-color) 18%,rgb(var(--k02)));
+      border-color:var(--scene-color);box-shadow:0 0 18px color-mix(in srgb,var(--scene-color) 24%,transparent)
+    }
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  /* Keep changes in light and colour, without moving the selected cover. */
+  :root.orbit.folio .main .shelf{transition:--scene-color .22s ease!important}
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button{
+    transform:none;transition:opacity .2s ease!important
+  }
+  :root.orbit.folio .main :is(:is(#media,#books),#play) .shelf .cv button img{
+    transition:outline-color .2s,box-shadow .22s!important
+  }
+}
+
+/* A dark reading surface dissolves into the selected game's art or film still. */
+.folio .main .shelf .review[data-scene]{
+  --art-space:23%;
+  --tint:color-mix(in srgb,var(--scene-color) 70%,white);
+  --ink-tone:color-mix(in srgb,var(--scene-color) 9%,rgb(var(--k10)));
+  border-color:color-mix(in srgb,var(--scene-color) 30%,transparent);
+  background:
+    radial-gradient(ellipse 46% 105% at 90% 45%,color-mix(in srgb,var(--scene-color) 28%,transparent),transparent),
+    linear-gradient(115deg,var(--ink-tone),rgb(var(--k76)) 52%,var(--ink-tone));
+  box-shadow:0 10px 24px rgb(var(--k28) / 0.141),inset 0 1px rgb(var(--k00) / 0.039)
+}
+.folio .shelf .review[data-scene]::before{
+  background:var(--tint);box-shadow:0 0 12px var(--scene-color),0 3px 20px var(--scene-color)
+}
+:root.orbit.folio .main :is(:is(#media,#books),#play) .shelf:not(.bk) .cv button[aria-pressed=true] img{
+  outline-color:color-mix(in srgb,var(--scene-color) 68%,white);
+  box-shadow:0 6px 17px rgb(var(--k03) / 0.62),0 0 23px color-mix(in srgb,var(--scene-color) 31%,transparent)
+}
+.folio .main .review[data-scene] .review-copy{margin-right:var(--art-space)}
+.folio .review[data-scene] .review-nav{right:calc(var(--art-space) + var(--inset))}
+.folio .main .review[data-scene] .review-title .overline,
+.folio .main .review[data-scene] .inline-actions .proof-link{color:var(--tint)}
+.folio .main .review[data-scene] p.pick-note{color:rgb(var(--k12))}
+.folio .review-art{
+  position:absolute;inset:0 0 0 auto;width:calc(var(--art-space) * 1.96);
+  pointer-events:none;z-index:-1;overflow:hidden;border-radius:0 12px 12px 0;container-type:size;
+  mask-image:linear-gradient(90deg,transparent,rgb(var(--k01) / 0.067) 32%,rgb(var(--k01) / 0.133) 46%,rgb(var(--k01) / 0.667) 63%,black 79%)
+}
+/* Each layer owns its crop so an outgoing image cannot jump to the
+   incoming scene's focal point while the two are dissolving. */
+.folio .review-art img{
+  position:absolute;left:73%;top:50%;max-width:none;max-height:none;
+  height:var(--frame);width:auto;object-fit:contain;
+  transform:translate(calc(-1 * var(--scene-x)),calc(-1 * var(--scene-y)));
+  mask-image:linear-gradient(90deg,transparent,black 13%)
+}
+.folio .review-art[data-scene=thrones] img{
+  mask-image:linear-gradient(90deg,transparent 51%,black 60%)
+}
+.folio .review-art:is([data-scene=odyssey],[data-scene=thrones]) img{min-height:60cqw}
+.folio .review-art[data-scene=undertale]{
+  isolation:isolate;background:linear-gradient(90deg,transparent,rgb(var(--k19)) 70%,black)
+}
+.folio .review-art[data-scene=undertale] img{
+  height:72%;mix-blend-mode:screen;opacity:.54;mask-image:linear-gradient(transparent,black 15%,transparent 45%,transparent 56%,black 84%,transparent)
+}
+.folio .review-art[data-scene=undertale]:not(.cover-fallback)::before{
+  content:"";position:absolute;inset:0;
+  background:url("../../assets/play-records/cover-undertale.webp") 95% 49% / 46% auto no-repeat;
+  mix-blend-mode:screen;
+}
+.folio .review-art.cover-fallback img{
+  min-height:0;inset:5% 5% auto auto;height:90%;max-width:47%;transform:none;mask-image:none
+}
+@media(min-width:661px) and (max-width:920px){
+  .folio .review-art[data-scene=ragnarok] img{--scene-x:56%}
+  .folio .review-art[data-scene=baldurs-gate] img{--scene-x:21%;--scene-y:50%}
+}
+/* An illuminated dot pattern for games, a narrow strip of film at the outer edge for cinema. */
+.folio #play .review-art::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at center,var(--tint) .85px,transparent 1.05px) 0 0/7px 7px;
+  opacity:.36;mask-image:linear-gradient(125deg,rgb(var(--k01)) 21%,transparent 54%,transparent 80%,rgb(var(--k01)))
+}
+.folio :is(#media,#books) .review-art::after{
+  content:"";position:absolute;right:0;top:0;bottom:0;width:14px;
+  background:linear-gradient(rgb(var(--k08) / 0.678),rgb(var(--k08) / 0.678));
+  mask-image:linear-gradient(90deg,black 4px,transparent 4px 10px,black 10px),
+    repeating-linear-gradient(transparent 0 5px,black 5px 11px)
+}
+@media(min-width:661px) and (max-height:940px) and (orientation:landscape){
+  :root.orbit.folio .main.col>:is(:is(#media,#books),#play){
+    --jacket:clamp(106px,min(19svh,16vw),180px);
+    padding-block:clamp(12px,18svh - 143px,34px) 12px
+  }
+}
+@media(min-width:661px) and (max-height:800px){
+  .folio .main .shelf .review[data-scene]{--art-space:20%}
+  :root.orbit.folio .main.col>:is(:is(#media,#books),#play){--jacket:clamp(106px,17.5svh,140px)}
+}
+@media(min-width:661px) and (orientation:portrait){
+  :root.orbit.folio .main.col>:is(:is(#media,#books),#play){gap:1.5svh;padding-top:4svh}
+  .folio .main .shelf .review[data-scene]{--art-space:21%;margin-top:1.8svh}
+  .folio .main .shelf .review[data-scene] p.pick-note{font-size:16px;line-height:1.65}
+}
+@media(max-width:660px){
+  .folio .main .review[data-scene] .review-copy{margin:0}
+  .folio .review[data-scene] .review-nav{right:auto;left:var(--inset)}
+  .folio .main .shelf .review[data-scene] .review-title{
+    flex-direction:row;align-items:center;min-height:32px;margin-top:calc(var(--step) + 8px);gap:2px 11px;
+    text-shadow:0 1px 6px rgb(var(--k19))
+  }
+  .folio .shelf .review[data-scene] .review-title .overline{order:0;min-height:0;max-width:100%}
+  .folio .review-art img{top:32%}
+  .folio .review-art[data-scene=undertale]::before{transform:translateY(-31%)}
+  .folio .review-art[data-scene=undertale] img{top:26%}
+  .folio .review-art:is([data-scene=breaking-bad],[data-scene=brutalist],[data-scene=ragnarok]) img{top:43%}
+  .folio .review-art[data-scene=galaxy] img{top:40%}
+  .folio .review-art[data-scene=baldurs-gate] img{top:48%}
+  .folio .review-art:is([data-scene=odyssey],[data-scene=thrones]) img{top:40%}
+  .folio .review-art[data-scene=john-wick] img{top:49%}
+  .folio .review-art[data-scene=star-wars] img{top:49%}
+  .folio .review-art{
+    width:68%;height:140px;border-radius:0 12px 0 0;
+    mask-image:linear-gradient(90deg,transparent 16%,rgb(var(--k01) / 0.133) 33%,black 68%),
+      linear-gradient(black 8%,rgb(var(--k01) / 0.733) 32%,rgb(var(--k01) / 0.133) 56%,transparent);
+    mask-composite:intersect
+  }
+}
+/* Carry the selected palette into the expanded note, even while detached from the shelf. */
+.folio .reader .full-note .pk[data-scene]{position:relative;isolation:isolate}
+.folio .reader .full-note .pk[data-scene]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto auto;
+  width:60%;height:230px;background:var(--scene-image) var(--scene-x) var(--scene-y)/cover no-repeat;
+  mask-image:radial-gradient(ellipse 80% 73% at 65% 40%,black,transparent 85%);opacity:.2
+}
+.folio .reader .full-note .pk[data-scene] .note :is(.kd,.record-source,.pick-to b){
+  color:color-mix(in srgb,var(--scene-color) 72%,white)
+}

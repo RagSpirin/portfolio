@@ -1,0 +1,75 @@
+/* One shared viewer for the existing skill, career and library controls. */
+#objects{
+  --ice:#ddf1ff;
+  width:min(476px,94vw);max-width:none;max-height:92dvh;
+  padding:0;margin:auto;overflow:auto;overscroll-behavior:contain;
+  color:#f7f9ff;border:1px solid #c7dfff4d;border-radius:21px;
+  background:radial-gradient(ellipse at 0 0,#477cc12e,transparent 62%),
+    linear-gradient(145deg,#172849ee,#141930f5 60%,#222044f2);
+  box-shadow:0 25px 90px #01051799,inset 0 1px #d9f3ff19;
+  backdrop-filter:blur(26px);letter-spacing:-.025em;word-break:keep-all
+}
+#objects::backdrop{background:#040821be;backdrop-filter:blur(6px)}
+#objects [hidden]{display:none}
+#objects :is(button,canvas):focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#objects button{color:var(--ice);font-weight:680}
+#objects :is(h2,p){margin:0}
+.obj-panel{padding:14px 20px 20px}
+.obj-head,.obj-head p,.obj-tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.obj-head{margin-bottom:10px;color:var(--ice);font-size:15px;font-weight:690}
+.obj-count{border-left:1px solid #c3d8ff47;padding-left:12px;color:#b9cce9;font-size:13px;font-variant-numeric:tabular-nums}
+#objects :is(.obj-close,.obj-prev,.obj-next){
+  display:grid;place-items:center;border-radius:50%;font:400 29px/1 system-ui,sans-serif;
+  width:42px;height:42px;padding-bottom:5px;background:#b2cefb10;border:1px solid #b2cefb33
+}
+#objects .obj-close{width:36px;height:36px;padding-bottom:3px;font-size:24px}
+.obj-stage{
+  position:relative;display:grid;align-items:center;grid-template-columns:42px minmax(0,1fr) 42px;
+  padding-inline:8px;border-radius:14px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 50% 43%,#85b7ff40,transparent 65%),
+    linear-gradient(135deg,#5183c716,#7d60d424);box-shadow:inset 0 0 0 1px #eff9ff17
+}
+.obj-stage canvas{
+  display:block;width:100%;min-width:0;height:clamp(152px,38dvh,304px);
+  cursor:grab;touch-action:none;border-radius:11px
+}
+#objects .obj-stage canvas:focus-visible{outline-offset:-3px}
+.obj-stage canvas:active{cursor:grabbing}
+.obj-status{
+  position:absolute;inset:0 52px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:10px;text-align:center;
+  color:var(--ice);font-size:14px;line-height:1.55
+}
+.obj-tools{padding:7px 2px 11px;font-size:13px;color:#bfcee7;border-bottom:1px solid #b9d3ff30}
+#objects :is(.obj-reset,.obj-retry){
+  border:1px solid #c1d9fc42;border-radius:9px;font-size:13px;line-height:1.4;
+  padding:6px 13px;min-height:34px
+}
+#objects button:disabled{opacity:.5;cursor:default}
+#objects button:enabled:hover{background-color:#d5e9ff26}
+.obj-caption{text-align:center;padding:15px 0 16px;overflow-wrap:anywhere}
+.obj-caption h2{font-size:21px;line-height:1.4;letter-spacing:-.035em;color:white}
+#objects .obj-record{font-size:14px;line-height:1.45;color:#c0d6fa;margin-top:4px}
+#objects .obj-visit{
+  display:block;width:100%;background:var(--ice);color:#131c39;
+  border-radius:10px;font-size:15px;line-height:1.45;min-height:43px
+}
+#objects .obj-visit:hover{background:white}
+@media(max-width:440px),(max-height:615px){
+  .obj-panel{padding:9px 12px 13px}
+  .obj-head{margin-bottom:7px}
+  .obj-caption{padding:10px 0 12px}
+  .obj-caption h2{font-size:19px}
+  .obj-tools{padding-block:5px}
+  .obj-stage{padding-inline:3px}
+  .obj-stage canvas{height:clamp(132px,59vw,min(262px,40dvh))}
+}
+@media(max-height:460px) and (min-width:520px){
+  #objects{width:min(650px,94vw)}
+  .obj-panel{display:grid;grid-template-columns:1.25fr 1fr;gap:0 14px;align-items:center}
+  .obj-head{grid-column:1/-1}
+  .obj-stage{grid-row:2/4}
+  .obj-tools{grid-column:1;grid-row:4;border-bottom:0}
+  .obj-visit{grid-column:2;grid-row:3/5}
+  .obj-stage canvas{height:clamp(125px,57dvh,235px)}
+}

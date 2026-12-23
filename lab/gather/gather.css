@@ -1,0 +1,43 @@
+:root{--bg:#050507;--ink:#f4f1ea;--t2:#d5d1c8;--t3:#a29e96;--t4:#85817a;--ph:#15141a;--or:#f0562b;--col:820px;--edge:max(22px,calc(50% - var(--col)/2))}
+body{background:var(--bg)}
+body::before{display:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+main{position:relative;z-index:1}
+.col{padding:0 var(--edge)}
+.main{padding-bottom:40px}
+
+.top{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:26px;height:52px;padding:0 max(22px,calc(50% - 620px));background:rgba(5,5,7,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,241,234,.14);font-size:15px}
+.top .me{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.03em}
+.top .nv{display:flex;gap:22px;margin:0 auto 0 10px}.top .nv a{text-decoration:none;font-weight:600;color:var(--t3);padding:14px 0;border-bottom:2px solid transparent}.top .nv a.on{color:var(--ink);border-color:var(--or)}
+.hud{display:flex;align-items:baseline;gap:6px;margin:0;font-size:13px;font-weight:600;color:var(--t3);font-variant-numeric:tabular-nums}
+.hud b{font-size:20px;font-weight:800;color:var(--or);min-width:1.3em;text-align:right}
+.top .dl{margin:0;font-size:14px;color:var(--t3)}.top .dl a{margin-left:10px;font-weight:700;color:var(--ink)}
+
+.hero{min-height:calc(100vh - 52px);display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:72px}
+.role{font-size:18px}
+.hero h1{font-size:clamp(84px,15vw,200px);line-height:.95;letter-spacing:-.07em;margin:10px 0 28px -.04em}
+.hero .one{font-size:20px;line-height:1.6;max-width:680px;color:var(--t2)}
+.go{margin-top:34px}.pri{border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;padding:17px 26px}.pri:hover{background:var(--or);color:#fff}
+.how{margin-top:56px;font-size:15px;color:var(--t3);max-width:680px}
+.hero>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* 본문: 뒤에 카드가 떠 있어도 읽히게 */
+.main,.hero{text-shadow:0 0 14px rgba(5,5,7,.95),0 0 3px rgba(5,5,7,.9)}
+.sec{padding-top:150px;scroll-margin-top:52px}
+.sec h2{font-size:64px;margin-bottom:40px}
+.shot{outline:1px solid rgba(244,241,234,.2);background:var(--ph)}
+.shot.bld,.it .shot{outline-style:solid}
+.ft dl,.sk,.note,.cr{border-color:rgba(244,241,234,.28)}
+.it.lift .shot img,.cv button.it.lift img{animation:lift .7s ease-out}
+@keyframes lift{0%{filter:brightness(2.1)}100%{filter:none}}
+.bt{border-color:rgba(244,241,234,.55)}
+
+/* 끝: 카드 전부가 하나의 게임 화면으로 */
+.fin{background:transparent;padding-top:16vh}
+.fin .stage{clip-path:none;background:transparent;overflow:visible;width:min(100%,calc((100vh - 200px)*16/9))}
+.fin .stage video{opacity:0;pointer-events:none}
+html.nogl .fin .stage video{opacity:1}
+.snd{opacity:0;transition:opacity .6s}.fin.done .snd{opacity:1}
+.fw{text-shadow:0 0 14px rgba(5,5,7,.95)}
+@media (max-width:1100px){.top .nv{display:none}.top .hud{margin-left:auto}.sec{padding-top:96px}.sec h2{font-size:42px}.hero .one{font-size:17px}.fin{padding-top:10vh}.fin .stage{width:calc(100% + 40px);max-width:none;margin:8vh -20px 6vh}}

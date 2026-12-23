@@ -1,0 +1,107 @@
+/* Identity and direct links to the three most relevant records. */
+:root.orbit.folio .hero .profile{width:100%;min-width:0}
+:root.orbit.folio .profile h1{font-size:clamp(46px,min(4.9vw,7.2svh),66px);margin-top:5px}
+.folio .hero .profile-focus{color:rgb(var(--k50));font-size:clamp(14px,1.1vw,17px);font-weight:630;margin:6px 0 0;letter-spacing:.01em}
+.folio .profile-track{display:grid;max-width:274px;width:100%;margin:clamp(10px,1.8svh,20px) auto 0;border-top:1px solid rgb(var(--k38) / 0.212);padding-top:5px}
+.folio .profile-track a{
+  display:flex;align-items:center;gap:8px;text-align:left;min-height:clamp(31px,4svh,40px);border-radius:6px;
+  font-size:clamp(13px,1.04vw,16px);font-weight:560;line-height:1.45;color:rgb(var(--k09));
+  letter-spacing:-.025em;word-break:keep-all;text-decoration:none;transition:color .2s,background-color .2s;
+}
+.folio .profile-track a .glyph{width:16px;height:16px;flex:none;color:#a5c6f6}
+.folio .profile-track a .glyph:last-child{margin-left:auto;transform:rotate(-90deg);width:13px;transition:translate .22s}
+.folio .profile-track a:is(:hover,:focus-visible,.near-pointer){color:white;background-color:rgb(var(--k69) / 0.094)}
+.folio .profile-track a:is(:hover,:focus-visible) .glyph:last-child{translate:3px 0}
+@media(min-width:761px){
+  :root.orbit.folio .hero .pt{width:min(87%,28svh,265px);margin-bottom:-17px}
+}
+@media(min-width:761px) and (max-width:980px){
+  .folio .profile-track a{gap:5px}
+  .folio .profile-track a .glyph:first-child{display:none}
+}
+@media(min-width:751px) and (max-width:1100px){
+  :root.orbit.folio #bg{mask-image:linear-gradient(rgb(var(--k01) / 0.6),rgb(var(--k01) / 0.267) 18%,rgb(var(--k01) / 0.2) 78%,rgb(var(--k01) / 0.4))}
+}
+@media(max-width:760px){
+  :root.orbit.folio .hero .profile{gap:2px}
+  :root.orbit.folio .hero .profile .role{align-self:flex-start;margin-inline:0}
+  .folio .hero .profile-focus{font-size:13px;margin:1px 0 0}
+  .folio .profile-track{margin:6px 0 0;padding-top:3px}
+  .folio .profile-track a{min-height:29px;font-size:clamp(12px,3.1vw,14px);gap:4px}
+  .folio .profile-track a .glyph:first-child{display:none}
+}
+/* Comparing the four projects and playing a scene share one scroll target. */
+:root.orbit.folio #projects :is(.work-grid,.gallery-back,.work-select,.spotlight)[hidden]{display:none!important}
+:root.orbit.folio .main.col>#projects.sec:not([data-feature]){
+  padding-block:clamp(12px,2.4svh,24px);gap:clamp(12px,2svh,22px);justify-content:center
+}
+.folio #projects .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.9svh,22px);width:100%}
+.folio .work-tile{
+  display:flex;flex-direction:column;min-width:0;isolation:isolate;
+  background:linear-gradient(122deg,rgb(38 52 80 / 0.812),rgb(var(--k17) / 0.859));border:1px solid rgb(var(--k68) / 0.251);
+  box-shadow:0 9px 25px rgb(var(--k33) / 0.212),inset 0 1px rgb(var(--k00) / 0.067);border-radius:15px;overflow:hidden;
+  transition:border-color .28s,box-shadow .3s;
+}
+.folio .work-tile:where(:hover,:focus-within,:has(.near-pointer)){
+  border-color:color-mix(in srgb,var(--accent) 74%,transparent);
+  box-shadow:0 12px 30px rgb(var(--k02) / 0.278),0 0 23px color-mix(in srgb,var(--accent) 15%,transparent)
+}
+.folio .work-story{
+  position:relative;display:flex;flex:1;align-items:flex-end;min-height:clamp(163px,29svh,298px);isolation:isolate;
+  padding:clamp(14px,1.5vw,24px);color:white;text-decoration:none;text-align:left;overflow:hidden
+}
+.folio .tile-art,.folio .tile-art:after{position:absolute;inset:0;display:block;pointer-events:none}
+.folio .tile-art{z-index:-2;overflow:hidden;background:rgb(28 41 68)}
+.folio .tile-art img,.folio .tile-art .hover-film{width:100%;height:100%;display:block;object-fit:cover;object-position:center 43%}
+.folio .tile-art:after{
+  content:"";z-index:2;
+  background:linear-gradient(0deg,rgb(var(--k03) / 0.922) 0%,rgb(var(--k03) / 0.812) 23%,rgb(var(--k03) / 0.388) 52%,rgb(var(--k03) / 0) 80%),linear-gradient(48deg,rgb(var(--k10) / 0.741),transparent 75%);
+}
+.folio .work-story:after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at var(--px,78%) var(--py,15%),color-mix(in srgb,var(--accent) 19%,transparent),transparent 61%);
+  opacity:0;transition:opacity .35s
+}
+.folio .work-story:where(:hover,:focus-visible,.near-pointer):after{opacity:1}
+.folio .work-story>.glyph{
+  position:absolute;top:15px;right:15px;width:31px;height:31px;padding:6px;color:rgb(var(--k00));
+  background:rgb(var(--k02) / 0.533);border-radius:50%;border:1px solid rgb(var(--k00) / 0.4);transform:rotate(-40deg);transition:background-color .25s,translate .25s;
+}
+.folio .work-story:where(:hover,:focus-visible)>.glyph{background-color:rgb(var(--k02) / 0.749);translate:2px -2px}
+.folio .tile-caption{position:relative;max-width:100%;text-shadow:0 2px 8px rgb(var(--k01) / 0.6);word-break:keep-all}
+.folio .tile-credit{font-size:clamp(13px,1.02vw,16px);font-weight:650;line-height:1.4;color:var(--accent)}
+.folio #projects .tile-caption h3{margin:3px 0 6px;font-size:clamp(24px,2.05vw,33px);font-weight:735;letter-spacing:-.035em;line-height:1.16;color:rgb(var(--k00))}
+.folio #projects .tile-caption p{max-width:43ch;font-size:clamp(14px,1.1vw,17px);font-weight:500;line-height:1.5;letter-spacing:-.015em;margin:0;color:rgb(var(--k05))}
+.folio .work-tile .tile-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:0 clamp(14px,1.5vw,24px);
+  border-top:1px solid rgb(var(--k16) / 0.129);font-size:clamp(12px,.98vw,15px);color:rgb(var(--k77));line-height:1.35;word-break:keep-all;text-align:left;
+}
+.folio .work-inspect{
+  font:inherit;font-weight:640;letter-spacing:-.01em;color:rgb(var(--k05));min-height:clamp(40px,5svh,48px);padding:0 4px;
+  border:0;border-radius:5px;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+}
+.folio .work-inspect .glyph{width:16px;height:16px;color:var(--accent);transition:translate .2s}
+.folio .work-inspect:is(:hover,:focus-visible,.near-pointer){color:var(--accent)}
+.folio .work-inspect:is(:hover,:focus-visible,.near-pointer) .glyph{translate:3px 0}
+.folio #projects .work-tile :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.folio #projects .sh .gallery-back{margin:0 0 0 auto;white-space:nowrap;line-height:1.25}
+.folio #projects .gallery-back:before{
+  content:"";width:.46em;height:.46em;margin-right:9px;display:inline-block;vertical-align:middle;
+  border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)
+}
+.folio #projects .gallery-back:after{display:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :root[data-motion=on] .work-story .tile-art img{transition:transform 1.3s cubic-bezier(.16,.76,.3,1)}
+  :root[data-motion=on] .work-story:where(:hover,:focus-visible,.near-pointer) .tile-art img{transform:scale(1.055)}
+}
+@media(max-width:760px){
+  .folio .work-tile .tile-foot{padding:0 12px}
+  .folio .work-inspect{min-height:44px}
+  .folio #projects .sh .gallery-back{font-size:13px}
+}
+@media(max-width:660px){
+  .folio #projects .work-grid{grid-template-columns:minmax(0,1fr)}
+  .folio .work-story{min-height:clamp(195px,50vw,250px)}
+  .folio .tile-art:after{background:linear-gradient(0deg,rgb(var(--k03) / 0.984),rgb(var(--k03) / 0.749) 38%,transparent 88%)}
+  .folio .work-story>.glyph{top:12px;right:12px}
+}

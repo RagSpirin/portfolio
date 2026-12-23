@@ -6,10 +6,24 @@
   <meta name="description" content="주형락이 2025년 KeyMix 팀장으로 기획한 AI 게임 어시스턴트 G’olem. 이용자 설문, 초기 서비스 예상도와 화면 흐름도, 기본 동작을 확인하며 배운 점을 담았습니다.">
   <title>G’olem, 주형락 포트폴리오</title>
   <link rel="stylesheet" href="../typography.css"><link rel="stylesheet" href="project.css">
-<link rel="stylesheet" href="../resume-navigation.css"><link rel="stylesheet" href="../claude-polish.css">
+<link rel="stylesheet" href="../claude-polish.css">
+<link rel="stylesheet" href="../detail-nav.css">
 </head>
-<body>
-  <header class="resume-navigation"><div class="resume-navigation-inner"><a class="resume-back" href="../index.html#project-golem"><span aria-hidden="true">←</span> 이력서로 돌아가기</a></div></header>
+<body id="top">
+  <header class="detail-nav">
+  <nav aria-label="G’olem 바로가기">
+    <a class="resume-back" href="../index.html#project-golem" aria-label="주형락 포트폴리오로 돌아가기">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>포트폴리오
+    </a>
+    <a class="detail-title" href="#top" aria-label="G’olem 맨 위로">G’olem</a>
+    <div class="detail-jumps">
+      <a href="#problem">문제 정의</a>
+      <a class="detail-key" href="#interface">화면 설계</a>
+      <a href="#hints">장르별 힌트</a>
+      <a href="#outcomes">창업 준비</a>
+    </div>
+  </nav>
+</header>
   <main>
     <section class="cover" aria-labelledby="title">
       <div class="wrap hero">
@@ -34,7 +48,7 @@
     </section>
     <div class="wrap chapters">
       <section class="chapter">
-        <h2>공략을 찾는 동안 게임은 멈춘다</h2>
+        <h2 id="problem">공략을 찾는 동안 게임은 멈춘다</h2>
         <div>
           <p>팀이 대학생 53명에게 게임 중 공략을 찾는 경험을 물었습니다. 49명이 정보를 찾으려고 창을 전환하는 일이 가끔 또는 매우 자주 불편하다고 답했습니다.</p>
           <p>어시스턴트에서 중요한 점을 여러 개 고르는 문항에서는 50명이 믿을 만한 공략을, 34명이 게임 화면을 가리지 않는 UI를 선택했습니다. 팀장으로서 저는 두 가지를 함께 고려했습니다. 지금 보이는 상황에 맞게 답하되, 안내를 읽느라 플레이어가 보던 대상을 놓치지 않게 하는 것입니다.</p>
@@ -58,7 +72,7 @@
         </div>
       </section>
       <section class="chapter">
-        <h2>질문과 알림의 자리를 나누다</h2>
+        <h2 id="interface">질문과 알림의 자리를 나누다</h2>
         <div>
           <p class="concept-copy">다음 행동을 물으면 왼쪽 대화칸에서 보유 자원과 추천 이유를 함께 읽고, 화살이 떨어지거나 가방이 차면 오른쪽에서 짧은 알림만 보도록 구상했습니다. 조작법과 안내창의 위치도 각자 편한 곳으로 옮길 수 있게 기획했습니다.</p>
           <figure class="source-figure"><a href="overlay-design.webp" aria-label="오버레이 구상도 확대"><img src="overlay-design.webp" width="1970" height="614" loading="lazy" alt="마인크래프트 화면 양쪽에 채광을 추천하는 질문 답변과 화살, 가방 상태 알림을 따로 확대한 구상도"></a><figcaption>한 화면에서 질문에 대한 답과 자동 알림이 어떻게 보이는지 표시한 기획 도판</figcaption></figure>
@@ -73,7 +87,7 @@
         </div>
       </section>
       <section class="chapter concepts">
-        <h2>장르별로 달라지는 힌트</h2>
+        <h2 id="hints">장르별로 달라지는 힌트</h2>
         <div>
         <p class="concept-copy">세 장면에서 플레이어가 내려야 할 판단을 다르게 잡았습니다. 체스에서는 다음 수를 생각할 단서를 남기고, 이동과 전투가 급한 게임에서는 곧바로 시도할 행동을 짧게 보여 주려 했습니다.</p>
         <div class="examples genres">
@@ -90,7 +104,7 @@
         </div>
       </section>
       <section class="chapter outcomes">
-        <h2>창업 준비 결과</h2>
+        <h2 id="outcomes">창업 준비 결과</h2>
         <dl>
           <div><dt>베타 모집 준비</dt><dd>서비스 소개 페이지와 관심 장르를 받는 사전 신청 폼, 이용자가 팁과 피드백을 나눌 게시판 제작</dd></div>
           <div><dt>대회 입상</dt><dd>교내 창업아이디어 대회 입상</dd></div>
@@ -100,13 +114,13 @@
       <section class="chapter">
         <h2>게임을 만드는 현장을 배우고 싶어진 계기</h2>
         <div>
-          <p>시안을 만들면서 한 가지 질문이 남았습니다. 길을 잃은 사람에게는 반가운 힌트가, 스스로 길을 찾고 싶은 사람에게는 오히려 방해가 되지 않을까? 실제로 플레이하는 사람을 이해해야 답할 수 있는 질문이었습니다.</p>
-          <p>그 질문 앞에서 기획자로서 제 경험의 한계를 느꼈습니다. 게임을 만드는 사람들이 플레이를 어떻게 관찰하고, 무엇을 근거로 기능을 바꾸는지 현장에서 직접 배우고 싶어졌습니다.</p>
+          <p>시안을 만들면서 풀지 못한 문제가 하나 남았습니다. 길을 잃은 사람에게는 반가운 힌트가 스스로 길을 찾고 싶은 사람에게는 방해가 될 수 있다는 점입니다.</p>
+          <p>실제로 플레이하는 사람을 관찰해야 답할 수 있는 문제였고, 게임을 만드는 사람들이 플레이를 어떻게 관찰하고 무엇을 근거로 기능을 바꾸는지 현장에서 직접 배우고 싶어졌습니다.</p>
         </div>
       </section>
     </div>
   </main>
-<footer class="resume-end"><div class="resume-navigation-inner"><a class="resume-back" href="../index.html#project-golem"><span aria-hidden="true">←</span> 이력서로 돌아가기</a></div></footer>
+
 <script defer src="../claude-polish.js"></script>
 </body>
 </html>
