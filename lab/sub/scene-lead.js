@@ -10,16 +10,19 @@
   const brand = header.querySelector('.me');
   const home = document.createElement('a');
   const address = new URL(back.href);
-  const island = new URLSearchParams(location.search).get('from') === 'island';
-  if(island){
-    address.pathname=address.pathname.replace('/lab/preview/','/lab/home/');
-    document.querySelectorAll('a[href]').forEach(a=>{
-      const url=new URL(a.href);
-      if(url.origin===location.origin && /\/lab\/(cc|sub\/[^/]+)\/index\.html$/.test(url.pathname)){
-        url.searchParams.set('from','island');a.href=url.href;
-      }
-    });
-  }
+  // 기본은 포트폴리오 홈(lab/home)으로 돌아간다. 이력서 미리보기(lab/preview)에서 들어온 경우에만 그쪽으로 돌려보낸다.
+  // 주소에 from 이 없는 채로 바로 열어도(공개 주소, 공유한 링크) 옛 미리보기로 빠지지 않게 한다(12/23).
+  const cameFrom = new URLSearchParams(location.search).get('from');
+  let viaPreview = cameFrom === 'preview';
+  try { if (!cameFrom && document.referrer) { const ref = new URL(document.referrer); viaPreview = ref.origin === location.origin && ref.pathname.includes('/lab/preview/'); } } catch (error) {}
+  const island = !viaPreview;
+  if(island) address.pathname=address.pathname.replace('/lab/preview/','/lab/home/');
+  document.querySelectorAll('a[href]').forEach(a=>{
+    const url=new URL(a.href);
+    if(url.origin===location.origin && /\/lab\/(cc|sub\/[^/]+)\/index\.html$/.test(url.pathname)){
+      url.searchParams.set('from',island?'island':'preview');a.href=url.href;
+    }
+  });
   address.hash = '';
   home.href = address.href;
   home.textContent = brand.textContent;
