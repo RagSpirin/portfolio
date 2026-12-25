@@ -30,6 +30,7 @@
 :root.lt body[data-kit=council],:root.lt body[data-kit=council] *{--accent:#b06400!important;--acc:#b06400!important}
 :root.lt body[data-kit=qa],:root.lt body[data-kit=qa] *{--accent:#3c8419!important;--acc:#3c8419!important}
 :root.lt body[data-kit=axe],:root.lt body[data-kit=axe] *{--accent:#1b6fae!important;--acc:#1b6fae!important}
+:root.lt body[data-kit=studio],:root.lt body[data-kit=studio] *{--accent:#5a3fc0!important;--acc:#5a3fc0!important}
 /* 원본이 어둡게 칠한 판 안의 글자는 밝게(theme.js 가 .ondk 를 붙임) */
 :root.lt main .ondk:not(#_z),:root.lt main .ondk:not(#_z) :is(p,li,dd,td,figcaption,span,div,small,label,cite,em,time,a,h1,h2,h3,h4,h5,b,strong,th,dt,summary){color:#f1f0ec!important}
 :root.lt main .ondk:not(#_z) :is(small,.fine,figcaption span,.serif,h1 span,dt){color:#c9c7c1!important}

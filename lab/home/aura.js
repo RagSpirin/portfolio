@@ -107,7 +107,7 @@ void main(){
   document.addEventListener('visibilitychange',leave);
   const WV = new Float32Array(NW * 4), WCv = new Float32Array(NW * 3); let wi = 0, t = 0, K = 0;
   const col3 = c => { if (typeof c === 'number') return hx(c); if (Array.isArray(c)) return c; const m = /^#?([0-9a-f]{6})$/i.exec(String(c || '').trim()); return m ? hx(parseInt(m[1], 16)) : [1, .9, .7]; };
-  const kitColours = {cc:0xf78a66,pinball:0xed79cb,golem:0xffae60,axe:0x7bd7ff,qa:0x86e4bd,council:0x689cff};
+  const kitColours = {cc:0xf78a66,pinball:0xed79cb,golem:0xffae60,axe:0x7bd7ff,qa:0x86e4bd,council:0x689cff,studio:0xa58bff};
   let tint = hx(kitColours[document.body.dataset.kit] || 0xe88774);
   const reflected = tint.slice();
   addEventListener('folio:palette', ({detail}) => {
