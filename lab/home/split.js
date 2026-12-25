@@ -88,6 +88,8 @@
     ['#play', '#media'].forEach(id => { const sec = $(id), t = sec && $('.sh .fold-trigger', sec);
       if (!t || t.getAttribute('aria-expanded') === 'true') return; t.click(); sec.classList.add('profile-open');
       document.getElementById(t.getAttribute('aria-controls'))?.parentElement.classList.add('always-open'); });
+    // 여기까지가 로드 뒤에 구역 높이를 바꾸는 마지막 손질이다. folio.js arrive 가 이 표시를 보고 도착 위치를 놓는다
+    document.documentElement.classList.add('profiles-set');
     setTimeout(() => { window.scrollBy = by; Element.prototype.scrollIntoView = into; }, 900);
   }
   const run = () => { careerShots(); splitBooks(); projectResults(); skillLines(); setTimeout(openProfiles, 400); };
