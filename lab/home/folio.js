@@ -412,19 +412,46 @@ if(document.documentElement.classList.contains('orbit')){
     if(hash==='#goal'||hash==='#fin')return $('.fw');
     return [work,...groups].find(g=>'#'+g.id===hash);
   };
+  // 도착한 구역을 돌려준다(처음 열 때 자리를 한 번 더 맞추는 데 쓴다).
   function route(){
     if(location.hash==='#test')all('.skc .sk')[2].click();
     if(location.hash==='#books'){
-      jump(innerWidth<=900?$('#media .shelf.bk'):$('#media'),true);
-      return;
+      const shelf=innerWidth<=900?$('#media .shelf.bk'):$('#media');
+      jump(shelf,true);
+      return shelf;
     }
-    if(location.hash==='#analysis'){showWork(3);jump(work,true);return;}
+    if(location.hash==='#analysis'){showWork(3);jump(work,true);return work;}
     const match=/^#work-([0-3])$/.exec(location.hash);
-    if(match){showWork(+match[1]);jump(work,true);return;}
+    if(match){showWork(+match[1]);jump(work,true);return work;}
     if(location.hash==='#projects')compareWorks();
-    if(location.hash==='#curtain'){showWork(0);jump(work,true);return;}
+    if(location.hash==='#curtain'){showWork(0);jump(work,true);return work;}
     const sec=target(location.hash);
     if(sec)jump(sec,true);
+    return sec;
+  }
+  // 주소 끝에 #구역이 붙은 채 열면 브라우저가 스스로 하는 부드러운 스크롤이 위 jump 와 겹쳐
+  // 도착 위치가 수백 px 밀렸고, 로드 0.4초 뒤 split.js 가 플레이 이력을 펼치면 아래 구역이 또 밀렸다.
+  // 처음 도착할 때는 부드러운 스크롤을 끄고(index.html 머리), 그 펼침이 끝나고(profiles-set)
+  // 배치가 0.6초 동안 그대로일 때까지 그 구역에 붙어 있는다. 사용자가 움직이면 바로 놓고, 길어도 5초 뒤에는 놓는다.
+  function arrive(){
+    const sec=route(), release=()=>{root.style.scrollBehavior='';};
+    if(!sec||!location.hash){release();return;}
+    const began=performance.now();
+    let held=true, settled=began, still=0, height=root.scrollHeight;
+    const let_go=()=>{held=false;};
+    for(const type of ['wheel','touchstart','keydown','pointerdown'])
+      addEventListener(type,let_go,{once:true,passive:true});
+    const hold=now=>{
+      if(!held){release();return;}
+      const before=scrollY;
+      jump(sec,true);
+      if(!root.classList.contains('profiles-set')||Math.abs(scrollY-before)>1||root.scrollHeight!==height){
+        settled=now;still=0;height=root.scrollHeight;
+      }else still++;
+      if((still>3&&now-settled>600)||now-began>5000){release();return;}
+      requestAnimationFrame(hold);
+    };
+    requestAnimationFrame(hold);
   }
   document.addEventListener('click',e=>{
     // Preserve the pointer's position while changing the selected card.
@@ -460,7 +487,7 @@ if(document.documentElement.classList.contains('orbit')){
     const title=$('h1,h2,.lb',sec);
     if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
   },true);
-  addEventListener('hashchange',route);addEventListener('load',route);
+  addEventListener('hashchange',route);addEventListener('load',arrive);
 
   // Re-align a chapter on rotation or window resize only if it was already lined up.
   // Scrolling partway through a longer section leaves the reader in control.
