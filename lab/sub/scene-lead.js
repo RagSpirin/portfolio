@@ -49,7 +49,7 @@
   const workOrder = ['cc','pinball','golem','axe'];
   if (island) {
     const links = new Map(Array.from(pages.querySelectorAll('a'), a => [new URL(a.href).pathname.split('/').at(-2), a]));
-    const ordered = [...workOrder, 'qa', 'council'].map(id => links.get(id)).filter(Boolean);
+    const ordered = [...workOrder, 'qa', 'council', 'studio'].map(id => links.get(id)).filter(Boolean);
     pages.append(...ordered);
     const current = ordered.findIndex(a => a.hasAttribute('aria-current'));
     const [prev, next] = document.querySelectorAll('#scene-end nav > a');
@@ -709,7 +709,7 @@
       '.cc-comparison','.docs-list-rows > li','.note-gallery','.sequence','.reel-grid','.story-view','.tl-shots',
       '.case-feature','.archive-grid','.level-plan-body','.route-zones-head','.zone','.pursuer-shots',
       '.chase-review','.pm-step-shots','.doc-originals','.level-source','.pin-loop-photos',
-      '.pin-board-photos','.examples','.cue-sheet','.sl-cover'
+      '.pin-board-photos','.examples','.cue-sheet','.shot-row','.sl-cover'
     ].join(','))
       || link.closest('figure') || link;
   }

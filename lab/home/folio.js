@@ -163,7 +163,7 @@ if(document.documentElement.classList.contains('orbit')){
   // Each card opens the full project from the start. Its footer previews the work here.
   const chooser=el('div','work-select'), spotlight=el('div','spotlight');
   const grid=el('div','work-grid');
-  const galleryBack=button('네 작품 비교',()=>{
+  const galleryBack=button('전체 목록',()=>{
     const origin=Number(work.dataset.feature);
     compareWorks();remember('#projects');jump(work,true);
     $('.work-inspect',grid.children[origin]).focus({preventScroll:true});
@@ -227,6 +227,51 @@ if(document.documentElement.classList.contains('orbit')){
   });
   chooser.append(...options);header.after(chooser,spotlight);
 
+  // 두 묶음: 위는 만든 것(프로젝트 개발), 아래는 팀과 일정을 꾸린 것(프로젝트 관리).
+  // 관리 카드는 이 자리에서 펼치지 않고 그 기록이 있는 쪽으로 간다. 결과 줄을 직접 달아 split.js 가 커튼콜 결과를 붙이지 않게 한다.
+  const managed=[
+    ['커튼콜 팀 운영','4인 팀장, 일정과 협업 관리',
+      '작업 관리 도구와 문서 도구, 팀 대화방을 개설해 매뉴얼을 작성하고, 네 명의 작업을 개발 단계별로 관리했습니다.',
+      ['작업 관리','세 개발 단계의 작업 276건 중 274건 완료'],'Jira, Confluence, Discord','팀 운영 기록 보기',
+      '../cc/index.html#team-log','../../curtaincall/assets/pm-jira-timeline.webp','#ffac91','left top'],
+    ['Studio OS','직접 제작, 팀 관리 사이트',
+      '작업 관리 도구 Jira와 문서 도구 Confluence를 대신해 커튼콜 팀의 작업과 문서를 한곳에 모았습니다.',
+      ['운영 현황','작업 258건, 팀 문서 382건, 팀원 네 명'],'Cloudflare Workers, MCP','제작 사례 보기',
+      '../sub/studio/index.html','../../studio-os/card.webp','#c5b3ff','left top'],
+    ['새내기 배움터 운영','학생회장, 두 단과대학 공동 행사',
+      '강당 입구가 하나뿐인 행사에서 붐비지 않도록 학과별 출발 시각을 나눠 진행했습니다.',
+      ['현장 진행','사회를 맡아 학과별 도착 여부를 무전으로 확인'],'공동 진행표, 강당 배치도','운영 기록 보기',
+      '../sub/council/index.html','../../student-council/retreat-hall-card.webp','#ffcf8a','center top']
+  ];
+  const groupOf=text=>el('h3','work-group',text);
+  const buildGroup=groupOf('프로젝트 개발'), manageGroup=groupOf('프로젝트 관리'), manageGrid=el('div','work-grid manage-grid');
+  managed.forEach(([name,role,story,[mark,result],tools,action,href,art,color,crop],i)=>{
+    const card=el('article','work-tile'),open=link('',href);
+    card.style.setProperty('--accent',color);
+    open.className='work-story';
+    const picture=el('img');
+    picture.src=art;picture.alt='';picture.loading='lazy';picture.decoding='async';
+    if(crop)picture.style.objectPosition=crop;
+    const scene=el('span','tile-art');
+    scene.append(picture);
+    const caption=el('div','tile-caption'),title=el('h3','',name),outcome=el('p','tile-result');
+    title.id='manage-title-'+i;
+    outcome.append(el('b','',mark),el('span','',result));
+    caption.append(el('span','tile-credit',role),title,el('p','',story),outcome);
+    open.append(scene,caption);
+    open.setAttribute('aria-label',name+', '+action);
+    card.setAttribute('aria-labelledby',title.id);
+    // 아래 줄의 글자는 같은 곳으로 가는 눈에 보이는 안내다. 건너뛰기 순서와 읽어 주기에는 위 링크 하나만 남긴다.
+    const foot=el('footer','tile-foot'),go=link(action,href);
+    go.className='work-inspect';go.tabIndex=-1;go.setAttribute('aria-hidden','true');
+    foot.append(el('span','',tools),go);
+    card.append(open,foot);manageGrid.append(card);
+  });
+  // 카드 제목은 묶음 제목(h3) 아래 단계로 읽히게 한다
+  all('.tile-caption h3',grid).concat(all('.tile-caption h3',manageGrid)).forEach(h=>h.setAttribute('aria-level','4'));
+  grid.before(buildGroup);grid.after(manageGroup,manageGrid);
+  const workGroups=[buildGroup,manageGroup,manageGrid];
+
   // One native player for every clip. Keep its dimensions identical to the poster.
   const deck=el('div','work-player'), film=el('video','work-film');
   film.controls=true;film.playsInline=true;film.preload='none';film.tabIndex=0;
@@ -289,7 +334,7 @@ if(document.documentElement.classList.contains('orbit')){
     if(previous===String(i)&&spotlight.childElementCount)return;
     read.reset(spotlight);
     stopWorkFilm();
-    grid.hidden=true;
+    grid.hidden=true;workGroups.forEach(g=>g.hidden=true);
     galleryBack.hidden=chooser.hidden=spotlight.hidden=false;
     choose(options,i);
     work.dataset.feature=i;
@@ -395,7 +440,7 @@ if(document.documentElement.classList.contains('orbit')){
     spotlight.replaceChildren();
     work.style.setProperty('--project-hue','#aacaff');
     galleryBack.hidden=chooser.hidden=spotlight.hidden=true;
-    grid.hidden=false;
+    grid.hidden=false;workGroups.forEach(g=>g.hidden=false);
   }
   compareWorks();
 

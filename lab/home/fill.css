@@ -19,12 +19,22 @@
 @media(min-width:901px){
   .folio #projects .work-grid.lead-first{grid-template-columns:repeat(3,minmax(0,1fr))}
   .folio #projects .work-grid.lead-first>.work-tile:first-child{grid-column:1/-1}
+  .folio #projects .work-grid.manage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .folio #projects .work-grid.lead-first>.work-tile:first-child .work-story{min-height:clamp(260px,40svh,400px)}
   .folio #projects .work-grid.lead-first>.work-tile:first-child .tile-caption p{max-width:60ch}
-  .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-caption h3{font-size:clamp(21px,1.6vw,26px)}
-  .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-caption p:not(.tile-result){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
-  .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-foot{font-size:13px}
+  .folio #projects :is(.work-grid.lead-first>.work-tile:not(:first-child),.manage-grid>.work-tile) .tile-caption h3{font-size:clamp(21px,1.6vw,26px)}
+  .folio #projects :is(.work-grid.lead-first>.work-tile:not(:first-child),.manage-grid>.work-tile) .tile-caption p:not(.tile-result){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+  .folio #projects :is(.work-grid.lead-first>.work-tile:not(:first-child),.manage-grid>.work-tile) .tile-foot{font-size:13px}
 }
+/* 두 묶음(12/26 형락 님: 프로젝트 관리와 프로젝트 개발 구분). 묶음 제목은 책과 영화 선반 이름과 같은 글자 */
+:root.orbit.folio #projects .work-group[hidden]{display:none!important}
+.folio #projects .work-group{display:flex;align-items:center;gap:14px;margin:0;font-size:clamp(15px,1.12vw,17px);font-weight:680;letter-spacing:-.02em;line-height:1.3;color:rgb(var(--k05))}
+.folio #projects .work-group::after{content:"";flex:1;height:1px;background:rgb(var(--k00) / 0.149)}
+.folio #projects .work-grid+.work-group{margin-top:clamp(8px,1.4svh,16px)}
+/* 관리 카드의 그림은 문서 화면이라 밝다. 카드를 조금 높여 위쪽에 화면을 남기고, 글자가 놓이는 자리는 어둡게 덮는다 */
+.folio #projects .manage-grid .work-story{min-height:clamp(214px,33svh,262px)}
+.folio #projects .manage-grid .tile-art::after{background:linear-gradient(0deg,rgb(10 16 33) 0%,rgb(10 16 33) 64%,rgb(10 16 33 / .97) 69%,rgb(10 16 33 / .3) 87%,rgb(10 16 33 / .12) 100%)!important}
+.folio #projects a.work-inspect{text-decoration:none}
 .folio #projects .tile-caption p.tile-result{display:flex;gap:8px;align-items:baseline;margin-top:10px;padding-top:9px;border-top:1px solid rgb(var(--k00) / 0.169);font-size:14px;line-height:1.45;color:rgb(var(--k00))}
 .folio #projects .tile-result b{flex:none;font-size:13px;font-weight:700;color:var(--accent)}
 .folio #projects .tile-result span{font-weight:600}

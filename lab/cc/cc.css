@@ -81,6 +81,7 @@ body[data-kit=golem],body[data-kit=golem] *{--accent:#4fe3a1!important;--acc:#4f
 body[data-kit=council],body[data-kit=council] *{--accent:#ffb547!important;--acc:#ffb547!important}
 body[data-kit=qa],body[data-kit=qa] *{--accent:#a6ff7a!important;--acc:#a6ff7a!important}
 body[data-kit=axe],body[data-kit=axe] *{--accent:#86d6ff!important;--acc:#86d6ff!important}
+body[data-kit=studio],body[data-kit=studio] *{--accent:#b9a2ff!important;--acc:#b9a2ff!important}
 /* 왼쪽 소품과 현재 장의 이름표 위치는 theme.js에서 함께 정한다. */
 #ci{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none}
 :root.itm .chp{transform:none;width:176px}
