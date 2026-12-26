@@ -364,6 +364,8 @@ body[data-kit=map] #scene-lead .sl-media.sl-paper{background:#0c1522}
   box-sizing:content-box;padding-bottom:0
 }
 #sl-view.sl-reader img{cursor:zoom-in}
+#sl-view .sl-screen.sl-fitw:not(.sl-enlarged){max-height:none}
+#sl-view.sl-reader .sl-screen.sl-fitw:not(.sl-enlarged) img{width:min(100%,var(--natural,100%));height:auto}
 #sl-view.sl-reader .sl-screen.sl-enlarged img{width:auto;height:auto;max-width:none;max-height:none;min-width:125%;cursor:zoom-out}
 #scene-lead [aria-expanded=true]:is([data-compare],[data-all-notes],[data-enlarge]) .sl-icon{transform:rotate(180deg)}
 @media(max-width:560px){

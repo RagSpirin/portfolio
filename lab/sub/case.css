@@ -37,6 +37,7 @@
 .case-page .swap-fig ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .case-page .swap-fig li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 14px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:6px;font-size:15px;line-height:1.5;color:var(--ink)}
 .case-page .swap-fig li>span{font-size:13px;font-weight:700;color:var(--sub)}
+.case-page .swap-fig li:not(:has(>span)){grid-template-columns:minmax(0,1fr)}
 .case-page .swap-fig li.is-swap{border-color:var(--accent);border-style:dashed}
 .case-page .swap-fig li.is-swap>span{color:var(--accent)}
 .case-page .swap-fig li small{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
@@ -46,3 +47,5 @@
   .case-page .swap-fig{grid-template-columns:minmax(0,1fr)}
   .case-page .card-rules.list.wide>div{grid-template-columns:minmax(0,1fr);gap:4px}
 }
+/* 제목 바로 아래에 목록과 그림이 나란히 올 때, 그림이 제목에 붙지 않게 목록 첫 줄의 글자 높이에 맞춘다 */
+.case-page .part-head+.rules-body>figure{margin-top:18px}
