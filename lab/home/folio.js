@@ -237,12 +237,12 @@ if(document.documentElement.classList.contains('orbit')){
       ['작업 관리','세 개발 단계의 작업 276건 중 274건 완료'],'Jira, Confluence, Discord','팀 운영 기록 보기',
       '../cc/index.html#team-log','../../curtaincall/assets/pm-jira-timeline.webp','#ffac91','left top'],
     ['Studio OS','가보자 스튜디오, 팀 관리 사이트',
-      '필요한 기능과 운영 방식을 정하고, 구현과 Jira, Confluence 자료 이전은 AI 코딩 도구에 맡겼습니다.',
+      'Jira와 Confluence를 대신할 팀 관리 사이트를 기획했고, 구현과 두 도구의 자료 이전은 AI 코딩 도구에 맡겼습니다.',
       ['첫 제안부터 개설 기록까지','달력으로 8일'],'Codex, Cloudflare Workers, MCP','제작 사례 보기',
       '../sub/studio/index.html','../../studio-os/card.webp','#c5b3ff','left top'],
     ['AI 활용과 작업 방식','커튼콜 개발과 포트폴리오 제작',
-      'AI와 기획서를 쓸 때 AI가 지킬 것을 가이드로 정하고, AI에게 맡기는 검증과 사람이 하는 테스트를 나눴습니다.',
-      ['가이드가 정한 성공 신호','플레이 중에 ‘잡아!’ 같은 말이 실제로 나온다'],'ChatGPT, Codex, Claude, Tripo','작업 방식 보기',
+      '검증까지 AI에게 맡기면 느려지고 부정확해진다고 판단해, AI가 하는 검증은 줄이고 전체 테스트는 사람이 맡기로 했습니다.',
+      ['팀의 AI 작업 규칙','재미와 방향, 최종 플레이 경험은 사람이 확인한다'],'ChatGPT, Codex, Claude, Tripo','작업 방식 보기',
       '../sub/ai/index.html','../../ai-practice/card.webp','#ece38a','left top'],
     ['새내기 배움터 운영','학생회장, 두 단과대학 공동 행사',
       '강당 입구가 하나뿐인 행사에서 붐비지 않도록 학과별 출발 시각을 나눠 진행했습니다.',
@@ -251,7 +251,7 @@ if(document.documentElement.classList.contains('orbit')){
   ];
   // 개발 묶음의 제작 과정 사례. 커튼콜 대기실 일이라 커튼콜 카드 옆에 두고, 관리 카드처럼 그 기록이 있는 쪽으로 간다.
   const processCase=['맵 제작 방식 개선','커튼콜 대기실',
-    '구조물이 맞닿는 곳의 틈을 발견해 점검 범위와 순서를 정하고, 점검과 수정은 AI 코딩 도구 Codex에 맡겼습니다.',
+    '구조물이 맞닿는 곳의 틈을 발견해, AI 코딩 도구 Codex에 의도한 배치인지부터 묻고 전체를 점검하게 했습니다.',
     ['자동 검사','외형을 떼었다 붙여도 배치가 유지된 구조물 원본 289종'],'Unity, Codex','제작 과정 보기',
     '../sub/map/index.html','../../map-process/card.webp','#a9e58f','center top'];
   const groupOf=text=>el('h3','work-group',text);
