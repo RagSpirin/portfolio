@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko"><head><script>if(location.pathname.endsWith('/lab/sub/map'))history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash)</script><base href="../../../map-process/"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>맵 제작 방식 개선, 주형락의 커튼콜 대기실 사례</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="맵 제작 방식 개선, 주형락의 커튼콜 대기실 사례">
+<meta property="og:description" content="커튼콜 대기실에서 구조물이 맞닿는 곳의 틈을 발견하고, 공통 규격과 Unity의 스냅 기능으로 제작 방식을 바꾼 과정">
+<meta property="og:image" content="https://ragspirin.github.io/portfolio/lab/og/map.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../typography.css"><link rel="stylesheet" href="../resume.css"><link rel="stylesheet" href="../projects.css"><link rel="stylesheet" href="../portfolio-color.css"><meta name="description" content="커튼콜 대기실에서 구조물이 맞닿는 곳의 틈을 발견하고, 공통 규격과 Unity의 스냅 기능으로 제작 방식을 바꾼 과정"><link rel="stylesheet" href="../portfolio-finish.css"><link rel="stylesheet" href="../lab/sub/case.css"><link rel="stylesheet" href="../resume-navigation.css"><link rel="stylesheet" href="../claude-polish.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/sub/sub.css"><link rel="stylesheet" href="../lab/cc/light.css"><link rel="stylesheet" href="../lab/home/topbar.css"><link rel="stylesheet" href="../lab/sub/glass.css">
+<link rel="stylesheet" href="../lab/preview/sky.css">
+<script src="../lab/scale.js"></script><link rel="stylesheet" href="../lab/sub/scene-lead.css">
+<script defer src="../lab/sub/scene-lead.js"></script>
+<script defer src="../lab/preview/proximity.js"></script>
+<link rel="stylesheet" href="../lab/home/motion.css">
+<link rel="stylesheet" href="../lab/sub/materials.css">
+<link rel="stylesheet" href="../lab/reels/polish.css"><script defer src="../lab/reels/motion.js" data-titles="section h2" data-items="figure.shot, section > figure, .shots figure"></script>
+</head><body class="map-page case-page" data-page="map" data-kit="map" data-top=".summary" data-pics="main img" data-wide="main"><canvas id="bg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>맵 제작</em><b></b><i><u></u></i></p>
+<header class="resume-navigation" id="scene-header"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../lab/preview/index.html"><span aria-hidden="true">←</span> 이력서</a><nav class="sl-pages" aria-label="작업과 경험 목록"><a href="../lab/cc/index.html">커튼콜</a><a href="../lab/sub/map/index.html" aria-current="page">맵 제작</a><a href="../lab/sub/pinball/index.html">핀볼</a><a href="../lab/sub/golem/index.html">G’olem</a><a href="../lab/sub/axe/index.html">전투 분석</a><a href="../lab/sub/qa/index.html">QA 일지</a><a href="../lab/sub/council/index.html">학생회</a><a href="../lab/sub/studio/index.html">Studio OS</a><a href="../lab/sub/ai/index.html">AI 활용</a></nav><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
+<section id="scene-lead" aria-label="맵 제작 방식 개선 주요 자료">
+  <div class="sl-dark"><div class="sl-box">
+    <div class="sl-line"><span class="sl-label">커튼콜</span><span>대기실 제작 과정</span></div>
+    <div class="sl-stage">
+      <div class="sl-left">
+        <div class="sl-stack">
+      <figure id="sl-still-0" aria-hidden="false">
+        <button class="sl-media sl-paper" type="button" aria-label="플레이테스트 메모의 대기실 항목 확대"><img src="playtest.webp" alt="플레이테스트 메모의 대기실 항목. 에셋이 벽에 붙지 않아 틈으로 끼거나 넘나들 수 있는 문제" fetchpriority="high"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>플레이테스트 메모의 대기실 항목</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-1" aria-hidden="true" inert>
+        <button class="sl-media sl-paper" type="button" aria-label="작업 기록의 대기실 전체도 확대"><img src="overview.webp" alt="작업 기록의 대기실 전체도. 생활 구역, 산업 구역, 구 산업 구역과 연결 지점" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>작업 기록의 대기실 전체도</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-2" aria-hidden="true" inert>
+        <button class="sl-media sl-paper" type="button" aria-label="작업 기록의 확인 범위 표 확대"><img src="check-table.webp" alt="작업 기록의 확인 범위 표. 공간과 이동, 로컬 4인, 프리팹 교체, 후속 결정" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>작업 기록의 확인 범위 표</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+        </div>
+        <div class="sl-strip">
+          <h3 id="sl-strip-title">맵 제작 자료</h3>
+          <div class="sl-turn"><button type="button" data-cycle="-1" aria-label="이전 화면">←</button><button type="button" data-cycle="1" aria-label="다음 화면">→</button></div>
+        </div>
+        <div class="sl-steps" role="group" aria-labelledby="sl-strip-title">
+          <button type="button" data-step="0" aria-pressed="true" aria-controls="sl-still-0 sl-copy-0"><img src="playtest.webp" alt=""><span>문제 발견</span></button>
+          <button type="button" data-step="1" aria-pressed="false" aria-controls="sl-still-1 sl-copy-1"><img src="overview.webp" alt=""><span>방식 변경</span></button>
+          <button type="button" data-step="2" aria-pressed="false" aria-controls="sl-still-2 sl-copy-2"><img src="check-table.webp" alt=""><span>검증 결과</span></button>
+        </div>
+      </div>
+      <div class="sl-right">
+        <div class="sl-kicker">맵 제작 방식 개선</div>
+        <div class="sl-stack" aria-live="polite" aria-atomic="true">
+      <article id="sl-copy-0" data-target="found-title" data-action="문제 발견" aria-hidden="false">
+        <h2>대기실 구조물이 맞닿는 곳에서 어긋난 틈을 발견했습니다</h2>
+        <p>커튼콜의 대기실은 공연 사이에 단원들이 머물며 탐색하는 공간입니다. 새로 짓던 대기실을 둘러보다 벽과 구조물이 제대로 붙지 않은 곳을 찾았습니다.</p>
+        <div class="sl-result"><b>앞선 플레이테스트 기록</b>구조물이 벽에 붙지 않아 틈으로 끼거나 넘나들 수 있는 문제</div>
+      </article>
+      <article id="sl-copy-1" data-target="change-title" data-action="제작 방식 변경" aria-hidden="true" inert>
+        <h2>구조물의 공통 규격을 정하고 Unity의 스냅&nbsp;기능으로 다시 맞추게 했습니다</h2>
+        <p>조각마다 크기 단위와 서로 붙는 자리를 같은 기준으로 정했습니다. 배치에는 물체를 격자와 꼭짓점에 자석처럼 붙여 주는 Unity의 기본 스냅 기능을 쓰고, 격자에 맞지 않는 사선과 경사 구간에는 전용 모델을 따로 만들게 했습니다.</p>
+        <div class="sl-result"><b>보고 방식</b>같은 구도에서 찍은 수정 전후 사진</div>
+      </article>
+      <article id="sl-copy-2" data-target="result-title" data-action="검증 결과" aria-hidden="true" inert>
+        <h2>외형만 바꿔 끼울 수 있는 구조인지 시험용 씬에서 확인했습니다</h2>
+        <p>구조 원본 289종의 외형을 떼었다가 되돌려 보았고, 위치와 충돌 판정 범위, 접합 기준점은 그대로 유지됐습니다.</p>
+        <div class="sl-result"><b>다음 단계</b>실제 네 사람이 함께하는 플레이 검증과 정식 대기실 교체</div>
+      </article>
+        </div>
+        <div class="sl-actions"><a class="sl-jump" href="../lab/sub/map/index.html#found-title">문제 발견 ↓</a></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="sl-box">
+    <div class="sl-dip">
+      <div><h3>팀과 역할</h3><p>협동 게임 커튼콜을 개발하는 팀 가보자 스튜디오에서 팀장을 맡고 있습니다.</p></div>
+      <div><h3>맡은 일</h3><p>어긋난 곳을 찾아 점검 범위와 순서, 규격과 배치 방식을 정했습니다. 점검과 수정, 검사 실행은 AI 코딩 도구 Codex에 맡겼습니다.</p></div>
+    </div>
+    <nav class="sl-index" aria-label="상세 문서 목차"><a href="../lab/sub/map/index.html#main">본문 읽기 ↓</a><a href="../lab/sub/map/index.html#found-title">문제 발견</a><a href="../lab/sub/map/index.html#change-title">제작 방식 변경</a><a href="../lab/sub/map/index.html#result-title">검증 결과</a></nav>
+  </div>
+  <div id="sl-view" class="sl-reader" role="region" aria-labelledby="sl-caption" hidden>
+    <div><span id="sl-caption"></span><button type="button" data-close>접기 ↑</button></div>
+    <div class="sl-screen" role="region" aria-labelledby="sl-caption" tabindex="0"></div>
+  </div>
+</section>
+<main id="main">
+  <header class="summary frame">
+    <div class="summary-heading"><p class="term">커튼콜, 대기실</p>
+      <h1>맵 제작 방식 개선</h1>
+    </div>
+    <figure class="cover-shot"><img src="overview.webp" width="2194" height="1755" alt="대기실 전체도. 생활 구역, 산업 구역, 구 산업 구역의 주요 공간과 연결 지점" loading="lazy"></figure>
+  </header>
+
+  <section class="found frame" aria-labelledby="found-title">
+    <header class="part-head"><p class="term">문제 발견</p><h2 id="found-title">고치기 전에 물은 것과 정한 것</h2></header>
+    <dl class="card-rules list">
+      <div><dt>의도 확인</dt><dd>접합이 어긋난 곳이 의도한 배치인지부터 물었습니다.</dd></div>
+      <div><dt>점검 범위</dt><dd>벽과 천장, 난간이 맞닿는 곳과 틈을 대기실 전체에서 점검하게 했습니다.</dd></div>
+      <div><dt>수정 보류</dt><dd>점검이 끝날 때까지 수정은 미루게 했습니다.</dd></div>
+    </dl>
+  </section>
+
+  <section class="change frame" aria-labelledby="change-title">
+    <header class="part-head"><p class="term">제작 방식 변경</p><h2 id="change-title">프리팹에서 유지할 부분과 바꿀 부분</h2></header>
+    <p class="part-intro">프리팹은 Unity에서 물체 하나를 여러 번 꺼내 쓰도록 묶어 둔 원본입니다. 지금의 임시 외형을 나중에 Tripo와 Blender로 만든 모델로 바꿀 때 배치를 다시 하지 않도록, 외형만 따로 떼어 낼 수 있게 구성을 나눴습니다.</p>
+    <figure class="made-fig">
+      <div class="swap-fig">
+        <div><b>구조 원본 하나</b>
+          <ul>
+            <li><span>유지</span><div>위치</div></li>
+            <li><span>유지</span><div>충돌 판정 범위<small>플레이어가 부딪히고 올라서는 면</small></div></li>
+            <li><span>유지</span><div>접합 기준점<small>옆 조각과 맞닿는 자리</small></div></li>
+            <li class="is-swap"><span>교체</span><div>외형<small>눈에 보이는 모델</small></div></li>
+          </ul>
+        </div>
+        <span class="swap-arrow" aria-hidden="true"></span>
+        <div><b>외형에 끼우는 것</b>
+          <ul>
+            <li><span>지금</span><div>임시 외형</div></li>
+            <li class="is-swap"><span>이후</span><div>Tripo와 Blender로 만든 모델</div></li>
+          </ul>
+        </div>
+      </div>
+      <figcaption>정리한 그림: 프리팹 하나에서 그대로 두는 것과 바꿔 끼우는 것</figcaption>
+    </figure>
+  </section>
+
+  <section class="result frame" aria-labelledby="result-title">
+    <header class="part-head"><p class="term">검증 결과</p><h2 id="result-title">시험용 씬에서 함께 본 이동 경로와 4인 접속</h2></header>
+    <dl class="card-rules list">
+      <div><dt>이동 경로</dt><dd>활성 구조 488개를 기준으로 층을 오가는 길 18곳과 구역 경계 7곳을 양방향으로 대조</dd></div>
+      <div><dt>4인 접속</dt><dd>한 PC에서 방장 1명과 참가자 3명을 자동 입력으로 실행</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="resume-end" id="scene-end"><nav class="sl-box" aria-label="다른 작업">
+    <a href="../lab/cc/index.html">← 이전　커튼콜</a>
+    <div><a href="../lab/sub/map/index.html#scene-lead">처음으로 ↑</a><a class="sl-back-home" href="../lab/preview/index.html">이력서</a></div>
+    <a href="../lab/sub/pinball/index.html">다음　핀볼 →</a>
+  </nav></footer>
+<script type="module" src="../lab/home/bg.js"></script><script type="module" src="../lab/sub/theme.js"></script><script src="../lab/home/aura.js" defer></script><script src="../lab/home/topbar.js" defer></script><script src="../lab/home/motion.js" defer></script>
+</body></html>

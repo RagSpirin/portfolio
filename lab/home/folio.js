@@ -166,7 +166,7 @@ if(document.documentElement.classList.contains('orbit')){
   const galleryBack=button('전체 목록',()=>{
     const origin=Number(work.dataset.feature);
     compareWorks();remember('#projects');jump(work,true);
-    $('.work-inspect',grid.children[origin]).focus({preventScroll:true});
+    $('.work-inspect',devTiles[origin]).focus({preventScroll:true});
   },'read-more gallery-back');
   header.append(galleryBack);
   const works=[
@@ -180,6 +180,8 @@ if(document.documentElement.classList.contains('orbit')){
       '공식 영상, 개발자 강연','분석 범위','#9edaff']
   ];
   const projectActions=['프로젝트 보기','보드 설계 보기','시안과 설문 보기','장면별 분석 보기'];
+  // 펼쳐 보는 개발 카드 넷. 사이에 다른 카드가 끼어도 번호로 찾게 따로 모아 둔다.
+  const devTiles=[];
   function inspectWork(i){
     showWork(i);remember('#work-'+i);jump(work,true);
     if(i===1) screenFilm($('.project-image.has-film',spotlight),names[i]+' 플레이 영상');
@@ -209,7 +211,7 @@ if(document.documentElement.classList.contains('orbit')){
     inspect.setAttribute('aria-label',names[i]+' '+action);
     inspect.setAttribute('aria-controls','selected-work');
     foot.append(el('span','',tools),inspect);
-    card.append(open,foot);grid.append(card);
+    card.append(open,foot);grid.append(card);devTiles.push(card);
   });
   chooser.setAttribute('role','group');
   chooser.setAttribute('aria-label','프로젝트 선택');
@@ -234,19 +236,28 @@ if(document.documentElement.classList.contains('orbit')){
       '작업 관리 도구와 문서 도구, 팀 대화방을 개설해 매뉴얼을 작성하고, 네 명의 작업을 개발 단계별로 관리했습니다.',
       ['작업 관리','세 개발 단계의 작업 276건 중 274건 완료'],'Jira, Confluence, Discord','팀 운영 기록 보기',
       '../cc/index.html#team-log','../../curtaincall/assets/pm-jira-timeline.webp','#ffac91','left top'],
-    ['Studio OS','직접 제작, 팀 관리 사이트',
-      '작업 관리 도구 Jira와 문서 도구 Confluence를 대신해 커튼콜 팀의 작업과 문서를 한곳에 모았습니다.',
-      ['운영 현황','작업 258건, 팀 문서 382건, 팀원 네 명'],'Cloudflare Workers, MCP','제작 사례 보기',
+    ['Studio OS','기획과 운영 설계, AI로 구현한 팀 관리 사이트',
+      '필요한 기능과 운영 방식을 정하고 AI 코딩 도구로 구현해, Jira와 Confluence에 있던 커튼콜 팀의 작업과 문서를 옮겼습니다.',
+      ['제작 기간','첫 제안부터 팀 사이트 개설까지 8일'],'Codex, Cloudflare Workers, MCP','제작 사례 보기',
       '../sub/studio/index.html','../../studio-os/card.webp','#c5b3ff','left top'],
+    ['AI 활용과 작업 방식','작업 기준과 검증 책임',
+      'AI에게 맡길 일과 직접 판단하고 확인할 일을 나누는 기준을 문서로 정해 기획과 팀 운영, 3D 제작에 적용했습니다.',
+      ['검증 기준','게임이 재미있는지는 사람이 플레이해서 확인'],'ChatGPT, Codex, Claude, Tripo','작업 방식 보기',
+      '../sub/ai/index.html','../../ai-practice/card.webp','#ece38a','left top'],
     ['새내기 배움터 운영','학생회장, 두 단과대학 공동 행사',
       '강당 입구가 하나뿐인 행사에서 붐비지 않도록 학과별 출발 시각을 나눠 진행했습니다.',
       ['현장 진행','사회를 맡아 학과별 도착 여부를 무전으로 확인'],'공동 진행표, 강당 배치도','운영 기록 보기',
       '../sub/council/index.html','../../student-council/retreat-hall-card.webp','#ffcf8a','center top']
   ];
+  // 개발 묶음의 제작 과정 사례. 커튼콜 대기실 일이라 커튼콜 카드 옆에 두고, 관리 카드처럼 그 기록이 있는 쪽으로 간다.
+  const processCase=['맵 제작 방식 개선','커튼콜 대기실, 제작 과정 개선',
+    '구조물이 맞닿는 곳의 틈을 대기실 전체에서 점검하고, 공통 규격과 Unity의 스냅 기능으로 배치 방식을 바꿨습니다.',
+    ['확인한 구조','외형을 바꿔도 위치와 충돌 판정이 유지되는 구조 원본 289종'],'Unity, Codex, Tripo, Blender','제작 과정 보기',
+    '../sub/map/index.html','../../map-process/card.webp','#a9e58f','center top'];
   const groupOf=text=>el('h3','work-group',text);
   const buildGroup=groupOf('프로젝트 개발'), manageGroup=groupOf('프로젝트 관리'), manageGrid=el('div','work-grid manage-grid');
-  managed.forEach(([name,role,story,[mark,result],tools,action,href,art,color,crop],i)=>{
-    const card=el('article','work-tile'),open=link('',href);
+  const linkedCard=([name,role,story,[mark,result],tools,action,href,art,color,crop],id)=>{
+    const card=el('article','work-tile linked-tile'),open=link('',href);
     card.style.setProperty('--accent',color);
     open.className='work-story';
     const picture=el('img');
@@ -255,7 +266,7 @@ if(document.documentElement.classList.contains('orbit')){
     const scene=el('span','tile-art');
     scene.append(picture);
     const caption=el('div','tile-caption'),title=el('h3','',name),outcome=el('p','tile-result');
-    title.id='manage-title-'+i;
+    title.id=id;
     outcome.append(el('b','',mark),el('span','',result));
     caption.append(el('span','tile-credit',role),title,el('p','',story),outcome);
     open.append(scene,caption);
@@ -265,8 +276,10 @@ if(document.documentElement.classList.contains('orbit')){
     const foot=el('footer','tile-foot'),go=link(action,href);
     go.className='work-inspect';go.tabIndex=-1;go.setAttribute('aria-hidden','true');
     foot.append(el('span','',tools),go);
-    card.append(open,foot);manageGrid.append(card);
-  });
+    card.append(open,foot);return card;
+  };
+  managed.forEach((item,i)=>manageGrid.append(linkedCard(item,'manage-title-'+i)));
+  devTiles[0].after(linkedCard(processCase,'process-title-0'));
   // 카드 제목은 묶음 제목(h3) 아래 단계로 읽히게 한다
   all('.tile-caption h3',grid).concat(all('.tile-caption h3',manageGrid)).forEach(h=>h.setAttribute('aria-level','4'));
   grid.before(buildGroup);grid.after(manageGroup,manageGrid);

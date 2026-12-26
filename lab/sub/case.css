@@ -1,0 +1,50 @@
+/* 사례 쪽(Studio OS, AI 활용과 작업 방식, 맵 제작 방식 개선) 본문. 틀, 글자색, 머리줄과 첫 장면은 lab/sub 공용 CSS 가 맡고 여기는 본문의 배치만 둔다. */
+.case-page main figure{margin:0}
+.case-page main figure img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.case-page main figcaption{margin-top:9px;font-size:14px;line-height:1.55;color:var(--sub)}
+.case-page main figcaption:has(a){display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+.case-page .term{margin:0;font-size:15px;font-weight:650;line-height:1.6}
+.case-page .summary{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,44px);align-items:center;padding-block:56px}
+.case-page .summary h1{margin:10px 0 16px;font-size:clamp(44px,5.4vw,76px);line-height:1.05;letter-spacing:-.04em}
+.case-page main>section{padding-block:44px;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.case-page .part-head h2{margin:3px 0 0;font-size:clamp(26px,2.2vw,34px);line-height:1.3;letter-spacing:-.03em}
+.case-page .part-intro{max-width:44em;margin:14px 0 26px;font-size:16px;line-height:1.75;color:var(--sub)}
+.case-page .part-head+.shot-row{margin-top:24px}
+.case-page .shot-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(22px,2.6vw,36px);align-items:start}
+.case-page .rules-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,2.6vw,40px);align-items:start}
+.case-page .card-rules{display:grid;margin:0 0 28px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.case-page .card-rules.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-page .card-rules>div{padding:14px 18px 0 0}
+/* 공용 CSS 는 dt 를 옅은 꼬리표 색으로 둔다. 여기서는 dt 가 항목 이름이라 제목 색으로 올린다. */
+.case-page main .card-rules dt{font-size:19px;font-weight:700;line-height:1.4;color:var(--ink)!important}
+.case-page .card-rules dd{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--sub)}
+.case-page .card-rules.list{grid-template-columns:minmax(0,1fr);margin:0}
+.case-page .card-rules.list>div{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.case-page .card-rules.list dd{margin:0}
+@media(max-width:900px){
+  .case-page .summary,.case-page .shot-row,.case-page .rules-body,.case-page .card-rules.two{grid-template-columns:minmax(0,1fr)}
+  .case-page .card-rules.two>div{padding:12px 0}
+}
+/* 항목 이름이 긴 목록(도구 이름, 날짜 순서) */
+.case-page .card-rules.list.wide>div{grid-template-columns:9.6em minmax(0,1fr)}
+.case-page .card-rules.list+.part-intro{margin:22px 0 0}
+/* 문서 화면을 잘라 온 작은 그림은 원래 크기보다 키우지 않는다 */
+.case-page main figure.doc-shot img{width:auto;max-width:100%}
+/* 직접 만든 그림. 실제 화면을 흉내 내지 않고, 설명 첫머리에 정리한 그림이라고 밝힌다 */
+.case-page .made-fig{margin-top:6px}
+.case-page .swap-fig{display:grid;grid-template-columns:minmax(0,1.25fr) auto minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:center;padding:clamp(18px,2.2vw,30px);border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px}
+.case-page .swap-fig b{display:block;margin:0 0 12px;font-size:16px;font-weight:700;color:var(--ink)}
+.case-page .swap-fig ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.case-page .swap-fig li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 14px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:6px;font-size:15px;line-height:1.5;color:var(--ink)}
+.case-page .swap-fig li>span{font-size:13px;font-weight:700;color:var(--sub)}
+.case-page .swap-fig li.is-swap{border-color:var(--accent);border-style:dashed}
+.case-page .swap-fig li.is-swap>span{color:var(--accent)}
+.case-page .swap-fig li small{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
+.case-page .swap-fig .swap-arrow{width:clamp(28px,4vw,56px);height:2px;background:var(--accent);position:relative}
+.case-page .swap-fig .swap-arrow::after{content:"";position:absolute;right:-1px;top:-5px;border-left:9px solid var(--accent);border-block:6px solid transparent}
+@media(max-width:900px){
+  .case-page .swap-fig{grid-template-columns:minmax(0,1fr)}
+  .case-page .swap-fig .swap-arrow{width:2px;height:26px;margin-inline:auto}
+  .case-page .swap-fig .swap-arrow::after{right:auto;left:-5px;top:auto;bottom:-1px;border-block:0;border-inline:6px solid transparent;border-top:9px solid var(--accent)}
+  .case-page .card-rules.list.wide>div{grid-template-columns:minmax(0,1fr);gap:4px}
+}

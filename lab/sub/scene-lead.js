@@ -49,7 +49,8 @@
   const workOrder = ['cc','pinball','golem','axe'];
   if (island) {
     const links = new Map(Array.from(pages.querySelectorAll('a'), a => [new URL(a.href).pathname.split('/').at(-2), a]));
-    const ordered = [...workOrder, 'qa', 'council', 'studio'].map(id => links.get(id)).filter(Boolean);
+    // 맵 제작 사례는 커튼콜 다음에, AI 활용은 팀 관리 사이트 다음에 둔다.
+    const ordered = ['cc', 'map', ...workOrder.slice(1), 'qa', 'council', 'studio', 'ai'].map(id => links.get(id)).filter(Boolean);
     pages.append(...ordered);
     const current = ordered.findIndex(a => a.hasAttribute('aria-current'));
     const [prev, next] = document.querySelectorAll('#scene-end nav > a');
