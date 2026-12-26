@@ -32,7 +32,7 @@
 .case-page main figure.doc-shot img{width:auto;max-width:100%}
 /* 직접 만든 그림. 실제 화면을 흉내 내지 않고, 설명 첫머리에 정리한 그림이라고 밝힌다 */
 .case-page .made-fig{margin-top:6px}
-.case-page .swap-fig{display:grid;grid-template-columns:minmax(0,1.25fr) auto minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:center;padding:clamp(18px,2.2vw,30px);border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px}
+.case-page .swap-fig{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:start;padding:clamp(18px,2.2vw,30px);border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px}
 .case-page .swap-fig b{display:block;margin:0 0 12px;font-size:16px;font-weight:700;color:var(--ink)}
 .case-page .swap-fig ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .case-page .swap-fig li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 14px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:6px;font-size:15px;line-height:1.5;color:var(--ink)}
@@ -40,11 +40,9 @@
 .case-page .swap-fig li.is-swap{border-color:var(--accent);border-style:dashed}
 .case-page .swap-fig li.is-swap>span{color:var(--accent)}
 .case-page .swap-fig li small{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
-.case-page .swap-fig .swap-arrow{width:clamp(28px,4vw,56px);height:2px;background:var(--accent);position:relative}
-.case-page .swap-fig .swap-arrow::after{content:"";position:absolute;right:-1px;top:-5px;border-left:9px solid var(--accent);border-block:6px solid transparent}
+/* 첫 장면 단추가 셋인 쪽은 세 칸으로 그림 폭을 채운다(공용 CSS 는 네 칸) */
+.case-page #scene-lead .sl-left .sl-steps:not(:has(>button:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){
   .case-page .swap-fig{grid-template-columns:minmax(0,1fr)}
-  .case-page .swap-fig .swap-arrow{width:2px;height:26px;margin-inline:auto}
-  .case-page .swap-fig .swap-arrow::after{right:auto;left:-5px;top:auto;bottom:-1px;border-block:0;border-inline:6px solid transparent;border-top:9px solid var(--accent)}
   .case-page .card-rules.list.wide>div{grid-template-columns:minmax(0,1fr);gap:4px}
 }

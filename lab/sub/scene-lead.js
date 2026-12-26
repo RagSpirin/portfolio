@@ -636,7 +636,8 @@
     const tab = tabs[i];
     const label = kit === 'cc' ? tab.querySelector('.cc-clip-name')?.textContent || '공연장'
       : [...tab.querySelectorAll('span')].map(s => s.textContent).join(' ');
-    return {src:img.src,alt:img.alt,label};
+    // 첫 장면에는 읽히는 크기로 자른 그림을 두고, 크게 보기에서는 data-full 의 전체 그림을 연다.
+    return {src:img.dataset.full ? new URL(img.dataset.full, document.baseURI).href : img.src,alt:img.alt,label};
   });
   root.querySelectorAll('.sl-media:not([data-film]),[data-enlarge]').forEach(trigger => setup(trigger));
   root.addEventListener('click', event => {
