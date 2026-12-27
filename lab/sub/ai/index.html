@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko"><head><script>if(location.pathname.endsWith('/lab/sub/ai'))history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash)</script><base href="../../../ai-practice/"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 활용과 작업 방식, 주형락</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI 활용과 작업 방식, 주형락">
+<meta property="og:description" content="AI와 일할 때 지킬 기준을 문서로 정하고, AI에게 맡기는 검증과 사람이 하는 테스트를 나눈 과정">
+<meta property="og:image" content="https://ragspirin.github.io/portfolio/lab/og/ai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../typography.css"><link rel="stylesheet" href="../resume.css"><link rel="stylesheet" href="../projects.css"><link rel="stylesheet" href="../portfolio-color.css"><meta name="description" content="AI와 일할 때 지킬 기준을 문서로 정하고, AI에게 맡기는 검증과 사람이 하는 테스트를 나눈 과정"><link rel="stylesheet" href="../portfolio-finish.css"><link rel="stylesheet" href="../lab/sub/case.css"><link rel="stylesheet" href="../resume-navigation.css"><link rel="stylesheet" href="../claude-polish.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/sub/sub.css"><link rel="stylesheet" href="../lab/cc/light.css"><link rel="stylesheet" href="../lab/home/topbar.css"><link rel="stylesheet" href="../lab/sub/glass.css">
+<link rel="stylesheet" href="../lab/preview/sky.css">
+<script src="../lab/scale.js"></script><link rel="stylesheet" href="../lab/sub/scene-lead.css">
+<script defer src="../lab/sub/scene-lead.js"></script>
+<script defer src="../lab/preview/proximity.js"></script>
+<link rel="stylesheet" href="../lab/home/motion.css">
+<link rel="stylesheet" href="../lab/sub/materials.css">
+<link rel="stylesheet" href="../lab/reels/polish.css"><script defer src="../lab/reels/motion.js" data-titles="section h2" data-items="figure.shot, section > figure, .shots figure"></script>
+</head><body class="ai-page case-page" data-page="ai" data-kit="ai" data-top=".summary" data-pics="main img" data-wide="main"><canvas id="bg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>AI 활용</em><b></b><i><u></u></i></p>
+<header class="resume-navigation" id="scene-header"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../lab/preview/index.html"><span aria-hidden="true">←</span> 이력서</a><nav class="sl-pages" aria-label="작업과 경험 목록"><a href="../lab/cc/index.html">커튼콜</a><a href="../lab/sub/map/index.html">맵 제작</a><a href="../lab/sub/pinball/index.html">핀볼</a><a href="../lab/sub/axe/index.html">전투 분석</a><a href="../lab/sub/golem/index.html">G’olem</a><a href="../lab/sub/qa/index.html">QA 일지</a><a href="../lab/sub/council/index.html">학생회</a><a href="../lab/sub/studio/index.html">Studio OS</a><a href="../lab/sub/ai/index.html" aria-current="page">AI 활용</a></nav><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
+<section id="scene-lead" aria-label="AI 활용과 작업 방식 주요 자료">
+  <div class="sl-dark"><div class="sl-box">
+    <div class="sl-line"><span class="sl-label">커튼콜 개발과 포트폴리오</span><span>AI 도구를 쓰는 기준</span></div>
+    <div class="sl-stage">
+      <div class="sl-left">
+        <div class="sl-stack">
+      <figure id="sl-still-0" aria-hidden="false">
+        <button class="sl-media sl-paper" type="button" aria-label="AI 작업용 기획 가이드의 첫 부분 확대"><img data-fit="width" src="guide-lead.webp" data-full="guide.webp" alt="AI 작업용 기획 가이드의 첫 부분. 제목과 작성자, 기준 문서, AI가 지킬 것" fetchpriority="high"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>AI 작업용 기획 가이드의 첫 부분</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-1" aria-hidden="true" inert>
+        <button class="sl-media sl-paper" type="button" aria-label="검증 방식을 적어 둔 작업 메모 확대"><img data-fit="width" src="memo-lead.webp" data-full="memo.webp" alt="검증 방식을 적어 둔 작업 메모" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>검증 방식을 적어 둔 작업 메모</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-2" aria-hidden="true" inert>
+        <button class="sl-media sl-paper" type="button" aria-label="작업법 문서에서 옮겨 적은 두 대목 확대"><img data-fit="width" src="skill.webp" alt="정리한 그림. 작업법 문서에서 그대로 옮겨 적은 두 대목" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>정리한 그림: 작업법 문서에서 그대로 옮겨 적은 두 대목</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-3" aria-hidden="true" inert>
+        <button class="sl-media sl-paper" type="button" aria-label="팀 사이트 사용법 문서의 요청 문장 확대"><img data-fit="width" src="mcp-lead.webp" data-full="mcp-usage.webp" alt="팀 사이트 사용법 문서의 요청 문장. 초안 검토와 검토한 내용만 저장" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>팀 사이트 사용법 문서의 요청 문장. 문서에서는 사이트를 ‘커튼콜’이라고 부릅니다</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+        </div>
+        <div class="sl-strip">
+          <h3 id="sl-strip-title">AI 활용 자료</h3>
+          <div class="sl-turn"><button type="button" data-cycle="-1" aria-label="이전 화면">←</button><button type="button" data-cycle="1" aria-label="다음 화면">→</button></div>
+        </div>
+        <div class="sl-steps" role="group" aria-labelledby="sl-strip-title">
+          <button type="button" data-step="0" aria-pressed="true" aria-controls="sl-still-0 sl-copy-0"><img src="guide-lead.webp" alt=""><span>기준</span></button>
+          <button type="button" data-step="1" aria-pressed="false" aria-controls="sl-still-1 sl-copy-1"><img src="memo-lead.webp" alt=""><span>검증 원칙</span></button>
+          <button type="button" data-step="2" aria-pressed="false" aria-controls="sl-still-2 sl-copy-2"><img src="skill.webp" alt=""><span>작업법</span></button>
+          <button type="button" data-step="3" aria-pressed="false" aria-controls="sl-still-3 sl-copy-3"><img src="mcp-lead.webp" alt=""><span>연결</span></button>
+        </div>
+      </div>
+      <div class="sl-right">
+        <div class="sl-kicker">AI 활용과 작업 방식</div>
+        <div class="sl-stack" aria-live="polite" aria-atomic="true">
+      <article id="sl-copy-0" data-target="criteria-title" data-action="가이드의 기준" aria-hidden="false">
+        <h2>AI와 기획서를 쓸&nbsp;때 AI가&nbsp;지킬&nbsp;것을 문서로&nbsp;정했습니다</h2>
+        <p>협동 게임 커튼콜의 공연장에서는 플레이어들이 외줄타기와 인간 대포 같은 묘기를 함께 해냅니다. 이 묘기의 기획 가이드에는 어느 기준 문서를 먼저 따를지와 확정된 규칙, 용어를 담았습니다.</p>
+        <div class="sl-result"><b>가이드가 정한 성공 신호</b>플레이 중에 ‘잡아!’, ‘지금 뛰어!’ 같은 말이 실제로 나온다</div>
+      </article>
+      <article id="sl-copy-1" data-target="verify-title" data-action="검증 책임" aria-hidden="true" inert>
+        <h2>검증까지 AI에게 맡기면 느려지고 부정확해진다고 판단했습니다</h2>
+        <p>그래서 AI가 하는 검증은 줄이고 전체 테스트는 사람이 맡기로 했습니다.</p>
+        <div class="sl-result"><b>메모에 함께 적은 방법</b>AI가 테스트 씬에서 테스트해 달라고 사람에게 요청하게 한다</div>
+      </article>
+      <article id="sl-copy-2" data-target="verify-title" data-action="검증 책임" aria-hidden="true" inert>
+        <h2>릴스와 슬라이드 글이 소개한 AI&nbsp;작업법은 원문부터 ChatGPT에 검토하게&nbsp;했습니다</h2>
+        <p>릴스 29개와 슬라이드 글 1개에 나온 공개 코드 저장소는 13곳이었습니다. 그곳의 문서 28편 가운데 실제 작업에 적용할 규칙만 작업법 문서 한 편으로 정리하게 했습니다.</p>
+        <div class="sl-result"><b>작업법 문서의 쓰임</b>정리를 맡긴 대화 안에서만 지침으로 쓰고, 원문에 나오는 설정 변경과 자동 전송, 설치 명령은 실행하지 않습니다</div>
+      </article>
+      <article id="sl-copy-3" data-target="tasks-title" data-action="맡긴 일" aria-hidden="true" inert>
+        <h2>사용법 문서는 AI로 팀 문서를 저장할 때 초안&nbsp;검토와 저장을 두&nbsp;단계로 나누도록 안내합니다</h2>
+        <p>팀 관리 사이트 Studio OS는 ChatGPT, Claude와 연결돼 있습니다. 팀에 올린 사용법 문서에는 초안을 먼저 대화에서만 받아 보고, 검토한 내용만 저장해 달라는 요청 예시가 들어 있습니다.</p>
+        <div class="sl-result"><b>저장 전에 확인하는 것</b>제목, 담당자, 대상 작업</div>
+      </article>
+        </div>
+        <div class="sl-actions"><a class="sl-jump" href="../lab/sub/ai/index.html#criteria-title">가이드의 기준 ↓</a></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="sl-box">
+    <div class="sl-dip">
+      <div><h3>팀과 역할</h3><p>협동 게임 커튼콜을 개발하는 팀 가보자 스튜디오에서 팀장을 맡아, 기획과 팀 운영, 3D 제작에 AI 도구를 씁니다.</p></div>
+      <div><h3>맡은 일</h3><p>AI에게 일을 맡기기 전에 무엇을 만들지와 지킬 기준부터 정합니다. 결과는 직접 보고, 고칠 곳을 짚어 다시 요청합니다.</p></div>
+    </div>
+    <nav class="sl-index" aria-label="상세 문서 목차"><a href="../lab/sub/ai/index.html#main">본문 읽기 ↓</a><a href="../lab/sub/ai/index.html#criteria-title">가이드의 기준</a><a href="../lab/sub/ai/index.html#tasks-title">맡긴 일</a><a href="../lab/sub/ai/index.html#verify-title">검증 책임</a></nav>
+  </div>
+  <div id="sl-view" class="sl-reader" role="region" aria-labelledby="sl-caption" hidden>
+    <div><span id="sl-caption"></span><button type="button" data-close>접기 ↑</button></div>
+    <div class="sl-screen" role="region" aria-labelledby="sl-caption" tabindex="0"></div>
+  </div>
+</section>
+<main id="main">
+  <header class="summary frame">
+    <div class="summary-heading"><p class="term">커튼콜 개발과 포트폴리오 제작</p>
+      <h1>AI 활용과 작업&nbsp;방식</h1>
+    </div>
+    <figure class="cover-shot doc-shot"><img src="guide.webp" width="602" height="560" alt="AI 작업용 기획 가이드의 첫 부분. 제목과 작성자, 기준 문서, AI가 지킬 것" loading="lazy"></figure>
+  </header>
+
+  <section class="criteria frame" aria-labelledby="criteria-title">
+    <header class="part-head"><p class="term">가이드의 기준</p><h2 id="criteria-title">기획 가이드가 AI에게 요구하는 것 가운데 다섯 가지</h2></header>
+    <div class="rules-body">
+    <dl class="card-rules list">
+      <div><dt>내용과 형식</dt><dd>규칙과 수치, 메커니즘, 아이디어는 AI가 새로 만들어 기획서에 넣지 않습니다. 팀의 AI 규칙에서 가져온 원칙입니다.</dd></div>
+      <div><dt>빈 곳</dt><dd>담당자가 정하지 않은 곳은 AI가 채우지 않고 질문으로 남깁니다.</dd></div>
+      <div><dt>규칙과 충돌</dt><dd>AI의 주 업무는 검사입니다. 담당자의 아이디어가 확정된 규칙과 부딪히면 고치지 않고, 어디가 왜 부딪히는지 표시합니다.</dd></div>
+      <div><dt>우선순위</dt><dd>가이드와 기준 문서가 다르면 기준 문서를 따릅니다.</dd></div>
+      <div><dt>체크리스트</dt><dd>결과물을 내기 전에 열 항목을 확인하고, 걸린 항목은 결과물 맨 위에 적습니다.</dd></div>
+    </dl>
+    <figure class="detail-shot doc-shot"><img src="checklist.webp" width="602" height="408" alt="기획 가이드 9장 출력 전 체크리스트. 플레이어끼리 말을 주고받아야 성공하는 순간이 있는지 등 열 항목" loading="lazy"><figcaption>가이드 9장, 출력 전 체크리스트</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tasks frame" aria-labelledby="tasks-title">
+    <header class="part-head"><p class="term">맡긴 일</p><h2 id="tasks-title">Codex와 Claude, Tripo로 한 작업</h2></header>
+    <dl class="card-rules list wide">
+      <div><dt>Codex</dt><dd>AI 코딩 도구로, 팀 관리 사이트 Studio OS의 구현과 자료 이전, 커튼콜 대기실 구조물의 접합부 점검을 맡겼습니다.</dd></div>
+      <div><dt>Claude</dt><dd>포트폴리오 사이트 제작을 맡겼습니다.</dd></div>
+      <div><dt>Tripo</dt><dd>커튼콜 대기실 소품 35종의 교체 모델을 만드는 데 썼습니다. 사진이나 글로 3D 모델을 만들어 주는 AI 도구입니다.</dd></div>
+    </dl>
+  </section>
+
+  <section class="verify frame" aria-labelledby="verify-title">
+    <header class="part-head"><p class="term">검증 책임</p><h2 id="verify-title">검증에 적용한 규칙과 고친 사례</h2></header>
+    <div class="rules-body">
+    <dl class="card-rules list">
+      <div><dt>팀 규칙</dt><dd>게임의 재미와 방향, 최종 플레이 경험은 사람이 확인한다는 팀의 AI 작업 규칙을 따릅니다.</dd></div>
+      <div><dt>교체 모델</dt><dd>Tripo로 만든 것 가운데 불필요하게 기울어진 여덟&nbsp;종을 바로잡았습니다.</dd></div>
+      <div><dt>포트폴리오</dt><dd>화면을 직접 보고 어색한 배치와 문장을 짚어 다시 요청했습니다. AI 검토자 둘에게도 따로 검토하게 해, 둘이 지적한 여백과 근거 없는 문장, 반복을 고치게 했습니다.</dd></div>
+    </dl>
+    <figure class="detail-shot"><img src="props-top.webp" width="1097" height="500" alt="교체 모델의 수정 전과 수정 후. 비디오 테이프, 강철 상자, 캐비넷, 철문 프레임" loading="lazy"><figcaption><span>기울어진 여덟 종 가운데 네 종의 수정 전과 후</span><a href="props.webp" data-fit="width" aria-label="소품 여덟 종의 수정 전후 그림 크게 보기" data-title="기울어진 여덟 종의 수정 전과 후" data-description="교체 모델 여덟 종의 수정 전과 수정 후. 비디오 테이프, 강철 상자, 캐비넷, 철문 프레임, 배송구, 침대 매트리스, 감시용 모니터, 키 카드">여덟 종 크게 보기</a></figcaption></figure>
+    </div>
+  </section>
+</main>
+<footer class="resume-end" id="scene-end"><nav class="sl-box" aria-label="다른 작업">
+    <a href="../lab/sub/studio/index.html">← 이전　Studio OS</a>
+    <div><a href="../lab/sub/ai/index.html#scene-lead">처음으로 ↑</a><a class="sl-back-home" href="../lab/preview/index.html">이력서</a></div>
+    <a href="../lab/cc/index.html">다음　커튼콜 →</a>
+  </nav></footer>
+<script type="module" src="../lab/home/bg.js"></script><script type="module" src="../lab/sub/theme.js"></script><script src="../lab/home/aura.js" defer></script><script src="../lab/home/topbar.js" defer></script><script src="../lab/home/motion.js" defer></script>
+</body></html>

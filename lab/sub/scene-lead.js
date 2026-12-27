@@ -49,7 +49,8 @@
   const workOrder = ['cc','pinball','golem','axe'];
   if (island) {
     const links = new Map(Array.from(pages.querySelectorAll('a'), a => [new URL(a.href).pathname.split('/').at(-2), a]));
-    const ordered = [...workOrder, 'qa', 'council'].map(id => links.get(id)).filter(Boolean);
+    // 맵 제작 사례는 커튼콜 다음에, AI 활용은 팀 관리 사이트 다음에 둔다.
+    const ordered = ['cc', 'map', ...workOrder.slice(1), 'qa', 'council', 'studio', 'ai'].map(id => links.get(id)).filter(Boolean);
     pages.append(...ordered);
     const current = ordered.findIndex(a => a.hasAttribute('aria-current'));
     const [prev, next] = document.querySelectorAll('#scene-end nav > a');
@@ -541,6 +542,24 @@
     image.onclick = scalePhoto;
     caption.textContent = item.alt;
     screen.classList.remove('sl-enlarged');
+    // data-fit="width": 높이에 맞추지 않고 제 폭(칸보다 넓으면 칸 폭)으로 연다. 세로로 긴 문서 캡처용.
+    screen.classList.toggle('sl-fitw', item.fit === 'width');
+    zoom.hidden = false;
+    if (item.fit === 'width') {
+      image.addEventListener('load', () => {
+        // 쪽에 zoom 이 걸려 있으면 그만큼 나눠야 화면에서 제 크기가 된다.
+        const scale = image.offsetWidth ? image.getBoundingClientRect().width / image.offsetWidth : 1;
+        const natural = Math.round(image.naturalWidth / (scale || 1));
+        image.style.setProperty('--natural', natural + 'px');
+        // 제 크기로 다 보이는 그림은 더 키우지 않는다(늘리면 흐려진다).
+        if (natural <= screen.clientWidth) {
+          zoom.hidden = true;
+          image.onclick = null;
+          image.title = '';
+          image.style.cursor = 'default';
+        }
+      }, {once:true});
+    }
     screen.replaceChildren(image);
     screen.scrollTo(0, 0);
     zoom.textContent = '더 크게';
@@ -635,7 +654,8 @@
     const tab = tabs[i];
     const label = kit === 'cc' ? tab.querySelector('.cc-clip-name')?.textContent || '공연장'
       : [...tab.querySelectorAll('span')].map(s => s.textContent).join(' ');
-    return {src:img.src,alt:img.alt,label};
+    // 첫 장면에는 읽히는 크기로 자른 그림을 두고, 크게 보기에서는 data-full 의 전체 그림을 연다.
+    return {src:img.dataset.full ? new URL(img.dataset.full, document.baseURI).href : img.src,alt:img.alt,label,fit:img.dataset.fit};
   });
   root.querySelectorAll('.sl-media:not([data-film]),[data-enlarge]').forEach(trigger => setup(trigger));
   root.addEventListener('click', event => {
@@ -709,7 +729,7 @@
       '.cc-comparison','.docs-list-rows > li','.note-gallery','.sequence','.reel-grid','.story-view','.tl-shots',
       '.case-feature','.archive-grid','.level-plan-body','.route-zones-head','.zone','.pursuer-shots',
       '.chase-review','.pm-step-shots','.doc-originals','.level-source','.pin-loop-photos',
-      '.pin-board-photos','.examples','.cue-sheet','.sl-cover'
+      '.pin-board-photos','.examples','.cue-sheet','.shot-row','.sl-cover'
     ].join(','))
       || link.closest('figure') || link;
   }
@@ -781,7 +801,7 @@
           video.play().catch(() => {});
         } else {
           const alt = link.dataset.description || link.querySelector('img')?.alt || link.closest('figure')?.querySelector('img')?.alt || label;
-          browse([{src:link.href,alt}],0);
+          browse([{src:link.href,alt,fit:link.dataset.fit}],0);
         }
       });
     });

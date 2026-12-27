@@ -163,10 +163,10 @@ if(document.documentElement.classList.contains('orbit')){
   // Each card opens the full project from the start. Its footer previews the work here.
   const chooser=el('div','work-select'), spotlight=el('div','spotlight');
   const grid=el('div','work-grid');
-  const galleryBack=button('네 작품 비교',()=>{
+  const galleryBack=button('전체 목록',()=>{
     const origin=Number(work.dataset.feature);
     compareWorks();remember('#projects');jump(work,true);
-    $('.work-inspect',grid.children[origin]).focus({preventScroll:true});
+    $('.work-inspect',devTiles[origin]).focus({preventScroll:true});
   },'read-more gallery-back');
   header.append(galleryBack);
   const works=[
@@ -180,6 +180,8 @@ if(document.documentElement.classList.contains('orbit')){
       '공식 영상, 개발자 강연','분석 범위','#9edaff']
   ];
   const projectActions=['프로젝트 보기','보드 설계 보기','시안과 설문 보기','장면별 분석 보기'];
+  // 펼쳐 보는 개발 카드 넷. 사이에 다른 카드가 끼어도 번호로 찾게 따로 모아 둔다.
+  const devTiles=[];
   function inspectWork(i){
     showWork(i);remember('#work-'+i);jump(work,true);
     if(i===1) screenFilm($('.project-image.has-film',spotlight),names[i]+' 플레이 영상');
@@ -209,7 +211,7 @@ if(document.documentElement.classList.contains('orbit')){
     inspect.setAttribute('aria-label',names[i]+' '+action);
     inspect.setAttribute('aria-controls','selected-work');
     foot.append(el('span','',tools),inspect);
-    card.append(open,foot);grid.append(card);
+    card.append(open,foot);grid.append(card);devTiles.push(card);
   });
   chooser.setAttribute('role','group');
   chooser.setAttribute('aria-label','프로젝트 선택');
@@ -226,6 +228,62 @@ if(document.documentElement.classList.contains('orbit')){
     b.dataset.work=i;return b;
   });
   chooser.append(...options);header.after(chooser,spotlight);
+
+  // 두 묶음: 위는 만든 것(프로젝트 개발), 아래는 팀과 일정을 꾸린 것(프로젝트 관리).
+  // 관리 카드는 이 자리에서 펼치지 않고 그 기록이 있는 쪽으로 간다. 결과 줄을 직접 달아 split.js 가 커튼콜 결과를 붙이지 않게 한다.
+  const managed=[
+    ['커튼콜 팀 운영','4인 팀장, 일정과 협업 관리',
+      '작업 관리 도구와 문서 도구, 팀 대화방을 개설해 매뉴얼을 작성하고, 네 명의 작업을 개발 단계별로 관리했습니다.',
+      ['작업 관리','세 개발 단계의 작업 276건 중 274건 완료'],'Jira, Confluence, Discord','팀 운영 기록 보기',
+      '../cc/index.html#team-log','../../curtaincall/assets/pm-jira-timeline.webp','#ffac91','left top'],
+    ['Studio OS','가보자 스튜디오, 팀 관리 사이트',
+      'Jira와 Confluence를 대신할 팀 관리 사이트를 기획했고, 구현과 두 도구의 자료 이전은 AI 코딩 도구에 맡겼습니다.',
+      ['첫 제안부터 개설 기록까지','달력으로 8일'],'Codex, Cloudflare Workers, MCP','제작 사례 보기',
+      '../sub/studio/index.html','../../studio-os/card.webp','#c5b3ff','left top'],
+    ['AI 활용과 작업 방식','커튼콜 개발과 포트폴리오 제작',
+      '검증까지 AI에게 맡기면 느려지고 부정확해진다고 판단해, AI가 하는 검증은 줄이고 전체 테스트는 사람이 맡기로 했습니다.',
+      ['팀의 AI 작업 규칙','재미와 방향, 최종 플레이 경험은 사람이 확인한다'],'ChatGPT, Codex, Claude, Tripo','작업 방식 보기',
+      '../sub/ai/index.html','../../ai-practice/card.webp','#ece38a','left top'],
+    ['새내기 배움터 운영','학생회장, 두 단과대학 공동 행사',
+      '강당 입구가 하나뿐인 행사에서 붐비지 않도록 학과별 출발 시각을 나눠 진행했습니다.',
+      ['현장 진행','사회를 맡아 학과별 도착 여부를 무전으로 확인'],'공동 진행표, 강당 배치도','운영 기록 보기',
+      '../sub/council/index.html','../../student-council/retreat-hall-card.webp','#ffcf8a','center top']
+  ];
+  // 개발 묶음의 제작 과정 사례. 커튼콜 대기실 일이라 커튼콜 카드 옆에 두고, 관리 카드처럼 그 기록이 있는 쪽으로 간다.
+  const processCase=['맵 제작 방식 개선','커튼콜 대기실',
+    '구조물이 맞닿는 곳의 틈을 발견해, AI 코딩 도구 Codex에 의도한 배치인지부터 묻고 전체를 점검하게 했습니다.',
+    ['자동 검사','외형을 떼었다 붙여도 배치가 유지된 구조물 원본 289종'],'Unity, Codex','제작 과정 보기',
+    '../sub/map/index.html','../../map-process/card.webp','#a9e58f','center top'];
+  const groupOf=text=>el('h3','work-group',text);
+  const buildGroup=groupOf('프로젝트 개발'), manageGroup=groupOf('프로젝트 관리'), manageGrid=el('div','work-grid manage-grid');
+  const linkedCard=([name,role,story,[mark,result],tools,action,href,art,color,crop],id)=>{
+    const card=el('article','work-tile linked-tile'),open=link('',href);
+    card.style.setProperty('--accent',color);
+    open.className='work-story';
+    const picture=el('img');
+    picture.src=art;picture.alt='';picture.loading='lazy';picture.decoding='async';
+    if(crop)picture.style.objectPosition=crop;
+    const scene=el('span','tile-art');
+    scene.append(picture);
+    const caption=el('div','tile-caption'),title=el('h3','',name),outcome=el('p','tile-result');
+    title.id=id;
+    outcome.append(el('b','',mark),el('span','',result));
+    caption.append(el('span','tile-credit',role),title,el('p','',story),outcome);
+    open.append(scene,caption);
+    open.setAttribute('aria-label',name+', '+action);
+    card.setAttribute('aria-labelledby',title.id);
+    // 아래 줄의 글자는 같은 곳으로 가는 눈에 보이는 안내다. 건너뛰기 순서와 읽어 주기에는 위 링크 하나만 남긴다.
+    const foot=el('footer','tile-foot'),go=link(action,href);
+    go.className='work-inspect';go.tabIndex=-1;go.setAttribute('aria-hidden','true');
+    foot.append(el('span','',tools),go);
+    card.append(open,foot);return card;
+  };
+  managed.forEach((item,i)=>manageGrid.append(linkedCard(item,'manage-title-'+i)));
+  devTiles[0].after(linkedCard(processCase,'process-title-0'));
+  // 카드 제목은 묶음 제목(h3) 아래 단계로 읽히게 한다
+  all('.tile-caption h3',grid).concat(all('.tile-caption h3',manageGrid)).forEach(h=>h.setAttribute('aria-level','4'));
+  grid.before(buildGroup);grid.after(manageGroup,manageGrid);
+  const workGroups=[buildGroup,manageGroup,manageGrid];
 
   // One native player for every clip. Keep its dimensions identical to the poster.
   const deck=el('div','work-player'), film=el('video','work-film');
@@ -289,7 +347,7 @@ if(document.documentElement.classList.contains('orbit')){
     if(previous===String(i)&&spotlight.childElementCount)return;
     read.reset(spotlight);
     stopWorkFilm();
-    grid.hidden=true;
+    grid.hidden=true;workGroups.forEach(g=>g.hidden=true);
     galleryBack.hidden=chooser.hidden=spotlight.hidden=false;
     choose(options,i);
     work.dataset.feature=i;
@@ -395,7 +453,7 @@ if(document.documentElement.classList.contains('orbit')){
     spotlight.replaceChildren();
     work.style.setProperty('--project-hue','#aacaff');
     galleryBack.hidden=chooser.hidden=spotlight.hidden=true;
-    grid.hidden=false;
+    grid.hidden=false;workGroups.forEach(g=>g.hidden=false);
   }
   compareWorks();
 
