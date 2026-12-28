@@ -119,8 +119,7 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
         '추락이 집중된 회전 톱 구간의 우선 검토'
       ];
       all('.iterations article p',page).forEach((p,j)=>p.textContent=captions[j]);
-      $('.svq',page).textContent='다음 목표 인지에 관한 별도 설문, 두 회차의 문항과 응답 척도 차이에 유의';
-      $('.forms summary',page).textContent='다음 목표에 대한 긍정 응답, 첫 설문 12명 중 1명, 마지막 설문 10명 중 7명　설문 원본 보기';
+      $('.svq',page).textContent='첫 테스트 설문 문항: 플레이 중 다음에 무엇을 해야 하는지 얼마나 알 수 있었나요?';
     }
     // The interactive survey above already includes the same two images and responses.
     if(i!==2)$('.pts',page).after(original);
@@ -152,11 +151,6 @@ window.restoreAbilities=({src,read,button,el,choose,$,all})=>{
     const points=el('ul','skill-cases');
     for(const [k,v] of notes){const li=el('li',''),row=el('span','note-row');row.append(el('b','',k),v);li.append(row);points.append(li);}
     text.append(points);
-    if(i===2){
-      const survey=el('p','ability-survey','별도 설문, 다음 목표를 알 수 있었다');
-      survey.append(el('strong','','첫 설문 12명 중 1명, 마지막 10명 중 7명'));
-      text.append(survey);
-    }
     const actions=el('div','inline-actions'),see=el('a','action-link','커튼콜 기획서');
     see.href=projectURL;
     actions.append(see,more);text.append(actions);

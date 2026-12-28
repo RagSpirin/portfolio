@@ -5,7 +5,7 @@ import {finishCloseup} from './patina.js';
 // Each model is bound to the original card, not its current screen position.
 const collections={
   skills:['tokens','주요 역량',['길을 밝히는 등불','협동 게임패드','테스트 피드백','팀 깃발','빛의 프리즘']],
-  career:['tokens','경력과 경험',['탐험가의 배낭','QA 손노트와 연필','학사모와 졸업장','군번줄']],
+  career:['tokens','경력과 경험',['탐험가의 배낭','QA 수첩과 연필','학사모와 졸업장','군번줄']],
   play:['culture','플레이 기록',['초록빛 루피','붉은 도트 하트','리바이어던 도끼와 오메가','20면체 주사위','황무지의 볼트 금고문','파워스타와 스타구슬']],
   film:['culture','영화와 시리즈',['데스 스타','Br과 Ba','콘티넨탈 금화','거꾸로 선 자유의 여신상','철왕좌','트로이 목마']],
   read:['reading','독서 노트',['맞물리는 블록','아케이드 게임기','디지털 생명체','범고래와 달','아이디어 수첩','주의와 기억','판단의 저울','밧줄과 닻']]

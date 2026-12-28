@@ -3,17 +3,17 @@ function mountExperience({src,read,button,el,copyOf,$,all,interest}){
   const entries=[
     {
       title:'디벨로켓 게임기획자과정 38기',
-      summary:'방탈출, RPG, 커튼콜 세 프로젝트에서 팀장을 맡아 의견을 조율하고 진행 상황을 공유해 공로상을 받았습니다.',
+      summary:'방탈출, RPG, 커튼콜 세 프로젝트의 팀장. 의견을 조율하고 진행 상황을 꾸준히 공유한 일로 받은 공로상',
       details:'팀 프로젝트', link:'공로상 보기'
     },
     {
       title:'펄어비스, 붉은사막 QA',
-      summary:'퀘스트가 멈췄을 때와 정상 진행됐을 때의 조작을 비교하고, 오류를 재현하는 순서를 Jira에 기록했습니다.',
-      details:'업무와 손노트', link:'QA 기록 보기'
+      summary:'퀘스트가 멈췄을 때와 정상 진행됐을 때의 조작을 비교해, 오류를 재현하는 순서를 Jira에 기록',
+      details:'업무와 재현 과정', link:'QA 기록 보기'
     },
     {
       title:'한양대학교 ERICA 소프트웨어융합대학 학생회장',
-      summary:'1,800명 규모의 새내기 배움터를 총괄하며 2박 3일 일정을 65개 항목의 진행표로 정리했습니다.',
+      summary:'1,800명 규모의 새내기 배움터 총괄. 2박 3일 일정을 65개 항목으로 나눈 진행표 작성',
       details:'학력과 수상', link:'학생회 활동'
     },
     {title:'해병대 만기전역',details:'병역'}
@@ -50,18 +50,18 @@ function mountExperience({src,read,button,el,copyOf,$,all,interest}){
       row.classList.add('qa-job');
       $('.cw',body).textContent='붉은사막 QA 아르바이트, 3개월, 계약 기간 만료';
       const proof=el('div','qa-record');
-      proof.append(el('h3','','노션 일지 53편, 손노트 100쪽 이상'),
-        el('p','','진행이 멈춘 장면에서 입력을 바꿔 가며 확인한 결과를 손노트에 기록했습니다. 여러 차례 재시작한 뒤에야 진행된 경우도 따로 표시했습니다.'),
-        el('p','','12월 18일에는 제가 여러 번 재현한 오류를 담당자가 더 짧은 경로로 시연해 주셨습니다. 저는 이슈를 Jira에 등록하면서, 동료가 같은 현상을 확인하려면 어떤 단계가 반드시 필요한지 배웠습니다.'));
+      proof.append(el('h3','','오류를 재현하고 등록한 과정'),
+        el('p','','진행이 멈춘 장면에서 입력을 바꿔 가며 확인하고 결과를 나란히 기록. 여러 차례 재시작한 뒤에야 진행된 경우는 따로 표시'),
+        el('p','','여러 번 재현한 오류를 담당자가 더 짧은 경로로 시연해 준 날, 이슈를 Jira에 등록하며 배운 것은 동료가 같은 현상을 확인하는 데 꼭 필요한 단계'));
       const gallery=el('div','qa-gallery');
-      for(const [id,caption] of [['02','퀘스트 재현과 재검증'],['04','Jira 이슈 등록과 확인']]){
-        const base='../../qa-journal/notes/',file=id+'.webp?v=privacy-7';
+      for(const [id,caption] of [['repro','조작을 바꿔 가며 비교'],['report','재현 순서를 줄여 Jira에 등록']]){
+        const file='../../qa-journal/process-'+id+'.webp';
         const photo=el('a','zm'),im=el('img','');
-        photo.href=base+file;im.src=base+'thumb-'+file;im.alt=caption+' 손노트 공개본';im.loading='lazy';
+        photo.href=file;im.src=file;im.alt=caption+'. 맡았던 절차를 일반화해 정리한 그림';im.loading='lazy';
         photo.append(im,el('span','',caption+'　⤢'));gallery.append(photo);
       }
       const journal=$('.lk',body);
-      journal.replaceChildren('QA 근무 기록 보기 ↗',el('small','','공개 자료　일지 목록 19편, 사례 5건, 업무 정보를 가린 사진 6장'));
+      journal.replaceChildren('QA 근무 기록 보기 ↗',el('small','','업무 정보 없이 절차만 일반화해 정리'));
       proof.append(gallery,journal);
       $('.cw',body).after(proof);
     }
@@ -72,7 +72,7 @@ function mountExperience({src,read,button,el,copyOf,$,all,interest}){
     if(entry.summary)info.append(el('span','',entry.summary));
     if(i===1){
       const archive=el('div','qa-archive');
-      archive.append(el('b','','노션 일지 53편'),el('b','','손노트 100쪽 이상'),el('b','','공개 사례 5건'));
+      archive.append(el('b','','오류 재현'),el('b','','Jira 등록'),el('b','','더빙 검수'));
       info.append(archive);
     }
     const actions=el('div','role-actions');

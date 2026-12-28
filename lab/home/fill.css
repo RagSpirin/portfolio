@@ -15,16 +15,26 @@
 .folio #career .bio:has(.bio-shot)>.fold{grid-row:2;grid-column:1/-1;min-width:0}
 /* 구역 제목과 같은 선반 이름은 숨김 */
 .folio :is(#media.films-only,#books) .shelf-name{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* 프로젝트: 커튼콜을 넓게, 나머지 셋은 한 줄. 카드마다 결과 한 줄 */
+/* 프로젝트: 첫 줄은 커튼콜을 넓게 두고 그 옆에 커튼콜 대기실의 제작 과정 사례, 둘째 줄에 나머지 셋. 카드마다 결과 한 줄 */
 @media(min-width:901px){
   .folio #projects .work-grid.lead-first{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .folio #projects .work-grid.lead-first>.work-tile:first-child{grid-column:1/-1}
+  .folio #projects .work-grid.lead-first>.work-tile:first-child{grid-column:span 2}
+  .folio #projects .work-grid.manage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .folio #projects .work-grid.lead-first>.work-tile:first-child .work-story{min-height:clamp(260px,40svh,400px)}
   .folio #projects .work-grid.lead-first>.work-tile:first-child .tile-caption p{max-width:60ch}
-  .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-caption h3{font-size:clamp(21px,1.6vw,26px)}
-  .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-caption p:not(.tile-result){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
-  .folio #projects .work-grid.lead-first>.work-tile:not(:first-child) .tile-foot{font-size:13px}
+  .folio #projects :is(.work-grid.lead-first>.work-tile:not(:first-child),.manage-grid>.work-tile) .tile-caption h3{font-size:clamp(21px,1.6vw,26px)}
+  .folio #projects :is(.work-grid.lead-first>.work-tile:not(:first-child),.manage-grid>.work-tile) .tile-caption p:not(.tile-result){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+  .folio #projects :is(.work-grid.lead-first>.work-tile:not(:first-child),.manage-grid>.work-tile) .tile-foot{font-size:13px}
 }
+/* 두 묶음(12/26 형락 님: 프로젝트 관리와 프로젝트 개발 구분). 묶음 제목은 책과 영화 선반 이름과 같은 글자 */
+:root.orbit.folio #projects .work-group[hidden]{display:none!important}
+.folio #projects .work-group{display:flex;align-items:center;gap:14px;margin:0;font-size:clamp(15px,1.12vw,17px);font-weight:680;letter-spacing:-.02em;line-height:1.3;color:rgb(var(--k05))}
+.folio #projects .work-group::after{content:"";flex:1;height:1px;background:rgb(var(--k00) / 0.149)}
+.folio #projects .work-grid+.work-group{margin-top:clamp(8px,1.4svh,16px)}
+/* 관리 카드의 그림은 문서 화면이라 밝다. 카드를 조금 높여 위쪽에 화면을 남기고, 글자가 놓이는 자리는 어둡게 덮는다 */
+.folio #projects .manage-grid .work-story{min-height:clamp(214px,33svh,262px)}
+.folio #projects .manage-grid .tile-art::after{background:linear-gradient(0deg,rgb(10 16 33) 0%,rgb(10 16 33) 64%,rgb(10 16 33 / .97) 69%,rgb(10 16 33 / .3) 87%,rgb(10 16 33 / .12) 100%)!important}
+.folio #projects a.work-inspect{text-decoration:none}
 .folio #projects .tile-caption p.tile-result{display:flex;gap:8px;align-items:baseline;margin-top:10px;padding-top:9px;border-top:1px solid rgb(var(--k00) / 0.169);font-size:14px;line-height:1.45;color:rgb(var(--k00))}
 .folio #projects .tile-result b{flex:none;font-size:13px;font-weight:700;color:var(--accent)}
 .folio #projects .tile-result span{font-weight:600}
@@ -183,3 +193,23 @@ body{zoom:var(--page-zoom,1)}
 /* 배율이 걸린 화면에서는 브라우저의 스크롤 고정이 펼친 칸 아래쪽을 붙잡아, 소품 보기처럼 늦게 커지는 칸에서 화면이 칸 높이만큼 튄다.
    누른 단추 위치는 expand.js 의 pin() 이 지키므로 홈에서는 스크롤 고정을 끈다. */
 :root.folio{overflow-anchor:none}
+
+/* 12/28: 3D 주소가 막혀도 옛 목차 윤곽(.mats)이 지금 목차 뒤에 겹치지 않게 한다 */
+:root.orbit.folio .mats{display:none!important}
+/* 12/28: 관리 카드는 화면 자료를 글로 덮지 않는다. 위는 실제 화면, 아래는 설명 */
+.folio #projects .manage-grid .work-story{display:grid;grid-template-rows:auto 1fr;align-items:start;min-height:0;padding:0}
+.folio #projects .manage-grid .tile-art{position:relative;inset:auto;z-index:0;height:clamp(150px,24svh,196px);border-bottom:1px solid rgb(var(--k00) / .14)}
+.folio #projects .manage-grid .tile-art::after{background:linear-gradient(0deg,rgb(10 16 33 / .28),transparent 34%)!important}
+.folio #projects .manage-grid .tile-caption{padding:clamp(14px,1.2vw,20px) clamp(14px,1.5vw,24px) clamp(14px,1.3vw,20px)}
+.folio #projects .manage-grid .tile-caption p{max-width:none}
+
+/* 좁은 화면: 감상 글, 영화 소개, 이력이 여러 칸으로 쪼개져 글줄이 두세 자씩 끊기던 곳. 표지와 정보는 나란히, 긴 글은 전체 폭 */
+@media(max-width:660px){
+  :root.folio body #media .profile-row.cinema-row,
+  :root.folio body #books .medium-head,
+  :root.folio body #career .cr>.bio{grid-template-columns:minmax(0,1fr)}
+  :root.folio body #media .cinema-row>*,
+  :root.folio body #books .medium-head>*,
+  :root.folio body #career .cr>.bio>*{grid-column:1/-1;grid-row:auto}
+  :root.folio body .review .review-body>.review-lines{grid-column:1/-1}
+}

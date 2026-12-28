@@ -84,9 +84,9 @@ if (document.documentElement.classList.contains('orbit')) {
       });
       pts.replaceWith(box);
       const extra=document.createElement('details');extra.className='forms';
-      extra.innerHTML='<summary>다음 목표를 알 수 있었나요?　1차와 3차 설문 원본 보기</summary>';
+      extra.innerHTML='<summary>다음 목표를 알 수 있었나요?　1차 설문 원본 보기</summary>';
       extra.append(get('.sv',detail));detail.append(extra);
-      get('.svq',detail).textContent='첫 설문과 마지막 설문의 긍정 응답입니다. 외줄 완주 기록과는 별개의 질문입니다.';
+      get('.svq',detail).textContent='첫 설문의 응답입니다. 외줄 완주 기록과는 별개의 질문입니다.';
       proof(detail,'전체 테스트 기록과 리허설 기획','../cc/index.html');
     }
     if(i===3)proof(detail,'1,800명 행사 진행 기록','../sub/council/index.html');

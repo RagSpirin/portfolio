@@ -6,7 +6,7 @@
 
   // 경력 줄마다 근거 그림 한 장(누르면 크게)
   const SHOTS = [
-    ['펄어비스', '../../qa-journal/notes/thumb-02.webp?v=privacy-7', '../../qa-journal/notes/02.webp?v=privacy-7', '퀘스트 재현과 재검증 손노트 공개본'],
+    ['펄어비스', '../../qa-journal/process-repro.webp', '../../qa-journal/process-repro.webp', '조작을 바꿔 가며 오류를 재현한 과정. 일반화해 정리한 그림'],
     ['디벨로켓', '../../assets/develrocket-award.webp', '../../assets/develrocket-award.webp', '디벨로켓 공로상 상장'],
     ['한양대학교', '../../student-council/weekly-meeting.webp?v=face-edit-3', '../../student-council/weekly-meeting.webp?v=face-edit-3', '학생회 주간 회의']
   ];
@@ -61,9 +61,9 @@
 
   // 프로젝트 카드마다 결과 한 줄(각 상세 쪽에 적힌 숫자 그대로)
   const RESULTS = {
-    '커튼콜': ['플레이테스트', '다시 하고 싶다는 응답 11명 중 3명 → 12명 중 11명'],
+    '커튼콜': ['플레이테스트', '마지막 테스트에서 다시 하고 싶다는 응답 8명 중 8명'],
     'Doll Eye Pinball': ['웹 빌드', '기획한 수리부품 4종 중 3종을 적용해 제출'],
-    'G’olem': ['이용자 설문', '대학생 53명 중 49명이 창 전환을 불편하다고 답한 문제에서 출발, 대회 입상과 U300 선정'],
+    'G’olem': ['이용자 설문', '설문 응답 53명 중 49명이 공략을 찾느라 화면을 전환할 때 불편을 느낀다고 답변, 대회 입상과 U300 선정'],
     '갓 오브 워': ['분석 방법', '공식 전투 영상을 1.4초부터 2.7초까지 네 장면으로 나눠 투척과 회수를 분석']
   };
   function projectResults() {

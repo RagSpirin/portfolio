@@ -159,7 +159,7 @@
       ['탐험 안내','village-concept','가까운 마을로 가는 길을 물어보는 화면 시안입니다.','interface'],
       ['초반 안내','first-steps-concept','게임을 처음 접한 사람이 다음 행동을 물어볼 수 있는 화면 시안입니다.','interface'],
       ['알림','flow-alert','진행을 방해하지 않도록 알림이 뜨는 위치를 정했습니다.','hints'],
-      ['설문 결과','survey-priorities','대학생 53명에게 게임 특화 AI를 선택할 때 중요하게 생각하는 기준을 물었습니다. 복수 응답 문항입니다.','problem']
+      ['설문 결과','survey-priorities','설문 응답자 53명에게 게임 특화 AI 어시스트를 이용한다면 어떤 부분이 가장 중요한지 물었습니다. 복수 응답 문항입니다.','problem']
     ]]
   ];
   const scenes = $('#scenes'), choices = $('.scene-select',scenes),slot = $('.scene-slot',scenes);

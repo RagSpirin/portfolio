@@ -38,7 +38,7 @@
     ['슈퍼 마리오 갤럭시', ['핀볼의 웨이브 설계', '../sub/pinball/index.html']],
     ['브루탈리스트', ['커튼콜의 공간과 조명', '../cc/index.html']],
     ['라프 코스터의 재미이론', ['커튼콜의 리허설 설계', '../cc/index.html']],
-    ['베르나르 베르베르의 상상력 사전', ['QA 때 쓴 손노트', '../sub/qa/index.html']]
+    ['베르나르 베르베르의 상상력 사전', ['QA 근무 기록', '../sub/qa/index.html']]
   ]);
   const groups = [
     {key:'games', name:'게임', start:0},

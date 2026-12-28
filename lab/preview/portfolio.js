@@ -188,7 +188,7 @@
       credit:'2~4인 협동 탈출 게임  ·  팀장  ·  Unity',
       blurb:'서커스 단원들이 함께 묘기를 부려 공장을 탈출하는 게임입니다. 4인 팀을 이끌며 외줄타기와 인간 대포의 규칙을 설계하고, 마지막 탈출 구간을 직접 만들었습니다.',
       action:'기획 과정 보기',glow:'#859bff',
-      source:['기획서 원본 ↗','https://drive.google.com/drive/folders/1nY7pFpd959c3cjdBxQ5fDnqlyLNOH_pG']
+      source:['컨셉 기획서 원본 ↗','https://drive.google.com/file/d/1kSnF70bFovhWSt7bgkZG6gKDMSUM5rCb/view']
     },{
       credit:'핀볼 로그라이트  ·  3인 팀 PM  ·  Godot',
       blurb:'인형의 유리눈을 튕겨 장난감을 수리하는 게임입니다. 처음엔 서로 다른 종류의 부품을 맞혀야 했는데, 첫 판엔 단추뿐이었습니다. 그래서 위치가 다른 단추 두 개를 맞혀도 수리되게 바꿨습니다.',
@@ -205,13 +205,13 @@
       action:'서비스 기획 보기',glow:'#a9b0ff',
       jump:['사용 흐름 보기','#flow']
     },{
-      credit:'붉은사막  ·  QA 아르바이트  ·  근무일지 53편',
+      credit:'붉은사막  ·  QA 아르바이트  ·  오류 재현',
       blurb:'제가 여러 단계를 거쳐 재현한 퀘스트 오류를 담당자분은 버튼 몇 번으로 보여 주셨습니다. 그 뒤로는 꼭 필요한 조작만 추려서 Jira에 적었습니다.',
-      action:'QA 근무일지 보기',glow:'#cbb8a0',
+      action:'QA 근무 기록 보기',glow:'#cbb8a0',
       jump:['업무에서 배운 점','#lessons-title']
     },{
       credit:'한양대학교 ERICA  ·  소프트웨어융합대학 학생회장',
-      blurb:'두 단과대학이 함께 연 1,800명 규모의 새내기 배움터를 총괄했습니다. 마지막 날엔 무대에 오르기 직전까지 무전으로 학과별 도착 상황을 확인하고 사회를 봤습니다.',
+      blurb:'두 단과대학이 함께 연 1,800명 규모의 새내기 배움터를 총괄했습니다. 입구 하나로 사람이 몰리지 않게 학과별 출발 시각을 나누고, 담당자끼리 연락할 시점을 진행표에 적었습니다.',
       action:'학생회 활동 보기',glow:'#ffa279',
       jump:['행사 준비 과정','#prep-title']
     }
@@ -261,16 +261,16 @@
         text:'처음 게임을 켜면 무엇부터 물어봐야 할지도 막막합니다. 지금 가진 재료로 할 수 있는 일을 먼저 보여 주고, 왜 그 순서가 좋은지도 읽을 수 있게 구성했습니다.'},
       {...still('알림 시안','golem/flow-alert','화살 부족과 가방 용량 알림의 표시 위치'),section:'#scene-2',
         text:'가방이 가득 찼다는 사실은 묻기 전에 알고 싶었습니다. 왼쪽에서 공략을 읽는 중에도 알림을 놓치지 않도록 오른쪽에 한 줄로 띄웠습니다.'},
-      {...still('설문 결과','golem/survey-priorities','게임 특화 AI 선택 기준 · 대학생 53명, 복수 응답'),section:'#scene-3',
-        text:'설문에 참여한 대학생 53명 중 50명이 공략의 신뢰성을 중요하게 봤습니다. 그래서 추천 행동 옆에 지금 가진 재료와 추천 이유도 함께 보여 주기로 했습니다.'}
+      {...still('설문 결과','golem/survey-priorities','게임 특화 AI 선택 기준, 응답 53명, 복수 선택'),section:'#scene-3',
+        text:'설문에 참여한 53명 중 50명이 공략의 신뢰성을 중요하게 봤습니다. 그래서 추천 행동 옆에 지금 가진 재료와 추천 이유도 함께 보여 주기로 했습니다.'}
     ],
     qa:[
-      {name:'오류 재현',src:'../../qa-journal/notes/02.webp?v=privacy-7',alt:'퀘스트 오류 재현 및 재검증 기록 · 업무 정보 가림'},
-      {name:'Jira 기록',src:'../../qa-journal/notes/04.webp?v=privacy-7',alt:'Jira 이슈 등록과 확인 절차를 정리한 수기 노트 · 업무 정보 가림',section:'#scene-2',
+      {name:'오류 재현',src:'../../qa-journal/process-repro.webp',alt:'조작을 바꿔 오류를 재현한 과정. 일반화해 정리한 그림'},
+      {name:'Jira 기록',src:'../../qa-journal/process-report.webp',alt:'재현 순서를 줄여 Jira에 등록한 과정. 일반화해 정리한 그림',section:'#scene-2',
         text:'진행이 멈춘 때와 다음 장면으로 넘어간 때의 조작을 나란히 적었습니다. Jira에서 같은 오류가 이미 올라왔는지 찾아본 뒤, 오류가 생긴 쪽의 조작 순서를 등록했습니다.'},
-      {name:'재검수',src:'../../qa-journal/notes/06.webp?v=privacy-7',alt:'챕터 검수와 녹화 과정을 정리한 수기 노트 · 업무 정보 가림',section:'#scene-3',
+      {name:'재검수',src:'../../qa-journal/process-recheck.webp',alt:'나타나지 않은 오류를 다음 검수 목록에 남기는 과정. 일반화해 정리한 그림',section:'#scene-3',
         text:'이미 보고된 오류가 제 차례에는 나타나지 않았습니다. 가끔씩만 생길 수 있다는 설명을 듣고, 다음 검수에서 같은 구간을 다시 확인할 수 있게 기록해 뒀습니다.'},
-      {...still('웰컴 키트','qa-journal/notes/welcome-kit','펄어비스 입사 당시 받은 웰컴 키트'),section:'#index-title',
+      {...still('맡은 검수','qa-journal/process-record','세 달 동안 맡은 검수. 일반화해 정리한 그림'),section:'#index-title',
         text:'2025년 10월부터 이듬해 1월까지 붉은사막 QA로 일했습니다. 처음에는 챕터를 플레이하며 녹화했고, 나중에는 더빙 검수에 쓰일 장면을 골라 녹화했습니다.'}
     ],
     co:[
@@ -279,8 +279,8 @@
         text:'신입생이 처음 온 강당에서 바로 알아볼 수 있는 건 자기 학과 이름이었습니다. 모일 자리를 학과별로 색을 나눠 표시하고, 버스 번호는 출발할 때 따로 안내했습니다.'},
       {...still('진행표','student-council/retreat-cue-sheet','첫날 선발대 집합과 숙소 준비를 정리한 공동 진행표'),section:'#scene-2',
         text:'학과별로 강당까지 걸리는 시간이 달랐습니다. 전체 행사 시작 시각에서 거꾸로 계산해 출발 시간과 담당자끼리 연락할 시점을 65개 항목의 진행표에 적었습니다.'},
-      {...still('환영 행사','student-council/orientation-stage','신입생 환영 행사에서 마이크를 들고 진행하는 모습'),section:'#events-title',
-        text:'단과대학 학생회장으로 신입생 환영 행사를 진행했습니다. 정기 회의에서는 학과별로 열고 싶은 행사와 필요한 지원을 물어보고, 그 의견을 행사와 복지 사업에 반영했습니다.'}
+      {...still('환영 행사','student-council/orientation-stage','신입생 환영 행사 무대에 선 모습'),section:'#events-title',
+        text:'단과대학 학생회장으로 신입생 환영 행사를 함께 준비했습니다. 정기 회의에서는 학과별로 열고 싶은 행사와 필요한 지원을 물어보고, 그 의견을 행사와 복지 사업에 반영했습니다.'}
     ]
   };
   const reel=one('.reel'),openMedia=one('#media-open'),footage=one('.footage');
@@ -553,11 +553,10 @@
       const survey=figure,more=create('details'),summary=create('summary','게임 전체 설문과 플레이어 의견 보기');
       summary.className='skill-survey-q';
       summary.style.cursor='pointer';
-      one('figcaption',survey).textContent='두 설문은 질문과 선택지가 달라 응답 비율을 직접 비교하기 어렵습니다. 이미지를 누르면 원문을 볼 수 있습니다.';
+      one('figcaption',survey).textContent='첫 테스트의 설문 응답 화면. 이미지를 누르면 원문을 볼 수 있습니다.';
       one('.skill-survey-q',survey).textContent='플레이 중 다음에 할 일을 알 수 있었다고 답한 인원';
       const totals=all('.skill-survey-num',survey);
       totals[0].textContent='첫 테스트 12명 중 1명';
-      totals[1].textContent='마지막 테스트 10명 중 7명';
       const replay=create('a','세 차례의 테스트에서 다시 플레이하고 싶다고 답한 인원 보기 →');
       replay.href=links[0].href+'#overview';
       replay.className='skill-survey-num';
