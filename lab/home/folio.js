@@ -283,7 +283,12 @@ if(document.documentElement.classList.contains('orbit')){
   // 카드 제목은 묶음 제목(h3) 아래 단계로 읽히게 한다
   all('.tile-caption h3',grid).concat(all('.tile-caption h3',manageGrid)).forEach(h=>h.setAttribute('aria-level','4'));
   grid.before(buildGroup);grid.after(manageGroup,manageGrid);
-  const workGroups=[buildGroup,manageGroup,manageGrid];
+  // AI 활용 역량 쪽으로 가는 한 줄. 카드가 아니라 묶음 끝의 안내로 둔다.
+  const abilityLink=link('','../sub/ai-work/index.html');
+  abilityLink.className='ability-link';
+  abilityLink.append(el('b','','AI 활용 역량'),el('span','','게임, 리소스, 웹 제작에서 직접 정한 일과 AI에게 맡긴 일'),el('i','','페이지 보기'));
+  manageGrid.after(abilityLink);
+  const workGroups=[buildGroup,manageGroup,manageGrid,abilityLink];
 
   // One native player for every clip. Keep its dimensions identical to the poster.
   const deck=el('div','work-player'), film=el('video','work-film');

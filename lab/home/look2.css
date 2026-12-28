@@ -49,3 +49,12 @@
 :root.l2 :is(#media,#books) :is(.shelf-count,.overline){color:var(--l2-accent)!important}
 :root.l2 :is(#media,#books) .pk img{outline-color:var(--l2-accent)!important}
 :root.l2 :is(#media,#books) .review::before{background-color:var(--l2-accent)!important;box-shadow:none!important}
+
+/* 관리 묶음 끝에서 AI 활용 역량 쪽으로 가는 한 줄 */
+.ability-link{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin:18px 0 14px;padding:16px 0 0;border-top:1px solid rgb(188 214 255/.2);color:#f5f7ff;text-decoration:none}
+.ability-link[hidden]{display:none}
+.ability-link b{font-size:17px;font-weight:700;letter-spacing:-.03em}
+.ability-link span{flex:1 1 280px;font-size:14.5px;color:#c6d5f7}
+.ability-link i{font-style:normal;font-size:14px;font-weight:620;color:#f5f7ff;padding:8px 16px;border:1px solid rgb(188 214 255/.32);border-radius:999px;background:rgb(207 222 255/.063)}
+.ability-link:is(:hover,:focus-visible) i{border-color:#afe1ff;background:rgb(175 225 255/.14)}
+@media print{.ability-link{display:none}}
