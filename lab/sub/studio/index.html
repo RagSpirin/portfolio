@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko"><head><script>if(location.pathname.endsWith('/lab/sub/studio'))history.replaceState(history.state,'',location.pathname+'/'+location.search+location.hash)</script><base href="../../../studio-os/"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio OS, 주형락이 기획하고 AI로 구현한 팀 관리 사이트</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Studio OS, 주형락이 기획하고 AI로 구현한 팀 관리 사이트">
+<meta property="og:description" content="커튼콜 팀이 Jira와 Confluence 대신 작업과 문서를 올려 두는 팀 관리 사이트. 기획과 운영 방식은 직접 정하고 구현은 AI 코딩 도구에 맡겼습니다">
+<meta property="og:image" content="https://ragspirin.github.io/portfolio/lab/og/studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../typography.css"><link rel="stylesheet" href="../resume.css"><link rel="stylesheet" href="../projects.css"><link rel="stylesheet" href="../portfolio-color.css"><meta name="description" content="커튼콜 팀이 Jira와 Confluence 대신 작업과 문서를 올려 두는 팀 관리 사이트. 기획과 운영 방식은 직접 정하고 구현은 AI 코딩 도구에 맡겼습니다"><link rel="stylesheet" href="../portfolio-finish.css"><link rel="stylesheet" href="../lab/sub/case.css"><link rel="stylesheet" href="../resume-navigation.css"><link rel="stylesheet" href="../claude-polish.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../lab/cc/cc.css"><link rel="stylesheet" href="../lab/sub/sub.css"><link rel="stylesheet" href="../lab/cc/light.css"><link rel="stylesheet" href="../lab/home/topbar.css"><link rel="stylesheet" href="../lab/sub/glass.css">
+<link rel="stylesheet" href="../lab/preview/sky.css">
+<script src="../lab/scale.js"></script><link rel="stylesheet" href="../lab/sub/scene-lead.css">
+<script defer src="../lab/sub/scene-lead.js"></script>
+<script defer src="../lab/preview/proximity.js"></script>
+<link rel="stylesheet" href="../lab/home/motion.css">
+<link rel="stylesheet" href="../lab/sub/materials.css">
+<link rel="stylesheet" href="../lab/reels/polish.css"><script defer src="../lab/reels/motion.js" data-titles="section h2" data-items="figure.shot, section > figure, .shots figure"></script>
+</head><body class="studio-page case-page" data-page="studio" data-kit="studio" data-top=".summary" data-pics="main img" data-wide="main"><canvas id="bg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>Studio OS</em><b></b><i><u></u></i></p>
+<header class="resume-navigation" id="scene-header"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../lab/preview/index.html"><span aria-hidden="true">←</span> 이력서</a><nav class="sl-pages" aria-label="작업과 경험 목록"><a href="../lab/cc/index.html">커튼콜</a><a href="../lab/sub/map/index.html">맵 제작</a><a href="../lab/sub/pinball/index.html">핀볼</a><a href="../lab/sub/axe/index.html">전투 분석</a><a href="../lab/sub/golem/index.html">G’olem</a><a href="../lab/sub/qa/index.html">QA 기록</a><a href="../lab/sub/council/index.html">학생회</a><a href="../lab/sub/studio/index.html" aria-current="page">Studio OS</a><a href="../lab/sub/ai/index.html">AI 활용</a></nav><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
+<section id="scene-lead" aria-label="Studio OS 주요 화면">
+  <div class="sl-dark"><div class="sl-box">
+    <div class="sl-line"><span class="sl-label">팀 업무 관리 사이트</span><span>커튼콜 4인 팀</span></div>
+    <div class="sl-stage">
+      <div class="sl-left">
+        <div class="sl-stack">
+      <figure id="sl-still-0" aria-hidden="false">
+        <button class="sl-media sl-paper" type="button" aria-label="작업 보드의 카드. 크게 보면 보드 전체 확대"><img data-fit="width" src="board-cards.webp" data-full="board.webp" alt="작업 보드의 카드 두 장. 작업 분야와 우선순위, 진행 상태가 보이고 제목과 번호, 일정은 가린 화면" fetchpriority="high"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>작업 보드의 카드. 제목과 번호, 일정은 회색으로 가림</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-1" aria-hidden="true" inert>
+        <button class="sl-media sl-paper" type="button" aria-label="대시보드, 현재 목표와 담당 작업 확대"><img data-fit="width" src="dashboard-lead.webp" data-full="dashboard.webp" alt="대시보드, 현재 목표와 담당 작업" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>대시보드. 목표 내용과 일정, 작업 제목은 회색으로 가림</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-2" aria-hidden="true" inert>
+        <button class="sl-media sl-paper" type="button" aria-label="팀 문서, 문서 목록과 작업 노트 확대"><img data-fit="width" src="docs-lead.webp" data-full="docs.webp" alt="팀 문서, 문서 목록과 작업 노트" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>팀 문서의 목록과 작업 노트. 문서 제목은 회색으로 가림</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+      <figure id="sl-still-3" aria-hidden="true" inert>
+        <button class="sl-media sl-paper" type="button" aria-label="로드맵, 마일스톤의 목표일과 작업 영역별 진행률 확대"><img data-fit="width" src="roadmap-lead.webp" data-full="roadmap.webp" alt="로드맵, 마일스톤의 목표일과 작업 영역별 진행률" fetchpriority="low"><span class="sl-zoom" aria-hidden="true">⤢</span></button>
+        <figcaption><span>로드맵의 마일스톤과 작업 영역. 내용과 날짜는 회색으로 가림</span><button type="button" data-enlarge>크게 보기 ⤢</button></figcaption>
+      </figure>
+        </div>
+        <div class="sl-strip">
+          <h3 id="sl-strip-title">Studio OS 화면</h3>
+          <div class="sl-turn"><button type="button" data-cycle="-1" aria-label="이전 화면">←</button><button type="button" data-cycle="1" aria-label="다음 화면">→</button></div>
+        </div>
+        <div class="sl-steps" role="group" aria-labelledby="sl-strip-title">
+          <button type="button" data-step="0" aria-pressed="true" aria-controls="sl-still-0 sl-copy-0"><img src="board-cards.webp" alt=""><span>작업 보드</span></button>
+          <button type="button" data-step="1" aria-pressed="false" aria-controls="sl-still-1 sl-copy-1"><img src="dashboard-lead.webp" alt=""><span>대시보드</span></button>
+          <button type="button" data-step="2" aria-pressed="false" aria-controls="sl-still-2 sl-copy-2"><img src="docs-lead.webp" alt=""><span>팀 문서</span></button>
+          <button type="button" data-step="3" aria-pressed="false" aria-controls="sl-still-3 sl-copy-3"><img src="roadmap-lead.webp" alt=""><span>로드맵</span></button>
+        </div>
+      </div>
+      <div class="sl-right">
+        <div class="sl-kicker">Studio OS</div>
+        <div class="sl-stack" aria-live="polite" aria-atomic="true">
+      <article id="sl-copy-0" data-target="made-title" data-action="만들기 전" aria-hidden="false">
+        <h2>Jira와 Confluence에 흩어진 팀&nbsp;업무를 한곳에서&nbsp;관리하는 사이트</h2>
+        <p>협동 게임 커튼콜을 만드는 4인 팀이 작업과 문서, 회의록을 한곳에서 찾고 기록하도록 기획. 필요한 기능과 화면 구성을 정하고, 구현은 AI 코딩 도구 Codex가 담당</p>
+        <div class="sl-result"><b>개설과 이관</b>Jira의 작업과 Confluence의 문서 기록을 옮기고, 팀 사이트 개설을 이 사이트의 회의록에 기록</div>
+      </article>
+      <article id="sl-copy-1" data-target="rules-title" data-action="작업 관리 방식" aria-hidden="true" inert>
+        <h2>현재 목표와 맡은&nbsp;작업, 남은&nbsp;기간이 먼저 보이는 대시보드</h2>
+        <p>같은 작업을 보드에서는 카드형, 목록, 담당자별로 바꿔 보는 구성. 칸은 할 일, 진행 중, 검토 중, 완료 네 단계</p>
+        <div class="sl-result"><b>완료 기록 탭</b>Jira에서 옮겨 온 지난 작업은 지금 하는 작업과 섞이지 않도록 따로 보관</div>
+      </article>
+      <article id="sl-copy-2" data-target="made-title" data-action="만들기 전" aria-hidden="true" inert>
+        <h2>기획서와 회의록, 작업&nbsp;노트를 작업&nbsp;카드와 연결한 팀&nbsp;문서</h2>
+        <p>Confluence에서 옮긴 문서마다 원문으로 가는 링크 유지. 사이트에서 직접 쓰는 글은 팀에 게시하기 전까지 작성자만 보는 초안으로 자동 저장</p>
+        <div class="sl-result"><b>카드와 이어진 기록</b>작업 카드에서 그 일을 설명하는 노트를 바로 열 수 있도록 연결</div>
+      </article>
+      <article id="sl-copy-3" data-target="rules-title" data-action="작업 관리 방식" aria-hidden="true" inert>
+        <h2>마일스톤의 목표일과 진행률을 한&nbsp;화면에 모은 로드맵</h2>
+        <p>마일스톤마다 목표일과 연결된 작업 수를 함께 표시해, 남은 일을 날짜 옆에서 바로 확인하는 화면</p>
+        <div class="sl-result"><b>영역별 진행률</b>대기실, UI, 사운드처럼 게임의 어느 부분을 다루는 작업인지에 따라 따로 집계</div>
+      </article>
+        </div>
+        <div class="sl-actions"><a class="sl-jump" href="../lab/sub/studio/index.html#made-title">만들기 전 ↓</a></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="sl-box">
+    <div class="sl-dip">
+      <div><h3>직접 정한 것</h3><p>필요한 기능과 운영 방식, 화면 구성, 작업을 분류하는 기준. 팀원이 볼 사용법 문서 두 편도 함께 게시</p></div>
+      <div><h3>AI에게 맡긴 것</h3><p>화면과 서버 구현, Jira와 Confluence의 자료 이전, ChatGPT와 Claude를 사이트에 연결하는 기능. 담당은 AI 코딩 도구 Codex</p></div>
+    </div>
+    <nav class="sl-index" aria-label="상세 문서 목차"><a href="../lab/sub/studio/index.html#main">본문 읽기 ↓</a><a href="../lab/sub/studio/index.html#made-title">만들기 전</a><a href="../lab/sub/studio/index.html#process-title">제작 과정</a><a href="../lab/sub/studio/index.html#rules-title">작업 관리 방식</a><a href="../lab/sub/studio/index.html#ai-title">쓰는 방법</a></nav>
+  </div>
+  <div id="sl-view" class="sl-reader" role="region" aria-labelledby="sl-caption" hidden>
+    <div><span id="sl-caption"></span><button type="button" data-close>접기 ↑</button></div>
+    <div class="sl-screen" role="region" aria-labelledby="sl-caption" tabindex="0"></div>
+  </div>
+</section>
+<main id="main">
+  <header class="summary frame">
+    <div class="summary-heading"><p class="term">커튼콜 팀 관리 사이트</p>
+      <h1>Studio OS</h1>
+    </div>
+  </header>
+
+  <section class="before frame" aria-labelledby="made-title">
+    <header class="part-head"><h2 id="made-title">만들기 전에 직접 개설해 운영하던 Jira와 Confluence</h2></header>
+    <div class="shot-row">
+      <figure><img src="../curtaincall/assets/pm-jira-timeline.webp" width="1242" height="359" alt="Jira 타임라인. 큰 목표 일곱 개와 기간별 작업 일정 막대" loading="lazy"><figcaption><span>작업 일정을 관리하던 Jira 타임라인. 작업 이름과 날짜는 회색으로 가림</span><a href="../curtaincall/assets/pm-jira-timeline.webp" aria-label="Jira 타임라인 화면 크게 보기">크게 보기</a></figcaption></figure>
+      <figure><img src="../curtaincall/assets/pm-confluence-space.webp" width="1212" height="856" alt="Confluence 팀 스페이스 첫 화면. 도구별 쓰임과 담당 표" loading="lazy"><figcaption><span>문서를 모아 두던 Confluence 팀 스페이스. 진행 내용은 회색으로 가림</span><a href="../curtaincall/assets/pm-confluence-space.webp" aria-label="Confluence 팀 스페이스 화면 크게 보기">크게 보기</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="rules frame" aria-labelledby="rules-title">
+    <header class="part-head"><h2 id="rules-title">작업 카드를 나누는 다섯 가지 분류</h2></header>
+    <div class="rules-body">
+    <dl class="card-rules list">
+      <div><dt>마일스톤</dt><dd>언제까지 끝낼 일인지</dd></div>
+      <div><dt>작업 영역</dt><dd>대기실, UI, 사운드처럼 게임의 어디를 다루는지</dd></div>
+      <div><dt>작업 분야</dt><dd>기획, 디자인, 개발 가운데 어떤 종류의 일인지</dd></div>
+      <div><dt>에픽</dt><dd>여러 작업이 함께 향하는 큰 목표</dd></div>
+      <div><dt>작업 카드</dt><dd>구체적으로 무엇을 하는지</dd></div>
+    </dl>
+    <figure class="detail-shot"><img src="board.webp" width="1268" height="778" alt="작업 보드의 카드형 보기. 할 일, 진행 중, 검토 중, 완료 네 칸" loading="lazy"><figcaption><span>네 단계로 나눈 작업 보드. 작업 제목과 번호, 담당자, 일정은 회색으로 가림</span><a href="board.webp" data-fit="width" aria-label="작업 보드 화면 크게 보기">크게 보기</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="ai frame" aria-labelledby="ai-title">
+    <header class="part-head"><h2 id="ai-title">AI로 저장한 작업이 팀원에게 즉시 공유되기 전에 거치는 초안 검토</h2></header>
+    <ol class="save-flow">
+      <li><i>대화</i><b>초안 요청</b><p>“지금은 이 대화에만 보여 줘.” 정하지 않은 값은 AI가 채우지 않고 ‘미정’으로 표시</p></li>
+      <li><i>사람</i><b>내용 확인</b><p>제목, 담당자, 연결할 작업 확인. 같은 주제의 노트가 있으면 새로 만들지 않고 덧붙이기</p></li>
+      <li><i>MCP 연결</i><b>확인한 초안만 저장</b><p>ChatGPT나 Claude가 Studio OS에 작업 노트와 회의록 저장. 후속 작업은 겹치는지 본 뒤 고른 것만 생성</p></li>
+      <li><i>Studio OS</i><b>팀 전체에 공유</b><p>별도 게시 단계 없이 바로 공개. 응답이 끊기면 다시 보내기 전에 저장됐는지부터 조회</p></li>
+    </ol>
+    <p class="flow-note">팀에 올린 사용법 문서의 요청 예시와 운영 규칙을 순서대로 정리한 그림</p>
+    <div class="rules-body wide-right">
+    <dl class="card-rules list">
+      <div><dt>연결 권한</dt><dd>조회만 하는 권한과 작성, 수정까지 하는 권한을 분리</dd></div>
+      <div><dt>계정</dt><dd>팀원이 각자 승인해 자기 계정으로 연결</dd></div>
+      <div><dt>사용법</dt><dd>열한 개 화면의 사용법을 견본 화면과 번호로 설명하는 가이드</dd></div>
+      <div><dt>알림</dt><dd>사이트의 알림은 팀이 쓰는 Discord로 전달</dd></div>
+    </dl>
+    <figure class="wide-shot"><img src="guide.webp" width="1568" height="778" alt="Studio OS 가이드. 기본 사용법과 ChatGPT, Claude 연결 탭, 화면별 사용법 열한 개" loading="lazy"><figcaption><span>기본 사용법과 AI 연결 방법을 모은 가이드. 견본 화면의 작업 정보도 회색으로 가림</span><a href="guide.webp" data-fit="width" aria-label="가이드 화면 크게 보기">크게 보기</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="process frame" aria-labelledby="process-title">
+    <header class="part-head"><h2 id="process-title">첫 제안부터 개설 완료를 기록한 날까지 달력으로 8일</h2></header>
+    <dl class="card-rules list">
+      <div><dt>1일째</dt><dd>팀 관리 사이트 제안, 같은 날 첫 판을 클라우드 서비스 Cloudflare Workers에 배포</dd></div>
+      <div><dt>6일째</dt><dd>Jira와 Confluence의 자료 이전, AI 연결로 글을 저장하는 기능 시험</dd></div>
+      <div><dt>8일째</dt><dd>팀 사이트 개설 완료를 회의록에 기록. Confluence가 아닌 이 사이트에서 쓴 회의록</dd></div>
+    </dl>
+    <p class="part-intro">화면과 문서 편집기, 서버와 저장소 구현은 Codex. 쓴 도구는 React, ProseMirror, Cloudflare Workers, SQLite</p>
+  </section>
+</main>
+<footer class="resume-end" id="scene-end"><nav class="sl-box" aria-label="다른 작업">
+    <a href="../lab/sub/council/index.html">← 이전　학생회</a>
+    <div><a href="../lab/sub/studio/index.html#scene-lead">처음으로 ↑</a><a class="sl-back-home" href="../lab/preview/index.html">이력서</a></div>
+    <a href="../lab/sub/ai/index.html">다음　AI 활용 →</a>
+  </nav></footer>
+<script type="module" src="../lab/home/bg.js"></script><script type="module" src="../lab/sub/theme.js"></script><script src="../lab/home/aura.js" defer></script><script src="../lab/home/topbar.js" defer></script><script src="../lab/home/motion.js" defer></script>
+</body></html>

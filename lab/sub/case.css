@@ -1,0 +1,241 @@
+/* 사례 쪽(Studio OS, AI 활용과 작업 방식, 맵 제작 방식 개선) 본문. 틀, 글자색, 머리줄과 첫 장면은 lab/sub 공용 CSS 가 맡고 여기는 본문의 배치만 둔다. */
+.case-page main figure{margin:0}
+.case-page main figure img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.case-page main figcaption{margin-top:9px;font-size:14px;line-height:1.55;color:var(--sub)}
+.case-page main figcaption:has(a){display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+.case-page .term{margin:0;font-size:15px;font-weight:650;line-height:1.6}
+.case-page .summary{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,44px);align-items:center;padding-block:56px}
+.case-page .summary h1{margin:10px 0 16px;font-size:clamp(44px,5.4vw,76px);line-height:1.05;letter-spacing:-.04em}
+.case-page main>section{padding-block:44px;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.case-page .part-head h2{margin:3px 0 0;font-size:clamp(26px,2.2vw,34px);line-height:1.3;letter-spacing:-.03em}
+.case-page .part-intro{max-width:44em;margin:14px 0 26px;font-size:16px;line-height:1.75;color:var(--sub)}
+.case-page .part-head+.shot-row{margin-top:24px}
+.case-page .shot-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(22px,2.6vw,36px);align-items:start}
+.case-page .rules-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,2.6vw,40px);align-items:start}
+.case-page .card-rules{display:grid;margin:0 0 28px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.case-page .card-rules.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-page .card-rules>div{padding:14px 18px 0 0}
+/* 공용 CSS 는 dt 를 옅은 꼬리표 색으로 둔다. 여기서는 dt 가 항목 이름이라 제목 색으로 올린다. */
+.case-page main .card-rules dt{font-size:19px;font-weight:700;line-height:1.4;color:var(--ink)!important}
+.case-page .card-rules dd{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--sub)}
+.case-page .card-rules.list{grid-template-columns:minmax(0,1fr);margin:0}
+.case-page .card-rules.list>div{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.case-page .card-rules.list dd{margin:0}
+@media(max-width:900px){
+  .case-page .summary,.case-page .shot-row,.case-page .rules-body,.case-page .card-rules.two{grid-template-columns:minmax(0,1fr)}
+  .case-page .card-rules.two>div{padding:12px 0}
+}
+/* 항목 이름이 긴 목록(도구 이름, 날짜 순서) */
+.case-page .card-rules.list.wide>div{grid-template-columns:9.6em minmax(0,1fr)}
+.case-page .card-rules.list+.part-intro{margin:22px 0 0}
+/* 문서 화면을 잘라 온 작은 그림은 원래 크기보다 키우지 않는다 */
+.case-page main figure.doc-shot img{width:auto;max-width:100%}
+/* 직접 만든 그림. 실제 화면을 흉내 내지 않고, 설명 첫머리에 정리한 그림이라고 밝힌다 */
+.case-page .made-fig{margin-top:6px}
+.case-page .swap-fig{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:start;padding:clamp(18px,2.2vw,30px);border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px}
+.case-page .swap-fig b{display:block;margin:0 0 12px;font-size:16px;font-weight:700;color:var(--ink)}
+.case-page .swap-fig ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.case-page .swap-fig li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 14px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:6px;font-size:15px;line-height:1.5;color:var(--ink)}
+.case-page .swap-fig li>span{font-size:13px;font-weight:700;color:var(--sub)}
+.case-page .swap-fig li:not(:has(>span)){grid-template-columns:minmax(0,1fr)}
+.case-page .swap-fig li.is-swap{border-color:var(--accent);border-style:dashed}
+.case-page .swap-fig li.is-swap>span{color:var(--accent)}
+.case-page .swap-fig li small{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
+/* 첫 장면 단추가 셋인 쪽은 세 칸으로 그림 폭을 채운다(공용 CSS 는 네 칸) */
+.case-page #scene-lead .sl-left .sl-steps:not(:has(>button:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){
+  .case-page .swap-fig{grid-template-columns:minmax(0,1fr)}
+  .case-page .card-rules.list.wide>div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+/* 제목 바로 아래에 목록과 그림이 나란히 올 때, 그림이 제목에 붙지 않게 목록 첫 줄의 글자 높이에 맞춘다 */
+.case-page .part-head+.rules-body>figure{margin-top:18px}
+
+/* 작업 흐름: 사례를 작업 순서대로 놓은 한 줄. 직접 만든 그림이라 설명에 정리한 그림이라고 밝힌다 */
+.case-page main figure.flow{margin-top:30px}
+.case-page .flow ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.case-page .flow li{position:relative;padding:20px 20px 0 0;border-top:2px solid color-mix(in srgb,currentColor 24%,transparent)}
+.case-page .flow li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.case-page .flow li i{display:inline-block;padding:1px 9px;border:1px solid color-mix(in srgb,currentColor 34%,transparent);border-radius:999px;font-style:normal;font-size:12.5px;font-weight:700;line-height:1.6;color:var(--sub)}
+.case-page .flow li i.by-me{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--ink)}
+.case-page .flow li i.by-both{border-color:var(--accent);border-style:dashed;color:var(--ink)}
+.case-page .flow li b{display:block;margin-top:10px;font-size:19px;font-weight:700;line-height:1.35;color:var(--ink)}
+.case-page .flow li p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:var(--sub)}
+.case-page .flow li small{display:block;margin-top:10px;font-size:13px;font-weight:650;line-height:1.5;color:var(--ink)}
+.case-page main figure.flow figcaption{margin-top:20px}
+/* 사례 카드: 사례마다 정한 것, AI가 한 일, 확인을 같은 자리에 둔다 */
+.case-page .case-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:26px}
+.case-page .case-cards article{padding:20px 22px 8px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px}
+.case-page .case-cards h3{margin:0;font-size:20px;font-weight:700;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+.case-page .case-cards h3 span{display:block;margin-bottom:4px;font-size:13px;font-weight:700;letter-spacing:0;color:var(--accent)}
+.case-page .case-cards dl{margin:14px 0 0}
+.case-page .case-cards dl>div{padding:11px 0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.case-page main .case-cards dt{font-size:13px;font-weight:700;line-height:1.5;color:var(--sub)!important}
+.case-page .case-cards dd{margin:3px 0 0;font-size:15px;line-height:1.62;color:var(--ink)}
+/* 출처 이름 아래에 무엇인지 한 줄로 밝힌다 */
+.case-page .card-rules.list.wide.src-list>div{grid-template-columns:17em minmax(0,1fr)}
+.case-page .nb{white-space:nowrap}
+.case-page .card-rules.src-list dt small{display:block;margin-top:2px;font-size:13px;font-weight:500;line-height:1.5;color:var(--sub)}
+@media(max-width:900px){
+  .case-page .flow ol,.case-page .case-cards{grid-template-columns:minmax(0,1fr)}
+  .case-page .flow li{padding:0 0 20px 22px;border-top:0;border-left:2px solid color-mix(in srgb,currentColor 24%,transparent)}
+  .case-page .flow li::before{top:2px;left:-7px}
+  .case-page .flow li b{margin-top:8px}
+  .case-page .card-rules.list.wide.src-list>div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+.case-page .rules-sub{margin:12px 0 6px;font-size:13px;font-weight:700;line-height:1.5;color:var(--ink)}
+.case-page .rules-col>dl+.rules-sub{margin-top:20px}
+/* 그림이 딸린 사례 카드는 한 줄을 다 쓴다. 오른쪽 칸의 왼쪽 끝은 위 셋째 카드의 왼쪽 끝과 맞춘다 */
+.case-page .case-cards article.wide{--g:clamp(14px,1.6vw,24px);grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px calc(var(--g)*2 + 22px);align-items:start;padding-bottom:22px}
+.case-page .case-cards .state-fig{margin:6px 0 0}
+.case-page .state-fig ol{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.case-page .state-fig li{padding:14px 16px;border:1px dashed color-mix(in srgb,currentColor 30%,transparent);border-radius:6px}
+.case-page .state-fig li b{display:block;margin-bottom:8px;font-size:14px;font-weight:700;line-height:1.4;color:var(--ink)}
+.case-page .state-fig li span{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid color-mix(in srgb,currentColor 10%,transparent);font-size:14px;line-height:1.5;color:var(--ink)}
+.case-page .state-fig li i{flex:none;font-style:normal;font-weight:700;color:var(--ink)}
+.case-page .state-fig li i.off{font-weight:500;color:var(--sub)}
+.case-page main .case-cards .state-fig figcaption{margin-top:10px}
+/* 제작 단계마다 받은 그림을 따로 묶는다 */
+.case-page .stage-figs{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:var(--g)}
+.case-page .case-cards .stage-fig{margin:0;padding:14px 16px 16px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:6px}
+.case-page main .case-cards .stage-fig figcaption{margin:0 0 12px}
+.case-page .stage-fig figcaption b{display:block;font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
+.case-page .stage-pics{display:grid;gap:8px 16px;justify-content:start;align-items:center}
+.case-page .stage-pics.parts{grid-template-columns:minmax(0,219fr) minmax(0,114fr);max-width:349px}
+.case-page .stage-pics.pair{grid-template-columns:minmax(0,286fr) minmax(0,300fr);max-width:602px;align-items:start}
+.case-page .stage-pics.pair>div{display:grid;gap:8px;justify-items:start}
+.case-page .stage-pics span{font-size:13px;font-weight:700;line-height:1.5;color:var(--sub)}
+.case-page main .stage-pics img{display:block;width:auto;max-width:100%;height:auto;border-radius:4px}
+@media(max-width:1100px){
+  .case-page .case-cards article.wide{grid-template-columns:minmax(0,1fr)}
+  .case-page .case-cards .state-fig{order:3;margin:0}
+  .case-page .state-fig ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .case-page .stage-figs{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .case-page .stage-pics.pair{grid-template-columns:minmax(0,286px)}
+  .case-page .state-fig ol{grid-template-columns:minmax(0,1fr)}
+}
+/* 지시문에서 결과까지 적는 사례 카드: 한 줄에 한 장, 안에서는 두 칸씩 */
+.case-page .case-cards.log-cards{grid-template-columns:minmax(0,1fr)}
+.case-page .log-cards article{padding-bottom:14px}
+.case-page .log-cards .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,44px)}
+.case-page .log-cards .steps>div:first-child,.case-page .log-cards .steps>div:last-child{grid-column:1/-1}
+.case-page .log-cards dd p{margin:0}
+.case-page .log-cards dd>p+p{margin-top:8px}
+.case-page .log-cards blockquote{margin:6px 0 0;padding:1px 0 1px 14px;border-left:3px solid color-mix(in srgb,currentColor 26%,transparent)}
+.case-page .log-cards dd p+blockquote{margin-top:12px}
+.case-page .log-cards blockquote.said{border-left-color:var(--accent)}
+.case-page .log-cards blockquote p{font-size:15px;font-weight:650;line-height:1.6;color:var(--ink)}
+.case-page .log-cards blockquote.said p{font-size:17px;line-height:1.5}
+.case-page .log-cards blockquote.gist p{font-weight:500}
+.case-page .log-cards blockquote p+p{margin-top:8px}
+.case-page .log-cards blockquote footer{margin-top:5px;font-size:13px;line-height:1.5;color:var(--sub)}
+.case-page .log-cards .rules-sub{margin:10px 0 0;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.case-page .log-cards .src{margin:6px 0 0}
+.case-page .log-cards .src>div{display:grid;grid-template-columns:15em minmax(0,1fr);gap:16px;align-items:baseline;padding:10px 0;border-top:0;border-bottom:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+.case-page .log-cards .src>div:last-child{border-bottom:0}
+.case-page main .case-cards .src dt{font-size:15px;color:var(--ink)!important}
+.case-page .log-cards .src dt small{display:block;margin-top:2px;font-size:13px;font-weight:500;line-height:1.5;color:var(--sub)}
+.case-page .log-cards .src dd{margin:0;color:var(--sub)}
+@media(max-width:760px){
+  .case-page .log-cards .steps{grid-template-columns:minmax(0,1fr)}
+  .case-page .log-cards .src>div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 12/28 AI 쪽: 게임 작업 두 건은 크게, 지시와 실행은 같은 순서의 줄로 */
+.case-page .game-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,3vw,48px);align-items:start;padding:28px 0 32px}
+.case-page .game-case+.game-case{border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);padding-bottom:4px}
+.case-page .gc-text h3{margin:0 0 12px;font-size:clamp(22px,1.7vw,27px);font-weight:700;line-height:1.35;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.case-page .gc-text p{margin:0;font-size:16px;line-height:1.75;color:var(--ink)}
+.case-page .gc-text>p+p{margin-top:12px;color:var(--sub)}
+.case-page main :is(.gc-text,.run) blockquote{margin:18px 0 0;padding:2px 0 2px 16px;border:0;border-left:3px solid color-mix(in srgb,currentColor 26%,transparent);background:none}
+.case-page main .gc-text blockquote p{font-size:15.5px;font-weight:650;line-height:1.6}
+.case-page main :is(.gc-text,.run) blockquote footer{margin-top:5px;font-size:13px;line-height:1.5;color:var(--sub)}
+.case-page .gc-log{display:grid;margin:0;padding:0;list-style:none}
+.case-page .gc-log li{position:relative;display:grid;grid-template-columns:6em minmax(0,1fr);gap:14px;padding:0 0 20px 26px;font-size:15.5px;line-height:1.65;color:var(--ink)}
+.case-page .gc-log li::before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.case-page .gc-log li:not(:last-child)::after{content:"";position:absolute;left:5px;top:22px;bottom:-5px;width:1px;background:color-mix(in srgb,currentColor 30%,transparent)}
+.case-page .gc-log li:last-child{padding-bottom:0}
+.case-page .gc-log li.is-stop::before{background:#ff9a7c}
+.case-page .gc-log li.is-left::before{background:none;border:2px solid color-mix(in srgb,currentColor 55%,transparent);width:7px;height:7px}
+.case-page .gc-log li.is-left span{color:var(--sub)}
+.case-page .gc-log em{font-style:normal;font-weight:750;color:var(--accent)}
+.case-page .gc-log .is-stop em{color:#ffb39b}
+.case-page .gc-pics{display:grid;grid-template-columns:minmax(0,1.12fr) repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.case-page main .gc-pics>figure>img{aspect-ratio:1;object-fit:cover;width:100%}
+.case-page .crate-parts>div{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(0,1fr);gap:8px;align-content:center;aspect-ratio:1.12;padding:10px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:6px;box-sizing:border-box}
+.case-page main .crate-parts img{width:100%;height:100%;min-height:0;object-fit:contain;border:0}
+.case-page .runs{margin-top:22px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.case-page .run{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1.2fr);gap:6px clamp(22px,2.4vw,38px);padding:26px 0 18px;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.case-page .run>h3{grid-area:1/1;margin:0;font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.case-page .run>h3 span{display:block;margin-bottom:3px;font-size:13px;font-weight:700;letter-spacing:0;color:var(--accent)}
+.case-page .run{grid-template-rows:auto 1fr auto}
+.case-page main .run .run-said{grid-area:2/1;align-self:start;margin:10px 0 0;border-left-color:var(--accent)}
+.case-page .run-said p{margin:0;font-size:17px;font-weight:650;line-height:1.5;color:var(--ink);word-break:keep-all}
+.case-page .run-said small{display:block;margin-top:6px;font-size:13px;line-height:1.5;color:var(--sub)}
+.case-page .run-did{grid-area:1/2/3/3}
+.case-page .run-res{grid-area:1/3/3/4}
+.case-page .run-res .own{margin-top:14px}
+.case-page .run h4{margin:0 0 6px;font-size:13px;font-weight:700;line-height:1.5;color:var(--sub)}
+.case-page main .run-res .own{color:var(--accent)}
+.case-page .run-res p{margin:0;font-size:15px;line-height:1.65;color:var(--ink)}
+.case-page .run-did ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.case-page .run-did li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:baseline;font-size:15px;line-height:1.55}
+.case-page .run-did i{padding:1px 8px;border:1px solid var(--accent);border-radius:4px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--ink)}
+.case-page .run-did b{font-weight:700;color:var(--ink)}
+.case-page .run-did span{grid-column:2;font-size:14px;color:var(--sub)}
+.case-page .run-more{grid-column:1/-1;margin-top:10px}
+.case-page main .run-more,.case-page main .run-more summary{background:none!important;border:0!important;padding:0!important}
+.case-page .run-more summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:650;color:var(--ink);cursor:pointer;list-style:none}
+.case-page .run-more summary::-webkit-details-marker{display:none}
+.case-page .run-more summary::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 1.8px 1.8px 0;rotate:45deg;transition:rotate .2s}
+.case-page .run-more[open] summary::after{rotate:225deg;margin-top:3px}
+.case-page .run-more>div{max-width:60em;padding:0 0 12px}
+.case-page main .run-more blockquote{margin:0 0 14px}
+.case-page .run-more blockquote p{margin:0;font-size:15px;font-weight:600;line-height:1.6;color:var(--ink)}
+.case-page .run-more blockquote p+p{margin-top:8px}
+.case-page .run-more>div>p{margin:0;font-size:15px;line-height:1.65;color:var(--sub)}
+.case-page .run-more .src{margin:0}
+.case-page .run-more .src>div{display:grid;grid-template-columns:14em minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.case-page main .run-more dt{font-size:14.5px;font-weight:700;color:var(--ink)!important}
+.case-page .run-more dd{margin:0;font-size:14.5px;line-height:1.6;color:var(--sub)}
+.case-page .rules-body.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:1000px){
+  .case-page .run{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .case-page main .run>*{grid-area:auto}
+  .case-page main .run>:is(h3,.run-said,.run-more){grid-column:1/-1}
+}
+@media(max-width:900px){
+  .case-page .game-case,.case-page .rules-body.flip{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .case-page .run{grid-template-columns:minmax(0,1fr);gap:14px}
+  .case-page .gc-log li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .case-page .gc-pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-page .crate-parts{grid-column:1/-1}
+  .case-page .crate-parts>div{aspect-ratio:auto}
+  .case-page main .crate-parts img{height:auto}
+  .case-page .run-more .src>div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* 순서가 있는 일은 한 줄 흐름으로 */
+.case-page .save-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:28px 0 0;padding:0;list-style:none}
+.case-page .save-flow.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.case-page .save-flow li{position:relative;padding:18px 24px 0 0;border-top:2px solid color-mix(in srgb,var(--accent) 60%,transparent)}
+.case-page .save-flow li:not(:last-child)::after{content:"";position:absolute;right:12px;top:-6px;width:8px;height:8px;border:solid var(--accent);border-width:2px 2px 0 0;rotate:45deg}
+.case-page .save-flow i{display:block;font-style:normal;font-size:13px;font-weight:700;line-height:1.5;color:var(--accent)}
+.case-page .save-flow b{display:block;margin-top:2px;font-size:19px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.case-page .save-flow p{margin:8px 0 0;font-size:15px;line-height:1.65;color:var(--ink)}
+.case-page .flow-note{margin:16px 0 0;font-size:13.5px;color:var(--sub)}
+.case-page .flow-note+.rules-body{margin-top:30px}
+.case-page .rules-body.wide-right{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.case-page .part-head+.rules-body>.made-fig .swap-fig{padding:20px;gap:16px}
+@media(max-width:900px){
+  .case-page :is(.save-flow,.save-flow.three){grid-template-columns:minmax(0,1fr)}
+  .case-page .save-flow li{padding:0 0 22px 20px;border-top:0;border-left:2px solid color-mix(in srgb,var(--accent) 60%,transparent)}
+  .case-page .save-flow li:not(:last-child)::after{right:auto;left:-6px;top:auto;bottom:6px;rotate:135deg}
+  .case-page .rules-body.wide-right{grid-template-columns:minmax(0,1fr)}
+}
+:root[data-tone] body.case-page main#main details.run-more{background:none!important}

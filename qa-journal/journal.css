@@ -160,3 +160,5 @@ figure { margin: 0; min-width: 0; }
   .note-prev { left: 6px; }
   .note-next, #note-view.is-zoomed .note-next { right: 6px; }
 }
+
+.lessons li > p { margin: 5px 0 0; color: var(--muted); line-height: 1.65; }

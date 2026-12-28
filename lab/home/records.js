@@ -304,7 +304,7 @@ window.restoreRecords=({src,read,button,el,choose,$,all})=>{
       const links=el('div','inline-actions');
       if(i===2&&k===4){
         const qa=$('#career .qa-job a[href*="/qa/"]')?.cloneNode(false);
-        if(qa){qa.className='proof-link';qa.textContent='제가 쓴 QA 손노트 ↗';links.append(qa);}
+        if(qa){qa.className='proof-link';qa.textContent='QA 근무 기록 ↗';links.append(qa);}
       }
       const proof=$('a.proof-link',note);if(proof)links.append(proof.cloneNode(true));
       if(links.childElementCount)info.append(links);

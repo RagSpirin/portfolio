@@ -9,7 +9,7 @@ const groups={
   career:{
     label:'경력과 경험',action:'이력 보기',
     nodes:['pack','scroll','cap','tags'],
-    names:['탐험가의 배낭','QA 손노트와 연필','학사모와 졸업장','군번줄']
+    names:['탐험가의 배낭','QA 수첩과 연필','학사모와 졸업장','군번줄']
   },
   games:{
     label:'게임',action:'플레이 기록 보기',prefix:'play',

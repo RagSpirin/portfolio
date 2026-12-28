@@ -163,23 +163,25 @@ if(document.documentElement.classList.contains('orbit')){
   // Each card opens the full project from the start. Its footer previews the work here.
   const chooser=el('div','work-select'), spotlight=el('div','spotlight');
   const grid=el('div','work-grid');
-  const galleryBack=button('네 작품 비교',()=>{
+  const galleryBack=button('전체 목록',()=>{
     const origin=Number(work.dataset.feature);
     compareWorks();remember('#projects');jump(work,true);
-    $('.work-inspect',grid.children[origin]).focus({preventScroll:true});
+    $('.work-inspect',devTiles[origin]).focus({preventScroll:true});
   },'read-more gallery-back');
   header.append(galleryBack);
   const works=[
-    ['4인 팀장, 협동 액션','서커스 단원들이 무대에서 익힌 묘기로 지하 공장을 빠져나가는 2~4인 협동 게임입니다. 게임 원안과 외줄타기 규칙을 설계하고, 공장 탈출로와 추격자를 단독으로 제작했습니다.',
+    ['4인 팀장, 협동 액션','서커스 단원들이 무대에서 익힌 묘기로 지하 공장을 빠져나가는 2~4인 협동 게임. 게임 원안과 외줄타기 규칙을 설계하고, 공장 탈출로와 추격자는 단독으로 제작',
       'Unity 6, C#, Jira','담당 업무와 영상','#ffac91'],
-    ['3인 팀 PM, 핀볼 로그라이트','인형의 유리눈을 튕겨 장난감을 수리하는 핀볼 게임입니다. 단추 두 개를 맞힌 공이 브로치로 돌아오도록 핀볼판에 부품을 직접 배치합니다.',
+    ['3인 팀 PM, 핀볼 로그라이트','인형의 유리눈을 튕겨 장난감을 수리하는 핀볼 게임. 단추 두 개를 맞힌 공이 브로치로 돌아오도록 직접 꾸미는 핀볼판',
       'Godot, GDScript','13초 영상 재생','#ffaed7'],
-    ['4인 팀장, 창업 프로젝트','게임 화면을 떠나지 않고 공략을 물어볼 수 있는 AI 도우미 기획안입니다. 예를 들어 지금 보유한 재료로 제작할 수 있는 아이템을 알려 줍니다.',
+    ['4인 팀장, 창업 프로젝트','게임 화면을 떠나지 않고 공략을 물어보는 AI 도우미 기획안. 지금 가진 재료로 만들 수 있는 아이템까지 답하는 대화창',
       'PowerPoint, 한글','시안과 성과','#f3cf93'],
-    ['개인 분석, 2018년작과 라그나로크','던진 도끼가 손으로 돌아오는 순간을 플레이어가 어떻게 인지하는지 분석했습니다. 공식 영상에서 네 장면을 선별해 손동작과 카메라 움직임을 비교했습니다.',
+    ['개인 분석, 2018년작과 라그나로크','던진 도끼가 손으로 돌아오는 순간을 플레이어가 어떻게 알아차리는지, 손동작과 카메라 움직임으로 비교한 분석',
       '공식 영상, 개발자 강연','분석 범위','#9edaff']
   ];
   const projectActions=['프로젝트 보기','보드 설계 보기','시안과 설문 보기','장면별 분석 보기'];
+  // 펼쳐 보는 개발 카드 넷. 사이에 다른 카드가 끼어도 번호로 찾게 따로 모아 둔다.
+  const devTiles=[];
   function inspectWork(i){
     showWork(i);remember('#work-'+i);jump(work,true);
     if(i===1) screenFilm($('.project-image.has-film',spotlight),names[i]+' 플레이 영상');
@@ -209,7 +211,7 @@ if(document.documentElement.classList.contains('orbit')){
     inspect.setAttribute('aria-label',names[i]+' '+action);
     inspect.setAttribute('aria-controls','selected-work');
     foot.append(el('span','',tools),inspect);
-    card.append(open,foot);grid.append(card);
+    card.append(open,foot);grid.append(card);devTiles.push(card);
   });
   chooser.setAttribute('role','group');
   chooser.setAttribute('aria-label','프로젝트 선택');
@@ -226,6 +228,62 @@ if(document.documentElement.classList.contains('orbit')){
     b.dataset.work=i;return b;
   });
   chooser.append(...options);header.after(chooser,spotlight);
+
+  // 두 묶음: 위는 만든 것(프로젝트 개발), 아래는 팀과 일정을 꾸린 것(프로젝트 관리).
+  // 관리 카드는 이 자리에서 펼치지 않고 그 기록이 있는 쪽으로 간다. 결과 줄을 직접 달아 split.js 가 커튼콜 결과를 붙이지 않게 한다.
+  const managed=[
+    ['커튼콜 팀 운영','4인 팀장, 일정과 협업 관리',
+      '작업 관리 도구와 문서 도구, 팀 대화방을 직접 개설해 사용법을 매뉴얼로 남기고, 네 명이 맡은 작업을 개발 단계별로 관리',
+      ['작업 관리','단계마다 할 일과 담당, 기한을 정하고 플레이테스트 결과로 다음 작업 결정'],'Jira, Confluence, Discord','팀 운영 기록 보기',
+      '../cc/index.html#team-log','../../curtaincall/assets/pm-jira-timeline.webp','#ffac91','left top'],
+    ['Studio OS','커튼콜 팀 관리 사이트',
+      'Jira와 Confluence에 흩어진 팀 업무를 한곳에서 관리하는 사이트. 기능과 화면은 직접 정하고, 구현과 자료 이전은 AI 코딩 도구가 담당',
+      ['첫 제안부터 개설 기록까지','달력으로 8일'],'Codex, Cloudflare Workers, MCP','제작 사례 보기',
+      '../sub/studio/index.html','../../studio-os/card.webp','#c5b3ff','left top'],
+    ['AI 활용과 작업 방식','커튼콜 개발과 포트폴리오 제작',
+      'AI에게 맡길 일과 지킬 기준을 먼저 정하고, 어떤 절차로 무엇을 확인했는지 본 뒤에 결과를 쓰는 작업 방식',
+      ['실행 기록','실제 지시문, 실행한 스킬과 훅, MCP 연결, 그때 내린 판단'],'ChatGPT, Codex, Claude, Tripo','작업 방식 보기',
+      '../sub/ai/index.html','../../ai-practice/props-top.webp','#ece38a','right top'],
+    ['새내기 배움터 운영','학생회장, 두 단과대학 공동 행사',
+      '입구가 하나뿐인 강당에 사람이 한꺼번에 몰리지 않도록 학과별 출발 시각을 나눈 행사 운영',
+      ['동선과 일정','출발지와 도착지 담당자가 연락할 시점까지 65개 항목 진행표에 정리'],'공동 진행표, 강당 배치도','운영 기록 보기',
+      '../sub/council/index.html','../../student-council/retreat-hall-card.webp','#ffcf8a','center top']
+  ];
+  // 개발 묶음의 제작 과정 사례. 커튼콜 대기실 일이라 커튼콜 카드 옆에 두고, 관리 카드처럼 그 기록이 있는 쪽으로 간다.
+  const processCase=['맵 제작 방식 개선','커튼콜 대기실',
+    '구조물 사이의 틈을 발견하고, 고치기 전에 의도한 배치인지부터 확인해 대기실 전체로 넓힌 점검',
+    ['자동 검사','시험용 대기실의 구조물 원본 289종에서 외형을 떼었다 붙여도 배치 유지. 실제 모델 교체와 4인 플레이는 다음 단계'],'Unity, Codex','제작 과정 보기',
+    '../sub/map/index.html','../../map-process/card.webp','#a9e58f','center top'];
+  const groupOf=text=>el('h3','work-group',text);
+  const buildGroup=groupOf('프로젝트 개발'), manageGroup=groupOf('프로젝트 관리'), manageGrid=el('div','work-grid manage-grid');
+  const linkedCard=([name,role,story,[mark,result],tools,action,href,art,color,crop],id)=>{
+    const card=el('article','work-tile linked-tile'),open=link('',href);
+    card.style.setProperty('--accent',color);
+    open.className='work-story';
+    const picture=el('img');
+    picture.src=art;picture.alt='';picture.loading='lazy';picture.decoding='async';
+    if(crop)picture.style.objectPosition=crop;
+    const scene=el('span','tile-art');
+    scene.append(picture);
+    const caption=el('div','tile-caption'),title=el('h3','',name),outcome=el('p','tile-result');
+    title.id=id;
+    outcome.append(el('b','',mark),el('span','',result));
+    caption.append(el('span','tile-credit',role),title,el('p','',story),outcome);
+    open.append(scene,caption);
+    open.setAttribute('aria-label',name+', '+action);
+    card.setAttribute('aria-labelledby',title.id);
+    // 아래 줄의 글자는 같은 곳으로 가는 눈에 보이는 안내다. 건너뛰기 순서와 읽어 주기에는 위 링크 하나만 남긴다.
+    const foot=el('footer','tile-foot'),go=link(action,href);
+    go.className='work-inspect';go.tabIndex=-1;go.setAttribute('aria-hidden','true');
+    foot.append(el('span','',tools),go);
+    card.append(open,foot);return card;
+  };
+  managed.forEach((item,i)=>manageGrid.append(linkedCard(item,'manage-title-'+i)));
+  devTiles[0].after(linkedCard(processCase,'process-title-0'));
+  // 카드 제목은 묶음 제목(h3) 아래 단계로 읽히게 한다
+  all('.tile-caption h3',grid).concat(all('.tile-caption h3',manageGrid)).forEach(h=>h.setAttribute('aria-level','4'));
+  grid.before(buildGroup);grid.after(manageGroup,manageGrid);
+  const workGroups=[buildGroup,manageGroup,manageGrid];
 
   // One native player for every clip. Keep its dimensions identical to the poster.
   const deck=el('div','work-player'), film=el('video','work-film');
@@ -289,7 +347,7 @@ if(document.documentElement.classList.contains('orbit')){
     if(previous===String(i)&&spotlight.childElementCount)return;
     read.reset(spotlight);
     stopWorkFilm();
-    grid.hidden=true;
+    grid.hidden=true;workGroups.forEach(g=>g.hidden=true);
     galleryBack.hidden=chooser.hidden=spotlight.hidden=false;
     choose(options,i);
     work.dataset.feature=i;
@@ -324,8 +382,8 @@ if(document.documentElement.classList.contains('orbit')){
     subtitle.remove();
     const pitch=copyOf('.project-pitch,.analysis-question',spec);
     if(i===0)pitch.textContent='공연 수익으로 치료비와 장비 마련, 대기실에서 단서를 찾고 무대에서 익힌 묘기로 폐공장을 탈출하는 협동 게임';
-    if(i===2)pitch.textContent='게임 화면에서 바로 공략을 묻는 서비스입니다. 대학생 53명 중 49명이 공략을 찾을 때 창을 오가는 게 불편하다고 답했습니다.';
-    if(i===3)pitch.textContent='도끼가 돌아오는 1초 동안 손동작과 화면 구도가 어떻게 달라지는지 살펴봤습니다.';
+    if(i===2)pitch.textContent='게임 화면에서 바로 공략을 묻는 서비스. 공략을 찾느라 게임 화면을 전환할 때 불편을 느낀 적이 있다는 답이 설문 응답 53명 중 49명(가끔 33명, 매우 자주 16명)';
+    if(i===3)pitch.textContent='도끼가 돌아오는 1초 동안 손동작과 화면 구도가 달라지는 과정';
     text.append(overline,title,pitch);
     const actions=el('div','inline-actions'),docLink=$(':scope > a.bt',p).cloneNode();
     docLink.className='project-link';docLink.textContent=projectActions[i];
@@ -395,7 +453,7 @@ if(document.documentElement.classList.contains('orbit')){
     spotlight.replaceChildren();
     work.style.setProperty('--project-hue','#aacaff');
     galleryBack.hidden=chooser.hidden=spotlight.hidden=true;
-    grid.hidden=false;
+    grid.hidden=false;workGroups.forEach(g=>g.hidden=false);
   }
   compareWorks();
 
@@ -433,9 +491,15 @@ if(document.documentElement.classList.contains('orbit')){
   // 도착 위치가 수백 px 밀렸고, 로드 0.4초 뒤 split.js 가 플레이 이력을 펼치면 아래 구역이 또 밀렸다.
   // 처음 도착할 때는 부드러운 스크롤을 끄고(index.html 머리), 그 펼침이 끝나고(profiles-set)
   // 배치가 0.6초 동안 그대로일 때까지 그 구역에 붙어 있는다. 사용자가 움직이면 바로 놓고, 길어도 5초 뒤에는 놓는다.
-  function arrive(){
-    const sec=route(), release=()=>{root.style.scrollBehavior='';};
+  // load 는 그림과 영상까지 다 받아야 오므로 느린 연결에서는 1분 넘게 첫 화면에 머물렀다.
+  // 그래서 화면이 짜인 직후 한 번 맞추고, load 뒤에는 사용자가 움직이지 않았을 때만 다시 맞춘다.
+  let moved=false, landed;
+  for(const type of ['wheel','touchstart','keydown','pointerdown'])
+    addEventListener(type,()=>{moved=true;},{once:true,passive:true});
+  function arrive(sec){
+    const release=()=>{root.style.scrollBehavior='';};
     if(!sec||!location.hash){release();return;}
+    root.style.scrollBehavior='auto';
     const began=performance.now();
     let held=true, settled=began, still=0, height=root.scrollHeight;
     const let_go=()=>{held=false;};
@@ -487,7 +551,12 @@ if(document.documentElement.classList.contains('orbit')){
     const title=$('h1,h2,.lb',sec);
     if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
   },true);
-  addEventListener('hashchange',route);addEventListener('load',arrive);
+  addEventListener('hashchange',route);
+  requestAnimationFrame(()=>{
+    const hash=location.hash, ready=document.readyState==='complete';
+    if(!moved)arrive(landed=route());
+    if(!ready)addEventListener('load',()=>{if(!moved&&location.hash===hash)arrive(landed);},{once:true});
+  });
 
   // Re-align a chapter on rotation or window resize only if it was already lined up.
   // Scrolling partway through a longer section leaves the reader in control.
