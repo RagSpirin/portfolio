@@ -3,15 +3,17 @@
 // 기본 홈의 29개 소품은 collection.js에서 tokens, culture, reading 모델에 연결한다. 이전 모드의 조립용 모델은 별도로 유지한다.
 // 아래 item() 의 부품 묶음은 오른쪽 캐릭터 이야기(작업대, 배낭, 게임 팩 복제, char.js grab)와 장착용 복제(gm)에 그대로 쓴다. 화면에는 so 부품의 복제만 그린다
 import * as T from 'three';
+import {webgl} from './webgl.js';
 import {attachCollection} from './collection.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {studioLight} from './studio.js';
 const root = document.documentElement, q = new URLSearchParams(location.search);
-if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 1100 || root.classList.contains('orbit'))) {
+item: if (!root.classList.contains('tv') && q.get('l') !== 'shelf' && (innerWidth > 1100 || root.classList.contains('orbit'))) {
   const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), back = x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const cv = document.createElement('canvas'); cv.id = 'ci'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
   root.classList.add('itm');
+  if (!webgl) break item;
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); const ratio=Math.max(1.35,devicePixelRatio || 1);
   R.setPixelRatio(Math.min(2,ratio,Math.max(1,Math.sqrt(3400000/(innerWidth*innerHeight)))));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), D = 40; cam.position.set(0, 0, D);

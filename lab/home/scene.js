@@ -1,5 +1,6 @@
 // lab/home (lab/maker/maker.js에서 갈라 나옴): 주인공은 게임을 만드는 사람. 왼쪽에서 사람이 컴퓨터로 작업하고, 읽는 항목이 그 순간 머릿속으로 들어가며, 오른쪽에서 게임 한 판이 스케치, 메커니즘, 그래픽, 연출 순서로 만들어진다.
 import * as T from 'three';
+import {webgl} from './webgl.js';
 const root = document.documentElement, cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), $$ = s => [...document.querySelectorAll(s)];
 const SEC = ['skills', 'career', 'play', 'media'], items = [], TOT = [0, 0, 0, 0], CNT = [0, 0, 0, 0], P = [0, 0, 0, 0], PS = [0, 0, 0, 0];
 [['#skills article.sk'], ['#career article.cr'], ['#play .cv button'], ['#media .cv button']].forEach(([q], s) => $$(q).forEach(el => { el.classList.add('it'); items.push({s, k: TOT[s]++, el, used: false, q: false}); }));
@@ -7,7 +8,9 @@ const SEC = ['skills', 'career', 'play', 'media'], items = [], TOT = [0, 0, 0, 0
 const gates = $$('.gate').sort((a, b) => (a.dataset.s ?? 9) - (b.dataset.s ?? 9)), hud = $$('#hud li'), fin = document.getElementById('fin'), reveal = document.getElementById('reveal'), fv = document.getElementById('fv'), stage = document.getElementById('stage');
 const mat = (c, o = {}) => new T.MeshStandardMaterial({color: c, roughness: .85, metalness: 0, ...o});
 const box = (w, h, d, m) => new T.Mesh(new T.BoxGeometry(w, h, d), m), at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
-function view(id, need) { const cv = document.getElementById(id), R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+// WebGL 이 없으면 그리는 일만 빼고 나머지 진행은 그대로 둔다.
+const NO_GL = {shadowMap: {}, setPixelRatio() {}, setSize() {}, render() {}};
+function view(id, need) { const cv = document.getElementById(id), R = webgl ? new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}) : NO_GL; R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .1, 200); const v = {cv, R, scene, cam, need, dir: new T.Vector3(), look: new T.Vector3(), w: 0, h: 0};
   v.size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; if (w !== v.w || h !== v.h) { v.w = w; v.h = h; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
     const tv = Math.tan(cam.fov * Math.PI / 360), d = Math.max(v.need[0] / 2 / (tv * cam.aspect), v.need[1] / 2 / tv); cam.position.copy(v.look).addScaledVector(v.dir, d); cam.lookAt(v.look); };
