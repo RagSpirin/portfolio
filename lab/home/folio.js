@@ -388,7 +388,7 @@ if(document.documentElement.classList.contains('orbit')){
     const overline=el('b','overline',['PC, 2~4인, ','웹, ','학생 창업, ',''][i]+subtitle.textContent);
     subtitle.remove();
     const pitch=copyOf('.project-pitch,.analysis-question',spec);
-    if(i===0)pitch.textContent='공연 수익으로 치료비와 장비 마련, 대기실에서 단서를 찾고 무대에서 익힌 묘기로 폐공장을 탈출하는 협동 게임';
+    if(i===0)pitch.textContent='공연에서 익힌 묘기를 대기실과 지하 탈출에 다시 쓰는 협동 게임. 공연 수익으로 치료비와 장비를 마련하고, 대기실에서 단서를 찾아 폐공장 밖으로 탈출';
     if(i===2)pitch.textContent='게임 화면에서 바로 공략을 묻는 서비스. 공략을 찾느라 게임 화면을 전환할 때 불편을 느낀 적이 있다는 답이 설문 응답 53명 중 49명(가끔 33명, 매우 자주 16명)';
     if(i===3)pitch.textContent='도끼가 돌아오는 1초 동안 손동작과 화면 구도가 달라지는 과정';
     text.append(overline,title,pitch);

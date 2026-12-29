@@ -48,7 +48,7 @@ function mountExperience({src,read,button,el,copyOf,$,all,interest}){
     const name=original?$('.career-heading span',original).textContent.trim():'해병대 만기전역';
     if(i===1){
       row.classList.add('qa-job');
-      $('.cw',body).textContent='붉은사막 QA 아르바이트, 약 3개월';
+      $('.cw',body).textContent='붉은사막 QA 아르바이트, 약 3개월, 계약 기간 만료';
       const proof=el('div','qa-record');
       proof.append(el('h3','','오류를 재현하고 등록한 과정'),
         el('p','','진행이 멈춘 장면에서 입력을 바꿔 가며 확인하고 결과를 나란히 기록. 여러 차례 재시작한 뒤에야 진행된 경우는 따로 표시'),
@@ -67,7 +67,7 @@ function mountExperience({src,read,button,el,copyOf,$,all,interest}){
     }
     const info=el('div','bio-body'),meta=el('small','');
     const category=i===1?'실무 경력, 아르바이트':i===2?'학생회 활동, ICT융합학부':$('.ck b',row).textContent;
-    meta.append(el('b','',category),date);
+    meta.append(el('b','',category),i===1?date+', 계약 기간 만료':date);
     info.append(meta,el('strong','',entry.title));
     if(entry.summary)info.append(el('span','',entry.summary));
     if(i===1){

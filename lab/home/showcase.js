@@ -21,7 +21,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
       copy:'펄어비스에서 세 달간 《붉은사막》을 테스트한 경험. 같은 퀘스트에서 어떤 조작을 했을 때 진행이 멈추는지 좁혀 간 과정',
       art:'../../qa-journal/process-repro.webp',color:'#a7dece',
       url:'../sub/qa/index.html?from=island',action:'재현 과정 보기',
-      facts:[['역할','붉은사막 QA 아르바이트, 세 달'],['맡은 일','챕터 검수, 진행 오류 재현과 Jira 등록'],['이후 업무','아이템 점검, 시퀀스 더빙 검수']]}
+      facts:[['역할','붉은사막 QA 아르바이트, 약 3개월, 계약 기간 만료'],['맡은 일','챕터 검수, 진행 오류 재현과 Jira 등록'],['이후 업무','아이템 점검, 시퀀스 더빙 검수']]}
   ];
   const nav=el('div','feature-nav'),front=el('div','front-label'),meta=el('span','');
   nav.setAttribute('role','group');nav.setAttribute('aria-label','대표작 미리보기 선택');

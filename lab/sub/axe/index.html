@@ -76,7 +76,7 @@
       <article id="sl-copy-2" data-target="recall" data-action="회수 경로 분석" aria-hidden="true" inert>
         <h2>곡선을 그리며 손으로 돌아오는 도끼</h2>
         <p>영상 2.5초에 크레토스가 손을 내밀고, 2.6초에는 그 손과 도끼가 한 화면에 등장. 둘 사이의 거리가 좁혀지는 걸 보면서 언제 손에 닿을지 짐작할 수 있는 장면</p>
-        <div class="sl-result"><b>회수 중 카메라가 향하는 곳</b>시점 보조 설정에 따라 카메라가 따라가는 적이 달라질 가능성. 같은 위치에서 설정만 바꿔 비교하는 실험은 아직 하지 않은 상태</div>
+        <div class="sl-result"><b>회수 중 카메라가 향하는 곳</b>라그나로크의 록온 카메라 설정에 따라 카메라가 붙잡는 적이 달라질 가능성. 같은 위치에서 이 설정만 바꿔 비교하는 실험은 아직 하지 않은 상태</div>
       </article>
       <article id="sl-copy-3" data-target="recall" data-action="회수 동작 분석" aria-hidden="true" inert>
         <h2>도끼를 받아 쥐며 살짝 뒤로 밀리는 팔</h2>
@@ -89,7 +89,7 @@
     </div>
   </div></div>
   <div class="sl-box">
-    <div class="sl-dip"><div><h3>개발자 강연과 제 해석</h3><p>2018년작 개발자의 설명은 도끼가 명중하면 카메라가 적을 따라간다는 것. 이때 옆에서 접근하는 다른 적을 놓치기 쉽다는 것이 직접 내린 해석. 라그나로크도 같은 방식인지는 미확인</p></div><div><h3>직접 플레이하며 확인할 것</h3><p>같은 자리에서 같은 적을 겨냥하고 시점 보조 설정만 바꿔 녹화할 계획. 비교할 것은 명중 직후 카메라가 돌아가는 거리와 옆에 있던 적이 화면에서 사라지는 순간</p></div></div>
+    <div class="sl-dip"><div><h3>개발자 강연과 제 해석</h3><p>2018년작 개발자의 설명은 도끼가 명중하면 카메라가 적을 따라간다는 것. 이때 옆에서 접근하는 다른 적을 놓치기 쉽다는 것이 직접 내린 해석. 라그나로크도 같은 방식인지는 미확인</p></div><div><h3>직접 플레이하며 확인할 것</h3><p>라그나로크의 같은 자리에서 같은 적을 겨냥하고 록온 카메라 설정만 바꿔 녹화할 계획. 비교할 것은 명중 직후 카메라가 돌아가는 거리와 옆에 있던 적이 화면에서 사라지는 순간</p></div></div>
     <nav class="sl-index" aria-label="상세 문서 목차"><a href="../../lab/sub/axe/index.html#camera">시선의 문제</a><a href="../../lab/sub/axe/index.html#camera-compare">두 작품의 차이</a><a href="../../lab/sub/axe/index.html#camera-ideas">카메라 대안</a><a href="../../lab/sub/axe/index.html#test-plan">확인 계획</a><a href="../../lab/sub/axe/index.html#spec-book">시스템 명세</a><a href="../../lab/sub/axe/index.html#src">출처</a></nav>
   </div>
   <div id="sl-view" class="sl-reader" role="region" aria-labelledby="sl-caption" hidden>
@@ -169,11 +169,14 @@
 <div class="chapter-body">
 <p class="cam-state">아직 실행하지 않은 계획. 녹화 영상과 측정값은 없음</p>
 <dl class="cam-plan">
-<div><dt>조건</dt><dd>적 1명과 3명, 시점 보조를 켠 상태와 끈 상태를 조합한 네 가지. 같은 장소와 같은 적, 같은 거리에서 조건마다 3회씩 모두 12회 녹화</dd></div>
+<div><dt>조건</dt><dd>갓 오브 워 라그나로크 한 작품만 대상. 록온 카메라(Lock-On Camera)를 끈 상태를 중립 기준으로 두고, 조준하는 동안에도 록온이 유지되는 자동 대상(Auto-Target)과 비교. 적 1명과 3명에서 하나씩, 네 조건을 3회씩 모두 12회 녹화</dd></div>
+<div><dt>고정할 설정</dt><dd>조준 방법(Aiming Style)은 L2를 누르는 동안만 조준하는 길게 누르기(Hold). 카메라를 함께 움직이는 조준 보조와 횡이동 보조, 공격 시 카메라 중심점 이동은 모두 끄기. 장소와 적, 거리도 같게 유지</dd></div>
+<div><dt>나눠 적을 것</dt><dd>L2를 실제로 누르고 있었는지와 조준선이 놓인 적을 먼저 적고, 투척과 명중, 회수 입력, 잡기의 네 순간을 따로 기록</dd></div>
 <div><dt>잴 것</dt><dd>명중 뒤 카메라가 돌아간 각도, 옆의 적이 화면에서 사라진 시간, 도끼를 부른 뒤 화면 밖에서 맞은 횟수</dd></div>
-<div><dt>가설을 버릴 기준</dt><dd>시점 보조를 켰을 때와 껐을 때 옆의 적이 사라진 시간에 차이가 없으면, 카메라 대신 경고 화살표의 역할부터 다시 분석</dd></div>
+<div><dt>가설을 버릴 기준</dt><dd>록온 카메라를 끈 기준과 자동 대상에서 옆의 적이 사라진 시간에 차이가 없으면, 카메라 대신 경고 표시의 역할부터 다시 분석</dd></div>
+<div><dt>결과의 범위</dt><dd>이 장소와 설정에서 본 라그나로크의 기록까지. 2018년작의 카메라 규칙을 증명하거나 반박하는 근거로 쓰지 않음</dd></div>
 </dl>
-<p><a href="../../lab/sub/axe/camera-test-plan.pdf">테스트 계획서 PDF</a></p>
+<p><a href="../../lab/sub/axe/camera-test-plan.pdf">테스트 계획서 PDF</a>, 설정 이름은 <a href="https://www.playstation.com/ko-kr/games/god-of-war-ragnarok/accessibility/">PlayStation 공식 접근성 안내</a> 기준</p>
 </div>
 </section>
 
