@@ -444,3 +444,42 @@
   #scene-lead .cc-guide {height:0}
   #scene-lead .cc-guide:not(.pinned) .sl-index {visibility:hidden;pointer-events:none}
 }
+
+/* 12/29 핵심 결정 비교: 같은 항목끼리 같은 줄에 놓는다 */
+#cc-key .key-list{grid-template-rows:auto repeat(5,auto) auto;row-gap:0}
+#cc-key .key-list li{display:grid;grid-row:1/-1;grid-template-rows:subgrid;border:0;border-left:1px solid var(--line);padding:0 0 0 clamp(16px,1.8vw,28px)}
+#cc-key .key-list li:first-child{border:0;padding-left:0}
+#cc-key .key-list dl{display:grid;grid-row:2/7;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);gap:0;font-size:16px}
+#cc-key .key-list dl>div{padding-bottom:18px}
+#cc-key .key-list dt{font-size:14px;color:#c6d5f7;margin-bottom:3px}
+:root[data-tone=glass] #main #cc-key .key-list .on dt{color:#ffb98c!important}#cc-key .key-list .on dd{color:#fff;font-weight:600}
+#cc-key .key-list .off dd{color:#c8d4f0}
+#cc-key .key-list dd strong{display:block;font-size:22px;line-height:1.4;letter-spacing:-.03em;color:#fff}
+#cc-key .key-list h3{padding-bottom:12px;line-height:1.4}
+#cc-key .key-list li>a{justify-self:start;align-self:end;display:inline-flex;align-items:center;min-height:40px;padding:0 17px;border:1px solid rgb(188 214 255/.32);border-radius:999px;color:#f5f7ff;font-size:14px;font-weight:620;text-decoration:none}
+#cc-key .key-list li>a:hover{border-color:var(--sl-ice)}
+@media(max-width:900px){
+  #cc-key .key-list{display:block}#cc-key .key-list li{display:block;border:0;border-top:1px solid var(--line);padding:24px 0}
+  #cc-key .key-list dl{display:block}
+}
+/* 후속 실험 계획 */
+.info-lead{max-width:70ch;font-size:18px;line-height:1.65}
+.info-state{margin-top:10px;color:#ffd08a!important;font-weight:650}
+.info-steps{list-style:none;margin:30px 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:2px dashed rgb(188 214 255/.34)}
+.info-steps li{position:relative;padding-top:22px}
+.info-steps li::before{content:"";position:absolute;left:0;top:-9px;width:14px;height:14px;border-radius:50%;background:#0d1530;border:2px solid #ffd08a}
+.info-steps p{margin-top:8px}
+@media(max-width:760px){
+  .info-steps{grid-template-columns:minmax(0,1fr);gap:22px;border-top:0;border-left:2px dashed rgb(188 214 255/.34);padding-left:22px}
+  .info-steps li{padding:0}.info-steps li::before{left:-31px;top:5px}
+}
+/* 모바일 첫 화면: 맡은 일과 바꾼 것을 먼저, 영상은 바로 다음 */
+.cc-brief{display:none}
+@media(max-width:760px){
+  .cc-brief{display:block;padding:2px 0 20px}
+  .cc-brief h2{margin:0 0 14px;font-size:24px;line-height:1.32;letter-spacing:-.038em;font-weight:700;color:#fff;text-wrap:balance}
+  .cc-brief dl{margin:0}.cc-brief dl>div{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid rgb(188 214 255/.2)}
+  .cc-brief dt{font-size:14px;line-height:1.65;font-weight:700;color:#ffb98c}
+  .cc-brief dd{margin:0;font-size:15px;line-height:1.55;color:#deebff}.cc-brief strong{color:#fff}
+  #scene-lead #sl-copy-all[aria-hidden=false]{display:none}
+}

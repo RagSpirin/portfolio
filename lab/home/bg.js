@@ -137,6 +137,7 @@ if (cv) {
     });
     const HIDE = new T.MeshBasicMaterial({visible: false});
     objs.forEach(b => { if (b.k === undefined || (b.k >= 100) !== !!off) return; const n = g.scene.getObjectByName(pre + (b.k - off)); if (!n) return; const c = n.clone(); c.position.set(0, 0, 0);
+      if (KIT) { const box = new T.Box3().setFromObject(c), sz = box.getSize(new T.Vector3()); b.span = Math.max(sz.x, sz.y, sz.z); c.position.sub(box.getCenter(new T.Vector3())); }
       if (b.o.isMesh) b.o.material = HIDE; else [...b.o.children].forEach(x => b.o.remove(x)); b.o.add(c); });
     ambient.request();
   };
@@ -189,18 +190,20 @@ if (cv) {
   // Screen-space lanes. Keep a common scroll rate so the gap between two
   // objects survives long articles and reverse scrolling. Alternating inside
   // and outside slots keeps the central text column clear.
-  const lanes = !PILE && !KIT && FIG ? (() => {
+  // 하위 페이지(KIT)도 같은 길을 쓴다. 물체만 그 페이지의 소품이다.
+  const lanes = !PILE && FIG ? (() => {
     const slots = [];
-    const covers = objs.filter(b=>b.k===undefined);
+    const covers = KIT ? [] : objs.filter(b=>b.k===undefined);
+    if (KIT) objs.forEach(b=>{ if(b.k===undefined) b.o.visible=false; });
     const devices = objs.filter(b=>b.k!==undefined);
     for (let i=0; i<devices.length; i++) {
-      const side = i%2 ? 1 : -1, row = 2*Math.floor(i/2);
+      const side = i%2 ? 1 : -1, row = (KIT ? 1 : 2)*Math.floor(i/2);
       slots.push({b:devices[i], side, row});
       if (covers[i]) slots.push({b:covers[i], side, row:row+1});
     }
     // Leave the last cover slot empty rather than placing the last hardware
     // back-to-back with the first when the ribbon wraps.
-    const period = devices.length;
+    const period = KIT ? Math.ceil(devices.length/2) : devices.length;
     const half = Math.tan(T.MathUtils.degToRad(cam.fov*.5));
     const neutral = new T.DirectionalLight(0xffead3, 2.05);
     neutral.position.set(-4, 6, 7);
@@ -217,16 +220,16 @@ if (cv) {
       const isDevice = b.k>=100;
       b.o.rotation.set(FLAT.has(b.k) ? .68 : .14, -side*.22, side*(row%4<2 ? -.25 : .22));
       b.depth = isDevice ? 10.7+(row%3)*.89 : 14.8+(row%3)*.64;
-      b.span = isDevice ? Math.max(...CON[b.k-100]) :
+      b.span = KIT ? b.span || 1.3 : isDevice ? Math.max(...CON[b.k-100]) :
         new T.Box3().setFromObject(b.o).getSize(new T.Vector3()).length() / b.o.scale.x;
     });
     // Keep the consoles inside the space on either side of the content column.
-    const column = document.getElementById('skills');
+    const column = KIT ? document.querySelector('main') : document.getElementById('skills');
     let leftSpace, rightSpace, scrollbar, tocBox=null;
     function measure() {
       const col=column?.getBoundingClientRect(),width=document.documentElement.clientWidth;
       // The left table of contents shares the left gutter; consoles shrink while they pass behind it.
-      const t=document.querySelector('nav.toc')?.getBoundingClientRect();
+      const t=document.querySelector('nav.toc,nav.u-toc')?.getBoundingClientRect();
       tocBox=t&&t.width>0&&t.height>0?{top:t.top,bottom:t.bottom,right:t.right}:null;
       const pad=Math.min(34,innerWidth*.02);
       scrollbar=innerWidth-width;
@@ -278,7 +281,7 @@ if (cv) {
           const f=Math.min(1,gap/(size*.6));
           shrink=.32+.68*f*f*(3-2*f);
         }
-        model.scale.setScalar(unit*size*(near ? 1 : .74)*(b.depth/depth)/b.span*shrink);
+        model.scale.setScalar(unit*size*(KIT ? row%2 ? .54 : .82 : near ? 1 : .74)*(b.depth/depth)/b.span*shrink);
         model.position.set(side*x*unit, (h*.5-top)*unit, -depth);
         model.position.applyQuaternion(cam.quaternion).add(cam.position);
         model.rotation.x = (FLAT.has(b.k) ? .68 : .14) + .14*bob;

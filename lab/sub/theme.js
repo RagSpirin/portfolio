@@ -19,6 +19,8 @@ const CFG = {
   map: ['맞물린 방 모듈', ['격자 바닥', '벽 모듈', '모서리 기둥', '난간', '경사 조각', '자석']],
 };
 const cfg = CFG[KIT];
+// 왼쪽 여백은 메인과 같은 구역 목차가 쓰므로 조립 소품은 끈다(12/28). 같은 부품은 배경(bg.js)에서 메인처럼 양옆을 흐른다.
+const ITEM = false;
 // 장 목록: body data-ch 가 있으면 그 JSON([[id, 이름], ...]), 없으면 main 안 h2 마다 한 장
 const CH = (document.body.dataset.ch ? JSON.parse(document.body.dataset.ch).map(([id, nm]) => [document.getElementById(id), nm])
   : [...document.querySelectorAll('main h2')].map(h => [h, h.textContent.trim().replace(/\s+/g, ' ')])).filter(c => c[0]);
@@ -65,7 +67,7 @@ const cl = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x), ba
 const gaC = new T.Color(0x4fd2ff), readGa = () => { const ga = getComputedStyle(root).getPropertyValue('--ga').trim(); if (ga) gaC.set(ga); };
 const GL = new GLTFLoader(), kitUrl = new URL('kits/' + KIT + '.glb', import.meta.url).href; GL.setMeshoptDecoder(MeshoptDecoder);
 let kitScene = null; const kitWait = [];
-if (cfg && innerWidth > (document.body.dataset.kit === 'cc' ? 1520 : 1100)) ambient.kit(GL, kitUrl).then(g => {
+if (ITEM && cfg && innerWidth > (document.body.dataset.kit === 'cc' ? 1520 : 1100)) ambient.kit(GL, kitUrl).then(g => {
   kitScene = g.scene;
   kitWait.forEach(f => f(kitScene));
   ambient.request();
@@ -76,7 +78,7 @@ const glowMats = new Set();
 const prepMats = s => s.traverse(m => { if (!m.isMesh) return; const M = m.material; if (M && M.emissive && M.emissiveIntensity > 0 && M.emissive.getHex() !== 0) glowMats.add(M); });
 
 // 왼쪽 아이템(전체 화면 캔버스 #ci, 왼쪽 여백 가운데에 그린다)
-if (cfg && innerWidth > 1100) {
+if (ITEM && cfg && innerWidth > 1100) {
   const cv = document.createElement('canvas'); cv.id = 'ci'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv); root.classList.add('itm');
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1, 1600 / Math.max(innerWidth, innerHeight)));
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), D = 40; cam.position.set(0, 0, D);

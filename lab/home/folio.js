@@ -66,6 +66,13 @@ if(document.documentElement.classList.contains('orbit')){
   $('.hero .role').textContent=$('.hero-heading>p',src).textContent;
   const link=(title,url)=>{const a=el('a','',title);a.href=url;return a;};
   profile.append($('.role',hero),$('h1',hero),el('p','profile-focus','시스템, 콘텐츠 기획'));
+  // 읽는 사람이 맡은 직무에 따라 먼저 볼 상세로 바로 간다.
+  const byField=el('nav','field-links');
+  byField.setAttribute('aria-labelledby','field-links-title');
+  const fieldTitle=el('p','','분야별로 먼저 볼 기록');fieldTitle.id='field-links-title';
+  byField.append(fieldTitle,link('게임 기획','../cc/index.html?from=island'),link('QA','../sub/qa/index.html?from=island'),
+    link('팀 운영','../cc/index.html?from=island#team-log'),link('AI 협업','../sub/ai/index.html?from=island'));
+  profile.append(byField);
   mountShowcase({intro,$,el,button,choose,link});
   // 12/22 형락 님: 첫 화면의 소개 발췌 줄(주제 셋과 한 줄)은 없앤다. 소개 전문은 경력과 경험 머리에서 연다.
   introCopy.remove();
@@ -240,9 +247,9 @@ if(document.documentElement.classList.contains('orbit')){
       'Jira와 Confluence에 흩어진 팀 업무를 한곳에서 관리하는 사이트. 기능과 화면은 직접 정하고, 구현과 자료 이전은 AI 코딩 도구가 담당',
       ['첫 제안부터 개설 기록까지','달력으로 8일'],'Codex, Cloudflare Workers, MCP','제작 사례 보기',
       '../sub/studio/index.html','../../studio-os/card.webp','#c5b3ff','left top'],
-    ['AI 활용과 작업 방식','커튼콜 개발과 포트폴리오 제작',
-      'AI에게 맡길 일과 지킬 기준을 먼저 정하고, 어떤 절차로 무엇을 확인했는지 본 뒤에 결과를 쓰는 작업 방식',
-      ['실행 기록','실제 지시문, 실행한 스킬과 훅, MCP 연결, 그때 내린 판단'],'ChatGPT, Codex, Claude, Tripo','작업 방식 보기',
+    ['AI 협업과 검증','게임, 리소스, 웹 제작',
+      '게임 기획과 리소스, 웹 제작에서 직접 정한 조건과 AI에게 맡긴 일을 나누고, 결과를 확인한 범위까지 남긴 기록',
+      ['먼저 볼 세 사례','팀 자료 저장 시험, 소품 35종 교체 검사, 옛 첫 화면 오류'],'ChatGPT, Codex, Claude, Tripo','협업 기록 보기',
       '../sub/ai/index.html','../../ai-practice/props-top.webp','#ece38a','right top'],
     ['새내기 배움터 운영','학생회장, 두 단과대학 공동 행사',
       '입구가 하나뿐인 강당에 사람이 한꺼번에 몰리지 않도록 학과별 출발 시각을 나눈 행사 운영',
@@ -381,7 +388,7 @@ if(document.documentElement.classList.contains('orbit')){
     const overline=el('b','overline',['PC, 2~4인, ','웹, ','학생 창업, ',''][i]+subtitle.textContent);
     subtitle.remove();
     const pitch=copyOf('.project-pitch,.analysis-question',spec);
-    if(i===0)pitch.textContent='공연 수익으로 치료비와 장비 마련, 대기실에서 단서를 찾고 무대에서 익힌 묘기로 폐공장을 탈출하는 협동 게임';
+    if(i===0)pitch.textContent='공연에서 익힌 묘기를 대기실과 지하 탈출에 다시 쓰는 협동 게임. 공연 수익으로 치료비와 장비를 마련하고, 대기실에서 단서를 찾아 폐공장 밖으로 탈출';
     if(i===2)pitch.textContent='게임 화면에서 바로 공략을 묻는 서비스. 공략을 찾느라 게임 화면을 전환할 때 불편을 느낀 적이 있다는 답이 설문 응답 53명 중 49명(가끔 33명, 매우 자주 16명)';
     if(i===3)pitch.textContent='도끼가 돌아오는 1초 동안 손동작과 화면 구도가 달라지는 과정';
     text.append(overline,title,pitch);

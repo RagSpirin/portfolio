@@ -1,0 +1,222 @@
+/* 하위 페이지를 메인(lab/home)과 같은 판으로 맞추는 공용 층. 하위 페이지의 스타일 가운데 맨 마지막에 읽는다.
+   값은 메인의 lab/home/layout.css, topbar.css, expand.css 에서 실제로 적용된 값을 따랐다.
+   프로젝트 고유색(--u-hue)은 메인의 프로젝트 카드처럼 작은 이름표에만 쓰고, 단추와 선택과 포커스는 메인의 하늘색(--u-ice)으로 통일한다. */
+:root{
+  --u-measure:min(1180px,100vw - 348px);--u-offset:78px;--u-gutter:clamp(22px,2vw,34px);--u-rail:184px;
+  --u-left:calc((100% - var(--u-measure))/2 + var(--u-offset));
+  --u-ice:#afe1ff;--u-line:rgb(188 214 255/.2);
+  --u-sheet:radial-gradient(at 17% 48%,rgb(170 202 255/.08),transparent 60%),linear-gradient(125deg,rgb(16 22 46/.79),rgb(18 27 54/.86));
+  --u-edge:1px solid rgb(220 238 255/.11);--u-shadow:0 14px 54px rgb(5 8 33/.15);
+  --u-h2:clamp(27px,3.85svh,40px);--u-h3:clamp(21px,2.3vh,25px)
+}
+html[data-tone=glass]:root:has(#scene-lead),html[data-tone=glass]:root{scrollbar-gutter:auto;scrollbar-color:#7180a2 #080e20;overflow-anchor:none;scroll-padding-top:76px;background:#0a1126!important}
+:root[data-tone=glass] body[data-kit]{
+  --u-hue:var(--work-light);
+  background:transparent
+}
+:root[data-tone=glass] body[data-kit],:root[data-tone=glass] body[data-kit] *{
+  --ink:#f5f7ff!important;--sub:#deebff!important;--muted:#c6d5f7!important;--line:rgb(188 214 255/.2)!important;
+  --accent:var(--u-ice)!important;--acc:var(--u-ice)!important;--sl-ice:var(--u-ice);
+  --soft:rgb(207 222 255/.05)!important;--band:rgb(207 222 255/.05)!important
+}
+:root[data-tone=glass] body[data-kit]{--work-wash:#131c3b;--work-lights:none;--work-pattern:none}
+:root[data-tone=glass] body[data-kit] main#main,:root[data-tone=glass] body[data-kit] #scene-lead,:root[data-tone=glass] body[data-kit] #scene-end{--work-night:#0a1126}
+
+/* 1. 머리줄: 메인과 같은 높이, 같은 여백, 같은 남색 유리 */
+:root[data-tone=glass] body[data-kit] #scene-header.resume-navigation{
+  background:rgb(8 14 32/.675)!important;border-bottom:1px solid rgb(255 255 255/.067)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(1.45);backdrop-filter:blur(24px) saturate(1.45)
+}
+:root[data-tone=glass] body[data-kit] #scene-header .resume-navigation-inner{
+  max-width:none!important;min-height:52px!important;
+  padding:0 max(clamp(20px,4vw,75px),calc((100% - 1430px)/2))!important;gap:clamp(12px,1.35vw,26px)!important
+}
+#scene-header .me .sl-brand{width:26px;height:26px;color:#b5ceff}
+:root[data-tone=glass] body[data-kit] #scene-header .me a{gap:10px;font-weight:750}
+:root[data-tone=glass] body[data-kit] #scene-header a.resume-back{
+  color:#d2dcf4!important;border-left:1px solid var(--u-line)!important;border-radius:0!important;
+  padding:0 0 0 14px!important;min-height:22px!important;font-weight:500!important
+}
+:root[data-tone=glass] body[data-kit] #scene-header .sl-pages{gap:clamp(12px,1.35vw,25px)}
+:root[data-tone=glass] body[data-kit] #scene-header .sl-pages a{color:#d2dcf4!important;font-weight:550;letter-spacing:-.02em}
+:root[data-tone=glass] body[data-kit] #scene-header .sl-pages a[aria-current]{color:#fff!important;font-weight:720}
+:root[data-tone=glass] body[data-kit] #scene-header .sl-pages a::after{background:var(--u-ice)}
+:root[data-tone=glass] body[data-kit] #scene-header :is(.tbk,.sl-motion){height:36px;min-height:36px!important;border-radius:7px!important;font-weight:620}
+:root[data-tone=glass] body[data-kit] #scene-header .tbk{border:1px solid rgb(188 214 255/.32)!important;background:rgb(207 222 255/.063)!important}
+
+/* 2. 첫 화면: 페이지마다 다르던 색 띠와 무늬를 걷고 메인과 같은 빛 바탕을 그대로 쓴다 */
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-dark{background:none!important}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-dark::before,
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-dark::after{display:none}
+:root[data-tone=glass] body[data-kit] #scene-lead>.sl-box{background:none;box-shadow:none;clip-path:none;border:0;border-radius:0}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-kicker{color:var(--u-hue)!important}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-right h2{
+  font-size:clamp(25px,2.05vw,34px);font-weight:700;line-height:1.3;letter-spacing:-.038em;color:#fff
+}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-right p{color:#deebff}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-result{border-color:var(--u-hue)}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-result b{color:var(--u-hue)!important}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-media{border-radius:14px;background:#090f21;border:1px solid rgb(188 214 255/.24)}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-left .sl-stack{border-radius:14px;background:none}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-steps button{border:1px solid rgb(188 214 255/.24);border-radius:10px;background:#0d1530}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-steps button[aria-pressed=true]{border-color:var(--u-ice);box-shadow:none}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-dip h3{font-size:17px;font-weight:680;color:#fff}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-dip p{color:#c6d5f7}
+
+/* 3. 본문 판: 메인 구역 판과 같은 재질. 상자 안에 상자를 겹치지 않고 구역 단위로만 나눈다 */
+:root[data-tone=glass] main#main::before{content:none!important}
+:root[data-tone=glass] body[data-kit] :is(#scene-lead>.sl-box,main#main>:not(.wrap),main#main>.wrap>*){position:relative;isolation:isolate}
+:root[data-tone=glass] body[data-kit] :is(#scene-lead>.sl-box,main#main>:not(.wrap),main#main>.wrap>*)::before{
+  content:"";position:absolute;inset:0 calc(-1*var(--u-gutter));z-index:-1;pointer-events:none;
+  background:var(--u-sheet);border:var(--u-edge);border-radius:14px;box-shadow:var(--u-shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)
+}
+:root[data-tone=glass] body[data-kit] main#main h2{
+  font-size:var(--u-h2)!important;font-weight:700!important;line-height:1.24;letter-spacing:-.038em;color:#fff!important
+}
+:root[data-tone=glass] body[data-kit] main#main h3{font-size:19px;font-weight:700;line-height:1.38;letter-spacing:-.03em;color:#fff!important}
+:root[data-tone=glass] body[data-kit=cc] main#main .chapter h3,
+:root[data-tone=glass] body[data-kit=cc] main#main .route-section h3,
+:root[data-tone=glass] body[data-kit=pinball] main#main #brooch h3,
+:root[data-tone=glass] body[data-kit=council] main#main .retreat h3,
+:root[data-tone=glass] body[data-kit=ai] main#main .game-case h3{font-size:var(--u-h3)}
+:root[data-tone=glass] body[data-kit=cc] main#main #team-log h3{font-size:19px}
+:root[data-tone=glass] body[data-kit] main#main :is(.kicker,.eyebrow,.term){color:var(--u-hue)!important;font-weight:620}
+:root[data-tone=glass] body[data-kit] main#main figcaption{color:#c8d4f0}
+:root[data-tone=glass] body[data-kit] main#main a:not([class]){color:var(--u-ice)}
+
+/* 4. 단추: 가장 앞의 동작은 흰 알약, 나머지는 테두리 알약, 고르는 단추도 알약 */
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-actions>:is(a,button):not([hidden]){
+  min-height:38px;padding:0 17px!important;border:1px solid rgb(188 214 255/.32)!important;border-radius:999px!important;
+  background:rgb(207 222 255/.063)!important;color:#f5f7ff!important;font-size:14px;font-weight:620;text-decoration:none
+}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-actions{gap:9px}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-actions>.sl-main-action:not([hidden]),
+:root[data-tone=glass] body[data-kit] main#main :is(.primary,.docs-jump,.pin-actions a){
+  background:#fff!important;border:1px solid #fff!important;color:#121a30!important;border-radius:999px!important;font-weight:680;box-shadow:0 7px 24px rgb(5 8 33/.24)
+}
+:root[data-tone=glass] body[data-kit] main#main :is(.primary,.docs-jump,.pin-actions a){min-height:40px;padding-inline:19px}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-actions>:is(a,button):is(:hover,.near){border-color:var(--u-ice)!important;background:rgb(175 225 255/.14)!important}
+:root[data-tone=glass] body[data-kit] #scene-lead .sl-actions>.sl-main-action:is(:hover,.near){background:#fff!important;color:#121a30!important;box-shadow:0 0 0 3px rgb(175 225 255/.35)}
+:root[data-tone=glass] body[data-kit] main#main :is(.region-buttons,.compare-buttons,.mile-picks,.deck-tabs,.switches,.switch,.brooch-actions) button{
+  border-radius:999px!important;border:1px solid rgb(188 214 255/.32)!important;padding-inline:16px
+}
+:root[data-tone=glass] body[data-kit] #scene-lead [data-enlarge]{border-radius:7px;background:rgb(8 14 32/.82);border-color:rgb(188 214 255/.32)}
+
+:root[data-tone=glass] body[data-kit] main#main :is(.region-buttons,.compare-buttons,.mile-picks,.deck-tabs,.switches,.switch) button:is([aria-pressed=true],[aria-selected=true]){
+  background:rgb(175 225 255/.2)!important;border-color:var(--u-ice)!important;color:#fff!important
+}
+
+:root[data-tone=glass] body[data-kit] main#main :is(.region-buttons,.compare-buttons,.mile-picks,.deck-tabs,.switches,.switch) button *{color:inherit!important}
+:root[data-tone=glass] body[data-kit=axe] main#main .stack td::before{color:#c6d5f7}
+
+/* 흰 종이 바탕에 밝은 글자가 얹혀 읽히지 않던 그림 셋: 판과 같은 어두운 바탕으로 */
+:root[data-tone=glass] body[data-kit] main#main :is(.split-fig,.response-plots figure){background:rgb(8 14 32/.5)!important;border:1px solid var(--u-line)!important;border-radius:12px}
+:root[data-tone=glass] body[data-kit] main#main figure.map{background:none!important;border:0!important}
+
+/* 5. 키보드 포커스: 메인과 같은 흰 테두리와 남색 바깥 띠 */
+:root[data-tone=glass] body[data-kit] :is(#scene-header,#scene-lead,main#main,#scene-end,.u-toc) :is(a,button,summary,video,[tabindex="0"]):focus-visible{
+  outline:2px solid #fff!important;outline-offset:3px;box-shadow:0 0 0 4px #263450!important
+}
+
+/* 6. 페이지 끝 이동: 본문 판의 마지막 줄 */
+:root[data-tone=glass] body[data-kit] #scene-end.resume-end{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:0!important}
+:root[data-tone=glass] body[data-kit] #scene-end nav{border-top:1px solid var(--u-line);padding-block:22px 30px}
+:root[data-tone=glass] body[data-kit] #scene-end nav a:not([hidden]){
+  min-height:40px;padding:0 17px!important;border:1px solid rgb(188 214 255/.32)!important;border-radius:999px!important;
+  background:rgb(207 222 255/.063)!important;color:#f5f7ff!important;font-size:14px;font-weight:620
+}
+:root[data-tone=glass] body[data-kit] #scene-end nav a:is(:hover,.near){border-color:var(--u-ice)!important;color:#fff!important}
+
+/* 7. 왼쪽 구역 이동: 메인의 목차와 같은 선, 같은 표시 */
+.u-toc{display:none}
+:root.au[data-tone=glass] #bg,:root[data-tone=glass] #bg{filter:saturate(1.05) blur(.65px);opacity:1}
+@media(min-width:1101px){
+  :root[data-tone=glass] #bg{
+    mask-image:linear-gradient(0deg,#000 13%,#0003 28% 72%,#000 89%),linear-gradient(90deg,#0002,transparent 18%,#0004 67%,#000e 98%);
+    mask-composite:add
+  }
+}
+@media(max-width:1100px){
+  :root[data-tone=glass] #bg{
+    mask-image:linear-gradient(to bottom,#000 11%,#0002 28%,#0001 86%,#0007),linear-gradient(90deg,#0006,transparent 9% 89%,#0007);
+    mask-composite:add
+  }
+}
+.chp{display:none!important}
+
+@media(min-width:1101px){
+  :root[data-tone=glass] body[data-kit] #scene-header .resume-navigation-inner{height:52px!important}
+  :root[data-tone=glass] body[data-kit] :is(#scene-lead,#scene-end) .sl-box,
+  :root[data-tone=glass] body[data-kit] main#main{
+    width:var(--u-measure)!important;max-width:none!important;padding-inline:0!important;
+    margin-left:var(--u-left)!important;margin-right:auto!important
+  }
+  :root[data-tone=glass] body[data-kit] #scene-lead .sl-stage{grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);gap:clamp(24px,2.4vw,44px)}
+  :root[data-tone=glass] body[data-kit] .u-toc{
+    display:block;position:fixed;z-index:6;top:50%;transform:translateY(-50%);width:var(--u-rail);box-sizing:border-box;
+    left:max(17px,calc(var(--u-left) - var(--u-rail) - var(--u-gutter) - 26px));
+    font:400 16px/1.35 var(--portfolio-font,"Pretendard"),"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.023em;
+    text-shadow:0 1px 9px rgb(5 8 33/.45)
+  }
+  .u-toc::before{content:"";position:absolute;inset:-55px -24px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,rgb(16 22 46/.56),transparent 72%)}
+  .u-toc ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;border-left:1px solid rgb(188 214 255/.22)}
+  .u-toc li{margin:0;padding:0}
+  .u-toc a{
+    position:relative;display:block;margin-left:-1px;padding:clamp(10px,1.6svh,15px) 0 clamp(10px,1.6svh,15px) 19px;
+    color:#d2dcf4!important;text-decoration:none!important;border-radius:0 8px 8px 0;word-break:keep-all;transition:color .2s
+  }
+  .u-toc.long ol{gap:1px}
+  .u-toc.long a{padding-block:clamp(6px,.95svh,10px);font-size:15px}
+  .u-toc a:is(:hover,.near){color:#fff!important}
+  .u-toc a[aria-current]{color:#fff!important;font-weight:720;background:linear-gradient(90deg,rgb(179 221 255/.14),transparent);box-shadow:inset 3px 0 var(--u-ice)}
+  :root[data-tone=glass] body[data-kit] #scene-lead .cc-guide{display:none}
+}
+@media(min-width:1101px) and (max-width:1319px){
+  :root{--u-measure:calc(100vw - 290px);--u-offset:66px;--u-gutter:20px;--u-rail:157px}
+  .u-toc a{padding-left:14px;font-size:15px}
+}
+@media(max-width:1100px){
+  :root{--u-measure:min(90vw,990px);--u-gutter:3vw;--u-left:calc((100% - var(--u-measure))/2)}
+  :root[data-tone=glass] body[data-kit] :is(#scene-lead,#scene-end) .sl-box,
+  :root[data-tone=glass] body[data-kit] main#main{
+    width:var(--u-measure)!important;max-width:none!important;padding-inline:0!important;margin-inline:auto!important
+  }
+  :root[data-tone=glass] body[data-kit] :is(main#main>:not(.wrap),main#main>.wrap>*){
+    width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;border-block:0!important
+  }
+  :root[data-tone=glass] body[data-kit] :is(main#main>:not(.wrap),main#main>.wrap>*)+*{margin-top:12px!important}
+  :root[data-tone=glass] body[data-kit] main#main>.wrap{width:100%!important;max-width:none!important;margin-inline:0!important;padding:0!important}
+  :root[data-tone=glass] body[data-kit] main#main>.route-section>.shell{width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
+  :root[data-tone=glass] body[data-kit] main#main>.reflection{background:none!important}
+  :root[data-tone=glass] body[data-kit] main#main>.reflection>.frame{width:100%!important;max-width:none!important;padding-inline:0!important}
+  :root[data-tone=glass] body[data-kit] :is(main#main>:is(section,div):not(.wrap,.route-section,.other-events),main#main>.wrap>section){padding-block:28px 32px!important}
+  :root[data-tone=glass] body[data-kit] #scene-header .resume-navigation-inner{padding-inline:4vw!important}
+}
+@media(max-width:760px){
+  :root{--u-measure:min(90vw,580px);--u-h2:23px;--u-h3:19px}
+  :root[data-tone=glass] body[data-kit] #scene-header .resume-navigation-inner{padding-inline:3vw!important}
+  :root[data-tone=glass] body[data-kit] #scene-lead .sl-right h2{font-size:24px}
+  :root[data-tone=glass] body[data-kit] main#main h3{font-size:18px}
+}
+@media print{.u-toc{display:none!important}}
+
+/* 8. 좁은 화면의 작업 목록 */
+.u-works{display:none}
+@media(max-width:1000px){
+  .works-ready #scene-header .u-works{
+    order:3;width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:0;border:0;border-top:1px solid var(--u-line);
+    background:none;color:#fff;font:inherit;font-size:15px;text-align:left;cursor:pointer
+  }
+  .u-works b{font-weight:700}.u-works span{margin-left:auto;font-size:14px;color:#d2dcf4}
+  .u-works::after{content:"";width:8px;height:8px;margin:-4px 3px 0 0;border:solid var(--u-ice);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .u-works[aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}
+  .works-ready #scene-header .sl-pages{display:none;order:4}
+  .works-ready #scene-header .sl-pages.open{display:grid;grid-template-columns:1fr 1fr;gap:0 18px!important;padding-bottom:10px}
+  .works-ready #scene-header .sl-pages.open a{min-height:44px;display:flex;align-items:center;font-size:15px!important;text-align:left;border-top:1px solid var(--u-line)}
+  .works-ready #scene-header .sl-pages a::after{display:none}
+  .works-ready #scene-header .sl-pages a[aria-current]{color:var(--u-ice)!important}
+}
+
+/* 스크립트가 늦게 와도 인쇄용 표지가 먼저 보였다가 사라지지 않게. scene-lead.js 가 sl-cover 를 붙인 뒤에는 그쪽 규칙을 따른다 */
+@media screen and (scripting:enabled){#scene-lead~#main>:first-child:not(.sl-cover){display:none!important}}
