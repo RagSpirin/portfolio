@@ -1,11 +1,12 @@
 // lab/home 배경: 게임과 영화를 떠올리게 하는 물체가 양옆에서 조금씩 떠다닌다(형락 님 12/11 14:09). 주소 ?bg=pile 이면 예전 쌓기 판(물리, cannon-es).
 // 구역이 하나 완성될 때마다 빛과 파티클 색이 바뀌고 물체가 한 번 살짝 떠오른다.
 import * as T from 'three';
+import {webgl} from './webgl.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const cv = document.getElementById('bg');
 const PILE = new URLSearchParams(location.search).get('bg') === 'pile';
-if (cv) {
+if (cv && webgl) {
   const C = PILE ? await import('https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/+esm') : null;
   const ambient = window.pfAmbient;
   const R = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
@@ -137,7 +138,9 @@ if (cv) {
     });
     const HIDE = new T.MeshBasicMaterial({visible: false});
     objs.forEach(b => { if (b.k === undefined || (b.k >= 100) !== !!off) return; const n = g.scene.getObjectByName(pre + (b.k - off)); if (!n) return; const c = n.clone(); c.position.set(0, 0, 0);
-      if (KIT) { const box = new T.Box3().setFromObject(c), sz = box.getSize(new T.Vector3()); b.span = Math.max(sz.x, sz.y, sz.z); c.position.sub(box.getCenter(new T.Vector3())); }
+      if (KIT) { const box = new T.Box3().setFromObject(c), sz = box.getSize(new T.Vector3()); b.span = Math.max(sz.x, sz.y, sz.z);
+        // Half width on screen at the widest turn of the sway, relative to the span.
+        b.reach = (sz.x + sz.y*.36 + sz.z*.56) / b.span * .5; c.position.sub(box.getCenter(new T.Vector3())); }
       if (b.o.isMesh) b.o.material = HIDE; else [...b.o.children].forEach(x => b.o.remove(x)); b.o.add(c); });
     ambient.request();
   };
@@ -225,16 +228,17 @@ if (cv) {
     });
     // Keep the consoles inside the space on either side of the content column.
     const column = KIT ? document.querySelector('main') : document.getElementById('skills');
-    let leftSpace, rightSpace, scrollbar, tocBox=null;
+    let leftSpace, rightSpace, leftEdge, rightEdge, scrollbar, tocBox=null;
     function measure() {
       const col=column?.getBoundingClientRect(),width=document.documentElement.clientWidth;
       // The left table of contents shares the left gutter; consoles shrink while they pass behind it.
       const t=document.querySelector('nav.toc,nav.u-toc')?.getBoundingClientRect();
-      tocBox=t&&t.width>0&&t.height>0?{top:t.top,bottom:t.bottom,right:t.right}:null;
+      tocBox=t&&t.width>0&&t.height>0?{top:t.top,bottom:t.bottom,left:t.left,right:t.right}:null;
       const pad=Math.min(34,innerWidth*.02);
       scrollbar=innerWidth-width;
       leftSpace=Math.max(0,(col?.left??width*.15)-pad);
       rightSpace=Math.max(0,width-(col?.right??width*.85)-pad);
+      leftEdge=leftSpace+pad;rightEdge=rightSpace+pad;
     }
     measure();
     setTimeout(measure,1200);
@@ -266,13 +270,17 @@ if (cv) {
         // Account for the left navigation rail when framing the two streams.
         const space=side<0 ? leftSpace : rightSpace;
         const band=w>1100 ? space : Math.max(space,outside);
-        const size=Math.min(154,pitch*.75,band*(w>1100 ? .83 : .64));
+        // One-column project pages fill the screen, so the props peek in from the outer edge
+        // and stop before the text. The gutter there is only 5% of the width.
+        const peek=KIT && w<=1100, edgeGap=side<0 ? leftEdge : rightEdge;
+        const size=peek ? Math.min(104,pitch*.6,edgeGap*2.5) : Math.min(154,pitch*.75,band*(w>1100 ? .83 : .64));
         const gutter=side>0?scrollbar:0;
         const top=(y + (near ? .078 : .056)*bob + sy*.22*parallax + (near ? -lag : lag)*.5)*pitch;
         // Keep the curved path in its gutter, including on small laptops.
         const room=Math.min(size*.24, Math.max(0,band-size*(near ? 1.09 : .77))*.5);
-        const inset=gutter+band*.5+room*(sway*.55+sx*.6*side*parallax);
-        const x = w*.5-inset;
+        const drawn=size*(KIT ? row%2 ? .54 : .82 : near ? 1 : .74);
+        const inset=peek ? gutter+edgeGap-3-drawn*(b.reach||.7)-1.5*(1+sway) : gutter+band*.5+room*(sway*.55+sx*.6*side*parallax);
+        let x = w*.5-inset;
         const depth = b.depth + .46*Math.sin(phase*.76+row)*amount;
         const unit = 2*depth*half/h;
         let shrink=1;
@@ -280,8 +288,12 @@ if (cv) {
           const gap=Math.max(tocBox.top-top-size*.5,top-size*.5-tocBox.bottom,0);
           const f=Math.min(1,gap/(size*.6));
           shrink=.32+.68*f*f*(3-2*f);
+          // Beside the list the prop slides into the space left of it, so it never sits on a menu item.
+          const clear=tocBox.left-6-drawn*shrink*(b.reach||.7), now=w*.5-x;
+          const beside=1-Math.min(1,gap/(size*.22));
+          if(now>clear) x=w*.5-(now+(clear-now)*beside*beside*(3-2*beside));
         }
-        model.scale.setScalar(unit*size*(KIT ? row%2 ? .54 : .82 : near ? 1 : .74)*(b.depth/depth)/b.span*shrink);
+        model.scale.setScalar(unit*drawn*(b.depth/depth)/b.span*shrink);
         model.position.set(side*x*unit, (h*.5-top)*unit, -depth);
         model.position.applyQuaternion(cam.quaternion).add(cam.position);
         model.rotation.x = (FLAT.has(b.k) ? .68 : .14) + .14*bob;

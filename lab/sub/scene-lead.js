@@ -209,6 +209,11 @@
   title.setAttribute('role', 'heading');
   title.setAttribute('aria-level', '1');
   root.querySelector('.sl-line').prepend(title);
+  // 그림이 도착하면 자리를 채우던 작은 바탕 그림을 걷는다(투명한 부분에 비치지 않게).
+  root.querySelectorAll('img[style*="--ph"]').forEach(img => {
+    const clear = () => img.style.removeProperty('--ph');
+    if (img.complete && img.naturalWidth) clear(); else img.addEventListener('load', clear, {once:true});
+  });
   figures.forEach((figure, i) => {
     const img = figure.querySelector('img');
     // Reuse the actual colour frame for light spill. Documents keep a neutral surround.
@@ -457,8 +462,11 @@
       }
     });
     const {target, action} = articles[i].dataset;
-    jump.href = here(target);
-    if (action) jump.replaceChildren(action, icon('down'));
+    // AI 협업 쪽은 글마다 제 단추(.sl-main-action)가 있어 함께 쓰는 이동 단추가 없다.
+    if (jump) {
+      jump.href = here(target);
+      if (action) jump.replaceChildren(action, icon('down'));
+    }
     if (reveal && !figures[i].querySelector('[data-film]')) revealPreview();
   }
 

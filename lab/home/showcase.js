@@ -4,30 +4,32 @@ function mountShowcase({intro,$,el,button,choose,link}){
   const works=[
     {name:'커튼콜',type:'협동 액션',meta:'PC, Unity 6',subtitle:'2~4인 협동 탈출 게임',
       copy:'AI의 감시 아래 공연을 강요받는 서커스 단원들, 무대에서 익힌 묘기로 지하 공장을 빠져나가는 2~4인 협동 탈출 게임',
-      art:'../cc/media/demo-095.webp',src:'../cc/media/demo-095.mp4',preview:'../cc/media/demo-095-preview.mp4',duration:'2:19',color:'#ed927d',
+      art:'../cc/media/demo-095-lead.webp',ph:'data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoUAAsAPt1apkyopSOiMAgBEBuJQBOiP/wG0DOBRsU9sevrlgAA/uNWCgRXyhCARhHcmxUVBDRxvL5sK9LPMLAs/Xpa+wd54t643kVqxHPDB9UTnYwB02/WLuAYCBFuOPp9xZosQAA=',src:'../cc/media/demo-095.mp4',preview:'../cc/media/demo-095-preview.mp4',duration:'2:19',color:'#ed927d',
       url:'../cc/index.html?from=island',action:'프로젝트 보기',
       facts:[['역할','4인 팀 팀장, 게임 기획 및 구현'],['맡은 일','게임 원안과 외줄타기 규칙 설계, 공장 탈출로와 추격자 단독 제작'],['결과','세 번째 테스트(M3 빌드)에서 다시 하고 싶다는 응답 8명 중 8명']]},
     {name:'갓 오브 워',type:'전투 분석',meta:'2018년작, 라그나로크 비교',subtitle:'리바이어던 도끼 전투 분석',
       copy:'던진 도끼가 돌아오는 동안 플레이어가 무엇을 보고 다음 행동을 정하는지, 공식 전투 영상 속 적의 반응과 카메라 움직임으로 살펴본 분석',
-      art:'../../analysis/leviathan-axe/img/axe-hero.webp',color:'#84c9ff',
+      art:'../../analysis/leviathan-axe/img/axe-hero-lead.webp',ph:'data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQAwCdASoUAAsAPt1apkyopSOiMAgBEBuJQBOgAg1yUVB/ADAAAP6jcB2WRyuePYGiZeYIgtBM/im+OSS6Sc1r/yR7/hM2dxSTYy4THNdgOi7JWp88j7he28JMygjgoqXY1MQOmy4AAA==',color:'#84c9ff',
       url:'../sub/axe/index.html?from=island',action:'장면별 분석 보기',
       facts:[['형식','개인 분석, 2018년작과 라그나로크 비교'],['질문','도끼가 돌아오는 동안 플레이어는 누구를 보고 있어야 할까'],['정리','도끼를 여덟 부품으로 나눈 구조와 아홉 단계 구현 순서']]},
     {name:'Doll Eye Pinball',type:'핀볼 로그라이트',meta:'웹, Godot',subtitle:'핀볼 로그라이트',
       copy:'인형의 유리눈을 공처럼 튕겨 저주받은 장난감을 고치는 게임. 부품마다 수리 조건이 달라, 공이 어디로 튈지 생각하며 직접 꾸미는 핀볼판',
-      art:'../../pinball/wave-one.webp',src:'../../pinball/gameplay.mp4',duration:'0:13',color:'#f39cca',
+      art:'../../pinball/wave-one.webp',ph:'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoUAAsAPt1cpkyopSOiMAgBEBuJZ0wAU0ATew1x4ZrQAP7v6jkYqi4Jw6iVIR51c3vDYczLCIOZvi5dBr3uLlXVUpdukt6OGZ4Eb4GmAd0oAAAA',src:'../../pinball/gameplay.mp4',duration:'0:13',color:'#f39cca',
       url:'../sub/pinball/index.html?from=island',action:'프로젝트 보기',
       facts:[['역할','3인 팀 PM, 시스템과 레벨 기획'],['맡은 일','수리부품의 발동 조건과 판마다 부품을 놓을 자리 설계'],['결과','기획한 수리부품 4종 중 3종을 웹 빌드에 적용해 제출']]},
     {name:'펄어비스',type:'QA 근무 기록',meta:'2025.10 – 2026.01',subtitle:'붉은사막 QA 근무 기록',
       copy:'펄어비스에서 세 달간 《붉은사막》을 테스트한 경험. 같은 퀘스트에서 어떤 조작을 했을 때 진행이 멈추는지 좁혀 간 과정',
-      art:'../../qa-journal/process-repro.webp',color:'#a7dece',
+      art:'../../qa-journal/process-repro.webp',ph:'data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwAwCdASoUAAkAPt1eqE0opSQiMAgBEBuJYwC7Ef/gUISZ9gAA/u/FSmfTK+lxRrm7mdHybxTizvU4kxdDl8+ekUkF9nRRPSbJbYeViMwnjvSSK5US38Wxd/vD+B8gAAA=',color:'#a7dece',
       url:'../sub/qa/index.html?from=island',action:'재현 과정 보기',
       facts:[['역할','붉은사막 QA 아르바이트, 약 3개월, 계약 기간 만료'],['맡은 일','챕터 검수, 진행 오류 재현과 Jira 등록'],['이후 업무','아이템 점검, 시퀀스 더빙 검수']]}
   ];
+  // 그림을 받는 동안 검은 빈칸 대신 같은 그림을 아주 작게 줄인 색을 보여 준다.
+  const wash=(img,w,fit)=>{img.style.background='url('+w.ph+') center/'+fit+' no-repeat';};
   const nav=el('div','feature-nav'),front=el('div','front-label'),meta=el('span','');
   nav.setAttribute('role','group');nav.setAttribute('aria-label','대표작 미리보기 선택');
   const tabs=works.map((w,i)=>{
     const b=button('',()=>select(i),'feature-option'),pic=el('img',''),caption=el('span','');
-    pic.src=w.art;pic.alt='';
+    wash(pic,w,'cover');pic.src=w.art;pic.alt='';
     caption.append(el('b','',w.name),el('small','',w.type));
     b.style.setProperty('--accent',w.color);
     b.setAttribute('aria-label',w.name+' '+w.type);b.setAttribute('aria-controls','feature-screen');
@@ -51,7 +53,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
     if(!light||root.dataset.motion==='off'||!reel.isConnected)return;
     light.drawImage(frame,0,0,32,18);spill.classList.add('lit');
   }
-  poster.addEventListener('load',()=>bounce(poster));
+  poster.addEventListener('load',()=>{poster.style.background='';bounce(poster);});
   const progress=el('i','reel-progress');
   const hit=button('',openPlayer,'reel-hit'),still=link('','');
   still.className='reel-hit';
@@ -130,7 +132,7 @@ function mountShowcase({intro,$,el,button,choose,link}){
     progress.style.transform='scaleX(0)';lastBounce=-1;
     spill.classList.remove('lit');
     matte.style.setProperty('--still','url("'+w.art+'")');
-    poster.src=w.art;title.textContent=w.name;subtitle.textContent=w.subtitle;
+    wash(poster,w,'cover');poster.src=w.art;title.textContent=w.name;subtitle.textContent=w.subtitle;
     meta.textContent=w.meta;summary.replaceChildren(...w.facts.flatMap(([k,v])=>[el('dt','',k),el('dd','',v)]));summary.setAttribute('aria-label',w.name+' 요약');
     actionName.textContent=w.action;
     direct.href=still.href=w.url;

@@ -139,8 +139,7 @@ html[data-tone=glass]:root:has(#scene-lead),html[data-tone=glass]:root{scrollbar
 }
 @media(max-width:1100px){
   :root[data-tone=glass] #bg{
-    mask-image:linear-gradient(to bottom,#000 11%,#0002 28%,#0001 86%,#0007),linear-gradient(90deg,#0006,transparent 9% 89%,#0007);
-    mask-composite:add
+    mask-image:linear-gradient(90deg,#000 4.6%,#0002 5.6% 94.4%,#000 95.4%)
   }
 }
 .chp{display:none!important}
@@ -220,3 +219,7 @@ html[data-tone=glass]:root:has(#scene-lead),html[data-tone=glass]:root{scrollbar
 
 /* 스크립트가 늦게 와도 인쇄용 표지가 먼저 보였다가 사라지지 않게. scene-lead.js 가 sl-cover 를 붙인 뒤에는 그쪽 규칙을 따른다 */
 @media screen and (scripting:enabled){#scene-lead~#main>:first-child:not(.sl-cover){display:none!important}}
+
+/* 대표 그림을 받는 동안 검은 빈칸 대신, 같은 그림을 아주 작게 줄인 색(--ph)을 먼저 채운다 */
+#scene-lead .sl-media img{background:var(--ph,none) center/contain no-repeat}
+#scene-lead .sl-steps img{background:var(--ph,none) center/cover no-repeat}
