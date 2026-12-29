@@ -200,3 +200,23 @@ html[data-tone=glass]:root:has(#scene-lead),html[data-tone=glass]:root{scrollbar
   :root[data-tone=glass] body[data-kit] main#main h3{font-size:18px}
 }
 @media print{.u-toc{display:none!important}}
+
+/* 8. 좁은 화면의 작업 목록 */
+.u-works{display:none}
+@media(max-width:1000px){
+  .works-ready #scene-header .u-works{
+    order:3;width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:0;border:0;border-top:1px solid var(--u-line);
+    background:none;color:#fff;font:inherit;font-size:15px;text-align:left;cursor:pointer
+  }
+  .u-works b{font-weight:700}.u-works span{margin-left:auto;font-size:14px;color:#d2dcf4}
+  .u-works::after{content:"";width:8px;height:8px;margin:-4px 3px 0 0;border:solid var(--u-ice);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .u-works[aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}
+  .works-ready #scene-header .sl-pages{display:none;order:4}
+  .works-ready #scene-header .sl-pages.open{display:grid;grid-template-columns:1fr 1fr;gap:0 18px!important;padding-bottom:10px}
+  .works-ready #scene-header .sl-pages.open a{min-height:44px;display:flex;align-items:center;font-size:15px!important;text-align:left;border-top:1px solid var(--u-line)}
+  .works-ready #scene-header .sl-pages a::after{display:none}
+  .works-ready #scene-header .sl-pages a[aria-current]{color:var(--u-ice)!important}
+}
+
+/* 스크립트가 늦게 와도 인쇄용 표지가 먼저 보였다가 사라지지 않게. scene-lead.js 가 sl-cover 를 붙인 뒤에는 그쪽 규칙을 따른다 */
+@media screen and (scripting:enabled){#scene-lead~#main>:first-child:not(.sl-cover){display:none!important}}

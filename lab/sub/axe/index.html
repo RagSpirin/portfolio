@@ -18,14 +18,14 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script>(function(){var P=new URLSearchParams(location.search),q=P.get('theme'),k='pfTheme',t=P.get('tone'),r=document.documentElement;try{if(q)localStorage.setItem(k,q);q=q||localStorage.getItem(k)}catch(e){}if(t==='sheet'||t==='base'){if(q!=='dark')r.classList.add('lt');if(t==='sheet')r.dataset.tone='sheet'}else r.dataset.tone='glass'})()</script><link rel="stylesheet" href="../../lab/cc/cc.css"><link rel="stylesheet" href="../../lab/sub/sub.css"><link rel="stylesheet" href="../../lab/cc/light.css"><link rel="stylesheet" href="../../lab/home/topbar.css"><link rel="stylesheet" href="../../lab/sub/glass.css">
 <link rel="stylesheet" href="../../lab/preview/sky.css">
 <script src="../../lab/scale.js"></script><link rel="stylesheet" href="../../lab/sub/scene-lead.css">
-<script defer src="../../lab/sub/scene-lead.js"></script>
+<script defer fetchpriority="high" src="../../lab/sub/scene-lead.js"></script><script defer fetchpriority="high" src="../../lab/sub/unify.js"></script>
 <script defer src="../../lab/preview/proximity.js"></script>
 <link rel="stylesheet" href="../../lab/home/motion.css">
 <link rel="stylesheet" href="../../lab/sub/materials.css">
-<link rel="stylesheet" href="../../lab/reels/polish.css"><link rel="stylesheet" href="../../lab/sub/unify.css"><script defer src="../../lab/reels/motion.js" data-titles="section h2" data-items="figure.shot, section > figure, .shots figure"></script>
+<link rel="stylesheet" href="../../lab/reels/polish.css"><link rel="stylesheet" href="../../lab/sub/unify.css"><link rel="stylesheet" href="../../lab/sub/axe/camera.css"><script defer src="../../lab/reels/motion.js" data-titles="section h2" data-items="figure.shot, section > figure, .shots figure"></script>
 </head>
 <body data-page="axe" data-kit="axe" data-top=".cover" data-pics="main img" data-wide="main"><canvas id="bg" aria-hidden="true"></canvas><p class="chp" aria-hidden="true"><em>분석서</em><b></b><i><u></u></i></p>
-  <header class="resume-navigation" id="scene-header"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../../lab/preview/index.html"><span aria-hidden="true">←</span> 이력서</a><nav class="sl-pages" aria-label="작업과 경험 목록"><a href="../../lab/cc/index.html">커튼콜</a><a href="../../lab/sub/map/index.html">맵 제작</a><a href="../../lab/sub/pinball/index.html">핀볼</a><a href="../../lab/sub/axe/index.html" aria-current="page">전투 분석</a><a href="../../lab/sub/golem/index.html">G’olem</a><a href="../../lab/sub/qa/index.html">QA 기록</a><a href="../../lab/sub/council/index.html">학생회</a><a href="../../lab/sub/studio/index.html">Studio OS</a><a href="../../lab/sub/ai/index.html">AI 활용</a><a href="../../lab/sub/ai-work/index.html">AI 역량</a></nav><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
+  <header class="resume-navigation" id="scene-header"><div class="resume-navigation-inner"><span class="me">주형락</span><a class="resume-back" href="../../lab/preview/index.html"><span aria-hidden="true">←</span> 이력서</a><nav class="sl-pages" aria-label="작업과 경험 목록"><a href="../../lab/cc/index.html">커튼콜</a><a href="../../lab/sub/map/index.html">맵 제작</a><a href="../../lab/sub/pinball/index.html">핀볼</a><a href="../../lab/sub/axe/index.html" aria-current="page">전투 분석</a><a href="../../lab/sub/golem/index.html">G’olem</a><a href="../../lab/sub/qa/index.html">QA 기록</a><a href="../../lab/sub/council/index.html">학생회</a><a href="../../lab/sub/studio/index.html">Studio OS</a><a href="../../lab/sub/ai/index.html">AI 협업과 검증</a></nav><div class="tbx"><div class="tbc"><button type="button" class="tbk" aria-expanded="false" aria-controls="ctp">연락하기</button><div class="ctp" id="ctp" hidden><a href="tel:01022964283"><b>전화</b><span>010-2296-4283</span></a><div class="cte"><a href="mailto:robot1227@naver.com"><b>이메일</b><span>robot1227@naver.com</span></a><button type="button" class="cpy" data-copy="robot1227@naver.com">복사</button></div></div></div></div></div></header>
   <section id="scene-lead" aria-label="리바이어던 도끼 주요 장면">
   <div class="sl-dark"><div class="sl-box">
     <div class="sl-line"><span class="sl-label">리바이어던 도끼 전투 분석</span><span>개인 분석, 2018년작과 라그나로크 비교</span></div>
@@ -64,8 +64,8 @@
         <div class="sl-kicker">갓 오브 워</div>
         <div class="sl-stack" aria-live="polite" aria-atomic="true">
       <article id="sl-copy-0" data-target="throw" data-action="투척 동작 분석" aria-hidden="false">
-        <h2>플레이어는 도끼가 맞을 곳을 어떻게 알까?</h2>
-        <p>PlayStation 공식 영상을 투척부터 회수까지 네 장면으로 구분. 1.4초에 도끼는 이미 손을 떠났지만, 뻗은 팔과 조준점이 적을 가리키고 있어 그 선을 따라 명중할 곳을 짐작할 수 있는 장면</p>
+        <h2>도끼가 돌아오는 동안 플레이어는 누구를 보고 있어야&nbsp;할까?</h2>
+        <p>던진 순간부터 손에 돌아올 때까지 시선이 도끼, 맞힌 적, 옆에서 다가오는 적으로 나뉘는 문제. 1.4초에는 뻗은 팔과 조준점이 적을 가리키고 있어, 도끼가 맞을 곳까지는 짐작할 수 있는 장면</p>
         <div class="sl-result"><b>영상에서 보이지 않는 조작</b>오른쪽 스틱의 움직임은 녹화되지 않는 정보. 플레이어가 직접 돌린 시점과 게임이 보정한 범위를 이 장면만으로 구분하기는 어려움</div>
       </article>
       <article id="sl-copy-1" data-target="throw" data-action="명중 시점 분석" aria-hidden="true" inert>
@@ -90,7 +90,7 @@
   </div></div>
   <div class="sl-box">
     <div class="sl-dip"><div><h3>개발자 강연과 제 해석</h3><p>2018년작 개발자의 설명은 도끼가 명중하면 카메라가 적을 따라간다는 것. 이때 옆에서 접근하는 다른 적을 놓치기 쉽다는 것이 직접 내린 해석. 라그나로크도 같은 방식인지는 미확인</p></div><div><h3>직접 플레이하며 확인할 것</h3><p>같은 자리에서 같은 적을 겨냥하고 시점 보조 설정만 바꿔 녹화할 계획. 비교할 것은 명중 직후 카메라가 돌아가는 거리와 옆에 있던 적이 화면에서 사라지는 순간</p></div></div>
-    <nav class="sl-index" aria-label="상세 문서 목차"><a href="../../lab/sub/axe/index.html#main">본문 읽기 ↓</a><a href="../../lab/sub/axe/index.html#spec">분석 범위</a><a href="../../lab/sub/axe/index.html#diff">두 작품 비교</a><a href="../../lab/sub/axe/index.html#input">조작</a><a href="../../lab/sub/axe/index.html#target">조준 보조</a><a href="../../lab/sub/axe/index.html#throw">투척</a><a href="../../lab/sub/axe/index.html#recall">회수</a><a href="../../lab/sub/axe/index.html#state">상태 변화</a><a href="../../lab/sub/axe/index.html#rune">룬</a><a href="../../lab/sub/axe/index.html#hud">화면 정보</a><a href="../../lab/sub/axe/index.html#build">구현 순서</a><a href="../../lab/sub/axe/index.html#src">출처</a></nav>
+    <nav class="sl-index" aria-label="상세 문서 목차"><a href="../../lab/sub/axe/index.html#camera">시선의 문제</a><a href="../../lab/sub/axe/index.html#camera-compare">두 작품의 차이</a><a href="../../lab/sub/axe/index.html#camera-ideas">카메라 대안</a><a href="../../lab/sub/axe/index.html#test-plan">확인 계획</a><a href="../../lab/sub/axe/index.html#spec-book">시스템 명세</a><a href="../../lab/sub/axe/index.html#src">출처</a></nav>
   </div>
   <div id="sl-view" class="sl-reader" role="region" aria-labelledby="sl-caption" hidden>
     <div><span id="sl-caption"></span><button type="button" data-close>접기 ↑</button></div>
@@ -118,7 +118,68 @@
       </div>
     </section>
     <div class="wrap chapters">
-      <p class="legendline">작품 표시: <b class="gw g18">2018</b> 갓 오브 워(2018) 자료 기준, 라그나로크 유지 여부 미확인 <b class="gw grk">라그나로크</b> 라그나로크 자료 기준 <b class="gw gboth">둘 다</b> 두 작품 자료 모두 확인.</p>
+      <section class="chapter cam" id="camera">
+<h2>적이 늘어날수록 흩어지는 시선</h2>
+<div class="chapter-body">
+<p class="cam-lead">리바이어던 도끼는 던진 뒤 버튼을 눌러야 돌아오는 무기. 부르는 순간부터 손에 닿을 때까지 플레이어가 살필 곳은 도끼, 방금 맞힌 적, 옆에서 다가오는 적의 세 군데. 적이 한 명이면 셋이 한 방향에 모이지만, 여럿이면 서로 다른 방향으로 흩어지는 문제</p>
+<div class="cam-shots">
+<figure><img src="img/recall-fly.webp" alt="손을 내민 크레토스에게 회전하며 돌아오는 도끼" loading="lazy"><figcaption><b>한 방향</b>손과 도끼, 맞힌 적이 한 화면에 들어온 장면. PlayStation 공식 전투 가이드, 라그나로크</figcaption></figure>
+<figure><img src="img/enemy-group.webp" alt="양쪽에서 다가오는 적과 싸우는 크레토스와 아트레우스" loading="lazy"><figcaption><b>여러 방향</b>양쪽에서 적이 다가오는 장면. Steam 공식 스크린샷, 라그나로크</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="chapter cam" id="camera-compare">
+<h2>2018년작과 라그나로크가 시선을 돕는 방법</h2>
+<div class="chapter-body">
+<p>개발자 강연과 공개 영상에서 확인한 내용만 작품별로 구분. 한 작품의 규칙이 다른 작품에도 있다고 가정하지 않음</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>장치</th><th>갓 오브 워(2018)</th><th>갓 오브 워 라그나로크</th></tr></thead>
+<tbody>
+<tr><td data-l="장치" class="k">카메라</td><td data-l="2018">적을 맞히면 그 적 쪽으로 회전</td><td data-l="라그나로크">휘두르기만 해도 다른 적 쪽으로 천천히 회전</td></tr>
+<tr><td data-l="장치" class="k">투척</td><td data-l="2018">조준점이 적 쪽으로 붙고, 맞힌 부위에 따라 반응이 다름</td><td data-l="라그나로크">뻗은 팔과 조준점이 목표를 가리키고, 맞은 적이 크게 젖혀짐</td></tr>
+<tr><td data-l="장치" class="k">회수</td><td data-l="2018">거리와 상관없이 0.35~0.8초 안에 도착. 가까운 적을 지나가도록 경로 조정</td><td data-l="라그나로크">손을 내밀면 곡선을 그리며 돌아옴. 도착 시간이 같은지는 미확인</td></tr>
+<tr><td data-l="장치" class="k">화면 밖의 적</td><td data-l="2018">한 번에 공격하는 수를 제한하고, 곧 공격할 적은 붉은 화살표로 경고</td><td data-l="라그나로크">막을 수 없는 공격은 고리 표시로 경고. 공격 수를 제한하는 방식의 유지 여부는 미확인</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="chapter cam" id="camera-ideas">
+<h2>상황에 따라 달라지는 카메라의 우선순위</h2>
+<div class="chapter-body">
+<p class="cam-state">자료를 읽고 세운 설계 가설. 직접 플레이해 확인한 결과가 아님</p>
+<div class="cam-cases">
+<div><h3>한 명과 대치할 때</h3><p>도끼와 적이 같은 방향에 있으므로, 맞힌 적을 계속 비추는 편이 유리하다는 가설</p><ol><li>맞힌 적</li><li>돌아오는 도끼</li></ol></div>
+<div><h3>여러 적과 싸울 때</h3><p>맞힌 적만 따라가면 옆의 적이 화면에서 사라질 위험. 다음에 막아야 할 공격이 먼저 보여야 한다는 가설</p><ol><li>곧 공격할 적</li><li>맞힌 적</li><li>돌아오는 도끼</li></ol></div>
+<div><h3>무쌍 게임이라면</h3><p>한 번에 여럿을 치는 전투라 한 명을 따라가기보다 무리의 빈틈을 비춰야 한다는 비교용 가설. 특정 작품을 분석한 결과는 아님</p><ol><li>적이 모인 방향</li><li>빠져나갈 빈틈</li></ol></div>
+</div>
+<div class="scroll"><table class="stack">
+<caption>여러 적과 싸울 때 비교한 세 가지 안</caption>
+<thead><tr><th>안</th><th>얻는 것</th><th>잃는 것</th><th>판단</th></tr></thead>
+<tbody>
+<tr><td data-l="안" class="k">맞힌 적을 따라가는 카메라</td><td data-l="얻는 것">명중의 반응과 부위 확인</td><td data-l="잃는 것">옆에서 다가오는 적</td><td data-l="판단">적이 한 명일 때의 기본값</td></tr>
+<tr><td data-l="안" class="k">곧 공격할 적을 화면 가장자리에 남기는 카메라</td><td data-l="얻는 것">다음에 막을 공격</td><td data-l="잃는 것">맞힌 적이 화면 중앙에서 벗어남</td><td data-l="판단">먼저 시험할 안</td></tr>
+<tr><td data-l="안" class="k">카메라는 두고 경고 화살표만 키우기</td><td data-l="얻는 것">플레이어가 고른 시점 유지</td><td data-l="잃는 것">적의 동작을 직접 볼 기회</td><td data-l="판단">카메라가 돌 때 어지럽다는 반응이 나오면 선택</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="chapter cam" id="test-plan">
+<h2>같은 자리에서 세 번씩 녹화해 비교할 계획</h2>
+<div class="chapter-body">
+<p class="cam-state">아직 실행하지 않은 계획. 녹화 영상과 측정값은 없음</p>
+<dl class="cam-plan">
+<div><dt>조건</dt><dd>적 1명과 3명, 시점 보조를 켠 상태와 끈 상태를 조합한 네 가지. 같은 장소와 같은 적, 같은 거리에서 조건마다 3회씩 모두 12회 녹화</dd></div>
+<div><dt>잴 것</dt><dd>명중 뒤 카메라가 돌아간 각도, 옆의 적이 화면에서 사라진 시간, 도끼를 부른 뒤 화면 밖에서 맞은 횟수</dd></div>
+<div><dt>가설을 버릴 기준</dt><dd>시점 보조를 켰을 때와 껐을 때 옆의 적이 사라진 시간에 차이가 없으면, 카메라 대신 경고 화살표의 역할부터 다시 분석</dd></div>
+</dl>
+<p><a href="../../lab/sub/axe/camera-test-plan.pdf">테스트 계획서 PDF</a></p>
+</div>
+</section>
+
+<details class="appendix" id="spec-book">
+<summary><h2>리바이어던 도끼 시스템 명세</h2><span>조작부터 조준 보조, 투척과 회수, 서리, 성장, 데이터 구조, 구현 순서까지 열여섯 장. 위의 질문을 풀기 위해 먼저 정리한 참고 자료</span></summary>
+<p class="legendline">작품 표시: <b class="gw g18">2018</b> 갓 오브 워(2018) 자료 기준, 라그나로크 유지 여부 미확인 <b class="gw grk">라그나로크</b> 라그나로크 자료 기준 <b class="gw gboth">둘 다</b> 두 작품 자료 모두 확인.</p>
 <section class="chapter" id="spec">
 <h2>도끼 전투를 구성하는 여덟 가지 시스템</h2>
 <div class="chapter-body">
@@ -654,6 +715,7 @@
 </section>
 
 
+</details>
 <section class="chapter" id="src">
 <h2>출처</h2>
 <div class="chapter-body">
@@ -697,6 +759,5 @@ figs.forEach(f=>{
 }
 </script>
 <script type="module" src="../../lab/home/bg.js"></script><script type="module" src="../../lab/sub/theme.js"></script><script src="../../lab/home/aura.js" defer></script><script src="../../lab/home/topbar.js" defer></script><script src="../../lab/home/motion.js" defer></script>
-<script src="../../lab/sub/unify.js" defer></script>
 </body>
 </html>

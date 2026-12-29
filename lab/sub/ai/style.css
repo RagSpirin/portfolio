@@ -347,3 +347,55 @@ dialog :focus-visible{outline-color:var(--me)}dialog>div:focus-visible{outline-o
   .votes div{flex-wrap:wrap;gap:0 16px}
 }
 @media(prefers-reduced-motion:reduce){.aiw *{transition:none!important}}
+
+/* 큰 단원과 접힌 사례. 접힌 줄에서 직접 정한 일과 AI가 한 일을 먼저 보여 준다 */
+.aiw main>.unit{padding-block:52px 44px}
+.at-id{display:block;height:0;scroll-margin-top:90px}
+.unit>.intro{margin-top:12px;font-size:18px;color:var(--sub)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(5,auto) auto;margin-top:34px}
+.trio article,.trio dl{display:grid;grid-row:1/-1;grid-template-rows:subgrid}.trio dl{grid-row:2/7}
+.trio article{padding-inline:30px;border-left:1px solid var(--line)}
+.trio article:first-child{padding-left:0;border:0}.trio article:last-child{padding-right:0}
+:root[data-tone=glass] body.aiw main#main .trio h3{font-size:var(--u-h3);line-height:1.4;padding-bottom:20px}
+.trio dl>div{padding:0 0 20px}
+.trio dt{font-size:14px;font-weight:700;color:var(--dim);margin-bottom:4px}
+.trio .me dt{color:var(--me)}.trio .by dt{color:var(--ai)}
+.trio dd{line-height:1.62}.trio dd strong{display:block;font-size:24px;line-height:1.35;letter-spacing:-.035em;color:#fff}
+.trio .left dd{color:#c8d4f0}
+.trio article>a{align-self:end;justify-self:start;display:inline-flex;align-items:center;min-height:40px;padding:0 17px;border:1px solid rgb(188 214 255/.32);border-radius:999px;color:#f5f7ff!important;font-size:14px;font-weight:620;text-decoration:none}
+.trio article>a:hover{border-color:var(--u-ice)}
+.folds{margin-top:34px;border-bottom:1px solid var(--line)}
+.fold{border-top:1px solid var(--line);scroll-margin-top:64px}
+.fold>summary{display:grid;grid-template-columns:168px minmax(0,1fr) 28px;gap:26px;align-items:center;padding:18px 0;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";width:11px;height:11px;margin:-6px auto 0;border:solid var(--u-ice);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.fold[open]>summary::after{transform:translateY(6px) rotate(225deg)}
+.fold>summary>img{width:168px;height:98px;object-fit:cover;border-radius:8px;background:#0b1229}
+.is-item>summary>img{object-fit:contain;padding:12px}
+:root[data-tone=glass] body.aiw main#main .fold>summary h3{font-size:20px;line-height:1.4;margin-bottom:8px}
+.fold>summary:hover h3{text-decoration:underline;text-decoration-color:var(--u-ice);text-decoration-thickness:1px;text-underline-offset:5px}
+.fold-text{display:block}.did{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;font-size:15.5px;line-height:1.6;color:var(--sub)}
+:root[data-tone=glass] body.aiw .did b{font-size:14px;line-height:1.75;font-weight:700}:root[data-tone=glass] body.aiw .did .me{color:var(--me)!important}:root[data-tone=glass] body.aiw .did .by{color:var(--ai)!important}.unit>.common{margin-top:38px}
+.fold-body{padding:14px 0 60px}
+.fold .lead{display:block;margin-bottom:34px}.fold .lead p,.fold .site-top>div>p{max-width:74ch;color:var(--sub)}
+.fold :is(.brooch,.route){margin:0;padding:0;border:0}.fold .memo{margin-block:64px 0}
+.unit .writers{margin-top:52px}
+.product-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:30px}
+.product-grid img{border-radius:10px}.product-grid figcaption{margin-top:8px}.product-grid p{margin-bottom:16px}.product-grid .votes{border-color:rgb(188 214 255/.34)}
+@media(max-width:1000px){
+  .trio{display:block}.trio article{display:block;padding:26px 0;border:0;border-top:1px solid var(--line)}.trio dl{display:block}
+  .trio dl>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;padding-bottom:14px}
+  .product-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+}
+@media(max-width:640px){
+  .aiw main>.unit{padding-block:28px 24px}
+  .trio dl>div{display:block}
+  .fold>summary{grid-template-columns:84px minmax(0,1fr) 20px;gap:4px 14px;padding:18px 0}
+  .fold>summary>img{width:84px;height:64px}.is-item>summary>img{padding:6px}
+  .fold-text{display:contents}:root[data-tone=glass] body.aiw main#main .fold>summary h3{font-size:17px;margin:0 0 6px;grid-column:2}
+  .fold>summary::after{grid-column:3;grid-row:1}
+  .did{grid-column:1/-1;grid-template-columns:84px minmax(0,1fr);gap:14px;font-size:15px}
+  .fold-body{padding-bottom:40px}
+}
+@media print{.fold>summary::after{display:none}}
+.sub-ai [role=tabpanel]:target,[role=tabpanel]:target{outline:none}

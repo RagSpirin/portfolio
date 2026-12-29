@@ -213,3 +213,20 @@ body{zoom:var(--page-zoom,1)}
   :root.folio body #career .cr>.bio>*{grid-column:1/-1;grid-row:auto}
   :root.folio body .review .review-body>.review-lines{grid-column:1/-1}
 }
+
+/* 첫 화면 이름 아래: 분야별로 먼저 볼 상세 네 곳 */
+.folio .profile .field-links{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(100%,216px);margin:14px auto 0}
+.folio .profile .field-links p{grid-column:1/-1;margin:0;font-size:13px;font-weight:560;line-height:1.4;color:#c9d2ea}
+.folio .profile .field-links a{display:grid;place-items:center;min-height:34px;padding:0 8px;border:1px solid rgb(var(--k18) / .26);border-radius:8px;background:rgb(12 17 44 / .5);font-size:14px;font-weight:640;letter-spacing:-.02em;color:#f3f6ff;text-decoration:none;white-space:nowrap}
+.folio .profile .field-links a:is(:hover,:focus-visible){border-color:var(--ice);color:#fff;background:rgb(40 56 118 / .6)}
+@media(max-width:720px){
+  .folio .profile .field-links{width:100%;max-width:240px;margin:10px 0 0;text-align:left}
+  .folio .profile .field-links a{min-height:44px;font-size:14px}
+}
+/* 휴대폰: 도구 이름은 묶음마다 한 줄에 이어 놓아 프로젝트가 빨리 보이게 */
+@container (max-width:640px){
+  .folio .hero-tool-grid{gap:12px 0}
+  .folio .hero-tool-group{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:start}
+  .folio .hero-tool-group h3{margin:0;padding-top:3px;white-space:normal;word-break:keep-all}
+  .folio .hero-tool-group ul,.folio .hero-tool-group ul:has(li:nth-child(4)){display:flex;flex-wrap:wrap;gap:6px 12px}
+}

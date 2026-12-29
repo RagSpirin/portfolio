@@ -50,14 +50,16 @@
     });
     show(tabs[0]);
   }
-  // 본문 표에서 해당 작업 기록 열기
-  for (const a of $$('[data-open]')) a.addEventListener('click', e => {
-    e.preventDefault();
-    const t = document.getElementById(a.dataset.open);
-    show(t);
-    t.parentElement.scrollIntoView();
-    t.focus({ preventScroll: true });
-  });
+  // 주소의 구역(#)이 탭 안에 있으면 그 탭부터 선택(접힌 사례를 여는 일은 ../unify.js)
+  const reveal = id => {
+    const t = id && document.getElementById(id);
+    if (!t) return;
+    const panel = t.closest('[role=tabpanel]');
+    if (panel) show(document.getElementById(panel.getAttribute('aria-labelledby')));
+  };
+  const fromHash = () => reveal(decodeURIComponent(location.hash.slice(1)));
+  addEventListener('hashchange', fromHash);
+  fromHash();
 
   // 작업을 고르면 다섯 단계의 내용 표시
   const picks = $$('[data-m]');

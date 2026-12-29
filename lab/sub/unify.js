@@ -1,7 +1,53 @@
 // 하위 페이지 공용: 메인과 같은 바탕색, 왼쪽 구역 이동, 현재 구역 표시.
 (() => {
   // 배경 빛은 메인의 기본색으로 맞춘다(aura.js 가 페이지별 색 대신 이 값을 쓴다).
-  dispatchEvent(new CustomEvent('folio:palette', {detail: {color: '#e88774'}}));
+  // aura.js 는 이 파일보다 늦게 실행되므로 문서 준비가 끝난 뒤 알린다.
+  const palette = () => dispatchEvent(new CustomEvent('folio:palette', {detail: {color: '#e88774'}}));
+  document.readyState === 'complete' ? palette() : document.addEventListener('DOMContentLoaded', palette, {once: true});
+
+  // 주소의 구역(#)이 접힌 곳 안에 있으면 먼저 열고 그 자리로 이동한다.
+  const openHash = () => {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch {}
+    const target = id && document.getElementById(id);
+    const folded = target && (target.matches('details') ? target : target.closest('details'));
+    if (!folded) return;
+    for (let d = folded; d; d = d.parentElement.closest('details')) d.open = true;
+    target.scrollIntoView({behavior: 'instant'});
+  };
+  addEventListener('hashchange', openHash);
+  addEventListener('load', openHash, {once: true});
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"]');
+    if (a && a.href === location.href) openHash();
+  });
+  addEventListener('beforeprint', () => { for (const d of document.querySelectorAll('main details')) d.open = true; });
+  openHash();
+
+  // 좁은 화면에서는 옆으로 잘리던 작업 메뉴를 펼치는 목록으로 바꾼다.
+  const pages = document.querySelector('#scene-header .sl-pages');
+  if (pages) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'u-works';
+    pages.id ||= 'u-pages';
+    toggle.setAttribute('aria-controls', pages.id);
+    toggle.append(Object.assign(document.createElement('b'), {textContent: pages.querySelector('[aria-current]')?.textContent || ''}),
+      Object.assign(document.createElement('span'), {textContent: '작업 목록'}));
+    const set = open => {
+      pages.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    set(false);
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.getElementById('scene-header').addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !pages.classList.contains('open')) return;
+      set(false);
+      toggle.focus();
+    });
+    pages.before(toggle);
+    document.documentElement.classList.add('works-ready');
+  }
 
   const list = document.querySelector('#scene-lead .sl-index');
   const lead = document.getElementById('scene-lead');
