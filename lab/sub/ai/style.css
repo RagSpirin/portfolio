@@ -399,3 +399,19 @@ dialog :focus-visible{outline-color:var(--me)}dialog>div:focus-visible{outline-o
 }
 @media print{.fold>summary::after{display:none}}
 .sub-ai [role=tabpanel]:target,[role=tabpanel]:target{outline:none}
+
+/* 저장 시험 다음 단계: 실제 회의록 정리. 점과 선은 위 .flow 와 같은 모양 */
+.ops{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px 64px;margin-top:64px;padding-top:44px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.ops h4+p{margin-top:10px;color:var(--sub)}
+.ops dl{margin-top:22px}
+.ops dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.ops dt{font-size:34px;line-height:1.25;font-weight:700;letter-spacing:-.035em;color:#fff}
+.ops li{position:relative;padding:0 0 22px 34px}
+.ops li:last-child{padding-bottom:0}
+.ops li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--ai);z-index:1}
+.ops li.is-me::before{background:var(--me)}
+.ops li:not(:last-child)::after{content:"";position:absolute;left:7px;top:12px;bottom:-8px;width:2px;background:var(--line)}
+:root[data-tone=glass] body.aiw main#main .ops li b{display:block;color:var(--ai)!important}:root[data-tone=glass] body.aiw main#main .ops li.is-me b{color:var(--me)!important}
+.trio dd a[href="#ops"]{display:inline-block}
+.ops .note{grid-column:1/-1}
+@media(max-width:1000px){.ops{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:52px;padding-top:36px}}
